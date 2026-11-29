@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 
-from copycat import sfx as SFX, music as MUSIC, voicecast as VC, fish_audio as FA, audio_profile as AP, franchise as FR
+from copycat import sfx as SFX, music as MUSIC, voicecast as VC, fish_audio as FA, audio_profile as AP, franchise as FR, delivery as DL
 from copycat.pronunciation import build_spoken, apply_anime_pronunciation_map
 from copycat.sfx import SR
 
@@ -313,15 +313,23 @@ def synth_fish(chapters: list[dict], fcast: dict, client: "FA.FishClient", use_c
         for b in c["beats"]:
             k += 1
             role, ent = VC.fish_entry(fcast, b["speaker"], c["id"], (prof or {}).get("role_fallback"))
-            spoken = build_spoken(b, (prof or {}).get("pronunciation")) if str(b.get("text", "")).strip() else ""
+            dl = DL.enabled(prof)       # Naruto series only: cue/temperature/loudness delivery layer (Black Clover path is untouched)
+            if not str(b.get("text", "")).strip():
+                spoken = ""
+            elif dl:
+                spoken = DL.build_spoken(b, ent, apply_anime_pronunciation_map(str(b.get("text", "")).strip(), (prof or {}).get("pronunciation")))
+            else:
+                spoken = build_spoken(b, (prof or {}).get("pronunciation"))
             if not spoken:
                 lines[b["id"]] = (np.zeros(int(0.3 * SR), np.float32), int(0.3 * SR))
                 meta[b["id"]] = {"role": role, "voice_id": ent["_id"], "spokenText": "", "cache_file": None}
                 continue
             speed = round(max(0.7, min(1.3, float(ent.get("speed", 1.0)) + emotion_speed_offset(b))), 3)
-            mp3 = client.synth(b["id"], spoken, ent["_id"], speed, float(ent.get("temperature", 0.7)), voice_label=f"{role}:{ent.get('title', ent['_id'])}", use_cache=use_cache)
+            extra = DL.sampling_extra(ent) if dl else None
+            mp3 = client.synth(b["id"], spoken, ent["_id"], speed, float(ent.get("temperature", 0.7)), voice_label=f"{role}:{ent.get('title', ent['_id'])}", use_cache=use_cache, extra=extra)
+            level_db = DL.dynamics_db(b, ent, emotion_dynamics_db(b)) if dl else emotion_dynamics_db(b)
             trim = {} if not prof else {"edge_keep": prof["edge_keep_s"], "sil_long": prof["silence_long_ms"], "sil_to": prof["silence_to_ms"]}
-            lines[b["id"]] = fish_line_48k(mp3, ent.get("post_fx", ""), emotion_dynamics_db(b), float(ent.get("gain_db", 0.0)), **trim)
+            lines[b["id"]] = fish_line_48k(mp3, ent.get("post_fx", ""), level_db, float(ent.get("gain_db", 0.0)), **trim)
             meta[b["id"]] = {"role": role, "voice_id": ent["_id"], "spokenText": spoken, "cache_file": str(mp3.relative_to(ROOT)) if mp3.is_relative_to(ROOT) else str(mp3),
                              "speed": speed, "temperature": float(ent.get("temperature", 0.7))}
             if k % 20 == 0:

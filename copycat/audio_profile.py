@@ -19,6 +19,7 @@ BLACK_CLOVER = {
     "stamp_sfx": False, "stamp_offset_s": 0.25,
     "role_fallback": {},
     "pronunciation": "black-clover",
+    "delivery": False,           # Naruto-only cue/temperature/loudness layer (copycat/delivery.py)
 }
 
 NARUTO = {
@@ -35,6 +36,7 @@ NARUTO = {
     "stamp_sfx": True, "stamp_offset_s": 0.25,
     "role_fallback": {"CLONE": "NARUTO"},
     "pronunciation": "naruto",
+    "delivery": True,
 }
 
 PROFILES = {"black-clover": BLACK_CLOVER, "naruto": NARUTO}

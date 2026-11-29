@@ -17,9 +17,9 @@
     "expressive",
     "anime"
    ],
-   "speed": 1.0,
-   "temperature": 0.7,
-   "post_fx": "",
+   "speed": 1.06,
+   "temperature": 1.0,
+   "post_fx": "highshelf=f=4000:g=1.5",
    "variant": "owner",
    "dist": 0.031,
    "letter": "A",
@@ -168,7 +168,27 @@
      "f0_hz": 228.4,
      "dist": 0.185
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "excited",
+    "default_cue_safe": true,
+    "inline_cues_safe": true,
+    "energy_scale": 1.5,
+    "caps_boost_db": 1.0,
+    "cues": {
+     "loud": [
+      "shouting",
+      "laughing"
+     ],
+     "soft": [
+      "sad",
+      "softly"
+     ],
+     "fast": [
+      "excited"
+     ]
+    }
+   }
   },
   "CLONE": {
    "_id": "c658e20af0364df6b73bdcef998b6a8b",
@@ -185,8 +205,8 @@
     "anime"
    ],
    "speed": 1.06,
-   "temperature": 0.7,
-   "post_fx": "",
+   "temperature": 1.0,
+   "post_fx": "highshelf=f=4000:g=1.5",
    "variant": "owner",
    "dist": 0.031,
    "letter": "A",
@@ -214,7 +234,7 @@
      100
     ]
    },
-   "rationale": "CLONE follows NARUTO (owner pick)",
+   "rationale": "CLONE follows NARUTO (owner pick); energy settings measured 2026-11-29 (speed 1.06 like Naruto)",
    "options": {
     "A": {
      "_id": "75a19f86330049a48b011c8a1e428777",
@@ -335,7 +355,27 @@
      "f0_hz": 228.4,
      "dist": 0.185
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "excited",
+    "default_cue_safe": true,
+    "inline_cues_safe": true,
+    "energy_scale": 1.5,
+    "caps_boost_db": 1.0,
+    "cues": {
+     "loud": [
+      "shouting",
+      "laughing"
+     ],
+     "soft": [
+      "sad",
+      "softly"
+     ],
+     "fast": [
+      "excited"
+     ]
+    }
+   }
   },
   "IRUKA": {
    "_id": "a7c4015df2164ef58c1e2d09841fd9b3",
@@ -352,8 +392,8 @@
     "cinematic"
    ],
    "speed": 1.0,
-   "temperature": 0.7,
-   "post_fx": "",
+   "temperature": 1.0,
+   "post_fx": "highshelf=f=4000:g=2.0",
    "variant": "owner",
    "dist": 1.407,
    "letter": "A",
@@ -502,7 +542,26 @@
      "f0_hz": 129.7,
      "dist": 0.65
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "excited",
+    "default_cue_safe": true,
+    "inline_cues_safe": true,
+    "energy_scale": 1.5,
+    "caps_boost_db": 1.0,
+    "cues": {
+     "loud": [
+      "shouting"
+     ],
+     "soft": [
+      "softly"
+     ],
+     "fast": [
+      "excited"
+     ]
+    },
+    "language_note": "Spanish model: keep speed at 1.0 (1.06+ makes the pitch jump up)"
+   }
   },
   "MIZUKI": {
    "_id": "447a128641e5439f9cde00dcb834218d",
@@ -517,9 +576,9 @@
     "energetic",
     "clear"
    ],
-   "speed": 1.0,
+   "speed": 1.06,
    "temperature": 0.7,
-   "post_fx": "",
+   "post_fx": "highshelf=f=4000:g=2.0",
    "variant": "owner",
    "dist": 0.102,
    "letter": "A",
@@ -668,7 +727,25 @@
      "f0_hz": 143.2,
      "dist": 0.859
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "",
+    "default_cue_safe": false,
+    "inline_cues_safe": true,
+    "energy_scale": 1.3,
+    "caps_boost_db": 0.6,
+    "cues": {
+     "loud": [
+      "laughing"
+     ],
+     "soft": [
+      "softly"
+     ],
+     "fast": [
+      "angry"
+     ]
+    }
+   }
   },
   "HIRUZEN": {
    "_id": "9b81059ed90444c2b747433f38b78e69",
@@ -685,8 +762,8 @@
     "Portuguese"
    ],
    "speed": 1.0,
-   "temperature": 0.7,
-   "post_fx": "",
+   "temperature": 1.0,
+   "post_fx": "highshelf=f=3000:g=2.0",
    "variant": "owner",
    "dist": 1.443,
    "letter": "A",
@@ -835,7 +912,26 @@
      "f0_hz": 108.3,
      "dist": 1.933
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "",
+    "default_cue_safe": false,
+    "inline_cues_safe": true,
+    "energy_scale": 1.3,
+    "caps_boost_db": 0.6,
+    "cues": {
+     "loud": [
+      "laughing"
+     ],
+     "soft": [
+      "serious"
+     ],
+     "fast": [
+      "serious"
+     ]
+    },
+    "language_note": "Portuguese model: English cues are ignored or absorbed; write energy with punctuation"
+   }
   },
   "KAKASHI": {
    "_id": "6fb91544d42b4d57a5b408c398459237",
@@ -851,9 +947,9 @@
     "anime",
     "teacher"
    ],
-   "speed": 1.0,
-   "temperature": 0.7,
-   "post_fx": "",
+   "speed": 1.06,
+   "temperature": 1.0,
+   "post_fx": "highshelf=f=4000:g=2.0",
    "variant": "owner",
    "dist": 0.094,
    "letter": "A",
@@ -1002,7 +1098,25 @@
      "f0_hz": 112.4,
      "dist": 0.709
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "",
+    "default_cue_safe": false,
+    "inline_cues_safe": true,
+    "energy_scale": 1.3,
+    "caps_boost_db": 0.6,
+    "cues": {
+     "loud": [
+      "laughing"
+     ],
+     "soft": [
+      "serious"
+     ],
+     "fast": [
+      "serious"
+     ]
+    }
+   }
   },
   "SASUKE": {
    "_id": "e5feefedc15f416caca37523c949e6c5",
@@ -1010,7 +1124,7 @@
    "tags": [],
    "speed": 1.0,
    "temperature": 0.7,
-   "post_fx": "",
+   "post_fx": "highshelf=f=4000:g=2.0",
    "variant": "owner",
    "dist": 0.514,
    "letter": "A",
@@ -1159,7 +1273,25 @@
      "f0_hz": 185.0,
      "dist": 1.029
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "",
+    "default_cue_safe": false,
+    "inline_cues_safe": true,
+    "energy_scale": 1.3,
+    "caps_boost_db": 0.6,
+    "cues": {
+     "loud": [
+      "shouting"
+     ],
+     "soft": [
+      "softly"
+     ],
+     "fast": [
+      "serious"
+     ]
+    }
+   }
   },
   "SAKURA": {
    "_id": "1c8f6398d0314aad9e568ed188d67db6",
@@ -1175,9 +1307,9 @@
     "gaming",
     "expressive"
    ],
-   "speed": 1.0,
-   "temperature": 0.7,
-   "post_fx": "",
+   "speed": 1.06,
+   "temperature": 1.0,
+   "post_fx": "highshelf=f=4000:g=1.5",
    "variant": "owner",
    "dist": 0.033,
    "letter": "A",
@@ -1326,7 +1458,25 @@
      "f0_hz": 271.5,
      "dist": 0.351
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "excited",
+    "default_cue_safe": true,
+    "inline_cues_safe": true,
+    "energy_scale": 1.5,
+    "caps_boost_db": 1.0,
+    "cues": {
+     "loud": [
+      "shouting"
+     ],
+     "soft": [
+      "in awe"
+     ],
+     "fast": [
+      "excited"
+     ]
+    }
+   }
   },
   "KURAMA": {
    "_id": "70f2d129460b445d8ec5abb8d906e640",
@@ -1344,7 +1494,7 @@
     "Portuguese"
    ],
    "speed": 1.0,
-   "temperature": 0.7,
+   "temperature": 1.0,
    "post_fx": "",
    "variant": "owner",
    "dist": 0.576,
@@ -1494,7 +1644,26 @@
      "f0_hz": 83.2,
      "dist": 2.02
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "",
+    "default_cue_safe": false,
+    "inline_cues_safe": true,
+    "energy_scale": 1.3,
+    "caps_boost_db": 0.8,
+    "cues": {
+     "loud": [
+      "shouting"
+     ],
+     "soft": [
+      "whispering"
+     ],
+     "fast": [
+      "angry"
+     ]
+    },
+    "language_note": "Portuguese model: no growl/echo chain (owner heard it raw and liked it); optional cavern variant is reel-only"
+   }
   },
   "NARRATOR": {
    "_id": "1d52151a55eb4878a997bd06e816b5f6",
@@ -1510,9 +1679,9 @@
     "medium",
     "smooth"
    ],
-   "speed": 1.0,
-   "temperature": 0.7,
-   "post_fx": "",
+   "speed": 1.06,
+   "temperature": 1.0,
+   "post_fx": "highshelf=f=4000:g=2.5",
    "variant": "owner",
    "dist": 1.168,
    "letter": "A",
@@ -1661,7 +1830,27 @@
      "f0_hz": 94.6,
      "dist": 2.369
     }
-   ]
+   ],
+   "delivery": {
+    "default_cue": "excited",
+    "default_cue_safe": true,
+    "inline_cues_safe": true,
+    "energy_scale": 1.5,
+    "caps_boost_db": 0.8,
+    "cues": {
+     "loud": [
+      "excited",
+      "shouting"
+     ],
+     "soft": [
+      "softly",
+      "sad"
+     ],
+     "fast": [
+      "excited"
+     ]
+    }
+   }
   },
   "DANZO": {
    "_id": "e422370a73e4439b8ccc10d58b78819b",
@@ -3340,5 +3529,6 @@
   "retries": 0,
   "credit_before": 1.0,
   "credit_after": 1.0
- }
+ },
+ "_energy": "Energy lock 2026-11-29: speed/temperature/post_fx/delivery on the pinned roles come from build/copycat/naruto-auditions/energy/ (see energy_index.md, copycat/delivery.py, projects/naruto-whatif-ep01/DELIVERY_NOTES.md). Voice ids and pins untouched."
 }
