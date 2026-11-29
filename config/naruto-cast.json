@@ -4,43 +4,26 @@
  "franchise": "naruto",
  "cast": {
   "NARUTO": {
-   "_id": "75a19f86330049a48b011c8a1e428777",
-   "title": "Confident Young Man",
+   "_id": "c658e20af0364df6b73bdcef998b6a8b",
+   "title": "naruto",
    "tags": [
-    "male",
-    "young",
+    "female",
+    "middle-aged",
     "character-voice",
     "entertainment",
-    "medium",
-    "husky",
+    "energetic",
     "raspy",
-    "energetic"
+    "animated",
+    "expressive",
+    "anime"
    ],
-   "speed": 1.08,
-   "temperature": 0.75,
+   "speed": 1.0,
+   "temperature": 0.7,
    "post_fx": "",
-   "variant": "base",
-   "measured": {
-    "f0_hz": 236.4,
-    "f0_range_st": 16.16,
-    "wpm": 208.8,
-    "centroid_hz": 2286,
-    "hnr_db": 5.6,
-    "jitter": 0.0148,
-    "hf_ratio": 0.0197,
-    "dyn_db": 19.4,
-    "loud_db": -12.3,
-    "dur_s": 10.48,
-    "peak": 0.954,
-    "artefacts": [],
-    "rasp_pctile": 93,
-    "bright_pctile": 99,
-    "expr_pctile": 85,
-    "rasp_proxy": -0.57
-   },
+   "variant": "owner",
    "dist": 0.031,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      210,
@@ -64,7 +47,7 @@
      100
     ]
    },
-   "rationale": "Confident Young Man: median F0 236.4 Hz (target 210-270), 208.8 wpm (target 175-240); distance 0.031 via base",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick Confident Young Man 75a19f86330049a48b011c8a1e428777",
    "options": {
     "A": {
      "_id": "75a19f86330049a48b011c8a1e428777",
@@ -169,7 +152,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "ad5b0502616b4cceb969015af0e111aa",
@@ -188,63 +171,193 @@
    ]
   },
   "CLONE": {
-   "_id": "75a19f86330049a48b011c8a1e428777",
-   "title": "Confident Young Man",
+   "_id": "c658e20af0364df6b73bdcef998b6a8b",
+   "title": "naruto",
    "tags": [
-    "male",
-    "young",
+    "female",
+    "middle-aged",
     "character-voice",
     "entertainment",
-    "medium",
-    "husky",
+    "energetic",
     "raspy",
-    "energetic"
+    "animated",
+    "expressive",
+    "anime"
    ],
-   "speed": 1.14,
-   "temperature": 0.75,
-   "post_fx": "rubberband=pitch=1.03",
-   "pinned": false,
-   "rationale": "Same voice id as NARUTO; +6% rate and +3% pitch so crowds of clones read as him.",
-   "clone_of": "NARUTO"
+   "speed": 1.06,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "owner",
+   "dist": 0.031,
+   "letter": "A",
+   "pinned": true,
+   "target": {
+    "f0_hz": [
+     210,
+     270
+    ],
+    "wpm": [
+     175,
+     240
+    ],
+    "look": "boyish, bright, raspy, loud, fast, cocky-but-warm",
+    "rasp_pctile": [
+     65,
+     100
+    ],
+    "bright_pctile": [
+     55,
+     100
+    ],
+    "expr_pctile": [
+     60,
+     100
+    ]
+   },
+   "rationale": "CLONE follows NARUTO (owner pick)",
+   "options": {
+    "A": {
+     "_id": "75a19f86330049a48b011c8a1e428777",
+     "title": "Confident Young Man",
+     "tags": [
+      "male",
+      "young",
+      "character-voice",
+      "entertainment",
+      "medium",
+      "husky",
+      "raspy",
+      "energetic"
+     ],
+     "speed": 1.08,
+     "temperature": 0.75,
+     "post_fx": "",
+     "variant": "base",
+     "measured": {
+      "f0_hz": 236.4,
+      "f0_range_st": 16.16,
+      "wpm": 208.8,
+      "centroid_hz": 2286,
+      "hnr_db": 5.6,
+      "jitter": 0.0148,
+      "hf_ratio": 0.0197,
+      "dyn_db": 19.4,
+      "loud_db": -12.3,
+      "dur_s": 10.48,
+      "peak": 0.954,
+      "artefacts": []
+     },
+     "dist": 0.031,
+     "letter": "A"
+    },
+    "B": {
+     "_id": "ad5b0502616b4cceb969015af0e111aa",
+     "title": "Energetic Young Hero",
+     "tags": [
+      "male",
+      "young",
+      "character-voice",
+      "entertainment",
+      "social-media",
+      "energetic",
+      "confident",
+      "expressive"
+     ],
+     "speed": 1.08,
+     "temperature": 0.75,
+     "post_fx": "rubberband=pitch=1.0475",
+     "variant": "base+fx:nudge",
+     "measured": {
+      "f0_hz": 230.9,
+      "f0_range_st": 14.95,
+      "wpm": 175.9,
+      "centroid_hz": 1502,
+      "hnr_db": 6.77,
+      "jitter": 0.0169,
+      "hf_ratio": 0.0018,
+      "dyn_db": 16.9,
+      "loud_db": -11.7,
+      "dur_s": 12.17,
+      "peak": 0.933,
+      "artefacts": []
+     },
+     "dist": 0.133,
+     "letter": "B"
+    },
+    "C": {
+     "_id": "25db49f78bce4b7ba6ff9c30d36711d4",
+     "title": "Gruff Older Voice",
+     "tags": [
+      "male",
+      "young",
+      "character-voice",
+      "entertainment",
+      "deep",
+      "low",
+      "dark",
+      "raspy"
+     ],
+     "speed": 1.08,
+     "temperature": 0.75,
+     "post_fx": "rubberband=pitch=1.0411",
+     "variant": "base+fx:nudge",
+     "measured": {
+      "f0_hz": 228.4,
+      "f0_range_st": 17.8,
+      "wpm": 174.8,
+      "centroid_hz": 1445,
+      "hnr_db": 7.53,
+      "jitter": 0.0156,
+      "hf_ratio": 0.0016,
+      "dyn_db": 19.8,
+      "loud_db": -10.4,
+      "dur_s": 12.49,
+      "peak": 0.969,
+      "artefacts": []
+     },
+     "dist": 0.185,
+     "letter": "C"
+    }
+   },
+   "chosen": "custom",
+   "alternates": [
+    {
+     "_id": "ad5b0502616b4cceb969015af0e111aa",
+     "title": "Energetic Young Hero",
+     "letter": "B",
+     "f0_hz": 230.9,
+     "dist": 0.133
+    },
+    {
+     "_id": "25db49f78bce4b7ba6ff9c30d36711d4",
+     "title": "Gruff Older Voice",
+     "letter": "C",
+     "f0_hz": 228.4,
+     "dist": 0.185
+    }
+   ]
   },
   "IRUKA": {
-   "_id": "9259a7392c454a1eb6436141abb5a558",
-   "title": "adam adam",
+   "_id": "a7c4015df2164ef58c1e2d09841fd9b3",
+   "title": "iruka",
    "tags": [
     "male",
     "middle-aged",
-    "social-media",
-    "advertisement",
+    "character-voice",
+    "authoritative",
     "energetic",
-    "confident",
-    "friendly",
-    "clear"
+    "professional",
+    "anime",
+    "teacher",
+    "cinematic"
    ],
    "speed": 1.0,
-   "temperature": 0.65,
+   "temperature": 0.7,
    "post_fx": "",
-   "variant": "base",
-   "measured": {
-    "f0_hz": 129.5,
-    "f0_range_st": 13.28,
-    "wpm": 141.2,
-    "centroid_hz": 1286,
-    "hnr_db": 7.98,
-    "jitter": 0.0147,
-    "hf_ratio": 0.0012,
-    "dyn_db": 16.7,
-    "loud_db": -13.6,
-    "dur_s": 9.93,
-    "peak": 0.827,
-    "artefacts": [],
-    "rasp_pctile": 71,
-    "bright_pctile": 63,
-    "expr_pctile": 77,
-    "rasp_proxy": -1.39
-   },
+   "variant": "owner",
    "dist": 1.407,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      125,
@@ -268,7 +381,7 @@
      75
     ]
    },
-   "rationale": "adam adam: median F0 129.5 Hz (target 125-160), 141.2 wpm (target 135-180); distance 1.407 via base",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick adam adam 9259a7392c454a1eb6436141abb5a558",
    "options": {
     "A": {
      "_id": "9259a7392c454a1eb6436141abb5a558",
@@ -373,7 +486,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "7f1e35fd866d40e1a35bd220fde8e2b8",
@@ -392,43 +505,25 @@
    ]
   },
   "MIZUKI": {
-   "_id": "042c709f77234fabaaf04ba81f0eb029",
-   "title": "Jax",
+   "_id": "447a128641e5439f9cde00dcb834218d",
+   "title": "Mizuki voice!",
    "tags": [
-    "male",
-    "middle-aged",
-    "character-voice",
-    "entertainment",
-    "medium",
-    "dynamic",
-    "expressive",
-    "animated"
+    "neutral",
+    "young",
+    "social-media",
+    "bright",
+    "smooth",
+    "friendly",
+    "energetic",
+    "clear"
    ],
-   "speed": 0.87,
-   "temperature": 0.65,
+   "speed": 1.0,
+   "temperature": 0.7,
    "post_fx": "",
-   "variant": "pace",
-   "measured": {
-    "f0_hz": 152.2,
-    "f0_range_st": 11.39,
-    "wpm": 165.1,
-    "centroid_hz": 1425,
-    "hnr_db": 10.0,
-    "jitter": 0.0092,
-    "hf_ratio": 0.0013,
-    "dyn_db": 16.2,
-    "loud_db": -14.1,
-    "dur_s": 7.92,
-    "peak": 0.883,
-    "artefacts": [],
-    "rasp_pctile": 37,
-    "bright_pctile": 78,
-    "expr_pctile": 67,
-    "rasp_proxy": -2.12
-   },
+   "variant": "owner",
    "dist": 0.102,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      130,
@@ -452,7 +547,7 @@
      80
     ]
    },
-   "rationale": "Jax: median F0 152.2 Hz (target 130-170), 165.1 wpm (target 140-190); distance 0.102 via pace",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick Jax 042c709f77234fabaaf04ba81f0eb029",
    "options": {
     "A": {
      "_id": "042c709f77234fabaaf04ba81f0eb029",
@@ -557,7 +652,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "6bbb4892c3694de292bd29af38833ed1",
@@ -576,43 +671,26 @@
    ]
   },
   "HIRUZEN": {
-   "_id": "4b5f0c6f0a4b49988f449d0a04039a95",
-   "title": "old man",
+   "_id": "9b81059ed90444c2b747433f38b78e69",
+   "title": "Terceiro Hokage Sarutobi 🇧🇷",
    "tags": [
     "male",
     "old",
-    "narration",
+    "character-voice",
     "deep",
-    "warm",
-    "smooth",
     "calm",
-    "storytelling"
+    "authoritative",
+    "serious",
+    "storytelling",
+    "Portuguese"
    ],
-   "speed": 0.85,
-   "temperature": 0.65,
-   "post_fx": "rubberband=pitch=1.0595",
-   "variant": "pace+fx:nudge",
-   "measured": {
-    "f0_hz": 98.9,
-    "f0_range_st": 12.01,
-    "wpm": 135.3,
-    "centroid_hz": 1003,
-    "hnr_db": 8.72,
-    "jitter": 0.0089,
-    "hf_ratio": 0.0009,
-    "dyn_db": 18.2,
-    "loud_db": -14.0,
-    "dur_s": 9.93,
-    "peak": 0.812,
-    "artefacts": [],
-    "rasp_pctile": 50,
-    "bright_pctile": 30,
-    "expr_pctile": 71,
-    "rasp_proxy": -1.81
-   },
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "owner",
    "dist": 1.443,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      95,
@@ -636,7 +714,7 @@
      55
     ]
    },
-   "rationale": "old man: median F0 98.9 Hz (target 95-125), 135.3 wpm (target 100-140); distance 1.443 via pace+fx:nudge",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick old man 4b5f0c6f0a4b49988f449d0a04039a95",
    "options": {
     "A": {
      "_id": "4b5f0c6f0a4b49988f449d0a04039a95",
@@ -741,7 +819,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "af5677b21edb421797df6f6efa1d1b80",
@@ -760,43 +838,26 @@
    ]
   },
   "KAKASHI": {
-   "_id": "ed850acf3bc24291b1fcb3ce76517e30",
-   "title": "Male",
+   "_id": "6fb91544d42b4d57a5b408c398459237",
+   "title": "Kakashi Hatake",
    "tags": [
     "male",
     "middle-aged",
-    "conversational",
-    "narration",
+    "character-voice",
+    "authoritative",
+    "confident",
     "deep",
-    "smooth",
-    "professional",
-    "calm"
+    "energetic",
+    "anime",
+    "teacher"
    ],
-   "speed": 0.85,
-   "temperature": 0.6,
-   "post_fx": "rubberband=pitch=1.0197",
-   "variant": "pace+nocue1+fx:nudge",
-   "measured": {
-    "f0_hz": 116.8,
-    "f0_range_st": 7.91,
-    "wpm": 143.1,
-    "centroid_hz": 949,
-    "hnr_db": 8.94,
-    "jitter": 0.0089,
-    "hf_ratio": 0.0007,
-    "dyn_db": 17.4,
-    "loud_db": -16.3,
-    "dur_s": 6.97,
-    "peak": 0.598,
-    "artefacts": [],
-    "rasp_pctile": 47,
-    "bright_pctile": 25,
-    "expr_pctile": 31,
-    "rasp_proxy": -1.87
-   },
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "owner",
    "dist": 0.094,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      105,
@@ -820,7 +881,7 @@
      40
     ]
    },
-   "rationale": "Male: median F0 116.8 Hz (target 105-135), 143.1 wpm (target 120-165); distance 0.094 via pace+nocue1+fx:nudge",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick Male ed850acf3bc24291b1fcb3ce76517e30",
    "options": {
     "A": {
      "_id": "ed850acf3bc24291b1fcb3ce76517e30",
@@ -925,7 +986,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "54e995c017564b558940e09ba3572d76",
@@ -944,43 +1005,16 @@
    ]
   },
   "SASUKE": {
-   "_id": "35b507ef6d694b439a1122a59933943c",
-   "title": "Horror story ",
-   "tags": [
-    "male",
-    "young",
-    "narration",
-    "deep",
-    "calm",
-    "measured",
-    "mysterious",
-    "dramatic"
-   ],
-   "speed": 0.94,
-   "temperature": 0.6,
-   "post_fx": "rubberband=pitch=1.0255",
-   "variant": "pace+nocue1+fx:nudge",
-   "measured": {
-    "f0_hz": 142.9,
-    "f0_range_st": 7.18,
-    "wpm": 148.7,
-    "centroid_hz": 1025,
-    "hnr_db": 14.41,
-    "jitter": 0.0088,
-    "hf_ratio": 0.0009,
-    "dyn_db": 18.8,
-    "loud_db": -12.0,
-    "dur_s": 6.48,
-    "peak": 0.888,
-    "artefacts": [],
-    "rasp_pctile": 9,
-    "bright_pctile": 33,
-    "expr_pctile": 24,
-    "rasp_proxy": -3.24
-   },
+   "_id": "e5feefedc15f416caca37523c949e6c5",
+   "title": "sasuke",
+   "tags": [],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "owner",
    "dist": 0.514,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      140,
@@ -1004,7 +1038,7 @@
      35
     ]
    },
-   "rationale": "Horror story : median F0 142.9 Hz (target 140-185), 148.7 wpm (target 130-170); distance 0.514 via pace+nocue1+fx:nudge",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick Horror story  35b507ef6d694b439a1122a59933943c",
    "options": {
     "A": {
      "_id": "35b507ef6d694b439a1122a59933943c",
@@ -1109,7 +1143,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "aff7c82d5aae4315b36d800dcde2ec22",
@@ -1128,43 +1162,26 @@
    ]
   },
   "SAKURA": {
-   "_id": "0c120ebc66e549e7bf654233f6b30b40",
-   "title": "soft girl",
+   "_id": "1c8f6398d0314aad9e568ed188d67db6",
+   "title": "sakura",
    "tags": [
     "female",
     "middle-aged",
-    "social-media",
-    "soft",
-    "warm",
-    "relaxed",
-    "calm",
-    "smooth"
+    "character-voice",
+    "entertainment",
+    "energetic",
+    "animated",
+    "anime",
+    "gaming",
+    "expressive"
    ],
-   "speed": 1.25,
+   "speed": 1.0,
    "temperature": 0.7,
    "post_fx": "",
-   "variant": "pace",
-   "measured": {
-    "f0_hz": 256.3,
-    "f0_range_st": 11.1,
-    "wpm": 166.4,
-    "centroid_hz": 1405,
-    "hnr_db": 10.34,
-    "jitter": 0.0128,
-    "hf_ratio": 0.0015,
-    "dyn_db": 18.0,
-    "loud_db": -12.0,
-    "dur_s": 7.78,
-    "peak": 0.93,
-    "artefacts": [],
-    "rasp_pctile": 38,
-    "bright_pctile": 76,
-    "expr_pctile": 65,
-    "rasp_proxy": -2.06
-   },
+   "variant": "owner",
    "dist": 0.033,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      230,
@@ -1188,7 +1205,7 @@
      100
     ]
    },
-   "rationale": "soft girl: median F0 256.3 Hz (target 230-290), 166.4 wpm (target 150-205); distance 0.033 via pace",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick soft girl 0c120ebc66e549e7bf654233f6b30b40",
    "options": {
     "A": {
      "_id": "0c120ebc66e549e7bf654233f6b30b40",
@@ -1293,7 +1310,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "c5d8a284092847df9e3c7308aeedc5f2",
@@ -1312,43 +1329,27 @@
    ]
   },
   "KURAMA": {
-   "_id": "f8dfe9c83081432386f143e2fe9767ef",
-   "title": "BOOK RECORD REGULAR",
+   "_id": "70f2d129460b445d8ec5abb8d906e640",
+   "title": "Kurama",
    "tags": [
     "male",
     "old",
-    "narration",
+    "character-voice",
     "deep",
+    "medium",
     "raspy",
-    "calm",
+    "authoritative",
+    "dramatic",
     "cinematic",
-    "measured"
+    "Portuguese"
    ],
-   "speed": 0.85,
+   "speed": 1.0,
    "temperature": 0.7,
-   "post_fx": "rubberband=pitch=0.8909,bass=g=6:f=110:w=0.7,volume=3dB,asoftclip=type=tanh,aecho=0.8:0.7:45|90:0.28|0.16,lowpass=f=4800",
-   "variant": "pace+nocue1",
-   "measured": {
-    "f0_hz": 71.4,
-    "f0_range_st": 6.8,
-    "wpm": 148.1,
-    "centroid_hz": 985,
-    "hnr_db": 8.32,
-    "jitter": 0.012,
-    "hf_ratio": 0.0003,
-    "dyn_db": 14.3,
-    "loud_db": -13.4,
-    "dur_s": 15.3,
-    "peak": 0.581,
-    "artefacts": [],
-    "rasp_pctile": 61,
-    "bright_pctile": 28,
-    "expr_pctile": 20,
-    "rasp_proxy": -1.6
-   },
+   "post_fx": "",
+   "variant": "owner",
    "dist": 0.576,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      65,
@@ -1372,7 +1373,7 @@
      70
     ]
    },
-   "rationale": "BOOK RECORD REGULAR: median F0 71.4 Hz (target 65-95), 148.1 wpm (target 90-135); distance 0.576 via pace+nocue1",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick BOOK RECORD REGULAR f8dfe9c83081432386f143e2fe9767ef",
    "options": {
     "A": {
      "_id": "f8dfe9c83081432386f143e2fe9767ef",
@@ -1477,7 +1478,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "501471cdec8943cfa50202cee8119a07",
@@ -1496,43 +1497,26 @@
    ]
   },
   "NARRATOR": {
-   "_id": "3df6f0a0b0f349dbb0f9425e50c36a5b",
-   "title": "Documentary Narrator",
+   "_id": "1d52151a55eb4878a997bd06e816b5f6",
+   "title": "alex",
    "tags": [
     "male",
-    "middle-aged",
+    "young",
     "narration",
-    "educational",
-    "entertainment",
-    "social-media",
+    "storytelling",
+    "professional",
+    "calm",
     "clear",
-    "crisp"
+    "medium",
+    "smooth"
    ],
-   "speed": 0.88,
-   "temperature": 0.62,
+   "speed": 1.0,
+   "temperature": 0.7,
    "post_fx": "",
-   "variant": "pace",
-   "measured": {
-    "f0_hz": 116.3,
-    "f0_range_st": 10.09,
-    "wpm": 162.9,
-    "centroid_hz": 783,
-    "hnr_db": 10.96,
-    "jitter": 0.0126,
-    "hf_ratio": 0.0001,
-    "dyn_db": 19.8,
-    "loud_db": -13.1,
-    "dur_s": 11.65,
-    "peak": 0.862,
-    "artefacts": [],
-    "rasp_pctile": 34,
-    "bright_pctile": 6,
-    "expr_pctile": 54,
-    "rasp_proxy": -2.23
-   },
+   "variant": "owner",
    "dist": 1.168,
    "letter": "A",
-   "pinned": false,
+   "pinned": true,
    "target": {
     "f0_hz": [
      100,
@@ -1556,7 +1540,7 @@
      80
     ]
    },
-   "rationale": "Documentary Narrator: median F0 116.3 Hz (target 100-135), 162.9 wpm (target 150-180); distance 1.168 via pace",
+   "rationale": "chosen by the channel owner in the Voice Casting Booth (2026-11-29); previous pick Documentary Narrator 3df6f0a0b0f349dbb0f9425e50c36a5b",
    "options": {
     "A": {
      "_id": "3df6f0a0b0f349dbb0f9425e50c36a5b",
@@ -1661,7 +1645,7 @@
      "letter": "C"
     }
    },
-   "chosen": "A",
+   "chosen": "custom",
    "alternates": [
     {
      "_id": "51d2b8d9b14a49e3bec3dbad22c7b0b9",
