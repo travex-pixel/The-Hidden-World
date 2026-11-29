@@ -1,0 +1,355 @@
+<title>Voice Casting Booth</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a casting sheet. One sticky tally bar, then one section per role:
+   the lines being read on the left edge of the section head, a grid of
+   audition "slates" below, and a quiet feedback strip under each grid. */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #e3e8ed;
+  --ink: #14202b;
+  --ink-2: #4b5a68;
+  --line: #cbd3db;
+  --pick: #d9480f;        /* chosen voice */
+  --pick-ink: #ffffff;
+  --pick-soft: #ffe8dc;
+  --live: #0b7285;        /* currently playing */
+  --live-soft: #d8f1f5;
+  --warn: #8a5a00;
+  --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f171e; --surface: #18232d; --surface-2: #22303c; --ink: #e8eef3; --ink-2: #9db0c0;
+    --line: #2f3f4d; --pick: #ff7a3d; --pick-ink: #1a0d05; --pick-soft: #3a2012;
+    --live: #4fc3d6; --live-soft: #123841; --warn: #f0b84a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f171e; --surface: #18232d; --surface-2: #22303c; --ink: #e8eef3; --ink-2: #9db0c0;
+  --line: #2f3f4d; --pick: #ff7a3d; --pick-ink: #1a0d05; --pick-soft: #3a2012;
+  --live: #4fc3d6; --live-soft: #123841; --warn: #f0b84a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.intro .wrap { padding-block: 28px 12px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 5vw, 44px); line-height: 1.05; margin: 0 0 10px; text-wrap: balance; letter-spacing: -0.01em; }
+.intro p { margin: 0; max-width: 62ch; color: var(--ink-2); }
+.steps { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--ink); font-weight: 500; }
+.steps span { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-right: 6px; }
+
+.tally { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tally .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-block: 10px; }
+.count { font-family: var(--display); font-weight: 700; font-size: 18px; white-space: nowrap; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 240px; min-width: 0; }
+.dot { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); background: transparent; text-decoration: none; }
+.dot.done { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); }
+.sync { font-size: 12px; color: var(--ink-2); }
+.sync.warn { color: var(--warn); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; font-weight: 600; font-size: 13px; }
+.btn:hover { border-color: var(--ink-2); }
+:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
+
+main .wrap { padding-block: 8px 80px; display: flex; flex-direction: column; gap: 36px; }
+section.role { scroll-margin-top: 90px; }
+.role-head { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 28px; align-items: start; padding-top: 22px; border-top: 2px solid var(--ink); }
+.role-name { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; margin: 0; letter-spacing: 0.01em; }
+.who { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; }
+.chosen { margin: 10px 0 0; font-size: 13px; font-weight: 600; }
+.chosen b { color: var(--pick); font-weight: 600; }
+.lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; min-width: 0; }
+.lines li { font-size: 14px; color: var(--ink); padding-left: 14px; border-left: 2px solid var(--line); }
+.lines-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 16px; }
+.slate { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; position: relative; overflow: hidden; }
+.slate.playing { border-color: var(--live); background: var(--live-soft); }
+.slate.picked { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); background: var(--pick-soft); }
+.play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); display: grid; place-items: center; grid-row: span 2; }
+.slate.playing .play { background: var(--live); }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.vt { font-weight: 600; font-size: 14px; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+.vt small { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--ink-2); margin-left: 4px; }
+.tags { font-size: 12px; color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }
+.used { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); }
+.choose { grid-column: 1 / -1; margin-top: 6px; border: 1px solid var(--line); background: transparent; border-radius: 7px; padding: 6px 10px; font-size: 13px; font-weight: 600; }
+.choose:hover { border-color: var(--pick); }
+.slate.picked .choose { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); }
+.bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--live); }
+
+.fb { margin-top: 14px; display: grid; gap: 10px; }
+.fb-label { font-size: 13px; font-weight: 600; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: 12.5px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.row input::placeholder { color: var(--ink-2); opacity: 0.8; }
+.hint { font-size: 12px; color: var(--ink-2); margin: 0; }
+.hint.err { color: var(--pick); }
+
+.out { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+.out h2 { font-family: var(--display); font-size: 20px; margin: 0 0 6px; }
+.out p { margin: 0 0 10px; color: var(--ink-2); max-width: 62ch; }
+.out textarea { width: 100%; min-height: 120px; font-family: var(--mono); font-size: 12px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; resize: vertical; }
+@media (max-width: 720px) {
+  .role-head { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .tally .dots { display: none; }
+  .tally .wrap { padding-block: 8px; gap: 6px 12px; }
+  .tally .sync { flex: 1 1 140px; min-width: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { .slate, .choose, .chip, .dot { transition: background-color .15s, border-color .15s; } }
+</style>
+
+<header class="intro"><div class="wrap">
+  <h1>Voice Casting Booth</h1>
+  <p>Twelve voices read the same two lines for each character. Listen, then choose the one that sounds right. Your choices save as you go and become the cast for the next episode.</p>
+  <ol class="steps">
+    <li><span>1</span>Tap the round button to listen</li>
+    <li><span>2</span>Tap “Choose this voice”</li>
+    <li><span>3</span>If none fit, say why underneath</li>
+  </ol>
+</div></header>
+
+<div class="tally"><div class="wrap">
+  <div class="count" id="count">0 of 9 chosen</div>
+  <nav class="dots" id="dots" aria-label="Characters"></nav>
+  <span class="sync" id="sync">Loading saved choices…</span>
+  <button class="btn" id="copyBtn" type="button">Copy my choices</button>
+</div></div>
+
+<main><div class="wrap" id="roles"></div></main>
+
+<div class="wrap" style="padding-bottom:60px">
+  <div class="out" id="out">
+    <h2>Your choices</h2>
+    <p id="outNote">These save automatically. If saving is unavailable here, copy this box and paste it into the chat.</p>
+    <textarea id="summary" readonly aria-label="Summary of your choices"></textarea>
+  </div>
+</div>
+
+<script type="application/json" id="voice-data">__VOICE_DATA__</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('voice-data').textContent);
+  var ROLES = DATA.roles;
+  var CHIPS = ['Too old', 'Too young', 'Too deep', 'Too high', 'Too flat', 'Sounds robotic', 'Wrong accent', 'Wrong energy'];
+  var LS_KEY = 'voice-casting-booth:v1';
+  var state = {};            // role -> {voice_id, title, source, tags:[], note}
+  var ui = {};               // role -> element refs
+  var db = null, canSave = false;
+  var audio = new Audio(); audio.preload = 'none';
+  var playing = null;        // {role, id, slate}
+  var ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+  var ICON_STOP = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/></svg>';
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function blank() { return { voice_id: null, title: '', source: '', tags: [], note: '' }; }
+  function get(role) { return state[role] || (state[role] = blank()); }
+  function shortId(id) { return '#' + String(id).slice(0, 4); }
+
+  // ---------- build ----------
+  var rolesEl = document.getElementById('roles'), dotsEl = document.getElementById('dots');
+  ROLES.forEach(function (r) {
+    var sec = el('section', 'role'); sec.id = 'role-' + r.role.toLowerCase();
+    var head = el('div', 'role-head');
+    var left = el('div');
+    left.appendChild(el('h2', 'role-name', r.role.charAt(0) + r.role.slice(1).toLowerCase()));
+    left.appendChild(el('p', 'who', r.who));
+    var chosen = el('p', 'chosen'); left.appendChild(chosen);
+    var right = el('div');
+    right.appendChild(el('p', 'lines-label', 'Every voice reads'));
+    var ul = el('ul', 'lines'); r.lines.forEach(function (l) { ul.appendChild(el('li', null, '“' + l + '”')); });
+    right.appendChild(ul);
+    head.appendChild(left); head.appendChild(right); sec.appendChild(head);
+
+    var grid = el('div', 'grid'); var slates = {};
+    r.candidates.forEach(function (c) {
+      var s = el('div', 'slate');
+      var play = el('button', 'play'); play.type = 'button'; play.innerHTML = ICON_PLAY;
+      play.setAttribute('aria-label', 'Listen to ' + c.title);
+      var vt = el('div', 'vt', c.title); vt.appendChild(el('small', null, shortId(c.id)));
+      var tags = el('div', 'tags', c.tags.join(' · '));
+      if (c.used) { tags.textContent = ''; tags.appendChild(el('span', 'used', 'used last time')); if (c.tags.length) tags.appendChild(document.createTextNode('  ' + c.tags.join(' · '))); }
+      var choose = el('button', 'choose', 'Choose this voice'); choose.type = 'button';
+      var bar = el('div', 'bar');
+      s.appendChild(play); s.appendChild(vt); s.appendChild(tags); s.appendChild(choose); s.appendChild(bar);
+      play.addEventListener('click', function () { toggle(r.role, c, s); });
+      choose.addEventListener('click', function () {
+        var st = get(r.role);
+        if (st.voice_id === c.id) { st.voice_id = null; st.title = ''; st.source = ''; }
+        else { st.voice_id = c.id; st.title = c.title; st.source = 'candidate'; }
+        render(r.role); save(r.role);
+      });
+      slates[c.id] = { root: s, play: play, choose: choose, bar: bar };
+      grid.appendChild(s);
+    });
+    sec.appendChild(grid);
+
+    var fb = el('div', 'fb');
+    fb.appendChild(el('p', 'fb-label', 'None of these right? Tell me what is wrong and I will find better ones.'));
+    var chips = el('div', 'chips'); var chipEls = {};
+    CHIPS.forEach(function (label) {
+      var b = el('button', 'chip', label); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        var st = get(r.role), i = st.tags.indexOf(label);
+        if (i >= 0) st.tags.splice(i, 1); else st.tags.push(label);
+        render(r.role); save(r.role);
+      });
+      chipEls[label] = b; chips.appendChild(b);
+    });
+    fb.appendChild(chips);
+    var row1 = el('div', 'row');
+    var note = el('input'); note.type = 'text'; note.id = 'note-' + r.role; note.maxLength = 300;
+    note.placeholder = 'Anything else? e.g. “should sound more tired”';
+    note.setAttribute('aria-label', 'Note about ' + r.role + ' voices');
+    note.addEventListener('change', function () { get(r.role).note = note.value.trim(); render(r.role); save(r.role); });
+    row1.appendChild(note); fb.appendChild(row1);
+    var row2 = el('div', 'row');
+    var custom = el('input'); custom.type = 'text'; custom.id = 'custom-' + r.role;
+    custom.placeholder = 'Found a voice yourself on fish.audio? Paste its link or ID';
+    custom.setAttribute('aria-label', 'Your own voice link or ID for ' + r.role);
+    var useBtn = el('button', 'btn', 'Use this voice'); useBtn.type = 'button';
+    var hint = el('p', 'hint');
+    useBtn.addEventListener('click', function () {
+      var m = custom.value.match(/[0-9a-f]{32}/i);
+      if (!m) { hint.className = 'hint err'; hint.textContent = 'That does not look like a voice link. It should contain a 32-character ID.'; return; }
+      var st = get(r.role); st.voice_id = m[0].toLowerCase(); st.title = 'Your own pick'; st.source = 'custom';
+      hint.className = 'hint'; hint.textContent = ''; custom.value = '';
+      render(r.role); save(r.role);
+    });
+    row2.appendChild(custom); row2.appendChild(useBtn); fb.appendChild(row2); fb.appendChild(hint);
+    sec.appendChild(fb);
+    rolesEl.appendChild(sec);
+
+    var dot = el('a', 'dot', r.role); dot.href = '#' + sec.id; dotsEl.appendChild(dot);
+    ui[r.role] = { chosen: chosen, slates: slates, chips: chipEls, note: note, dot: dot };
+  });
+
+  // ---------- audio ----------
+  function stop() {
+    if (!playing) return;
+    audio.pause();
+    playing.slate.root.classList.remove('playing'); playing.slate.play.innerHTML = ICON_PLAY; playing.slate.bar.style.width = '0';
+    playing = null;
+  }
+  function toggle(role, c, s) {
+    var same = playing && playing.id === c.id && playing.role === role;
+    stop(); if (same) return;
+    var slate = ui[role].slates[c.id];
+    playing = { role: role, id: c.id, slate: slate };
+    slate.root.classList.add('playing'); slate.play.innerHTML = ICON_STOP;
+    audio.src = c.file; audio.currentTime = 0;
+    audio.play().catch(function () { stop(); });
+  }
+  audio.addEventListener('ended', stop);
+  audio.addEventListener('error', stop);
+  audio.addEventListener('timeupdate', function () {
+    if (playing && audio.duration) playing.slate.bar.style.width = (100 * audio.currentTime / audio.duration).toFixed(1) + '%';
+  });
+
+  // ---------- render ----------
+  function render(role) {
+    var st = get(role), u = ui[role]; if (!u) return;
+    Object.keys(u.slates).forEach(function (id) {
+      var on = st.voice_id === id;
+      u.slates[id].root.classList.toggle('picked', on);
+      u.slates[id].choose.textContent = on ? 'Chosen ✓  (tap to undo)' : 'Choose this voice';
+    });
+    u.chosen.textContent = '';
+    if (st.voice_id) {
+      u.chosen.appendChild(document.createTextNode('Chosen: '));
+      u.chosen.appendChild(el('b', null, st.title + ' ' + shortId(st.voice_id)));
+    } else {
+      u.chosen.textContent = st.tags.length || st.note ? 'No voice chosen. Feedback saved.' : 'No voice chosen yet';
+    }
+    CHIPS.forEach(function (l) { u.chips[l].setAttribute('aria-pressed', st.tags.indexOf(l) >= 0 ? 'true' : 'false'); });
+    if (document.activeElement !== u.note) u.note.value = st.note || '';
+    u.dot.classList.toggle('done', !!st.voice_id);
+    var n = ROLES.filter(function (r) { return get(r.role).voice_id; }).length;
+    document.getElementById('count').textContent = n + ' of ' + ROLES.length + ' chosen';
+    document.getElementById('summary').value = summary();
+  }
+  function summary() {
+    var lines = [];
+    ROLES.forEach(function (r) {
+      var st = get(r.role), bits = [];
+      if (st.voice_id) bits.push(r.role + '=' + st.voice_id + ' (' + st.title + ')');
+      else bits.push(r.role + '=none');
+      if (st.tags.length) bits.push('problems: ' + st.tags.join(', '));
+      if (st.note) bits.push('note: ' + st.note);
+      lines.push(bits.join(' | '));
+    });
+    return lines.join('\n');
+  }
+  function renderAll() { ROLES.forEach(function (r) { render(r.role); }); }
+
+  // ---------- persistence ----------
+  var syncEl = document.getElementById('sync');
+  function setSync(text, warn) { syncEl.textContent = text; syncEl.className = 'sync' + (warn ? ' warn' : ''); }
+  function loadLocal() { try { var raw = localStorage.getItem(LS_KEY); if (raw) { var o = JSON.parse(raw); ROLES.forEach(function (r) { if (o[r.role]) state[r.role] = clean(o[r.role]); }); } } catch (e) {} }
+  function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+  function clean(d) {
+    var o = blank(); if (!d || typeof d !== 'object') return o;
+    if (typeof d.voice_id === 'string' && /^[0-9a-f]{32}$/.test(d.voice_id)) o.voice_id = d.voice_id;
+    if (typeof d.title === 'string') o.title = d.title.slice(0, 80);
+    if (typeof d.source === 'string') o.source = d.source.slice(0, 20);
+    if (Array.isArray(d.tags)) o.tags = d.tags.filter(function (t) { return CHIPS.indexOf(t) >= 0; });
+    if (typeof d.note === 'string') o.note = d.note.slice(0, 300);
+    return o;
+  }
+  var chain = {}, dirty = {};
+  function save(role) {
+    saveLocal();
+    if (!db || !canSave) { return; }
+    dirty[role] = true;
+    chain[role] = (chain[role] || Promise.resolve()).then(function () {
+      if (!dirty[role]) return; dirty[role] = false;
+      var st = get(role);
+      setSync('Saving…');
+      return db.doc('picks/' + role).set({ role: role, voice_id: st.voice_id, title: st.title, source: st.source, tags: st.tags.slice(), note: st.note, updated_at: new Date().toISOString() })
+        .then(function () { setSync('Saved'); })
+        .catch(function (e) {
+          if (e && e.code === 'invalid_argument') { canSave = false; setSync('Saving is not available for you here. Use “Copy my choices”.', true); }
+          else setSync('Could not save just now. Your choices are kept on this device; use “Copy my choices”.', true);
+        });
+    });
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var btn = this, text = summary(), ta = document.getElementById('summary');
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy my choices'; }, 1600); }
+    function fallback() { ta.focus(); ta.select(); btn.textContent = 'Selected below. Press copy'; setTimeout(function () { btn.textContent = 'Copy my choices'; }, 2600); }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  loadLocal(); renderAll();
+
+  var use = window.claude && window.claude.use ? window.claude.use('db') : Promise.resolve(null);
+  use.then(function (d) {
+    if (!d) { setSync('Choices are kept on this device only. Use “Copy my choices” when you are done.', true); return; }
+    db = d; canSave = true;
+    var timer = setTimeout(function () { setSync('Saved choices cannot be reached yet. You can still listen and choose.', true); }, 10000);
+    var first = true;
+    db.collection('picks').onSnapshot(function (snap) {
+      if (!snap.metadata.fromCache) { clearTimeout(timer); }
+      snap.docs.forEach(function (doc) {
+        var role = doc.id; if (!ui[role] || dirty[role]) return;
+        if (doc.metadata && doc.metadata.hasPendingWrites) return;
+        state[role] = clean(doc.data());
+      });
+      renderAll(); saveLocal();
+      if (first || !snap.metadata.fromCache) { setSync(snap.metadata.fromCache ? 'Loading saved choices…' : 'Choices save automatically'); first = false; }
+    }, function () { clearTimeout(timer); canSave = false; setSync('Saving is unavailable right now. Use “Copy my choices”.', true); });
+  }).catch(function () { setSync('Choices are kept on this device only. Use “Copy my choices” when you are done.', true); });
+})();
+</script>
