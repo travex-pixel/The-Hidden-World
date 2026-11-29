@@ -77,8 +77,11 @@ def backoff_delay(attempt: int, jitter: bool = True, rnd=random.random) -> float
 
 # ----------------------------------------------------------------------------- cache key / validation helpers
 
-def cache_key(model: str, reference_id: str, spoken_text: str, speed: float, temperature: float) -> str:
+def cache_key(model: str, reference_id: str, spoken_text: str, speed: float, temperature: float, extra: dict | None = None) -> str:
+    """`extra` = optional sampling overrides (top_p / repetition_penalty / volume). Empty/None keeps the original key exactly."""
     blob = f"{model}{reference_id}{spoken_text}{speed}{temperature}"
+    if extra:
+        blob += "|" + json.dumps(extra, sort_keys=True)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
@@ -176,10 +179,14 @@ class FishClient:
         self.stats.model_used = self.model
 
     # -- request
-    def body(self, text: str, reference_id: str, speed: float, temperature: float) -> dict:
+    def body(self, text: str, reference_id: str, speed: float, temperature: float, extra: dict | None = None) -> dict:
+        extra = extra or {}
         b = {"text": text, "reference_id": reference_id, "format": "mp3", "mp3_bitrate": 192, "sample_rate": 44100,
              "latency": "normal", "temperature": temperature, "top_p": 0.7, "repetition_penalty": 1.2, "normalize": True,
-             "language": "en", "prosody": {"speed": speed, "volume": 0}}
+             "language": "en", "prosody": {"speed": speed, "volume": extra.get("volume", 0)}}
+        for k in ("top_p", "repetition_penalty"):
+            if k in extra:
+                b[k] = extra[k]
         return {k: v for k, v in b.items() if k not in DROP_FIELDS}
 
     def _post(self, body: dict) -> bytes:
@@ -217,9 +224,10 @@ class FishClient:
 
     # -- cached synthesis
     def synth(self, beat_id: str, spoken_text: str, reference_id: str, speed: float = 1.0, temperature: float = 0.7,
-              voice_label: str | None = None, use_cache: bool = True, validate: bool = True) -> Path:
+              voice_label: str | None = None, use_cache: bool = True, validate: bool = True, extra: dict | None = None) -> Path:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        key = cache_key(self.model, reference_id, spoken_text, speed, temperature)
+        extra = {k: v for k, v in (extra or {}).items() if k in ("top_p", "repetition_penalty", "volume") and v is not None} or None
+        key = cache_key(self.model, reference_id, spoken_text, speed, temperature, extra)
         path = self.cache_dir / f"{beat_id}_{key[:12]}.mp3"
         label = voice_label or reference_id
         with self.stats.lock:
@@ -233,7 +241,7 @@ class FishClient:
             return path
         temp = temperature
         for attempt in (0, 1):
-            path.write_bytes(self.tts_bytes(self.body(spoken_text, reference_id, speed, temp)))
+            path.write_bytes(self.tts_bytes(self.body(spoken_text, reference_id, speed, temp, extra)))
             if not validate:                        # auditions: the caller measures the clip itself, no silent re-roll
                 return path
             probs = validate_clip(path, spoken_text)
