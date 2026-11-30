@@ -33,11 +33,11 @@ from .fonts import font
 from .stamp import StampPainter
 from .scoreboard import ScoreboardPainter, badge_mode, compact_blend
 from .inserts import InsertScene
-from .vfx import ACCENTS, Atmosphere, dissolve, flash, seed_of, smoothstep, whip, DISSOLVE_FRAMES, GRADES, grade_vignette
+from .vfx import ACCENTS, Atmosphere, Power, dissolve, flash, seed_of, smoothstep, whip, DISSOLVE_FRAMES, GRADES, grade_vignette
 
 cv2.setNumThreads(1)
 ROOT = Path(__file__).resolve().parent.parent
-CODE_FILES = ["compositor.py", "vfx.py", "cards.py", "fonts.py", "stamp.py", "scoreboard.py", "inserts.py", "inserts_s1.py", "clone_grid.py", "visuals/paper.py"]
+CODE_FILES = ["compositor.py", "vfx.py", "cards.py", "fonts.py", "stamp.py", "scoreboard.py", "inserts.py", "inserts_s1.py", "clone_grid.py", "duo.py", "visuals/paper.py"]
 
 SPEAKER_COLORS = {
     "ASTA": (46, 204, 113), "LIEBE": (222, 36, 52), "YUNO": (104, 190, 255),
@@ -373,6 +373,8 @@ class StillScene:
             self._init_depth(src)
         vfx = [v for v in (shot.get("vfx") or []) if v != "impact_flash"]
         self.atm = Atmosphere(shot["id"], vfx, W, H, fps, self.focus)
+        self.power = Power(shot.get("power"), shot["id"], W, H, fps, self.focus)       # energy edits of the real frame (vfx.py)
+        self._map = None
 
     def _grade(self, im: Image.Image) -> Image.Image:
         a = np.asarray(im)
@@ -397,6 +399,7 @@ class StillScene:
         iw, ih = self.img.size
         box = (l * iw, t * ih, (l + ww) * iw, (t + wh) * ih)
         box = (max(box[0], 0.0), max(box[1], 0.0), min(box[2], float(iw)), min(box[3], float(ih)))
+        self._map = lambda sx, sy, l=l, t=t, ww=ww, wh=wh: ((sx - l) / ww * W, (sy - t) / wh * H)
         return np.array(self.img.resize((W, H), Image.BICUBIC, box=box))
 
     # depth frame --------------------------------------------------------
@@ -475,6 +478,7 @@ class StillScene:
         rw, rh = self.fw * z, self.fh * z
         cxr, cyr = W / 2 + dx, H / 2 + dy
         L, R, T, B = cxr - rw / 2, cxr + rw / 2, cyr - rh / 2, cyr + rh / 2
+        self._map = lambda sx, sy, L=L, T=T, rw=rw, rh=rh: (L + sx * rw, T + sy * rh)
         self._shadow(bgm, L, R, T, B)
         bwid = self.bw
         # accent border = analytic coverage of the expanded rect
@@ -530,6 +534,8 @@ class StillScene:
         if self.gvig is not None:
             cv2.multiply(fr, self.gvig, dst=fr, scale=1 / 255.0)
         self.atm.apply(fr, i, n)
+        if self.power:
+            fr = self.power.apply(fr, i, n, self._map)
         return fr
 
 
@@ -570,7 +576,7 @@ def resolve_grid(shot, vault_index):
 
 
 def asset_abs(shot, vault_index):
-    if shot.get("type") == "clone_grid":
+    if shot.get("type") in ("clone_grid", "duo"):
         return resolve_grid(shot, vault_index)[0]["_abs_path"]
     if shot.get("type") == "insert":                 # designed insert: the real frame behind the prop
         shot = dict(shot, asset_path=shot.get("bg_path"), asset_id=shot.get("bg_asset_id"))
@@ -592,6 +598,9 @@ def make_scene(shot, W, H, fps, vig):
         return CardScene(shot, W, H, fps)
     if shot.get("type") == "insert":
         return InsertScene(shot, W, H, fps, vig)
+    if shot.get("type") == "duo":
+        from .duo import DuoScene
+        return DuoScene(shot, W, H, fps, vig, SPEAKER_COLORS)
     if shot.get("type") == "clone_grid":
         from .clone_grid import CloneGridScene, NARUTO_RGB
         return CloneGridScene(shot, W, H, fps, vig, SPEAKER_COLORS.get("NARUTO", NARUTO_RGB))
@@ -778,7 +787,7 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
         s = dict(s)
         if s.get("type") != "card":
             s["_abs_path"] = asset_abs(s, vault)
-        if s.get("type") == "clone_grid":
+        if s.get("type") in ("clone_grid", "duo"):
             s["panels"] = resolve_grid(s, vault)
         if only and s["id"] not in only:
             continue
@@ -790,7 +799,7 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
             prev = dict(shots[k - 1])
             if prev.get("type") != "card":
                 prev["_abs_path"] = asset_abs(prev, vault)
-            if prev.get("type") == "clone_grid":
+            if prev.get("type") in ("clone_grid", "duo"):
                 prev["panels"] = resolve_grid(prev, vault)
         t0, t1 = f0 / fps, f1 / fps
         caps = [c for c in caps_all if c["end"] > t0 and c["start"] < t1]
@@ -1057,7 +1066,7 @@ def plan_project(pid, edit_path=None, crf=17, mux_out=False):
         try:
             if s.get("type") != "card":
                 asset_abs(s, vault)
-            if s.get("type") == "clone_grid":
+            if s.get("type") in ("clone_grid", "duo"):
                 resolve_grid(s, vault)
             if s.get("type") == "insert":
                 I.builder_for(s["insert"]["type"])

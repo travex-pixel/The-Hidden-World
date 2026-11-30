@@ -115,6 +115,9 @@ class WL:
         self.labels = {k: v for k, v in json.loads(Path(file or proj / "whitelist.json").read_text()).items() if not k.startswith("_")}
         self.cfg = cfg
         self.order = _beat_order(script)
+        for aid, rng in (cfg.get("frame_only") or {}).items():          # `_config.wl.frame_only {asset: ["b135..b192"]}`: beat ranges a frame may serve (continuity)
+            if aid in self.labels:
+                self.labels[aid]["only"] = list(rng)
         self.reuse_cap = int(cfg.get("reuse_cap", 4))
         self.min_gap = float(cfg.get("min_gap_s", 45.0))
         self.relax = 0

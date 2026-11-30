@@ -235,8 +235,9 @@ class ProjectConfigs(unittest.TestCase):
             pid = f"naruto-1000y-s{s}"
             cfg = json.loads((ROOT / f"copycat/projects/{pid}/shot_overrides.json").read_text())["_config"]
             self.assertEqual(cfg["scoreboard"]["start_years"], v)
-            self.assertEqual(cfg["wl"]["windows"], {})
-            self.assertEqual(cfg["grid_plan"], [])
+            if s != 1:                                               # segment 1 is finished (windows / grid plan filled in)
+                self.assertEqual(cfg["wl"]["windows"], {})
+                self.assertEqual(cfg["grid_plan"], [])
             self.assertEqual(cfg["grid_faces"], "auto")
             self.assertEqual(cfg["fade_out_s"], 0.0)                 # no fade-to-black: the join feels like one film
             self.assertEqual(cfg["fade_in_s"], 0.4 if s == 1 else 0.0)

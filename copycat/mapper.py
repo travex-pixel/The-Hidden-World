@@ -111,7 +111,7 @@ def configure(fr_id: str, script: dict, cfg: dict, pid: str):
              avg_shot_s=None, avoid={}, avoid_penalty=3.0, young_fallback=True, era_agnostic=set(), aliases={},
              time_by_chapter={}, time_by_beat={}, merge_short_s=0.0, crowd_penalty=0.0, trust_mode=False,
              wl=None, wl_cfg=None, extra_inserts={}, cold_avg=0.0, merge_cross_s=0.0, merge_max_s=8.0, avg_by_chapter={}, max_shot=MAX_SHOT, split_bias=1.0, cold_max_shot=MAX_SHOT_COLD,
-             grid_plan=[], gap_exempt=[], strict_reuse=False, lock_shots=None, holds={})
+             grid_plan=[], gap_exempt=[], strict_reuse=False, lock_shots=None, holds={}, cut_n={})
     if fr_id == "naruto":
         P.update(scarce={"kushina", "minato", "tobirama", "kurama", "danzo", "enma", "rin", "obito", "young_kakashi", "orochimaru", "jiraiya", "ibiki", "anko"},
                  young={"young_kakashi": "kakashi"}, atmos=set(), atmos2=set(), nonchar=NARUTO_NONCHAR, speaker_subjects=NARUTO_SPEAKERS,
@@ -135,6 +135,7 @@ def configure(fr_id: str, script: dict, cfg: dict, pid: str):
         P["cold_max_shot"] = float(cfg.get("cold_max_shot", MAX_SHOT_COLD))
         P["cold_avg"] = float(cfg.get("cold_avg", 0.0))
         P["grid_plan"] = cfg.get("grid_plan") or []
+        P["cut_n"] = cfg.get("cut_n") or {}              # {beat_id: n}: exactly n equal cuts of that beat (never merged / absorbed)
         P["gap_exempt"] = cfg.get("gap_exempt") or []
         P["strict_reuse"] = bool(cfg.get("strict_reuse", False))
         P["lock_shots"] = int(cfg.get("lock_shots", 0)) or None
@@ -265,14 +266,18 @@ def build_skeleton(script: dict, timing: dict):
             lim = P["merge_short_s"] if same else min(P["merge_short_s"], P["merge_cross_s"] or 1.3)
             merge = D < lim and slots[-1]["end"] - slots[-1]["start"] + D <= P["merge_max_s"] and not slots[-1].get("stamp") \
                 and slots[-1]["chapter"] == ch["id"]
-        if (D < MIN_BEAT or merge) and slots and slots[-1]["type"] == "cut":
+        if b["id"] in P.get("cut_n", {}):
+            merge = False
+        absorb = P.get("cut_n", {}).get(b["id"]) == 0          # cut_n 0: the beat shares the previous shot (a duo / exchange covers both)
+        if (D < MIN_BEAT or merge or absorb) and slots and slots[-1]["type"] == "cut" and (b["id"] not in P.get("cut_n", {}) or absorb):
             if b.get("stamp") and not slots[-1].get("stamp"): slots[-1]["stamp"] = b["stamp"]
             slots[-1]["end"] = e                       # absorb a too-short beat into the previous shot
             slots[-1].setdefault("also", []).append(dict(speaker=b["speaker"], text=b["text"], id=b["id"]))
             notes.append(f"{b['id']} picture {D:.2f}s absorbed into previous shot")
             continue
+        forced = P.get("cut_n", {}).get(b["id"]) or None
         parts = []
-        for ci in range(n):
+        for ci in range(0 if forced else n):
             cs, ce = s + D * ci / n, s + D * (ci + 1) / n
             d_ = ce - cs
             if cold and not P["cold_avg"]:
@@ -285,8 +290,10 @@ def build_skeleton(script: dict, timing: dict):
                     k = max(k, int(round(d_ / ((avg * 0.6 if bm & {"action", "combat", "comedy", "comedic"} else avg) * P["split_bias"]))))
             for si in range(k):
                 parts.append((ci, si, cs + (ce - cs) * si / k, cs + (ce - cs) * (si + 1) / k))
+        if forced:
+            parts = [(ci, 0, s + D * ci / forced, s + D * (ci + 1) / forced) for ci in range(int(forced))]
         for ci, si, ps, pe in parts:
-            v = vis[ci]
+            v = vis[min(ci, len(vis) - 1)]
             slots.append(dict(type="cut", start=ps, end=pe, chapter=ch["id"], beat=b, beat_id=b["id"],
                               cut_index=ci, sub=si, spec=v, first=(ci == 0 and si == 0),
                               last_of_ch=False, prev_beat=flat[i - 1][1] if i else None,
@@ -899,6 +906,33 @@ def build_grid_shot(sid, sl, ov, by_id, rng_seed, used):
     return grid, panels
 
 
+def build_duo_shot(sid, sl, key, by_id):
+    """type "duo" (duo.py): panels a / b (/ c) from the override, the active-speaker schedule from the beats the shot covers."""
+    d = dict(sl["duo"])
+    pans = []
+    for q in ("a", "b", "c"):
+        if d.get(q):
+            pn = dict(d.pop(q))
+            if pn["asset_id"] not in by_id:
+                raise ValueError(f"duo {key}: asset {pn['asset_id']} not in the approved set")
+            pn.setdefault("crop", {"x": 0.5, "y": 0.4, "zoom": 1.0})
+            pn["path"] = by_id[pn["asset_id"]]["path"]
+            pans.append(pn)
+    d.pop("panels_in", None)
+    t0, t1 = sl["start"], sl["end"]
+    sched = []
+    for b in P.get("tbeats") or []:
+        if b["end"] <= t0 + 0.05 or b["start"] >= t1 - 0.05:
+            continue
+        for k, pn in enumerate(pans):
+            if pn.get("speaker") and pn["speaker"] == b["speaker"]:
+                sched.append(dict(t0=round(max(b["start"], t0) - t0, 3), t1=round(min(b["end"], t1) - t0, 3), panel=k))
+    d.setdefault("speakers", sched)
+    return dict(id=sid, start=round(t0, 3), end=round(t1, 3), type="duo", asset_id=None, asset_path=None, layout="duo", focus=[0.5, 0.4],
+                camera="slow_push_in", vfx=[], transition_in="cut", treatment="anime", accent=None, beat_id=sl["beat_id"],
+                speaker=sl["beat"]["speaker"], chapter=sl["chapter"], card=None, duo=d, panels=pans, provenance="duo", _key=key)
+
+
 def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="grid"):
     shots, prev_cam = [], None
     bgs = bgs or {}
@@ -913,6 +947,11 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
                               layout="clone_grid", focus=[0.5, 0.4], camera="slow_push_in", vfx=[], transition_in=overrides.get(key, {}).get("transition_in", "cut"),
                               treatment="anime", accent=None, beat_id=sl["beat_id"], speaker=sl["beat"]["speaker"], chapter=sl["chapter"],
                               card=None, grid=grid, panels=panels, provenance="clone_grid", **_stamp(sl), _key=key, _slot=n))
+            prev_cam = "slow_push_in"
+            continue
+        if sl["type"] == "duo":
+            key = f"{sl['beat_id']}#{sl['cut_index']}" + (f".{sl['sub']}" if sl["sub"] else "")
+            shots.append(build_duo_shot(sid, sl, key, by_id))
             prev_cam = "slow_push_in"
             continue
         if sl["type"] == "card":
@@ -983,6 +1022,12 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
             camera=cam, vfx=ov["vfx"] if "vfx" in ov else vfx, transition_in=ov.get("transition_in", "cut"),
             treatment=treat, accent=acc, beat_id=sl["beat_id"], speaker=beat["speaker"], chapter=sl["chapter"],
             card=None, **extra, **_stamp(sl), _key=key, _slot=n, _auto_ember=auto))
+    for sh in shots:                                       # editorial power treatments / camera amplitude (vfx.Power, compositor)
+        o = overrides.get(sh.get("_key"), {}) if sh.get("_key") else {}
+        if o.get("power") and sh["type"] in ("still", "duo"):
+            sh["power"] = o["power"]
+        if o.get("cam_amp") and sh["type"] == "still":
+            sh["cam_amp"] = o["cam_amp"]
     return shots
 
 
@@ -1124,6 +1169,10 @@ def scoreboard_block(script, timing, cfg):
                 continue
             ex = exported.get(b["id"])
             t = float(ex["time"]) if ex and ex.get("time") is not None else float(tb[b["id"]]["start"])
+            if sbc.get("align") == "landing":      # the exported time is the landing click: start the roll / slide so the drums LAND on it
+                from .scoreboard import TICK_ROLL, SLIDE_S
+                first = not events and sbc.get("start_years") is None
+                t = t - (SLIDE_S if first else TICK_ROLL) + float(sbc.get("land_offset_s", 0.0))
             events.append(dict(t=round(t, 3), years=b["counter"]["years"], beat=b["id"]))
     if not events and not sbc:
         return None
@@ -1166,19 +1215,24 @@ def run(pid, estimate=False, write=True):
         STAMP_TIMES[st["beat"]] = float(st["time"])
     slots, notes = build_skeleton(script, timing)
     slots = apply_grid_plan(slots, script, timing, P.get("grid_plan") or [])
+    P["tbeats"] = timing["beats"]
     key_slot = {}
     for i, s in enumerate(slots):
         if s["type"] == "cut":
             key_slot[f"{s['beat_id']}#{s['cut_index']}" + (f".{s['sub']}" if s["sub"] else "")] = i
         elif s["type"] in ("insert", "grid"):
             key_slot[f"{s['beat_id']}#{s['cut_index']}"] = i
+    for k, ov in overrides.items():                       # duo / reaction layouts (duo.py): the cut becomes a two-panel shot, no single asset
+        if ov.get("duo") and k in key_slot and slots[key_slot[k]]["type"] == "cut":
+            slots[key_slot[k]]["type"] = "duo"
+            slots[key_slot[k]]["duo"] = ov["duo"]
     warnings, pinned = [], {}
     for k, ov in overrides.items():
         if k not in key_slot:
             warnings.append(f"override {k}: no such cut")
             continue
         aid = ov.get("asset_id")
-        if aid and slots[key_slot[k]]["type"] in ("insert", "grid"):
+        if aid and slots[key_slot[k]]["type"] in ("insert", "grid", "duo"):
             warnings.append(f"override {k}: insert / grid shots take 'bg' / 'grid', not 'asset_id'")
         elif aid:
             if aid not in by_id:
@@ -1200,6 +1254,11 @@ def run(pid, estimate=False, write=True):
             A._set(i, aid)
         else:
             warnings.append(f"override {slots[i]['beat_id']}#{slots[i]['cut_index']}: {aid} breaks the repetition lock/cap; ignored")
+    for i, sl in enumerate(slots):                        # a duo's frames count as uses (spacing / reuse caps) for every other cut
+        if sl["type"] == "duo":
+            for pn in sl["duo"].get("panels_in", []) or [sl["duo"].get(q) for q in ("a", "b", "c") if sl["duo"].get(q)]:
+                if pn["asset_id"] in by_id:
+                    A.uses.setdefault(pn["asset_id"], set()).add(i)
     A.soft = set()
     for k, ov in overrides.items():                      # editorial preferences: first feasible frame of the list wins; never breaks the lock/cap
         i = key_slot.get(k)
@@ -1244,6 +1303,10 @@ def report(slots, shots, assign, by_id, A, script, vault_n, usable, missing, war
     for s in shots:
         if s["asset_id"]:
             uses[s["asset_id"]] = uses.get(s["asset_id"], 0) + 1
+        for pn_ in (s.get("panels") or []) if s["type"] == "duo" else []:
+            uses[pn_["asset_id"]] = uses.get(pn_["asset_id"], 0) + 1
+    duos = [s for s in shots if s["type"] == "duo"]
+    powered = [s for s in shots if s.get("power")]
     tot = sum(s["end"] - s["start"] for s in shots)
     stills = [s for s in shots if s["type"] == "still"]
     inserts = [s for s in shots if s["type"] == "insert"]
@@ -1259,7 +1322,7 @@ def report(slots, shots, assign, by_id, A, script, vault_n, usable, missing, war
     ln = lambda L: round(sum(s["end"] - s["start"] for s in L) / len(L), 2) if L else None
     grids = [s for s in shots if s["type"] == "clone_grid"]
     chap = {}
-    for s in stills + inserts + grids:
+    for s in stills + inserts + grids + duos:
         chap.setdefault(s["chapter"], []).append(s)
     weak, unmatched, spk = [], [], []
     for n, sl in enumerate(slots):
@@ -1296,8 +1359,15 @@ def report(slots, shots, assign, by_id, A, script, vault_n, usable, missing, war
                 k_ = (s_["asset_id"], s_["crop"]["x"], s_["crop"]["y"], s_["crop"]["zoom"])
                 dup += 1 if k_ in seen else 0
                 seen[k_] = 1
+        for s_ in duos:
+            for pn_ in s_["panels"]:
+                c_ = pn_.get("crop") or {}
+                k_ = (pn_["asset_id"], c_.get("x"), c_.get("y"), c_.get("zoom"))
+                dup += 1 if k_ in seen else 0
+                seen[k_] = 1
         wl_extra = dict(whitelist_size=len(lab),
                         non_whitelisted_stills=[s_["id"] for s_ in stills if s_["asset_id"] and s_["asset_id"] not in lab],
+                        **({"non_whitelisted_duo_panels": sorted({p_["asset_id"] for s_ in duos for p_ in s_["panels"]} - set(lab))} if duos else {}),
                         non_whitelisted_insert_bgs=[s_["id"] for s_ in inserts if s_["bg_asset_id"] not in lab],
                         recrop_uses=sum(1 for v in uses.values() if v > 1 for _ in range(v - 1)),
                         assets_with_recrops=sum(1 for v in uses.values() if v > 1),
@@ -1313,13 +1383,17 @@ def report(slots, shots, assign, by_id, A, script, vault_n, usable, missing, war
         wl_extra.update(clone_grids=len(grids), pct_runtime_clone_grid=round(100 * sum(s["end"] - s["start"] for s in grids) / tot, 1),
                         clone_grid_seconds_by_size=by_n, clone_grid_panels=sum(len(s["panels"]) for s in grids),
                         non_whitelisted_grid_panels=sorted({p_["asset_id"] for s in grids for p_ in s["panels"]} - set(P["wl"].labels)) if P["wl"] else [])
+    if duos or powered:
+      wl_extra.update(duos=len(duos), pct_runtime_duo=round(100 * sum(s["end"] - s["start"] for s in duos) / tot, 1),
+                    power_shots=len(powered), power_kinds={k_: sum(1 for s in powered for q in ([s["power"]] if isinstance(s["power"], dict) else s["power"]) if q["kind"] == k_)
+                                                           for k_ in ("rasengan", "impact", "surge", "memory", "seal")})
     extra = dict(inserts=len(inserts), pct_runtime_designed_insert=round(100 * ins_t / tot, 1), insert_seconds_by_type=ins_types,
                  insert_bg_max_reuse=max(bg_uses.values())) if inserts else {}
     return dict(shots=len(shots), cards=sum(1 for s in shots if s["type"] == "card"), **extra, vault_assets=vault_n, usable_assets=usable,
                 unique_assets=len(uses), max_uses_of_one_asset=max(uses.values()) if uses else 0,
                 assets_used_3x=sum(1 for v in uses.values() if v >= 3),
                 repetition_violations=len(viol), repetition_detail=viol[:10],
-                avg_cut_s=ln(stills + inserts + grids), avg_cut_first30s=ln([s for s in stills + inserts + grids if s["start"] < 30]),
+                avg_cut_s=ln(stills + inserts + grids + duos), avg_cut_first30s=ln([s for s in stills + inserts + grids + duos if s["start"] < 30]),
                 avg_cut_per_chapter={k: ln(v) for k, v in chap.items()},
                 pct_runtime_real_stills=round(100 * real / tot, 1), pct_runtime_cards=round(100 * cardt / tot, 1),
                 weak_matches=weak, unmatched_cuts=unmatched, speaker_unmet=spk, warnings=warnings + notes,

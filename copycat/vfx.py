@@ -408,3 +408,499 @@ def grade_vignette(W, H, name):
     m8 = np.clip(m * 255, 0, 255).astype(np.uint8)
     _GV[key] = cv2.merge([m8, m8, m8])
     return _GV[key]
+
+
+# ==================================================================================================================
+# POWER treatments (the series' energy edits of REAL frames)
+#
+#   shot["power"] = {"kind": "rasengan", "at": [x, y], ...}   or a list of such dicts        (edit.json / shot_overrides.json)
+#
+#   common keys   kind      rasengan | impact | surge | memory | seal
+#                 t         seconds after the shot start when the treatment begins (default 0)
+#                 dur       seconds it lasts (default: to the end of the shot; impact / memory have their own length)
+#                 at        [x, y] centre in OUTPUT-frame fractions (0..1), default = the shot's focus point
+#                 src_at    [x, y] centre in SOURCE-image fractions: follows the camera move of a still (wins over `at`)
+#                 k         strength multiplier (default 1.0)
+#   rasengan      r (radius, fraction of the frame height, 0.13) grow (s, 0.45) pulse (Hz, 1.9) arms (6) wrap (0..1, 1.0)
+#   impact        flash (frames, 3) punch (zoom, 0.04) lines (bool, True) lines_s (0.7) hue ("blue" | "white")
+#   surge         count (motes, 70) ramp (start strength, 0.35) glow (0..1, 0.7) tone ("gold" | "blue")
+#   memory        times [s, ...] (offsets of each shimmer, default [0]) len (0.55) echoes (4) spread (px at 1080p, 36) tint (True)
+#   seal          r (0.26) rings (3) glyphs (14) draw (s it takes to be inked, 1.1) color ("ink" | "gold" | "blue") spin (deg/s, 7)
+#
+# Every treatment is clear of the caption zone (y > ~72 % of the height) and of the scoreboard badge (top-left corner),
+# never leaves the frame static (it always moves) and is deterministic from (shot id, kind).
+# ==================================================================================================================
+POWER_KINDS = ("rasengan", "impact", "surge", "memory", "seal")
+_PM: dict = {}
+
+
+def _sm(x):
+    x = np.clip(x, 0.0, 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def safe_mask(W, H):
+    """Float (H, W) multiplier: 1 in the picture, ~0.12 in the caption band (y > 72 %), ~0.1 over the scoreboard corner."""
+    key = ("safe", W, H)
+    if key not in _PM:
+        y = (np.arange(H, dtype=np.float32) / H)[:, None]
+        x = (np.arange(W, dtype=np.float32) / W)[None, :]
+        m = 1.0 - 0.88 * _sm((y - 0.66) / 0.09)
+        badge = (1.0 - _sm((x - 0.215) / 0.05)) * (1.0 - _sm((y - 0.125) / 0.03))
+        m = m * (1.0 - 0.9 * badge)
+        _PM[key] = m.astype(np.float32)
+    return _PM[key]
+
+
+def _screen(base_f, glow_f):
+    """Screen-blend two float32 0..255 arrays."""
+    return 255.0 - (255.0 - base_f) * (255.0 - np.clip(glow_f, 0, 255)) / 255.0
+
+
+def _roi(W, H, cx, cy, rad):
+    x0, x1 = int(max(0, cx - rad)), int(min(W, cx + rad))
+    y0, y1 = int(max(0, cy - rad)), int(min(H, cy + rad))
+    return x0, y0, x1, y1
+
+
+def _zoom_about(frame, cx, cy, z):
+    if abs(z - 1.0) < 1e-4:
+        return frame
+    H, W = frame.shape[:2]
+    M = np.float32([[z, 0, cx - z * cx], [0, z, cy - z * cy]])
+    return cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+class _Fx:
+    """Base: window handling (t / dur) + the centre point."""
+
+    def __init__(self, spec, shot_id, W, H, fps, focus):
+        self.spec = spec
+        self.W, self.H, self.fps, self.r = W, H, fps, H / 1080.0
+        self.t0 = float(spec.get("t", 0.0))
+        self.dur = spec.get("dur")
+        self.k = float(spec.get("k", 1.0))
+        a = spec.get("at") or focus or (0.5, 0.4)
+        self.at = (float(a[0]) * W, float(a[1]) * H)
+        self.src_at = spec.get("src_at")
+        self.seed = seed_of(shot_id, spec["kind"], spec.get("t", 0))
+        self.rng = np.random.default_rng(self.seed)
+
+    def centre(self, src_map):
+        if self.src_at is not None and src_map is not None:
+            p = src_map(float(self.src_at[0]), float(self.src_at[1]))
+            if p is not None:
+                return p
+        return self.at
+
+    def local(self, t, D):
+        """seconds since the start of this treatment, or None when it is not running."""
+        tt = t - self.t0
+        if tt < 0:
+            return None
+        if self.dur is not None and tt > float(self.dur):
+            return None
+        return tt
+
+
+class Rasengan(_Fx):
+    def __init__(self, *a):
+        super().__init__(*a)
+        s = self.spec
+        self.R = float(s.get("r", 0.13)) * self.H
+        self.grow = float(s.get("grow", 0.45))
+        self.pulse = float(s.get("pulse", 1.9))
+        self.arms = int(s.get("arms", 6))
+        self.wrap = float(s.get("wrap", 1.0))
+        self._grid = {}
+
+    def _polar(self, w, h, cx, cy, q):
+        """cached per ROI size: (rho in units of R, theta) at 1/q resolution."""
+        key = (w, h, round(cx, 1), round(cy, 1))
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        dx, dy = (xx + 0.5) * q - cx, (yy + 0.5) * q - cy
+        return np.hypot(dx, dy) / self.R, np.arctan2(dy, dx)
+
+    def apply(self, fr, t, i, n, src_map=None):
+        tt = self.local(t, n / self.fps)
+        if tt is None:
+            return fr
+        H, W = self.H, self.W
+        cx, cy = self.centre(src_map)
+        g = float(_sm(tt / self.grow)) * self.k
+        if self.dur is not None:
+            g *= float(1 - _sm((tt - (float(self.dur) - 0.3)) / 0.3))
+        if g <= 0.01:
+            return fr
+        pul = 1.0 + 0.13 * math.sin(2 * math.pi * self.pulse * tt) + 0.05 * math.sin(2 * math.pi * 3.7 * tt)
+        R = self.R
+        # ---- broad wrap light over the rest of the frame (quarter res, whole frame) -------------------------
+        base = fr.astype(np.float32)
+        if self.wrap > 0:
+            q = 6
+            hh, ww = H // q, W // q
+            yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+            d = np.hypot((xx + 0.5) * q - cx, (yy + 0.5) * q - cy) / R
+            wide = (np.exp(-(d / 3.6) ** 2) * 0.62 + np.exp(-(d / 9.0) ** 2) * 0.22)
+            wide = cv2.resize(wide, (W, H), interpolation=cv2.INTER_LINEAR)
+            lum = (0.299 * base[..., 0] + 0.587 * base[..., 1] + 0.114 * base[..., 2]) / 255.0
+            sm_ = 0.25 + 0.75 * safe_mask(W, H)                       # the wrap light fades out over the caption band / badge
+            wide = wide * sm_
+            wr = (wide * (0.40 + 0.75 * lum) * g * pul * self.wrap)[..., None]
+            tint = np.array([72, 150, 255], np.float32)
+            base = _screen(base, wr * tint * 0.9)
+            base *= (1.0 - 0.10 * g * self.wrap * sm_[..., None] * np.array([0.9, 0.35, -0.2], np.float32))          # cool the scene a touch
+            base = np.clip(base, 0, 255)
+        # ---- the sphere (ROI at half resolution) -------------------------------------------------------------
+        rad = int(R * 4.4)
+        x0, y0, x1, y1 = _roi(W, H, cx, cy, rad)
+        if x1 > x0 and y1 > y0:
+            q = 2
+            w, h = (x1 - x0) // q, (y1 - y0) // q
+            rho, th = self._polar(w, h, cx - x0, cy - y0, q)
+            ang = tt * 7.5
+            arms = self.arms
+            twist = 1.9 * np.clip(rho, 0, 3.2)
+            s1 = np.maximum(0, np.sin(arms * (th + twist) - ang * 2.0)) ** 5
+            s2 = np.maximum(0, np.sin((arms * 1.5) * (th + 1.0 * twist) - ang * 3.1)) ** 6
+            env = _sm((rho - 0.40) / 0.25) * np.exp(-(rho / 2.7) ** 2)
+            streak = (s1 * 1.0 + s2 * 0.35) * env
+            core = np.exp(-(rho / 0.30) ** 2) * 1.25
+            body = _sm((1.05 - rho) / 0.55) * 0.78
+            halo = 1.0 / (1.0 + (rho * 1.25) ** 2.3)
+            sw = np.exp(-((rho - 1.18 - 0.05 * np.sin(ang)) / 0.14) ** 2) * 0.5          # bright spinning rim
+            col_core = np.array([255, 255, 255], np.float32)
+            col_body = np.array([150, 220, 255], np.float32)
+            col_halo = np.array([70, 150, 255], np.float32)
+            col_streak = np.array([190, 232, 255], np.float32)
+            glow = (core[..., None] * col_core + body[..., None] * col_body + halo[..., None] * col_halo * 0.85
+                    + streak[..., None] * col_streak * 0.95 + sw[..., None] * col_streak)
+            glow = glow * (g * pul)
+            glow = cv2.resize(glow, (x1 - x0, y1 - y0), interpolation=cv2.INTER_LINEAR)
+            roi = base[y0:y1, x0:x1]
+            # keep the glow out of the caption band / badge corner
+            m = safe_mask(W, H)[y0:y1, x0:x1, None]
+            base[y0:y1, x0:x1] = _screen(roi, glow * m)
+        fr[:] = np.clip(base, 0, 255).astype(np.uint8)
+        return fr
+
+
+class Impact(_Fx):
+    FLASH = (0.80, 0.52, 0.26, 0.10)
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        s = self.spec
+        self.nflash = int(s.get("flash", 3))
+        self.punch = float(s.get("punch", 0.04))
+        self.lines = bool(s.get("lines", True))
+        self.lines_s = float(s.get("lines_s", 0.7))
+        self.col = np.array([226, 240, 255] if s.get("hue", "blue") == "blue" else [255, 250, 244], np.float32)
+        self.sl = None
+
+    def zoom_point(self, t, src_map):
+        tt = t - self.t0
+        if tt < 0 or tt > 0.8:
+            return None
+        return self.centre(src_map), 1.0 + self.punch * self.k * math.exp(-tt / 0.13)
+
+    def apply(self, fr, t, i, n, src_map=None):
+        tt = t - self.t0
+        if tt < -1e-6:
+            return fr
+        fi = int(round(tt * self.fps))
+        H, W = self.H, self.W
+        cx, cy = self.centre(src_map)
+        if self.lines and tt < self.lines_s + 0.1:
+            if self.sl is None:
+                self.sl = SpeedLines(self.seed, W, H, self.r, (cx / W, cy / H), self.fps)
+            k = max(0.0, 1.0 - max(0.0, tt - 0.12) / self.lines_s) ** 1.4 * self.k
+            if k > 0.02:
+                layer = self.sl.variants[(fi // 2) % 3]
+                m = safe_mask(W, H)
+                add = (layer.astype(np.float32) * (0.78 * k) * m[..., None])
+                fr[:] = np.clip(fr.astype(np.float32) + add, 0, 255).astype(np.uint8)
+        if 0 <= fi < self.nflash + 1:
+            a = self.FLASH[min(fi, len(self.FLASH) - 1)] * (1.0 if fi < self.nflash else 0.4) * min(1.0, 0.6 + 0.4 * self.k)
+            solid = np.empty_like(fr)
+            solid[:] = self.col.astype(np.uint8)
+            cv2.addWeighted(fr, 1 - a, solid, a, 0, dst=fr)
+        return fr
+
+
+class Surge(_Fx):
+    COLS = {"gold": [(255, 214, 120), (255, 170, 80), (255, 240, 200), (170, 215, 255)],
+            "blue": [(150, 215, 255), (200, 235, 255), (110, 170, 255), (255, 230, 170)]}
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        s = self.spec
+        n = int(s.get("count", 110))
+        W, H, r = self.W, self.H, self.r
+        g = self.rng
+        self.n = n
+        self.x = g.uniform(0.04, 0.96, n) * W
+        self.size = np.clip(g.lognormal(math.log(6.5), 0.5, n), 3.5, 18) * r
+        self.speed = g.uniform(60, 190, n) * r * (0.6 + self.size / (12 * r))
+        self.life = g.uniform(2.2, 4.2, n)
+        self.off = g.uniform(0, 1, n) * self.life
+        self.sway = g.uniform(14, 60, n) * r
+        self.fx = g.uniform(0.2, 0.6, n)
+        self.ph = g.uniform(0, 6.28, n)
+        self.flick = g.uniform(2.5, 6.0, n)
+        self.col = g.integers(0, 4, n)
+        self.tone = s.get("tone", "gold")
+        self.ramp = float(s.get("ramp", 0.35))
+        self.glow = float(s.get("glow", 0.7))
+        self.ybot = 0.74 * H
+
+    def apply(self, fr, t, i, n, src_map=None):
+        tt = self.local(t, n / self.fps)
+        if tt is None:
+            return fr
+        W, H, r = self.W, self.H, self.r
+        cx, cy = self.centre(src_map)
+        D = max(n / self.fps - self.t0, 0.5)
+        inten = (self.ramp + (1.0 - self.ramp) * float(_sm(tt / D))) * self.k * float(_sm(tt / 0.5))
+        palette = self.COLS.get(self.tone, self.COLS["gold"])
+        if self.glow > 0:                                                    # warm light breathing behind the subject
+            q = 8
+            hh, ww = H // q, W // q
+            yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+            d = np.hypot((xx + 0.5) * q - cx, (yy + 0.62 * q * 0 + 0.5) * q - cy) / (0.34 * H)
+            gl = np.exp(-d ** 2) * (0.30 + 0.07 * math.sin(2 * math.pi * 0.7 * tt)) * inten * self.glow
+            gl = cv2.resize(gl, (W, H), interpolation=cv2.INTER_LINEAR) * safe_mask(W, H)
+            col = np.array(palette[0], np.float32)
+            fr[:] = np.clip(_screen(fr.astype(np.float32), gl[..., None] * col), 0, 255).astype(np.uint8)
+        cyc = (tt + self.off) % self.life
+        u = cyc / self.life
+        y = self.ybot - u * (self.ybot * 0.92) * (0.55 + 0.45 * self.speed / self.speed.max())
+        x = (self.x + self.sway * np.sin(2 * math.pi * self.fx * tt + self.ph)) % W
+        a = np.sin(math.pi * u) ** 0.9 * (0.72 + 0.28 * np.sin(self.flick * tt * 2 * math.pi + self.ph)) * inten
+        m = safe_mask(W, H)
+        for k in range(self.n):
+            ak = float(a[k])
+            if ak < 0.05:
+                continue
+            yk = float(y[k])
+            ak *= float(m[min(H - 1, max(0, int(yk))), min(W - 1, max(0, int(x[k])))])
+            if ak < 0.04:
+                continue
+            s = max(2, min(int(self.size[k] * (1.0 - 0.3 * u[k])), 22))
+            dot = soft_dot(s)
+            cc = np.array(palette[int(self.col[k])], np.float32) / np.array([238, 232, 218], np.float32)
+            spr = np.clip(dot.astype(np.float32) * cc * (0.95 * ak) * 2.1, 0, 255).astype(np.uint8)
+            blit_add(fr, spr, float(x[k]), yk)
+        return fr
+
+
+class Memory(_Fx):
+    OFFS = [(-1.0, -0.55), (1.0, -0.3), (-0.6, 0.9), (0.85, 0.7), (0.0, -1.1), (-1.2, 0.2)]
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        s = self.spec
+        self.times = [float(x) for x in (s.get("times") or [self.t0])]
+        self.len = float(s.get("len", 0.55))
+        self.echoes = max(2, min(int(s.get("echoes", 4)), len(self.OFFS)))
+        self.spread = float(s.get("spread", 46)) * self.r
+        self.tint = bool(s.get("tint", True))
+
+    def apply(self, fr, t, i, n, src_map=None):
+        run = [x for x in self.times if 0 <= t - x <= self.len + 0.08]
+        if not run:
+            return fr
+        x = run[-1]
+        tt = t - x
+        u = min(tt / self.len, 1.0)
+        amp = (1.0 - float(_sm(u))) ** 1.4 * self.k
+        W, H = self.W, self.H
+        cx, cy = W / 2, H * 0.42
+        base = fr.astype(np.float32)
+        if amp > 0.01:
+            acc = np.zeros_like(base)
+            for e in range(self.echoes):
+                ox, oy = self.OFFS[e]
+                ph = e * 1.7
+                dx = ox * self.spread * amp + 0.25 * self.spread * amp * math.sin(tt * 18 + ph)
+                dy = oy * self.spread * 0.7 * amp
+                z = 1.0 + (0.018 if e % 2 else -0.012) * amp * 3
+                M = np.float32([[z, 0, dx + cx - z * cx], [0, z, dy + cy - z * cy]])
+                ec = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+                if self.tint:
+                    ec *= np.array([1.05, 0.98, 0.9], np.float32) if e % 2 == 0 else np.array([0.88, 0.97, 1.08], np.float32)
+                acc += ec
+            w = 0.62 * min(1.0, amp * 1.3)
+            base = base * (1 - w) + acc / self.echoes * w
+        snap = max(0.0, 1.0 - abs(tt - self.len) / 0.07) * self.k            # a quick brightening where the echoes meet
+        if snap > 0.02:
+            base = _screen(base, np.full_like(base, 70.0 * snap))
+        fr[:] = np.clip(base, 0, 255).astype(np.uint8)
+        return fr
+
+
+class Seal(_Fx):
+    COLS = {"ink": ((20, 18, 26), (240, 234, 214)), "gold": ((48, 28, 8), (255, 216, 112)), "blue": ((8, 20, 44), (160, 220, 255))}
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        s = self.spec
+        self.R = float(s.get("r", 0.26)) * self.H
+        self.rings = int(s.get("rings", 3))
+        self.nglyph = int(s.get("glyphs", 16))
+        self.draw_s = float(s.get("draw", 1.1))
+        self.spin = float(s.get("spin", 7.0))
+        self.dark, self.light = self.COLS.get(s.get("color", "ink"), self.COLS["ink"])
+        g = self.rng
+        self.glyphs = []                                    # per glyph: angle, polyline (unit cell, brush-like right-angle strokes)
+        for k in range(self.nglyph):
+            pts = [(float(g.uniform(-1, 1)), float(g.uniform(-1, 1)))]
+            for _ in range(int(g.integers(4, 7))):
+                x, y = pts[-1]
+                if g.random() < 0.5:
+                    x = float(np.clip(x + g.choice([-1, 1]) * g.uniform(0.6, 1.6), -1.4, 1.4))
+                else:
+                    y = float(np.clip(y + g.choice([-1, 1]) * g.uniform(0.6, 1.6), -1.4, 1.4))
+                pts.append((x, y))
+            self.glyphs.append((2 * math.pi * k / self.nglyph, pts))
+        self.rad = [1.0, 0.80, 0.60][:self.rings]
+        self.gaps = [(float(g.uniform(0, 6.28)), float(g.uniform(0.30, 0.7))) for _ in range(self.rings)]
+
+    def _stroke(self, layer, pts, w, dark_w):
+        pts = np.array(pts, np.float32).reshape(-1, 1, 2)
+        pts = np.round(pts * 16).astype(np.int32)
+        cv2.polylines(layer, [pts], False, self.dark, dark_w, cv2.LINE_AA, 4)
+        cv2.polylines(layer, [pts], False, self.light, w, cv2.LINE_AA, 4)
+
+    def apply(self, fr, t, i, n, src_map=None):
+        tt = self.local(t, n / self.fps)
+        if tt is None:
+            return fr
+        W, H, r = self.W, self.H, self.r
+        cx, cy = self.centre(src_map)
+        R = self.R
+        prog = min(1.0, tt / self.draw_s)
+        fade = 1.0 * float(_sm(tt / 0.15))
+        if self.dur is not None:
+            fade *= float(1 - _sm((tt - (float(self.dur) - 0.35)) / 0.35))
+        if fade <= 0.01:
+            return fr
+        x0, y0, x1, y1 = _roi(W, H, cx, cy, R * 1.3)
+        if x1 <= x0 or y1 <= y0:
+            return fr
+        layer = np.zeros((y1 - y0, x1 - x0, 3), np.uint8)
+        ox, oy = cx - x0, cy - y0
+        spin = math.radians(self.spin) * tt
+        lw = max(2, int(round(4.0 * r)))
+        dw = lw + max(2, int(round(4.0 * r)))
+        cv2.setNumThreads(1)
+
+        def P(rad, a):
+            return (ox + rad * math.cos(a), oy + rad * math.sin(a))
+
+        for ri, rr in enumerate(self.rad):
+            rad = R * rr
+            sgn = 1 if ri % 2 == 0 else -1
+            a0 = self.gaps[ri][0] + sgn * spin
+            sweep = 2 * math.pi * float(_sm(min(1.0, max(0.0, prog * 1.3 - 0.13 * ri))))
+            gap0, gapw = self.gaps[ri][0] + sgn * spin * 0.5, self.gaps[ri][1]
+            steps = max(8, int(sweep / 0.04))
+            ang = a0 + sgn * np.linspace(0, sweep, steps)
+            keep = np.abs(((ang - gap0 + math.pi) % (2 * math.pi)) - math.pi) > gapw / 2
+            seg = []
+            for a_, kp in zip(ang, keep):
+                if kp:
+                    seg.append(P(rad, a_))
+                else:
+                    if len(seg) > 1:
+                        self._stroke(layer, seg, lw, dw)
+                    seg = []
+            if len(seg) > 1:
+                self._stroke(layer, seg, lw, dw)
+            nt = 36 if ri == 0 else 18
+            for tk in range(nt):
+                f = tk / nt
+                if f > prog * 1.3 - 0.13 * ri:
+                    continue
+                ta = a0 + sgn * 2 * math.pi * f
+                ln = R * (0.05 if tk % 3 else 0.09)
+                self._stroke(layer, [P(rad, ta), P(rad - ln, ta)], max(1, lw - 1), dw - 1)
+        # glyph band between ring 0 and ring 1
+        gr = R * (self.rad[0] + (self.rad[1] if self.rings > 1 else 0.8)) / 2
+        cell = R * 0.058
+        for ga, pts in self.glyphs:
+            if ga / (2 * math.pi) > prog * 1.1:
+                continue
+            a = ga + 0.55 * spin
+            gx, gy = P(gr, a)
+            c, s_ = math.cos(a + math.pi / 2), math.sin(a + math.pi / 2)
+            poly = [(gx + cell * (u * c - v * s_), gy + cell * (u * s_ + v * c)) for (u, v) in pts]
+            self._stroke(layer, poly, lw, dw)
+        # inscribed hexagram on the innermost ring (two triangles, drawn after the rings)
+        if self.rings >= 2:
+            hr = R * self.rad[-1] * 0.98
+            k2 = float(_sm((prog - 0.45) / 0.55))
+            for tri in (0, 1):
+                a0 = (-math.pi / 2 if tri == 0 else math.pi / 2) - sgn * spin * 0.8
+                verts = [P(hr, a0 + 2 * math.pi * q / 3) for q in range(3)] + [P(hr, a0)]
+                nseg = k2 * 3
+                pts = [verts[0]]
+                for q in range(3):
+                    f = min(1.0, max(0.0, nseg - q))
+                    if f <= 0:
+                        break
+                    pts.append((verts[q][0] + (verts[q + 1][0] - verts[q][0]) * f, verts[q][1] + (verts[q + 1][1] - verts[q][1]) * f))
+                if len(pts) > 1:
+                    self._stroke(layer, pts, lw, dw)
+            cv2.circle(layer, (int(ox), int(oy)), int(R * 0.1), self.dark, dw, cv2.LINE_AA)
+            cv2.circle(layer, (int(ox), int(oy)), int(R * 0.1), self.light, lw, cv2.LINE_AA)
+        m = safe_mask(W, H)[y0:y1, x0:x1]
+        lay = layer.astype(np.float32)
+        cov = np.clip(lay.sum(axis=2) / 90.0, 0, 1) * m * fade * min(1.0, 0.55 + 0.45 * self.k)
+        roi = fr[y0:y1, x0:x1].astype(np.float32)
+        lightness = (lay.max(axis=2) > 150).astype(np.float32)
+        gl = cv2.GaussianBlur(lightness, (0, 0), 9 * r)[..., None] * np.array(self.light, np.float32) * 0.75 * (m * fade)[..., None]
+        roi = _screen(roi, gl)
+        roi = roi * (1 - cov[..., None]) + lay * cov[..., None]
+        fr[y0:y1, x0:x1] = np.clip(roi, 0, 255).astype(np.uint8)
+        return fr
+
+
+_FX = {"rasengan": Rasengan, "impact": Impact, "surge": Surge, "memory": Memory, "seal": Seal}
+
+
+def normalize_power(spec):
+    """None | dict | list of dicts -> list of dicts (validated)."""
+    if not spec:
+        return []
+    out = [spec] if isinstance(spec, dict) else list(spec)
+    for s in out:
+        if s.get("kind") not in _FX:
+            raise ValueError(f"power: unknown kind {s.get('kind')!r} (have {', '.join(POWER_KINDS)})")
+    return out
+
+
+class Power:
+    """All power treatments of one shot.  ``apply(frame, i, n, src_map)`` returns the treated frame (in place); ``src_map(sx, sy)``
+    maps a source-image fraction to output pixels (StillScene provides it; None for scenes without a source image)."""
+
+    def __init__(self, specs, shot_id, W, H, fps, focus=(0.5, 0.4)):
+        self.fx = [_FX[s["kind"]](s, shot_id, W, H, fps, focus) for s in normalize_power(specs)]
+        self.fps = fps
+
+    def __bool__(self):
+        return bool(self.fx)
+
+    def apply(self, fr, i, n, src_map=None):
+        t = i / self.fps
+        zoom = None
+        for f in self.fx:
+            if isinstance(f, Impact):
+                zp = f.zoom_point(t, src_map)
+                if zp:
+                    zoom = zp
+            fr = f.apply(fr, t, i, n, src_map)
+        if zoom:
+            (cx, cy), z = zoom
+            fr = _zoom_about(fr, cx, cy, z)
+        return fr

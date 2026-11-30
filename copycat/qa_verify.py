@@ -103,6 +103,26 @@ def provenance(edit, vault, franchise=None, wl=None, lock_shots=8, cap=None, min
                 if wl is not None and pn["asset_id"] not in wl:
                     nonwl.append(f"{s['id']}:{pn['asset_id']}")
             continue
+        if s.get("type") == "duo":                    # comic split of 2-3 real whitelisted frames: panels count as uses (spacing, caps, crops)
+            rt["real"] += d
+            for pn in s["panels"]:
+                aid = pn["asset_id"]
+                a = vidx.get(aid)
+                if a is None or not ((gate(a) if gate else True) and a.get("domain") in OK_DOMAINS):
+                    off += 1
+                used.add(aid)
+                uses[aid] = uses.get(aid, 0) + 1
+                c = pn.get("crop") or {}
+                ck = (aid, c.get("x"), c.get("y"), c.get("zoom"))
+                crops[ck] = crops.get(ck, 0) + 1
+                if wl is not None and aid not in wl:
+                    nonwl.append(f"{s['id']}:{aid}")
+                if aid in last:
+                    pk, pt = last[aid]
+                    if (k - pk < lock_shots or s["start"] - pt < min_gap) and pk != k:
+                        viol.append(dict(asset=aid, shot=s["id"], prev_shot_idx=pk, gap_shots=k - pk, gap_s=round(s["start"] - pt, 1)))
+                last[aid] = (k, s["start"])
+            continue
         if s.get("type") == "insert":                 # our own designed prop (never a "generic fallback"): exempt from the domain gate,
             rt["designed_insert"] += d                # but the real frame blurred behind it must still be a gate-approved vault asset
             inserts[s["insert"]["type"]] = round(inserts.get(s["insert"]["type"], 0.0) + d, 1)
@@ -311,12 +331,12 @@ def pick_frames(edit, n=32):
                 add(e["t"] + MOMENT_ROLL + 0.9, next((q for q in shots if q["start"] <= e["t"] + MOMENT_ROLL + 0.9 < q["end"]), shots[-1]))
             elif e["kind"] == "tick":
                 add(e["t"] + 0.5, next((q for q in shots if q["start"] <= e["t"] + 0.5 < q["end"]), shots[-1]))
-    for kind, count in (("clone_grid", 2), ("insert", 2)):
+    for kind, count in (("clone_grid", 2), ("insert", 2), ("duo", 2)):
         pool = [s for s in content if s.get("type") == kind and s["end"] - s["start"] > 2.0]
         for j in range(count):
             if pool:
                 s = pool[int((j + 0.5) * len(pool) / count)]
-                add(s["start"] + (0.45 if kind == "clone_grid" else 0.8) * (s["end"] - s["start"]), s)
+                add(s["start"] + (0.45 if kind == "clone_grid" else 0.8 if kind == "insert" else 0.75) * (s["end"] - s["start"]), s)
     last = content[-1] if content else None
     if last:
         add((last["start"] + last["end"]) / 2, last)
@@ -353,7 +373,7 @@ def contact_sheet(video, edit, outdir, sheet_path, n=32, cols=8):               
         except Exception:
             continue
         d = ImageDraw.Draw(im)
-        tag = {"card": "CARD", "insert": "INSERT", "clone_grid": "GRID"}.get(s.get("type"), "") + ("  STAMP" if s.get("stamp") else "")
+        tag = {"card": "CARD", "insert": "INSERT", "clone_grid": "GRID", "duo": "DUO"}.get(s.get("type"), "") + ("  STAMP" if s.get("stamp") else "")
         if any(e["t"] <= t < e["t"] + 2.2 for e in (edit.get("scoreboard") or {}).get("events", [])):
             tag += "  TICK"
         label = f"{int(t // 60):02d}:{t % 60:05.2f}  {s['id']}  {tag}".rstrip()

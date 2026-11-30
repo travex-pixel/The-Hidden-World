@@ -112,6 +112,21 @@ def grid_cell(s, w=CW, h=CH):
         return im
 
 
+def duo_cell(s, w=CW, h=CH):
+    """Thumbnail of a duo shot with the reaction panel in (rendered by the real scene)."""
+    try:
+        from .duo import DuoScene
+        from .compositor import make_vignette, resolve_grid, SPEAKER_COLORS
+        sh = dict(s, panels=resolve_grid(s, {}))
+        sc = DuoScene(sh, w, h, 30, make_vignette(w, h), SPEAKER_COLORS)
+        n = max(2, int(round((s["end"] - s["start"]) * 30)))
+        return Image.fromarray(sc.frame(int(n * 0.8), n))
+    except Exception as e:                              # pragma: no cover
+        im = Image.new("RGB", (w, h), (40, 40, 60))
+        ImageDraw.Draw(im).text((10, 10), f"duo render failed: {e}"[:60], fill=(255, 120, 120))
+        return im
+
+
 def _frame_at(sc, p):
     """Frame of an InsertScene at shot progress p (ink state taken at that time)."""
     import numpy as np
@@ -181,6 +196,10 @@ def main(argv=None):
                 cell = grid_cell(s)
                 ImageDraw.Draw(cell).rectangle([0, 0, 118, 16], fill=(20, 20, 20))
                 ImageDraw.Draw(cell).text((4, 2), f"GRID {s['grid']['n']} {s['grid']['mode']}", fill=(255, 200, 80), font=f2)
+            elif s["type"] == "duo":
+                cell = duo_cell(s)
+                ImageDraw.Draw(cell).rectangle([0, 0, 118, 16], fill=(20, 20, 20))
+                ImageDraw.Draw(cell).text((4, 2), f"DUO {s['duo'].get('variant')}", fill=(120, 200, 255), font=f2)
             elif s["type"] == "insert":
                 cell = insert_cell(s)
                 ImageDraw.Draw(cell).rectangle([0, 0, 150, 16], fill=(20, 20, 20))
@@ -202,10 +221,14 @@ def main(argv=None):
                 cell = Image.fromarray(arr)
                 if ev:
                     ImageDraw.Draw(cell).text((CW - 120, 2), f"TICK -> {ev[0]['years']:g}", fill=(255, 170, 60), font=f2)
+            if s.get("power"):
+                pw = [s["power"]] if isinstance(s["power"], dict) else s["power"]
+                ImageDraw.Draw(cell).rectangle([0, CH - 16, 150, CH], fill=(20, 20, 20))
+                ImageDraw.Draw(cell).text((4, CH - 14), "FX " + "+".join(q["kind"] for q in pw), fill=(255, 140, 220), font=f2)
             sheet.paste(cell, (x, y))
             if s["id"] in weak or s["id"] in unm:
                 d.rectangle([x, y, x + CW - 1, y + CH + LAB - 1], outline=(255, 40, 40), width=3)
-            d.text((x + 4, y + CH + 2), f"{s['id']} {s['start']:.1f}-{s['end']:.1f}s {ci} {s['asset_id'] or '-'} "
+            d.text((x + 4, y + CH + 2), f"{s['id']} {s['start']:.1f}-{s['end']:.1f}s {ci} {s['asset_id'] or ('+'.join(p_['asset_id'][3:] for p_ in s['panels']) if s.get('panels') else '-')} "
                    f"{s['speaker'] or ''} {s['layout'][:5]}/{s['camera'][:9]}" + (f" z{s['crop']['zoom']}" if s.get("crop") and s["crop"]["zoom"] > 1 else "") + (f" [{s['grade']}]" if s.get("grade") else ""), fill=(255, 215, 120), font=f2)
             t = textwrap.wrap(texts.get(bid, ""), 62)[:1]
             d.text((x + 4, y + CH + 16), (t[0] if t else "")[:60], fill=(215, 215, 215), font=f1)

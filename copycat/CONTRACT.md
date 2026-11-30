@@ -305,3 +305,37 @@ python -m copycat.join releases/copycat/naruto-1000y-full naruto-1000y-s1 naruto
 ```
 Segment 1 and its scoreboard start (`start_years` null) are independent of the others; s2-s4 start values must equal the previous segment's last
 counter (13, 178, 835).  s4's `fade_out_s` stays 0 (the end card / final frame is the editors' choice, not an automatic fade).
+
+---------------------------------------------------------------------------------------------------------------------
+# Picture-editing tools added with segment 1 (used unchanged by segments 2-4)
+
+## 15. Duo / reaction layout (`copycat/duo.py`, shot `type: "duo"`)
+A comic-style split of two (or three) REAL whitelisted frames; the mapper builds it from a shot override (the cut it replaces keeps its beat / time slot;
+beats after the first that the duo should also cover are absorbed with `_config.cut_n {beat: 0}`):
+```
+"b086#0": {"duo": {"variant": "side" | "diag" | "inset" | "trio", "big": 0, "react": 0.4, "tilt": -3.0,
+                   "a": {"asset_id": "nr_1042", "crop": {"x": .5, "y": .45, "zoom": 1.3}, "speaker": "IRUKA", "grade": "night"|null},
+                   "b": {...}, "c": {...}   # c only for "trio"
+                   "power": {...}}}          # optional vfx.Power spec over the whole page
+```
+`a` is the left panel (the big one when `big` = 0; in `inset` it is the full-frame one); the big panel owns the frame until `react` (fraction of the
+shot, or seconds when > 1), then the other panel(s) pop over it (scale overshoot, white edge flash, dark gutter).  The panel whose `speaker` matches the
+beat being spoken is edged in the speaker's caption colour (`speakers` schedule derived from the beats, override with `duo.speakers`), the others dim 14 %.
+Panels drift in opposite directions.  All panel assets must be whitelisted; they count as uses of the asset (reuse cap, 45 s / `lock_shots` spacing,
+never the same crop twice - the mapper and `qa_verify` both check).  Storyboard cells render the real scene; `qa_verify` contact sheet picks two duos.
+
+## 16. Power treatments (`vfx.Power`, key `power` on a still or duo shot)
+`"b167#0": {"asset_id": ..., "crop": ..., "power": {"kind": "impact", "t": 0.3}}` (one dict or a list; stacked).  Kinds and keys (all optional):
+`rasengan` (`r` 0.13 of frame height, `grow` 0.45 s, `pulse` 1.9 Hz, `arms` 6, `wrap` 1.0) | `impact` (`flash` 3 frames, `punch` 0.04 zoom, `lines`, `lines_s`
+0.7, `hue` blue|white) | `surge` (`count` 110 motes, `ramp` 0.35, `glow` 0.7, `tone` gold|blue) | `memory` (`times [s]`, `len` 0.55, `echoes` 4, `spread` px,
+`tint`) | `seal` (`r` 0.26, `rings` 3, `glyphs` 16, `draw` 1.1 s, `color` ink|gold|blue, `spin`).  Common: `t` start (s after the shot start), `dur`, `k` strength,
+`at [x, y]` centre as OUTPUT-frame fractions or `src_at [x, y]` as SOURCE-image fractions (follows the camera move; use it for hands / glows in the picture).
+Everything stays out of the caption band (y > 72 %) and the scoreboard corner, is deterministic, and never leaves the frame static.
+`python -m copycat.power_demo [project] [--only kind|duo] [--clips]` renders review stills to `build/copycat/<id>/fx_test/`.
+
+## 17. Other `_config` keys added
+* `cut_n {beat: n}` - exactly n equal cuts of that beat (never merged / absorbed); `0` = the beat shares the previous shot (a duo / exchange covers it).
+* `scoreboard.align: "landing"` - the exported `counters[].time` is the landing click: the badge's roll / slide starts early enough that the drums land on it.
+* `wl.frame_only {asset_id: ["b135..b192"]}` - beat ranges a frame may serve (continuity: flashback frames, Rasengan frames, the fox) without editing whitelist.json.
+* `wl.reuse_cap` up to 5 uses of a frame is fine when every use is a different crop (`qa_verify` reads the cap from here).
+* Shot override `cam_amp` (camera travel multiplier) and `power`; `"layout": "fill_force"` with a `crop` is the usual way to pin a re-crop.
