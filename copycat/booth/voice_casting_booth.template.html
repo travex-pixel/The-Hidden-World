@@ -85,6 +85,7 @@ section.role { scroll-margin-top: 90px; }
 .slate.picked .choose { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); }
 .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--live); }
 
+.group { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin: 10px 0 -18px; }
 .fb { margin-top: 14px; display: grid; gap: 10px; }
 .fb-label { font-size: 13px; font-weight: 600; margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -112,7 +113,7 @@ section.role { scroll-margin-top: 90px; }
 
 <header class="intro"><div class="wrap">
   <h1>Voice Casting Booth</h1>
-  <p>Twelve voices read the same two lines for each character. Listen, then choose the one that sounds right. Your choices save as you go and become the cast for the next episode.</p>
+  <p>Several voices read the same two lines for each character. Listen, then choose the one that sounds right. Your choices save as you go and become the cast.</p>
   <ol class="steps">
     <li><span>1</span>Tap the round button to listen</li>
     <li><span>2</span>Tap “Choose this voice”</li>
@@ -159,7 +160,9 @@ section.role { scroll-margin-top: 90px; }
 
   // ---------- build ----------
   var rolesEl = document.getElementById('roles'), dotsEl = document.getElementById('dots');
+  var lastGroup = null;
   ROLES.forEach(function (r) {
+    if (r.group && r.group !== lastGroup) { lastGroup = r.group; rolesEl.appendChild(el('p', 'group', r.group)); }
     var sec = el('section', 'role'); sec.id = 'role-' + r.role.toLowerCase();
     var head = el('div', 'role-head');
     var left = el('div');
