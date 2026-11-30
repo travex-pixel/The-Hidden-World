@@ -373,18 +373,18 @@ def lamp_grade(rgb: np.ndarray) -> np.ndarray:
 
 
 def mist_grade(rgb: np.ndarray) -> np.ndarray:
-    """Morning mist over water (Episode 3 boat / bridge scenes): heavily desaturated, cool grey-green haze that lifts the blacks
-    and flattens contrast, with a soft bloom so highlights glow into the fog instead of clipping."""
+    """Light morning haze (boat / bridge / forest scenes): colour and contrast stay, blacks are only slightly lifted,
+    a gentle cool tint and a mild bloom let highlights glow into the fog."""
     x = rgb.astype(np.float32) / 255.0
     L = _lum(x)
-    x = L + (x - L) * 0.42                                         # desaturate
-    x = x * np.array([0.90, 1.02, 0.98], np.float32)               # grey-green cast
-    x = 0.12 + x * 0.80                                            # haze: blacks lifted, contrast flattened
-    x = x + np.array([0.020, 0.040, 0.034], np.float32) * (1.0 - x) ** 1.5      # cool green-grey blacks
+    x = L + (x - L) * 0.80                                         # light desaturation
+    x = x * np.array([0.95, 1.01, 0.99], np.float32)               # faint cool cast
+    x = 0.04 + x * 0.94                                            # haze: blacks slightly lifted
+    x = x + np.array([0.010, 0.020, 0.017], np.float32) * (1.0 - x) ** 1.5      # cool blacks
     hi = np.clip(_lum(x)[..., 0] - 0.45, 0, 1)
     sig = max(2.0, rgb.shape[1] * 0.018)
     bloom = cv2.GaussianBlur(hi, (0, 0), sig)[..., None]
-    x = x + bloom * np.array([0.30, 0.38, 0.36], np.float32)       # soft cool bloom
+    x = x + bloom * np.array([0.10, 0.127, 0.12], np.float32)      # mild cool bloom
     x = x * 0.94 + 0.04 * cv2.GaussianBlur(x, (0, 0), sig * 0.7)   # a touch of diffusion
     return np.clip(x * 255.0, 0, 255).astype(np.uint8)
 
