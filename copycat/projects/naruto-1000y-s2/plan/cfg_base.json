@@ -1,0 +1,169 @@
+{
+ "_config": {
+  "avg_shot_s": 5.6,
+  "split_bias": 1.35,
+  "max_shot": 11.0,
+  "merge_short_s": 5.0,
+  "merge_cross_s": 3.8,
+  "merge_max_s": 9.0,
+  "cold_avg": 4.8,
+  "lock_seconds": 45,
+  "era": "part1",
+  "crowd_penalty": 0.0,
+  "strict_reuse": true,
+  "lock_shots": 4,
+  "avoid_assets_from": [],
+  "extra_inserts": {},
+  "grid_plan": [],
+  "gap_exempt": [],
+  "grid_faces": "auto",
+  "avg_by_chapter": {
+   "cold_open": 5.0,
+   "ch1": 5.6,
+   "ch2": 5.2,
+   "ch3": 5.4,
+   "ch4": 5.0
+  },
+  "scoreboard": {
+   "start_years": 13
+  },
+  "fade_in_s": 0.0,
+  "fade_out_s": 0.0,
+  "wl": {
+   "reuse_cap": 4,
+   "min_gap_s": 45,
+   "windows": {},
+   "chapters": {
+    "cold_open": {
+     "scenes": [
+      "seal_mindscape",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "interior",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "kurama"
+     ]
+    },
+    "ch1": {
+     "scenes": [
+      "seal_mindscape",
+      "archive_library",
+      "neutral_portrait",
+      "object",
+      "training_ground"
+     ],
+     "time": "interior",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "kurama"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object"
+     ]
+    },
+    "ch2": {
+     "scenes": [
+      "woods_morning",
+      "road_day",
+      "boat_mist",
+      "neutral_portrait"
+     ],
+     "time": "mist",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "kakashi",
+      "sasuke",
+      "sakura",
+      "team7",
+      "tazuna",
+      "zabuza",
+      "haku",
+      "demon_brothers"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "road_day",
+      "woods_morning"
+     ]
+    },
+    "ch3": {
+     "scenes": [
+      "tazuna_house",
+      "woods_morning",
+      "road_day",
+      "gato_office",
+      "bridge_battle_mist",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "day",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "haku",
+      "tazuna",
+      "gato",
+      "inari",
+      "sakura",
+      "villagers",
+      "zabuza",
+      "sasuke",
+      "kakashi"
+     ]
+    },
+    "ch4": {
+     "scenes": [
+      "bridge_battle_mist",
+      "ice_mirrors",
+      "boat_mist",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "mist",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "zabuza",
+      "haku",
+      "sasuke",
+      "sakura",
+      "kakashi",
+      "tazuna",
+      "inari",
+      "gato",
+      "villagers",
+      "kurama",
+      "team7"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object"
+     ]
+    }
+   },
+   "beats": {},
+   "speaker_fallback": {
+    "HAKU": {
+     "who": [],
+     "scenes": [
+      "ice_mirrors"
+     ],
+     "min_frames": 99,
+     "allow_empty": true
+    }
+   },
+   "extra_who": [
+    "demon_brothers"
+   ],
+   "insert_bg": {},
+   "avoid": []
+  }
+ }
+}

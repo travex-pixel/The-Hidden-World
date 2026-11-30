@@ -1,0 +1,190 @@
+{
+ "_config": {
+  "avg_shot_s": 5.6,
+  "split_bias": 1.35,
+  "max_shot": 11.0,
+  "merge_short_s": 5.0,
+  "merge_cross_s": 3.8,
+  "merge_max_s": 9.0,
+  "cold_avg": 4.8,
+  "lock_seconds": 45,
+  "era": "part1",
+  "crowd_penalty": 0.0,
+  "strict_reuse": true,
+  "lock_shots": 4,
+  "avoid_assets_from": [],
+  "extra_inserts": {},
+  "grid_plan": [],
+  "gap_exempt": [],
+  "grid_faces": "auto",
+  "avg_by_chapter": {
+   "cold_open": 5.0,
+   "ch1": 5.4,
+   "ch2": 5.2,
+   "ch3": 4.6,
+   "ch4": 6.4
+  },
+  "scoreboard": {
+   "start_years": 835
+  },
+  "fade_in_s": 0.0,
+  "fade_out_s": 0.0,
+  "wl": {
+   "reuse_cap": 4,
+   "min_gap_s": 45,
+   "windows": {},
+   "chapters": {
+    "cold_open": {
+     "scenes": [
+      "hokage_office",
+      "archive_library",
+      "object"
+     ],
+     "time": "lamp",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "hiruzen"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "seal_mindscape",
+      "village_day"
+     ]
+    },
+    "ch1": {
+     "scenes": [
+      "hokage_office",
+      "archive_library",
+      "village_day",
+      "object",
+      "neutral_portrait"
+     ],
+     "time": "lamp",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "hiruzen",
+      "jiraiya",
+      "kakashi"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "seal_mindscape",
+      "village_day"
+     ]
+    },
+    "ch2": {
+     "scenes": [
+      "arena",
+      "stands_asleep",
+      "village_day",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "day",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "kakashi",
+      "sasuke",
+      "sakura",
+      "iruka",
+      "hiruzen",
+      "gaara",
+      "orochimaru",
+      "villagers",
+      "neji"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "seal_mindscape",
+      "village_day"
+     ]
+    },
+    "ch3": {
+     "scenes": [
+      "village_under_attack",
+      "rooftop_night",
+      "barrier_roof",
+      "arena",
+      "stands_asleep",
+      "village_day",
+      "neutral_portrait"
+     ],
+     "time": "day",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "hiruzen",
+      "orochimaru",
+      "anbu",
+      "jiraiya",
+      "sasuke",
+      "sakura",
+      "kakashi",
+      "kurama",
+      "villagers",
+      "kabuto",
+      "zabuza",
+      "haku",
+      "iruka"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "village_day"
+     ]
+    },
+    "ch4": {
+     "scenes": [
+      "hospital",
+      "hokage_office",
+      "village_day",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "interior",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "hiruzen",
+      "iruka",
+      "kakashi",
+      "kurama",
+      "minato",
+      "itachi"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "seal_mindscape",
+      "village_day"
+     ]
+    }
+   },
+   "beats": {},
+   "speaker_fallback": {
+    "JIRAIYA": {
+     "who": [
+      "hiruzen"
+     ],
+     "scenes": [
+      "hokage_office",
+      "object"
+     ],
+     "min_frames": 3,
+     "allow_empty": true
+    }
+   },
+   "extra_who": [
+    "itachi"
+   ],
+   "insert_bg": {},
+   "avoid": []
+  }
+ }
+}

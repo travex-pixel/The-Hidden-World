@@ -1,0 +1,184 @@
+"""Generates copycat/projects/naruto-1000y-s3/shot_overrides.json (picture plan source).
+Run:  python copycat/projects/naruto-1000y-s3/plan/gen_s3.py
+"""
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+P = os.path.dirname(HERE) + '/'
+cfg = json.load(open(HERE + '/cfg_base.json'))
+C = cfg['_config']
+C['avg_by_chapter'] = {"cold_open": 4.8, "ch9": 4.8, "ch10": 4.8, "ch11": 4.8, "ch12": 5.0}
+C['cold_avg'] = 4.8
+C['max_shot'] = 11.0
+C['wl']['reuse_cap'] = 5
+C['scoreboard'] = {"start_years": 178, "label": "YEARS TRAINED", "align": "landing"}
+C['fade_in_s'] = 0.0
+C['fade_out_s'] = 0.0
+G = ["neutral_portrait", "object", "village_day", "training_ground", "seal_mindscape"]
+C['wl']['chapters'] = {
+    "cold_open": {"scenes": ["hokage_office", "exam_hall", "object", "neutral_portrait"], "time": "lamp",
+                  "who": ["naruto", "naruto_clones", "kabuto", "hiruzen"], "graded_scenes": G},
+    "ch9": {"scenes": ["training_ground", "village_day", "hokage_office", "neutral_portrait", "object", "seal_mindscape"], "time": "day",
+            "who": ["naruto", "naruto_clones", "kakashi", "hiruzen", "iruka", "villagers", "kurama", "kabuto"], "graded_scenes": ["seal_mindscape"]},
+    "ch10": {"scenes": ["exam_hall", "hokage_office", "neutral_portrait", "object"], "time": "interior",
+             "who": ["naruto", "naruto_clones", "ibiki", "kabuto", "hiruzen", "sasuke", "sakura", "team7", "villagers"], "graded_scenes": ["neutral_portrait", "object"]},
+    "ch11": {"scenes": ["forest_of_death", "neutral_portrait", "object", "training_ground"], "time": "mist",
+             "who": ["naruto", "naruto_clones", "orochimaru", "anko", "sasuke", "sakura", "team7", "anbu", "kurama"],
+             "graded_scenes": ["forest_of_death", "neutral_portrait", "object", "training_ground", "village_day", "barrier_roof"]},
+    "ch12": {"scenes": ["village_night", "rooftop_night", "neutral_portrait", "object", "training_ground"], "time": "night",
+             "who": ["naruto", "naruto_clones", "sasuke", "gaara", "kankuro", "temari", "kurama", "kakashi"],
+             "graded_scenes": ["neutral_portrait", "object", "village_day", "training_ground", "rooftop_night"]},
+}
+C['wl']['extra_who'] = []
+C['wl']['mention'] = {}
+C['wl']['avoid'] = []
+C['cut_n'] = {}
+C['grid_plan'] = []
+C['extra_inserts'] = {}
+OV = {}
+N, M, L = "night", "mist", "interior_lamp"
+
+
+def cn(**kw):
+    for k, v in kw.items():
+        C['cut_n'][k] = v
+
+
+def grid(*cuts):
+    C['grid_plan'].append({"cuts": list(cuts)})
+
+
+def g(k, b, f=None):
+    d = {"k": k, "b": b}
+    if f:
+        d["f"] = f
+    return d
+
+
+ALT = {}      # key -> [(asset, crop)]  alternatives for a pinned still
+DALT = {}     # (key, panel) -> [(asset, crop)]
+
+
+def pin(key, a, c=None, grade=None, layout=None, alt=None, **kw):
+    if alt:
+        ALT[key] = list(alt)
+    d = {"asset_id": a}
+    if c:
+        d["crop"] = {"x": c[0], "y": c[1], "zoom": c[2]}
+        d["layout"] = layout or "fill_force"
+    elif layout:
+        d["layout"] = layout
+    d["grade"] = grade
+    d.update(kw)
+    OV[key] = d
+
+
+def duo(key, variant, a, b, c=None, big=0, react=0.4, **kw):
+    """a / b / c = (asset, (x,y,zoom), SPEAKER|None[, grade])"""
+    def P_(t):
+        d = {"asset_id": t[0], "crop": {"x": t[1][0], "y": t[1][1], "zoom": t[1][2]}}
+        if t[2]:
+            d["speaker"] = t[2]
+        if len(t) > 3 and t[3]:
+            d["grade"] = t[3]
+        if len(t) > 4 and t[4]:
+            DALT[(key, id(t))] = list(t[4])
+            d["_k"] = id(t)
+        return d
+    d = {"variant": variant, "big": big, "react": react}
+    d.update(kw)
+    d["a"] = P_(a)
+    d["b"] = P_(b)
+    if c:
+        d["c"] = P_(c)
+    OV[key] = {"duo": d}
+
+
+def ins(beat, **spec):
+    C['extra_inserts'][beat] = spec
+
+
+exec(open(HERE + '/pools_s3.py').read())
+exec(open(HERE + '/plan_s3.py').read())
+
+order = [b['id'] for ch in json.load(open(P + 'script.json'))['chapters'] for b in ch['beats']]
+for run in C['grid_plan']:
+    for e in run['cuts']:
+        a, _, z = e['b'].partition('..')
+        i0 = order.index(a)
+        i1 = order.index(z) if z else i0
+        for bid in order[i0:i1 + 2]:
+            C['cut_n'].setdefault(bid, 1)
+for k in OV:
+    b, _, i = k.partition('#')
+    n = int(i.split('.')[0]) + 1
+    if b not in C['cut_n']:
+        C['cut_n'][b] = 1
+    if C['cut_n'][b] != 0 and C['cut_n'][b] < n:
+        C['cut_n'][b] = n
+# ---- resolve alternatives: >= GAP s between uses of one frame (pins + duo panels), <= 5 uses, never the same crop twice
+GAP = 48.0
+T = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(P[:-1]))), 'build/copycat/naruto-1000y-s3/audio/timing.json')))
+BT = {b['id']: (b['start'], b['end']) for b in T['beats']}
+def slot_t(key):
+    b, _, i = key.partition('#')
+    n = max(1, C['cut_n'].get(b, 1)) if C['cut_n'].get(b, 1) else 1
+    s0, e0 = BT[b]
+    return s0 + int(i.split('.')[0]) * (e0 - s0) / n
+events = []
+for k, v in OV.items():
+    if 'duo' in v:
+        for q in ('a', 'b', 'c'):
+            if q in v['duo']:
+                events.append((slot_t(k), k, q))
+    else:
+        events.append((slot_t(k), k, None))
+events.sort()
+used = {}      # asset -> [(t, crop)]
+def ok(a, t, crop):
+    L = used.get(a, [])
+    if len(L) >= 5:
+        return False
+    return all(abs(t - t0) >= GAP for t0, _ in L)
+def uniq(a, crop):
+    c = dict(crop)
+    n = 0
+    taken = [cc for _, cc in used.get(a, []) if cc]
+    while any(abs(c['x'] - o['x']) < 0.02 and abs(c['y'] - o['y']) < 0.02 and abs(c['zoom'] - o['zoom']) < 0.05 for o in taken):
+        n += 1
+        c = dict(x=round(crop['x'] + (0.03 if n % 2 else -0.03) * ((n + 1) // 2), 3), y=crop['y'], zoom=round(crop['zoom'] + 0.07 * n, 2))
+    return c
+bad = []
+for t, k, q in events:
+    v = OV[k]
+    if q is None:
+        node = v
+    else:
+        node = v['duo'][q]
+    prim = (node['asset_id'], node.get('crop'))
+    alts = ALT.get(k, []) if q is None else DALT.get((k, node.pop('_k', None)), [])
+    if q is not None:
+        node.pop('_k', None)
+    chosen = None
+    for a, c in [prim] + list(alts):
+        crop = (dict(x=c[0], y=c[1], zoom=c[2]) if isinstance(c, tuple) else c) if c else None
+        if ok(a, t, crop):
+            chosen = (a, crop)
+            break
+    if chosen is None:
+        bad.append((k, q, prim[0], round(t)))
+        chosen = (prim[0], prim[1])
+    a, crop = chosen
+    if crop:
+        crop = uniq(a, crop)
+    node['asset_id'] = a
+    if crop:
+        node['crop'] = crop
+        if q is None and 'layout' not in node:
+            node['layout'] = 'fill_force'
+    used.setdefault(a, []).append((t, crop or {}))
+for b in bad:
+    print('UNRESOLVED', b)
+out = dict(cfg)
+out.update(OV)
+json.dump(out, open(P + 'shot_overrides.json', 'w'), indent=1)
+print(len(OV), 'overrides')

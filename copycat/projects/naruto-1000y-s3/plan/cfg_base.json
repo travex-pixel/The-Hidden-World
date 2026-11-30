@@ -1,0 +1,190 @@
+{
+ "_config": {
+  "avg_shot_s": 5.6,
+  "split_bias": 1.35,
+  "max_shot": 11.0,
+  "merge_short_s": 5.0,
+  "merge_cross_s": 3.8,
+  "merge_max_s": 9.0,
+  "cold_avg": 4.8,
+  "lock_seconds": 45,
+  "era": "part1",
+  "crowd_penalty": 0.0,
+  "strict_reuse": true,
+  "lock_shots": 4,
+  "avoid_assets_from": [],
+  "extra_inserts": {},
+  "grid_plan": [],
+  "gap_exempt": [],
+  "grid_faces": "auto",
+  "avg_by_chapter": {
+   "cold_open": 5.0,
+   "ch9": 5.4,
+   "ch10": 5.2,
+   "ch11": 4.6,
+   "ch12": 5.4
+  },
+  "scoreboard": {
+   "start_years": 178
+  },
+  "fade_in_s": 0.0,
+  "fade_out_s": 0.0,
+  "wl": {
+   "reuse_cap": 4,
+   "min_gap_s": 45,
+   "windows": {},
+   "chapters": {
+    "cold_open": {
+     "scenes": [
+      "archive_library",
+      "exam_hall",
+      "hokage_office",
+      "object"
+     ],
+     "time": "lamp",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "kabuto",
+      "hiruzen"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "seal_mindscape",
+      "village_day"
+     ]
+    },
+    "ch9": {
+     "scenes": [
+      "training_ground",
+      "archive_library",
+      "hokage_office",
+      "ichiraku",
+      "village_day",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "day",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "kakashi",
+      "hiruzen",
+      "kushina",
+      "iruka",
+      "villagers",
+      "teuchi",
+      "kurama"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "seal_mindscape",
+      "village_day"
+     ]
+    },
+    "ch10": {
+     "scenes": [
+      "exam_hall",
+      "hokage_office",
+      "archive_library",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "interior",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "ibiki",
+      "kabuto",
+      "hiruzen",
+      "sasuke",
+      "sakura",
+      "team7",
+      "villagers"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object"
+     ]
+    },
+    "ch11": {
+     "scenes": [
+      "forest_of_death",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "day",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "orochimaru",
+      "anko",
+      "sasuke",
+      "sakura",
+      "team7",
+      "anbu",
+      "kurama"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object"
+     ]
+    },
+    "ch12": {
+     "scenes": [
+      "rooftop_night",
+      "village_night",
+      "neutral_portrait",
+      "object"
+     ],
+     "time": "night",
+     "who": [
+      "naruto",
+      "naruto_clones",
+      "sasuke",
+      "gaara",
+      "kankuro",
+      "temari",
+      "kurama",
+      "kakashi"
+     ],
+     "graded_scenes": [
+      "neutral_portrait",
+      "object",
+      "village_day"
+     ]
+    }
+   },
+   "beats": {},
+   "speaker_fallback": {
+    "KABUTO": {
+     "who": [
+      "kabuto"
+     ],
+     "scenes": [
+      "exam_hall",
+      "object"
+     ],
+     "min_frames": 4,
+     "allow_empty": true
+    },
+    "IBIKI": {
+     "who": [
+      "ibiki"
+     ],
+     "scenes": [
+      "exam_hall",
+      "object"
+     ],
+     "min_frames": 3,
+     "allow_empty": true
+    }
+   },
+   "extra_who": [],
+   "insert_bg": {},
+   "avoid": []
+  }
+ }
+}
