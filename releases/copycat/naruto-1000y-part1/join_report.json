@@ -1,0 +1,102 @@
+{
+ "projects": [
+  "naruto-1000y-s1",
+  "naruto-1000y-s2",
+  "naruto-1000y-s3",
+  "naruto-1000y-s4"
+ ],
+ "offsets": [
+  0.0,
+  1062.276,
+  2071.322,
+  3127.955
+ ],
+ "segment_durations": [
+  1062.276,
+  1009.046,
+  1056.633,
+  1023.433
+ ],
+ "master": "releases/copycat/naruto-1000y-part1/master.mp4",
+ "verify": {
+  "ok": true,
+  "checks": [
+   {
+    "name": "duration == sum of segments (+-0.10 s)",
+    "ok": true,
+    "value": "4151.410 vs 4151.389"
+   },
+   {
+    "name": "video / audio stream durations agree (+-0.05 s)",
+    "ok": true,
+    "value": "4151.389 / 4151.396"
+   },
+   {
+    "name": "join 1 @ 1062.28s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 1: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 42.6 ms"
+   },
+   {
+    "name": "join 1: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 1062.297s audio 1062.272s"
+   },
+   {
+    "name": "join 1: no black frames within +-0.6 s",
+    "ok": true,
+    "value": []
+   },
+   {
+    "name": "join 2 @ 2071.32s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 2: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 46.0 ms"
+   },
+   {
+    "name": "join 2: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 2071.343s audio 2071.321s"
+   },
+   {
+    "name": "join 2: no black frames within +-0.6 s",
+    "ok": true,
+    "value": []
+   },
+   {
+    "name": "join 3 @ 3127.96s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 3: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 33.3 ms"
+   },
+   {
+    "name": "join 3: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 3127.943s audio 3127.941s"
+   },
+   {
+    "name": "join 3: no black frames within +-0.6 s",
+    "ok": true,
+    "value": []
+   }
+  ],
+  "joins": [
+   1062.276,
+   2071.322,
+   3127.955
+  ],
+  "duration": 4151.409701
+ }
+}

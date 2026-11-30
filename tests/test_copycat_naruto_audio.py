@@ -71,11 +71,12 @@ def test_naruto_music_palette_renders():
 
 
 def test_naruto_pronunciation_spoken_only():
+    # name respelling is switched off for Naruto (the owner preferred the plain booth reading): text is spoken as written
     f = PR.apply_anime_pronunciation_map
-    assert f("Naruto Uzumaki met Kakashi Hatake.", "naruto") == "Nah-roo-toh Oo-zoo-mah-kee met Kah-kah-shee Hah-tah-keh."
-    assert f("Mizuki-sensei? Hokage jutsu.", "naruto") == "Mee-zoo-kee-sen-say? Hoh-kah-geh joot-soo."
+    assert f("Naruto Uzumaki met Kakashi Hatake.", "naruto") == "Naruto Uzumaki met Kakashi Hatake."
+    assert f("Mizuki-sensei? Hokage jutsu.", "naruto") == "Mizuki-sensei? Hokage jutsu."
     assert f("Liebe") == "Lee-beh"                            # default set unchanged
-    assert PR.build_spoken({"text": "Naruto!", "direction": "[loud]"}, "naruto") == "[loud] Nah-roo-toh!"
+    assert PR.build_spoken({"text": "Naruto!", "direction": "[loud]"}, "naruto") == "[loud] Naruto!"
 
 
 def test_role_fallback_clone_uses_naruto_voice():

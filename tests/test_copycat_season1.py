@@ -124,7 +124,8 @@ class Vocabulary(unittest.TestCase):
         im = (np.random.default_rng(3).random((48, 64, 3)) * 255).astype("uint8")
         out = GRADES["mist"](im)
         self.assertEqual(out.shape, im.shape)
-        self.assertLess(out.astype(float).std(axis=2).mean(), im.astype(float).std(axis=2).mean())      # desaturated
+        self.assertLess(out.astype(float).std(axis=2).mean(), im.astype(float).std(axis=2).mean())      # lightly desaturated
+        self.assertGreater(out.astype(float).std(axis=2).mean(), 0.6 * im.astype(float).std(axis=2).mean())   # but colour is kept
         self.assertEqual(grade_vignette(64, 48, "mist").shape, (48, 64, 3))
 
     def test_clone_grid_derives_faces_from_any_whitelist(self):

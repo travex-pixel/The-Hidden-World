@@ -253,6 +253,41 @@ class CaptionPainter:
         self._cache[key] = res
         return res
 
+    def plate(self, cap):
+        """Feathered rounded translucent-black backing sized to the caption block (speaker label + lines), cached per caption."""
+        key = ("plate", tuple(cap["lines"]), cap["speaker"])
+        if key in self._cache:
+            return self._cache[key]
+        _, alpha, x0, y0 = self.get(cap)
+        h, w = alpha.shape
+        r = self.r
+        mx, my, feather = int(44 * r), int(26 * r), 20 * r         # padding around the caption block, edge softness
+        PW, PH = w + 2 * mx, h + 2 * my
+        pad = int(feather * 3)
+        m = Image.new("L", (PW + 2 * pad, PH + 2 * pad), 0)
+        ImageDraw.Draw(m).rounded_rectangle([pad, pad, pad + PW, pad + PH], radius=int(30 * r), fill=255)
+        m = np.asarray(m.filter(ImageFilter.GaussianBlur(feather))).astype(np.float32) / 255 * 0.62
+        res = (m, x0 - mx - pad, y0 - my - pad)
+        if len(self._cache) > 64:
+            self._cache.clear()
+        self._cache[key] = res
+        return res
+
+    def draw_plate(self, frame, cap, fr, fps):
+        c0, c1 = int(round(cap["start"] * fps)), int(round(cap["end"] * fps))
+        if not (c0 <= fr < c1):
+            return
+        k = min(1.0, (fr - c0 + 1) / 3.0, (c1 - fr) / 3.0)
+        a, x0, y0 = self.plate(cap)
+        h, w = a.shape
+        ya, xa = max(y0, 0), max(x0, 0)
+        yb, xb = min(y0 + h, frame.shape[0]), min(x0 + w, frame.shape[1])
+        if yb <= ya or xb <= xa:
+            return
+        roi = frame[ya:yb, xa:xb].astype(np.float32)
+        aa = a[ya - y0:yb - y0, xa - x0:xb - x0, None] * k
+        frame[ya:yb, xa:xb] = np.clip(roi * (1 - aa), 0, 255).astype(np.uint8)
+
     def draw(self, frame, cap, fr, fps):
         c0, c1 = int(round(cap["start"] * fps)), int(round(cap["end"] * fps))
         if not (c0 <= fr < c1):
@@ -682,7 +717,10 @@ def stamp_delay(shot, fps):
 def compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card, sb=None, sb_modes=(0.0, 0.0)):
     fr = scene.frame(i, n)
     if not is_card:
+        paper = shot.get("type") == "insert"          # caption backing plate on designed paper inserts only
         for c in caps:
+            if paper:
+                g["cap"].draw_plate(fr, c, gfr, fps)
             g["cap"].draw(fr, c, gfr, fps)
     tr = shot.get("transition_in") or "cut"
     if not is_card:
@@ -721,6 +759,8 @@ def render_segment(job):
         prev_last = pscene.frame(pn - 1, pn)
         if prev.get("type") != "card":
             for c in job["pcaps"]:
+                if prev.get("type") == "insert":
+                    g["cap"].draw_plate(prev_last, c, f0 - 1, fps)
                 g["cap"].draw(prev_last, c, f0 - 1, fps)
             if prev.get("stamp"):                    # a stamp still on screen when the shot ends is carried through the dissolve
                 g["stamp"].draw(prev_last, prev["stamp"], pn - 1, pn, fps, stamp_delay(prev, fps))

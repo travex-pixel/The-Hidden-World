@@ -1254,7 +1254,7 @@ def build_hospital(spec):
     D.text("h1", w / 2, 150, "KONOHA GENERAL HOSPITAL", "serif", 54, ink, None, anchor="m", tracking=6, a=0.95)
     D.text("h2", w / 2, 220, "INCIDENT REPORT", "type", 66, ink, None, anchor="m", jitter=0.2, tracking=4, dens=0.22, imp=True)
     D.hline(100, w - 100, 252, ink, 2.6, 0.8, "r")
-    D.text("h3", w / 2, 292, "Filed by the ward clerk  ·  one copy to the Hokage's desk", "serif", 24, (84, 70, 62), None, anchor="m", a=0.85)
+    D.text("h3", w / 2, 292, spec.get("footer", "Filed by the ward clerk  ·  one copy to the Hokage's desk"), "serif", 24, (84, 70, 62), None, anchor="m", a=0.85)
     fields = spec.get("fields") or HOSP_FIELDS
     circle = spec.get("circle", ["CAUSE OF INJURY", "WITNESSES"])
     circle = [circle] if isinstance(circle, str) else circle
