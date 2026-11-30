@@ -36,7 +36,7 @@ NARUTO = {
     "stamp_sfx": True, "stamp_offset_s": 0.25,
     "role_fallback": {"CLONE": "NARUTO"},
     "pronunciation": "naruto",
-    "delivery": True,
+    "delivery": False,          # off: the owner preferred the plain booth delivery (2026-11-30)
 }
 
 PROFILES = {"black-clover": BLACK_CLOVER, "naruto": NARUTO}

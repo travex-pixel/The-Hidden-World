@@ -27,7 +27,8 @@ class Locked(unittest.TestCase):
             self.assertIn("delivery", e)
         self.assertEqual(CAST["CLONE"]["speed"], CAST["NARUTO"]["speed"])
         self.assertNotIn("aecho", CAST["KURAMA"]["post_fx"])          # no growl/echo chain on Kurama
-        self.assertTrue(AP.profile_for("naruto")["delivery"])
+        # the delivery layer is switched OFF for Naruto: the owner preferred the plain booth delivery
+        self.assertFalse(AP.profile_for("naruto")["delivery"])
         self.assertFalse(AP.profile_for("black-clover")["delivery"])
 
 

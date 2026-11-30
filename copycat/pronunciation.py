@@ -50,6 +50,8 @@ def _case(src: str, rep: str) -> str:
 
 def apply_anime_pronunciation_map(text: str, pron: str | None = None) -> str:
     mp, rx, ki = _compiled(pron)
+    if not mp:                       # respelling switched off for this franchise: speak the text as written
+        return text
     t = rx.sub(lambda m: _case(m.group(1), mp[next(k for k in mp if k.lower() == m.group(1).lower())]), text)
     if pron == "naruto":
         t = t.replace("-sensei", "-sen-say")

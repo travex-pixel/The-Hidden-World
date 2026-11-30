@@ -2,7 +2,12 @@
 
 Capitalised hyphenated respellings in the style of the Black Clover map. Multi-word entries first (longest wins).
 """
-PRONUNCIATION_MAP = {
+# Respelling is OFF. The owner compared booth clips (plain spelling) with a pipeline build (respelled)
+# and the plain spelling was "correct and way better". The cast voices know these names.
+PRONUNCIATION_MAP = {}
+
+# Kept for reference only; not applied.
+RETIRED_RESPELLINGS = {
     "Kakashi Hatake": "Kah-kah-shee Hah-tah-keh",
     "Naruto": "Nah-roo-toh",
     "Uzumaki": "Oo-zoo-mah-kee",
