@@ -14,17 +14,17 @@ more knowledge, a relationship payoff — and states an absolute advantage in th
 memories", "1000 years", "every Mangekyo"). Time-dilation / massive-training premises and Kurama
 partnerships both perform; 40–75 minute parts do best; numbered parts beat one-offs.
 
-So v3 keeps the same canon-true engine (every shadow clone returns its memories) and plays it the
+So v3 keeps the same true-to-the-show engine (every shadow clone returns its memories) and plays it the
 way the audience wants it played: as an **earned power fantasy with a scoreboard.**
 
 ## The premise in one breath
 
-Canon: a shadow clone returns everything it learned when it pops. Naruto is not told until he is
+In the show, a shadow clone returns everything it learned when it pops. Naruto is not told until he is
 sixteen. One clone, one day of training = one extra day. A thousand clones = almost three YEARS of
 training, every single day. On the night he steals the scroll, twelve-year-old Naruto reads the
 warning under the hand seals — and starts counting.
 
-## The scoreboard (signature device — replaces the old stamp as the star)
+## The scoreboard (signature device — it lives on screen, never in the narration)
 
 A running on-screen odometer: **TOTAL TRAINING: N YEARS.** It ticks at the end of every chapter and
 at big moments. It is the promise in the title, the proof of progress and the retention hook: the
@@ -44,7 +44,7 @@ Rule that keeps tension alive: **the knowing comes back, the muscles do not.** H
 skill, chakra control and knowledge in a twelve-year-old body. He can out-think and out-technique
 almost anyone; he cannot out-muscle a jonin, and every mass dispel costs him (the fox carries that
 cost after the deal — which is why the deal matters). He wins by skill, preparation and numbers.
-The CANON stamp survives as seasoning: at most 3 per segment, for facts viewers will doubt.
+There are no on-screen stamps. A fact viewers might doubt is just stated as a fact, or compared once with "in the original story" (see House style below). The counter is drawn on screen from the `counter` field; the narrator never mentions it. Say the number as story ("Thirteen years of training. In one month.").
 
 ## What the audience came for (deliver every one, on purpose)
 
@@ -55,7 +55,7 @@ The CANON stamp survives as seasoning: at most 3 per segment, for facts viewers 
 3. **Acknowledgement.** The boy the village ignored becomes the one it cannot ignore. Pay this off
    small (a shopkeeper who finally serves him) and huge (two thousand Narutos on the rooftops while
    the village is saved).
-4. **Canon tragedies averted.** Zabuza and Haku live. Sasuke is never bitten. The Third survives.
+4. **Tragedies averted.** Zabuza and Haku live. Sasuke is never bitten. The Third survives.
    Each one is set up early and paid off loudly.
 5. **Secrets early.** He learns who his parents were in the first quarter-hour and meets the fox
    as a partner, not a prisoner, by minute twenty.
@@ -69,23 +69,58 @@ The CANON stamp survives as seasoning: at most 3 per segment, for facts viewers 
   No "he said". One speaker per beat.
 - Sincere and propulsive. Awe, stakes, heart. Humour is seasoning: a line, never a skit. NO
   clone-bickering routines, no ironic asides about paperwork, no winking at the audience.
-- Talk to the viewer exactly three times: the opening promise ("By the end of this video…"), one
+- Talk to the viewer exactly three times: the opening promise ("By the end of this, he'll have…"), one
   mid-video breath ("If you're still here at 178 years, you know what to do"), and the final tease.
 - Numbers are the spice: days, clones, years, seconds. Specific beats vague every time.
-- Every chapter ends on a hook line and a counter tick. Every segment ends on a cliffhanger.
+- Every chapter ends on a hook line and a counter tick (silent: the number is said as story, the tick is drawn). Every segment ends on a cliffhanger.
 - Performance: these voices come alive on exclamation marks, a single CAPS word for stress, short
   sentences, interjections, and bracket cues in the `direction` field. Follow
   `copycat/projects/naruto-whatif-ep01/DELIVERY_NOTES.md` if it exists when you write. Write lines
   to be ACTED — shouting, laughing, whispering, breaking — not read.
 - Pace target ~165–175 spoken words per minute.
 
+## House style — no AI tells
+
+The channel owner's note on the first voiced segment: "Don't use words like Canon please. Sounds AI."
+Write like one person who loves this series, telling it to a friend out loud, with energy: plain words,
+concrete verbs, what happened and how people reacted. Never comment on the telling. Check every script with
+`python -m copycat.tells <project> ...` (it exits non-zero over any cap below) and `python -m copycat.script_tools`.
+
+- **Banned:** the word "canon" in any form, and any `stamp` field (the on-screen stamp says CANON). Say it as
+  a fact, or at most twice per segment "in the original story" / "in the show", only where the comparison is
+  the point ("In the show, the Third dies on that roof.").
+- **Don't narrate the screen.** No "the counter in the corner", "rolls to", "on screen". The scoreboard is
+  drawn from the `counter` field; say the number as story. At most one spoken "the count" per segment. No
+  "this video", "Part One", "Part Two". The narrator talks to the viewer only in the segment 1 cold open, the
+  one mid-story breath in segment 2, and the last tease in segment 4 ("next time").
+- **Caps per segment:** "for the first time" 1; "nobody" 4 (keep the lonely ones); contrast pairs ("He doesn't
+  X. He Ys.") 2; "Not X. Y." fragments 1; similes ("like a", "as if") 2, never the same image twice in the
+  video; intensifiers (simply, exactly, actually, truly, quite, genuinely, very) 2; "a boy who" framing 1, use
+  his name; aphorism or button closers ("That is the whole offer.", "Nobody has to.") 1, end scenes on an
+  action or a line; lists of three fragments 1; "a very long time" 1 in the whole video.
+- **No coy indirection.** Say "Sasuke looks at him differently", not "his face holds something that isn't
+  contempt"; say "the fox opens one eye", not "something very large opens its eye".
+- **Contract.** Narrator, Naruto, Iruka, Kakashi, Sakura, Sasuke, Tazuna, Anko, Jiraiya, Zabuza and the rest
+  always contract (it's, doesn't, can't, he's). Only Kurama, Orochimaru, Hiruzen, Haku, Gaara and Kabuto may
+  speak formally, uncontracted, as characterisation. Narration: at most 3 uncontracted forms per segment,
+  each a deliberate hammer.
+- **Rhythm.** Keep the punches, but let about a third of narrator beats run as one or two longer, flowing
+  sentences. Vary how beats open (not all "Naruto", "Then", "He"); don't repeat a sentence shape in
+  consecutive beats.
+- **Avoid in narration:** in that moment, little did, what happens next, the truth is, it's worth, testament,
+  somehow, of course, beat of silence, everything changes.
+- **Insert hooks.** Paper-prop inserts reveal on phrases of the beat text ("Above it, Uzuki", "Exactly one name
+  fits", "October tenth", "Authorized by the Fourth Hokage", ledger and report phrases). If a beat with an
+  `insert` is reworded, keep those phrases or update the hook; the checker flags any that no longer appear.
+
 ## Part 1 outline (four segments)
 
 ### Segment 1 — `naruto-1000y-s1` — THE FIRST THIRTEEN YEARS (~16 min, 2,650–2,900 words)
 - **Cold open (≤ 40 s).** The maths as a hook: one clone, one day. A thousand clones, three years.
-  Canon proof (stamp). The promise: by the end of this video he will master his father's jutsu,
-  make a deal with the Nine-Tails, save two people who die in canon, and face Orochimaru — and the
-  counter will read one thousand years. Counter appears: 0.
+  The fact that this is how the jutsu really works, and that he usually doesn't find out until he's
+  sixteen. The question, then the promise: by the end he'll have mastered his father's jutsu, made a
+  deal with the Nine-Tails, saved two people who were supposed to die, faced Orochimaru, and have a
+  thousand years of training. Counter appears: 0 (drawn, never narrated).
 - **Ch1 NIGHT ONE.** Forest, the scroll, the clone that trips, the scraped knee, the line he was
   about to skip. Experiment → ten clones reading the scroll at once. Mizuki, Iruka's shield, "He's
   Naruto Uzumaki of the Hidden Leaf", a thousand clones — and a thousand memories of the first
@@ -121,7 +156,7 @@ the ice mirrors broken by a thousand eyes and one Rasengan, Zabuza reads the led
 and owe him. **Counter: 178 years.** Cliffhanger: a stack of Chunin exam forms, and one applicant
 who has failed seven times on purpose.
 ### Segment 3 — `naruto-1000y-s3` — THE EXAM (~16 min)
-Two thousand a day. Wind nature mastered the canon way (a thousand leaves cut at once). Kabuto
+Two thousand a day. Wind nature mastered the way he does it in the show (a thousand leaves cut at once). Kabuto
 exposed. The written exam. Forest of Death: scout clones find Orochimaru; Naruto buys ninety
 seconds against a Sannin with seals and numbers so Anko and the ANBU can arrive — Sasuke is never
 bitten, and Orochimaru leaves fascinated by the wrong boy. Sasuke's jealousy answered with forty
@@ -134,7 +169,7 @@ the one sitting in that chair?". The final: Neji beaten in under a minute and to
 fate by a boy who has lived a thousand years in eight months. The invasion: the barrier closes on
 a clone of the Third; two thousand Narutos on every rooftop; Zabuza and Haku at the gate paying
 their debt; Orochimaru caged in his own barrier; the Third lives; not one civilian dies — and the
-village that looked through him cannot look away. **The counter rolls to 1,000 years.** Aftermath:
+village that looked through him cannot look away. **The counter on screen rolls to 1,000 years.** Aftermath:
 the Third's gift — a three-pronged kunai. "Your father needed years." Cliffhanger: two men in
 black cloaks at the gate. "A jinchūriki with a thousand years of training." — "Then we are
 already late."
@@ -143,12 +178,12 @@ already late."
 NARRATOR, NARUTO, CLONE (sparingly), IRUKA, MIZUKI, HIRUZEN, KAKASHI, SASUKE, SAKURA, KURAMA; later
 ZABUZA, HAKU, TAZUNA, GATO, KABUTO, IBIKI, ANKO, OROCHIMARU, GAARA, NEJI, JIRAIYA, ITACHI.
 
-## Canon guard-rails
-No invented canon facts presented as canon. Techniques he gains must be ones this Naruto could
+## Story guard-rails
+No invented facts about the original story. Techniques he gains must be ones this Naruto could
 reach by training and reading (chakra control, Academy and genin jutsu, taijutsu forms, sealing
 theory, wind nature, the Rasengan from his father's notes). No Sage Mode, no Flying Thunder God in
-Part 1 (it is the Part 2 tease), no red-cloak rampages. Stamps only for: clones return memories;
-clone fatigue; the Second Hokage invented the jutsu; the Fourth took three years on the Rasengan;
-wind training with clones is how canon Naruto does it; Kushina was the previous host; a real
-hunter-nin destroys the body; Gato never meant to pay; Orochimaru killed the Fourth Kazekage; the
-Third can use shadow clones.
+Part 1 (it is the Part 2 tease), no red-cloak rampages.
+Facts to get right (state them plainly, no stamps): clones return memories; clone fatigue returns too; the
+Second Hokage invented the jutsu; the Fourth took three years on the Rasengan; wind training with clones is
+how he learns it in the show; Kushina was the previous host; a real hunter-nin destroys the body; Gato never
+meant to pay; Orochimaru killed the Fourth Kazekage; the Third can use shadow clones.
