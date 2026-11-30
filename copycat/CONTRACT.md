@@ -122,7 +122,7 @@ Black Clover vocabulary. Black Clover stays the default and behaves exactly as b
 * Repetition (Naruto): no asset more than twice, never within 8 shots or 90 s. Character frames whose era differs from the project era
   (script `era`, default `part1`) are penalised (shippuden/boruto -12/-14, kid -6, unknown -1); visuals may set `"era"` / `"time"`.
 
-## 6. CANON stamp
+## 6. CANON stamp (retired for the 1,000 Years projects; the code path stays for the old ones)
 A beat may carry `"stamp": {"label": "CANON", "note": "<= 60 chars"}`. The mapper copies it to the shot that starts the beat
 (`edit.json` `shots[].stamp`, same shape); `copycat/stamp.py` renders it in the compositor: upper-right safe area, rubber-stamp
 (Anton, double-ruled box rotated -7 degrees, distressed ink), note on a clean strip beneath. Slam 1.6 -> 1.0 over 5 frames with a small
@@ -251,3 +251,57 @@ Example: `b061 {type: incident_file, hold: inc, reveal: [r1,r2]}`, `b062 {..., r
 on a stamped shot's caption zone; inserts keep clear of `STAMP_RECT` when the shot carries one.  (2) In-world rubber stamps inside props
 (`rubber()` in `inserts_s1.py`: PAID IN FULL, INVOICE, DENIED, RECEIVED, ACCEPTED, RESTRICTED): Anton text in a double-ruled box, slam-in, own
 group name (`st_paid`, `denied`, `stamp`).
+
+
+---------------------------------------------------------------------------------------------------------------------
+# Long-form series ("What If Naruto Trained For 1,000 YEARS", projects `naruto-1000y-s1` .. `s4`)
+
+Four ~17-minute segments, rendered separately and joined into one ~70-minute film.  No CANON stamps (scripts carry no `stamp`); the show's
+on-screen device is the SCOREBOARD.
+
+## 12. Scoreboard (`copycat/scoreboard.py`)
+* **Beat field** `"counter": {"years": N}` in `script.json` (values: 0, 0.5, 1, 13 | 51, 68, 100, 178 | 216, 402, 660, 690, 770, 835 | 900, 999, 1000).
+  The narrator never mentions it; the picture draws it.
+* **Event time**: `timing.json` `"counters": [{"beat": id, "time": s, "years": N}]` (exported by the audio build, the instant of the tick sound).
+  Missing list or entry -> the start time of the beat that carries the `counter`.  The mapper writes `edit.json`
+  `"scoreboard": {"start_years", "events": [{"t","years","beat"}], optional "label", "moment_text", "moment_years"}` (absent for old projects, whose
+  `edit.json` stay byte-identical) and the compositor draws the badge on EVERY frame (cards included) after the transition, above the captions' layer.
+* **`_config` keys** (`shot_overrides.json`): `scoreboard: {"start_years": null | N, "label": "YEARS TRAINED", "moment_text": "1,000 YEARS"}`
+  (s1 `null` = the badge first appears on the counter-0 beat; s2 = 13, s3 = 178, s4 = 835 = the previous segment's last value, showing from frame 0),
+  `fade_in_s` / `fade_out_s` (edit.json `fade`; default for old projects = 12 / 30 frames; 1,000 Years: s1 0.4 / 0, s2-s4 0 / 0 -> no fade-from-black
+  on the bridge, no fade-to-black at the end: the join is one continuous film), `whitelist_file` (path override; env `COPYCAT_WHITELIST` does the
+  same for dry runs against a borrowed whitelist).
+* **Look**: top-left safe area, 10 % of the frame height, dark rounded plate + orange keyline, caps label "YEARS TRAINED" (Bebas Neue) over odometer drums
+  (Anton, one tile per digit, drum shading, motion blur).  Calm between ticks (breathing glow only).  0.5 shows as a single "1/2" glyph.  Thousands
+  separator from 1,000.  A value repeated by a later `counter` beat (b164 = 1000 again) is not a tick.
+* **Events**: `first` = slide-in (0.6 s, small overshoot); `tick` = drums roll 0.9 s (units first, higher digits land later, ease-out, small settle),
+  plate pop 1.0 -> 1.18 -> 1.0, warm glow pulse, sparks, badge stays 6 % larger for 1.6 s; `moment` (first event reaching 1,000) = 1.5 s roll while the
+  badge swings to top-centre at 1.6x, landing: gold plate flash, two ring shockwaves, a 6-frame full-frame white flash (30 % peak), gold spark burst,
+  "1,000 YEARS" tag, 2 s hold, 0.85 s return to the corner; gold for the rest of the video (including segment 4's end).
+* **Corner rule** (`badge_mode`): `insert` (paper prop) and `clone_grid` shots with a panel reaching the badge (and every mosaic) -> COMPACT badge
+  (0.70x, docked at (30, 20)); stills / cards -> full size.  Eased over 9 frames at the cut; overridden during the moment.  With a scoreboard the mapper
+  sets `clone_grid.TOP_INSET = 73` so grid panels start below the compact badge (the page margin shrinks, old projects keep 0).
+* Review: `python -m copycat.scoreboard test [--out DIR]` -> stills + a 12 s clip in `build/copycat/scoreboard_test/`.  The storyboard draws the badge
+  on every cell (ticks tagged); `qa_verify` blanks the badge zone for the sharpness check, reports `scoreboard: ticks found / expected` (a gate),
+  puts every tick (and the 1,000 landing) in the 32-frame contact sheet, and, for projects with `fade`, checks the first / last frame are not black.
+
+## 13. Join (`python -m copycat.join <out_dir> <project> <project> ...`)
+Stream-copies `releases/copycat/<project>/master.mp4` of each project, in the order given, into `<out_dir>/master.mp4`; writes the merged `captions.srt`
+(offset by the cumulative durations), `chapters.txt` (YouTube `0:00 ...`, one line per chapter card of every segment, first line the cold open
+`0:00 The Promise`; `--intro-title`) and `join_report.json`.  Verification (exit code 1 on a failure): duration = sum, video / audio durations agree,
+audio continuous and A/V starting together at every join, no black frames within 0.6 s of a join.  (Masters rendered with the old 12/30-frame fades will
+fail the black-frame check, as intended.)
+
+## 14. Run order for the 4-segment video
+```
+for s in 1 2 3 4:                                          # segments are independent until the join
+  python -m copycat.audio_drama naruto-1000y-s$s           # -> timing.json (+ "counters")
+  (whitelist.json  ->  shot_overrides.json windows / grid_plan  ->  python -m copycat.inserts stills-s1)
+  python -m copycat.mapper naruto-1000y-s$s --dry-run      # unmatched = 0, then without --dry-run
+  python -m copycat.storyboard naruto-1000y-s$s            # badge + ticks visible on the sheets
+  python -m copycat.compositor naruto-1000y-s$s --plan  ->  --mux --crf 20
+  python -m copycat.qa_verify naruto-1000y-s$s             # incl. scoreboard ticks found == expected
+python -m copycat.join releases/copycat/naruto-1000y-full naruto-1000y-s1 naruto-1000y-s2 naruto-1000y-s3 naruto-1000y-s4
+```
+Segment 1 and its scoreboard start (`start_years` null) are independent of the others; s2-s4 start values must equal the previous segment's last
+counter (13, 178, 835).  s4's `fade_out_s` stays 0 (the end card / final frame is the editors' choice, not an automatic fade).

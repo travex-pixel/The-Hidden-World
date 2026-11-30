@@ -337,25 +337,110 @@ def stamp_thunk(dur: float = 0.32, seed: int = 21) -> np.ndarray:
     return haas(y, 3)
 
 
+# --------------------------------------------------------------------------- the YEARS TRAINED odometer
+
+ODO_LAND_S, ODO_TOTAL_S = 0.45, 0.9          # normal roll: landing click offset inside the clip, clip length
+ODO_BIG_LAND_S, ODO_BIG_TOTAL_S = 1.6, 4.1   # the 1,000 roll: 1.6 s of ticks, then the hit and a 2.5 s shimmer
+ODO_BIG_YEARS = 1000
+ODO_AFTER_S = 0.25                           # landing falls this long after the end of the beat's speech
+ODO_REL_DB, ODO_BIG_REL_DB, ODO_OVER_SPEECH_REL_DB = -7.0, -6.0, -11.0
+ODO_SPEECH_DUCK_DB = -9.0                    # extra attenuation of the roll wherever dialogue is playing
+
+
+def odometer_pitch(years: float) -> float:
+    """Landing click fundamental (Hz): rises about a third of an octave from 0 to 1,000+ years."""
+    return 740.0 * 2 ** (0.4 * min(1.0, math.log10(1.0 + max(0.0, float(years))) / 3.0))
+
+
+def _tick(f: float, amp: float, rng, ln: float = 0.03) -> np.ndarray:
+    """One soft mechanical tick: a band-limited noise tick plus a tiny resonant ratchet tone."""
+    n = int(ln * SR); t = np.arange(n) / SR
+    clk = bp(rng.standard_normal(n).astype(np.float32), 2200, 6500) * np.exp(-t / 0.0035).astype(np.float32)
+    tone = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.006)
+    y = (clk * 0.7 + tone * 0.35).astype(np.float32)
+    y[:24] *= np.linspace(0, 1, 24)
+    return y * amp
+
+
+def _tick_times(total: float, n: int, start_gap: float) -> np.ndarray:
+    """n tick times in [0, total) whose gaps grow geometrically (fast run that slows), the last gap ending at `total`."""
+    lo, hi = 1.0001, 3.0
+    for _ in range(60):
+        g = (lo + hi) / 2
+        span = start_gap * (g ** n - 1) / (g - 1)
+        lo, hi = (g, hi) if span < total else (lo, g)
+    gaps = start_gap * g ** np.arange(n)
+    return np.concatenate([[0.0], np.cumsum(gaps)[:-1]]) * (total / gaps.sum())
+
+
+def odometer_roll(years: float = 1.0, big: bool | None = None, seed: int = 31) -> np.ndarray:
+    """'YEARS TRAINED' odometer: a run of soft ticks that slows and lands on one bell-like click (stereo, peak 1.0).
+
+    Normal: 0.9 s, landing at ODO_LAND_S.  big (default for 1,000+ years): 1.6 s of ticks, a deep resonant hit at
+    ODO_BIG_LAND_S and a rising shimmer tail, 4.1 s in all.  Landing pitch rises with the size of the number."""
+    big = years >= ODO_BIG_YEARS if big is None else big
+    land, total = (ODO_BIG_LAND_S, ODO_BIG_TOTAL_S) if big else (ODO_LAND_S, ODO_TOTAL_S)
+    rng = np.random.default_rng(seed + int(years * 7) % 997)
+    out = np.zeros(int(round(total * SR)), np.float32)
+    f0 = odometer_pitch(years)
+    n = 30 if big else 13
+    times = _tick_times(land - 0.01, n, 0.016 if big else 0.018)
+    for i, tm in enumerate(times):
+        f = rng.uniform(1500, 2300)
+        amp = (0.30 + 0.30 * i / n) * (0.8 + 0.4 * rng.random())        # a little firmer as the wheel slows
+        k = _tick(f, amp, rng)
+        s = int(round(tm * SR)); out[s:s + len(k)] += k[: len(out) - s]
+    s0 = int(round(land * SR)); t = tt(total - land)
+    if not big:                                                   # bell-like landing click
+        parts = [(1.0, 0.30, 1.0), (2.0, 0.20, 0.45), (2.76, 0.10, 0.30), (5.4, 0.05, 0.12), (0.5, 0.35, 0.30)]
+        y = sum(a * np.sin(2 * np.pi * f0 * r * t + 0.7 * i) * np.exp(-t / d) for i, (r, d, a) in enumerate(parts))
+        cl = np.zeros(len(t)); m = int(0.004 * SR)
+        cl[:m] = bp(rng.standard_normal(m).astype(np.float32), 1800, 7000) * np.exp(-np.arange(m) / (0.0012 * SR))
+        y = (y + 0.9 * cl).astype(np.float32)
+        y[:12] *= np.linspace(0, 1, 12)
+        out[s0:] += fade(y, 0, 0.12)[: len(out) - s0] * 1.0
+        out = fade(out, 0.0, 0.05)
+        return normalise_peak(haas(out, 3))
+    ph = 2 * np.pi * np.cumsum(46 + 70 * np.exp(-t / 0.12)) / SR      # deep resonant hit
+    y = np.sin(ph) * np.exp(-t / 0.9) + 0.4 * np.sin(2 * ph + 0.4) * np.exp(-t / 0.35)
+    ring = _metal([f0 * 0.5, f0 * 1.0, f0 * 1.5, f0 * 2.76], [1.4, 1.1, 0.8, 0.5], total - land, [0.5, 0.45, 0.2, 0.12], seed)
+    th = lp(mono_noise(total - land, seed + 2), 260) * np.exp(-t / 0.1)
+    hit = (y + ring * 0.6 + th * 0.6).astype(np.float32)
+    hit[:48] *= np.linspace(0, 1, 48)
+    hit = add_reverb(hit, 2.0, -11, 0, 10, 3000, 13, tail=False, dark=1.0)[:, 0]
+    swell = np.exp(-((t - 0.95) ** 2) / (2 * 0.5 ** 2)) * np.clip(t / 0.15, 0, 1)   # rises for ~1 s, gone by ~2.2 s
+    sh = np.zeros(len(t), np.float32)
+    nz = mono_noise(total - land, seed + 3)
+    for j, fc in enumerate((1800, 2600, 3900, 5600)):               # staggered bands rising in pitch = shimmer
+        centre = 0.25 + 0.4 * j
+        sh += bp(nz, fc / 1.25, fc * 1.25) * np.exp(-((t - centre) ** 2) / (2 * 0.45 ** 2)).astype(np.float32)
+    tones = sum(np.sin(2 * np.pi * (f0 * 2 * 2 ** (2.0 * t / 2.5) * m) * t) * 0.05 for m in (1.0, 1.5, 2.0))
+    shim = ((sh * 0.35 + tones) * swell).astype(np.float32)
+    seg = hit * 1.0 + shim * 0.55
+    out[s0:] += fade(seg, 0, 0.5)[: len(out) - s0]
+    return normalise_peak(haas(fade(out, 0, 0.05), 4))
+
+
 EFFECTS = {
     "whoosh": whoosh, "page_flutter": page_flutter, "anti_magic_hum": anti_magic_hum, "sword_ring": sword_ring,
     "bass_drop": bass_drop, "chain_rattle": chain_rattle, "wind": wind, "heartbeat": heartbeat, "bell": bell,
-    "crowd_murmur": crowd_murmur, "riser": riser, "card_boom": card_boom, "stamp_thunk": stamp_thunk,
+    "crowd_murmur": crowd_murmur, "riser": riser, "card_boom": card_boom, "stamp_thunk": stamp_thunk, "odometer_roll": odometer_roll,
 }
 BEDS = {"wind", "crowd_murmur", "anti_magic_hum", "heartbeat"}
 # peak level relative to the loudest speech peak, dB
 REL_DB = {"whoosh": -12, "page_flutter": -14, "sword_ring": -12, "bass_drop": -10, "chain_rattle": -14, "bell": -13,
-          "riser": -15, "card_boom": -7, "stamp_thunk": -6, "wind": -16, "crowd_murmur": -16, "anti_magic_hum": -17, "heartbeat": -16}
+          "riser": -15, "card_boom": -7, "stamp_thunk": -6, "odometer_roll": ODO_REL_DB, "wind": -16, "crowd_murmur": -16, "anti_magic_hum": -17, "heartbeat": -16}
 RISER_DUR = 2.6
 WHOOSH_LEAD = 0.35  # seconds of whoosh before the beat start so its peak lands on the beat
 
 
-def render(name: str, dur: float | None = None, seed: int = 0) -> np.ndarray:
-    """Render an effect (stereo float32, peak 1.0). Beds loop-free: just generated at `dur`."""
+def render(name: str, dur: float | None = None, seed: int = 0, **params) -> np.ndarray:
+    """Render an effect (stereo float32, peak 1.0). Beds loop-free: just generated at `dur`; `params` go to the effect (odometer_roll: years)."""
     if name not in EFFECTS:
         raise KeyError(f"unknown sfx {name!r}")
     fn = EFFECTS[name]
     kw = {"seed": seed + 1} if seed else {}
+    kw.update(params)
     if dur is not None and name in (BEDS | {"riser"}):
         kw["dur"] = max(0.5, dur)
     return normalise_peak(fn(**kw))
@@ -394,25 +479,53 @@ def plan_events(beats: list[dict], card_starts: list[float], stamp_offset: float
             ev.append({"name": "stamp_thunk", "start": b["start"] + stamp_offset, "dur": None})
     for c in card_starts:
         ev.append({"name": "card_boom", "start": c, "dur": None})
+    for i, b in enumerate(beats):         # YEARS TRAINED odometer: the landing click ~0.25 s after the speech ends
+        if not b.get("counter"):
+            continue
+        yrs = float(b["counter"].get("years", 0))
+        big = yrs >= ODO_BIG_YEARS and not any(float(p["counter"].get("years", 0)) >= ODO_BIG_YEARS for p in beats[:i] if p.get("counter"))
+        land_in = ODO_BIG_LAND_S if big else ODO_LAND_S
+        land = b["end"] + ODO_AFTER_S
+        nxt = beats[i + 1]["start"] if i + 1 < len(beats) else None
+        over = nxt is not None and nxt - land < 0.35          # the pause is too short: land over the last word, quieter
+        if over:
+            land = b["end"] - 0.12
+        ev.append({"name": "odometer_roll", "start": land - land_in, "dur": None, "beat": b.get("id"), "years": yrs, "big": big, "landing": land,
+                   "rel_db": ODO_OVER_SPEECH_REL_DB if over else (ODO_BIG_REL_DB if big else ODO_REL_DB)})
     for e in ev:
         e.pop("_end", None)
-        e["rel_db"] = REL_DB[e["name"]]
+        e["rel_db"] = e.get("rel_db", REL_DB[e["name"]])
     return sorted(ev, key=lambda e: e["start"])
 
 
-def render_bus(events: list[dict], total: float, speech_peak: float, seed: int = 0) -> np.ndarray:
-    """Mix placed events into a stereo bus of `total` seconds; levels set relative to speech_peak."""
+def ndimage_smooth(g: np.ndarray, ms: float = 15.0) -> np.ndarray:
+    from scipy import ndimage
+    return ndimage.uniform_filter1d(g, size=max(3, int(ms * SR / 1000))).astype(np.float32)
+
+
+def render_bus(events: list[dict], total: float, speech_peak: float, seed: int = 0, speech: list | None = None) -> np.ndarray:
+    """Mix placed events into a stereo bus of `total` seconds; levels set relative to speech_peak.
+    `speech` [(start, end)]: odometer rolls are attenuated ODO_SPEECH_DUCK_DB wherever dialogue plays (never masks a word)."""
     bus = np.zeros((int(total * SR) + 1, 2), np.float32)
     for i, e in enumerate(events):
         st, dur = e["start"], e["dur"]
         if e["name"] == "riser":
             if st < 0:
                 dur = max(0.6, RISER_DUR + st); st = 0.0
-        x = render(e["name"], dur, seed=seed + i * 7)
+        x = render(e["name"], dur, seed=seed + i * 7, **({"years": e["years"], "big": e["big"]} if e["name"] == "odometer_roll" else {}))
         if e["name"] in BEDS:
             x = fade(x, 0.5, 0.7)
+        if e["name"] == "odometer_roll" and speech:
+            g = np.ones(len(x), np.float32)
+            for a, b in speech:
+                a0, b0 = int((a - st) * SR), int((b - st) * SR)
+                if b0 > 0 and a0 < len(x):
+                    g[max(a0, 0):b0] = db(ODO_SPEECH_DUCK_DB)
+            x = x * ndimage_smooth(g)[:, None]
         if st < 0:
             x = x[int(-st * SR):]; st = 0.0
+            if e["name"] in BEDS:                       # a bed cut by the start of the file: short fade-in only (joins cleanly)
+                x = fade(x, 0.05, 0)
         x = x * (speech_peak * db(e["rel_db"]))
         s = int(round(st * SR))
         if s >= len(bus):

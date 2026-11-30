@@ -111,8 +111,8 @@ def _beat_order(script):
 class WL:
     """Whitelist state for one mapper run."""
 
-    def __init__(self, proj: Path, cfg: dict, script: dict):
-        self.labels = {k: v for k, v in json.loads((proj / "whitelist.json").read_text()).items() if not k.startswith("_")}
+    def __init__(self, proj: Path, cfg: dict, script: dict, file=None):
+        self.labels = {k: v for k, v in json.loads(Path(file or proj / "whitelist.json").read_text()).items() if not k.startswith("_")}
         self.cfg = cfg
         self.order = _beat_order(script)
         self.reuse_cap = int(cfg.get("reuse_cap", 4))

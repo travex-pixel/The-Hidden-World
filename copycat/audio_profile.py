@@ -20,15 +20,23 @@ BLACK_CLOVER = {
     "role_fallback": {},
     "pronunciation": "black-clover",
     "delivery": False,           # Naruto-only cue/temperature/loudness layer (copycat/delivery.py)
+    "counter_pause_ms": 0,       # >0: minimum pause after a beat carrying a "counter" (YEARS TRAINED odometer)
+    "counter_big_pause_ms": 0,   # same, for the 1,000-year roll
+    "join_safe": False,          # True: segment masters are concatenated (clean start, music/ambience faded over the tail)
+    "music_fade_in_s": 1.2,
+    "end_fade_s": 2.4,
 }
 
 NARUTO = {
     **BLACK_CLOVER,
     "id": "naruto",
-    "pause_classes": {"banter": (110, 160), "turn": (200, 260), "reveal": (450, 600)},
-    "pause_min_ms": 100, "pause_max_ms": 650, "pause_default_ms": 200,
-    "card_gap_s": 2.4,
-    "lead_in_s": 0.2, "tail_s": 2.5,
+    # tightened 2026-11-30 (join-safe pass): only turn pauses, reveal pauses and the card gap; banter and voices untouched
+    "pause_classes": {"banter": (110, 150), "turn": (160, 210), "reveal": (400, 520)},
+    "pause_min_ms": 100, "pause_max_ms": 650, "pause_default_ms": 170,
+    "card_gap_s": 2.1,
+    "lead_in_s": 0.2, "tail_s": 0.9,      # segments are joined: last line + 0.9 s, music/ambience faded over the last 0.65 s
+    "counter_pause_ms": 900, "counter_big_pause_ms": 1500,
+    "join_safe": True, "music_fade_in_s": 0.12, "end_fade_s": 0.65,
     "music_below_speech_db": -19.0,       # measured ~-17 dB under speech after the bus compressor
     "loud_tp": -1.5,
     "edge_keep_s": 0.012, "silence_long_ms": 420.0, "silence_to_ms": 300.0,

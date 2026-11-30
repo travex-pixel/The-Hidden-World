@@ -65,6 +65,9 @@ def pause_for(beat: dict, prof: dict | None = None) -> int:
 def beat_pause_ms(bs: list[dict], i: int, prof: dict | None = None) -> int:
     """Pause after beats[i]. Profiles may overlap consecutive same-voice banter (e.g. clone vs clone): negative pause."""
     p = pause_for(bs[i], prof)
+    if prof and prof.get("counter_pause_ms") and bs[i].get("counter"):      # room for the odometer's landing click
+        big = float(bs[i]["counter"].get("years", 0)) >= SFX.ODO_BIG_YEARS
+        p = max(p, int(prof["counter_big_pause_ms"] if big else prof["counter_pause_ms"]))
     if prof and prof.get("overlap_ms") and i + 1 < len(bs) and str(bs[i].get("pause_class") or "").lower() == "banter" \
             and (bs[i]["speaker"], bs[i + 1]["speaker"]) in prof["overlap_pairs"]:
         return -int(prof["overlap_ms"])
@@ -125,6 +128,8 @@ def build_timeline(chapters: list[dict], dur_samples: dict[str, int], lead_in: f
                    "end": round((t + n) / sr, 3), "text": b["text"], "sfx": list(b.get("sfx") or []), "pause_ms": pause}
             if b.get("stamp"):
                 row["stamp"] = dict(b["stamp"])
+            if b.get("counter"):
+                row["counter"] = dict(b["counter"])
             beats.append(row)
             t += n + int(round(pause * sr / 1000))
         sections.append({"chapter": ch["id"], "cue": cue, "start": round(sec_start / sr, 3), "end": round(t / sr, 3)})
@@ -151,14 +156,17 @@ def speech_intervals(tl: dict) -> list[tuple[float, float]]:
     return [(b["start"], b["end"]) for b in tl["beats"]]
 
 
-def duck_curve(tl: dict, total: float, rate: int = 100, below_db: float = MUSIC_BELOW_SPEECH_DB) -> np.ndarray:
+def duck_curve(tl: dict, total: float, rate: int = 100, below_db: float = MUSIC_BELOW_SPEECH_DB,
+               hold_tail: bool = False, dips: list | None = None) -> np.ndarray:
     """Music gain in dB at `rate` Hz: 0 dB reference = bed as rendered (target RMS -26 dBFS) shifted so that
     speech sits MUSIC_BELOW_SPEECH_DB under dialogue; opens up in long pauses / cards / intro / outro."""
     n = int(total * rate) + 1
     open_ = np.zeros(n, bool)
     card = np.zeros(n, bool)
     edge = [0.0] + [x for b in tl["beats"] for x in (b["start"], b["end"])] + [total]
-    for a, b in zip(edge[0::2], edge[1::2]):          # gaps between speech: [prev_end, next_start]
+    for gi, (a, b) in enumerate(zip(edge[0::2], edge[1::2])):          # gaps between speech: [prev_end, next_start]
+        if hold_tail and b >= total - 1e-6 and gi > 0:     # join-safe: the closing gap stays ducked (music only fades out)
+            continue
         if b - a > OPEN_GAP_S:
             open_[int(a * rate):int(b * rate) + 1] = True
     for c in tl["cards"]:
@@ -171,6 +179,8 @@ def duck_curve(tl: dict, total: float, rate: int = 100, below_db: float = MUSIC_
         a, b = int(c["start"] * rate), int(c["end"] * rate)
         if b > a:
             target[a:b + 1] += CARD_SWELL_DB * np.sin(np.linspace(0, np.pi, b - a + 1)) ** 2
+    for a, b, depth in (dips or []):                  # e.g. the 1,000-year hit: music steps back for it
+        target[max(0, int(a * rate)):int(b * rate) + 1] -= depth
     out = np.empty(n); cur = target[0]
     ca, cr = np.exp(-1 / (DUCK_ATTACK_S * rate)), np.exp(-1 / (DUCK_RELEASE_S * rate))
     for i in range(n):
@@ -443,18 +453,27 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     speech_peak = float(np.percentile(np.abs(dlg[speech_mask]), 99.95)) if speech_mask.any() else 0.5
 
     t1 = time.time()
-    mus = MUSIC.render_score([{"cue": s["cue"], "start": s["start"], "end": s["end"]} for s in tl["sections"]], total, seed=sum(map(ord, project)))[:N]
+    mus = MUSIC.render_score([{"cue": s["cue"], "start": s["start"], "end": s["end"]} for s in tl["sections"]], total, seed=sum(map(ord, project)),
+                             fade_in_s=prof["music_fade_in_s"], end_fade_s=prof["end_fade_s"])[:N]
     if len(mus) < N:
         mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
-    curve = duck_curve(tl, total, below_db=prof["music_below_speech_db"])
+    ev = SFX.plan_events(tl["beats"], [c["start"] for c in tl["cards"]], prof["stamp_offset_s"])
+    dips = [(e["landing"] - 0.5, e["landing"] + 2.4, 8.0) for e in ev if e["name"] == "odometer_roll" and e.get("big")]
+    curve = duck_curve(tl, total, below_db=prof["music_below_speech_db"], hold_tail=prof["join_safe"], dips=dips)
     gain = 10 ** (np.interp(np.arange(N) / SR, np.arange(len(curve)) / 100.0, curve) / 20.0)
     mus = (mus * gain[:, None]).astype(np.float32)
     music_s = time.time() - t1
 
-    ev = SFX.plan_events(tl["beats"], [c["start"] for c in tl["cards"]], prof["stamp_offset_s"])
-    sfx_bus = SFX.render_bus(ev, total, speech_peak, seed=sum(map(ord, project)))[:N]
+    sfx_bus = SFX.render_bus(ev, total, speech_peak, seed=sum(map(ord, project)), speech=speech_intervals(tl))[:N]
     if len(sfx_bus) < N:
         sfx_bus = np.pad(sfx_bus, ((0, N - len(sfx_bus)), (0, 0)))
+    if prof["join_safe"]:       # segments are concatenated: ambience/sfx/music reach silence at the very end, no cut-off tail, no click
+        nf = int(prof["end_fade_s"] * SR)
+        env = np.ones(N, np.float32)
+        env[N - nf:] = np.cos(np.linspace(0, np.pi / 2, nf)) ** 2
+        env[-1] = 0.0
+        mus = (mus * env[:, None]).astype(np.float32)
+        sfx_bus = (sfx_bus * env[:, None]).astype(np.float32)
 
     # 4. sum, compress, limit, loudnorm
     mix = dlg + mus + sfx_bus
@@ -485,6 +504,10 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     if prof["stamp_sfx"]:   # picture editor: land the CANON graphic on these times (seconds)
         timing["stamps"] = [{"beat": b["id"], "time": round(b["start"] + prof["stamp_offset_s"], 3), "label": b["stamp"].get("label", "CANON"),
                              "note": b["stamp"].get("note", "")} for b in tl["beats"] if b.get("stamp")]
+    counters = [{"beat": e["beat"], "time": round(e["landing"], 3), "years": int(e["years"]) if float(e["years"]).is_integer() else e["years"],
+                 "roll_start": round(e["start"], 3)} for e in ev if e["name"] == "odometer_roll"]
+    if counters or any(b.get("counter") for b in tl["beats"]):
+        timing["counters"] = counters
     (out_dir / "timing.json").write_text(json.dumps(timing, indent=1, ensure_ascii=False))
     stats = FA.STATS.as_dict() if engine == "fish" else {}
     if engine == "fish" and not only_chapter:

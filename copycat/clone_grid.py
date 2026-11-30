@@ -24,6 +24,7 @@ from PIL import Image
 POP = 0.12                   # seconds of the scale-in
 FLASH_S = 0.18
 SAFE = (70, 45, 1780, 695)  # x, y, w, h of the panel area on a 1920x1080 page (captions start below y~780)
+TOP_INSET = 0                # extra top margin of the page (1080p px); the mapper sets it for projects with a scoreboard (compact badge lives above it)
 G = 10                       # gutter
 OVER = 1.18                  # prepared panel is this much larger than its on-screen window (room for the inner move)
 PAGE = (11, 11, 15)
@@ -124,6 +125,7 @@ def _split_row(x0, y, w, h, n):
 def layout(n, mode="grid"):
     """Panel rects (x, y, w, h) in 1920x1080 page space, in reading order."""
     x, y, w, h = SAFE
+    y, h = y + TOP_INSET, h - TOP_INSET
     hh = (h - G) / 2
     if n == 2:
         r = _split_row(x, y, w, h, 2)

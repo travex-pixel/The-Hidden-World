@@ -238,7 +238,8 @@ def render_cue(cue: str, dur: float, seed: int = 0) -> np.ndarray:
     return bed.astype(np.float32)            # includes `tail` extra samples for the crossfade/ending
 
 
-def render_score(sections: list[dict], total: float, seed: int = 0, xfade: float = XFADE_S, target_rms_db: float = -26.0) -> np.ndarray:
+def render_score(sections: list[dict], total: float, seed: int = 0, xfade: float = XFADE_S, target_rms_db: float = -26.0,
+                 fade_in_s: float = 1.2, end_fade_s: float = 2.4) -> np.ndarray:
     """Continuous score for [0,total]. Same-cue neighbours are merged (no crossfade); different cues crossfade."""
     merged: list[dict] = []
     for s in sections:
@@ -264,14 +265,14 @@ def render_score(sections: list[dict], total: float, seed: int = 0, xfade: float
         rms = math.sqrt(float((bed ** 2).mean())) + 1e-9
         bed = bed * (D.db(target_rms_db) / rms)
         env = np.ones(len(bed), np.float32)
-        nin = min(int(xfade * SR), len(bed)) if i > 0 else int(1.2 * SR)
+        nin = min(int(xfade * SR), len(bed)) if i > 0 else int(fade_in_s * SR)
         ramp = np.linspace(0, np.pi / 2, nin)
         env[:nin] = np.sin(ramp) if i > 0 else np.sin(ramp) ** 2      # equal power: sin^2 + cos^2 = 1
         if i < len(merged) - 1:
             nout = min(int(xfade * SR), len(bed))
             env[len(bed) - nout:] = np.cos(np.linspace(0, np.pi / 2, nout))
         else:
-            end_n = int(min(2.4, dur) * SR)
+            end_n = int(min(end_fade_s, dur) * SR)
             env[len(bed) - end_n:] *= np.cos(np.linspace(0, np.pi / 2, end_n)) ** 2
         s0 = int(round(a * SR))
         seg = bed * env[:, None]

@@ -31,12 +31,13 @@ from .cards import CardScene
 from . import franchise as franchise_mod
 from .fonts import font
 from .stamp import StampPainter
+from .scoreboard import ScoreboardPainter, badge_mode, compact_blend
 from .inserts import InsertScene
 from .vfx import ACCENTS, Atmosphere, dissolve, flash, seed_of, smoothstep, whip, DISSOLVE_FRAMES, GRADES, grade_vignette
 
 cv2.setNumThreads(1)
 ROOT = Path(__file__).resolve().parent.parent
-CODE_FILES = ["compositor.py", "vfx.py", "cards.py", "fonts.py", "stamp.py", "inserts.py", "inserts_s1.py", "clone_grid.py", "visuals/paper.py"]
+CODE_FILES = ["compositor.py", "vfx.py", "cards.py", "fonts.py", "stamp.py", "scoreboard.py", "inserts.py", "inserts_s1.py", "clone_grid.py", "visuals/paper.py"]
 
 SPEAKER_COLORS = {
     "ASTA": (46, 204, 113), "LIEBE": (222, 36, 52), "YUNO": (104, 190, 255),
@@ -621,6 +622,10 @@ def shot_hash(job):
     h.update(json.dumps([job["caps"], job["f0"], job["f1"], job["total"], job["W"], job["H"], job["fps"],
                          job["prev"] if shot.get("transition_in") == "dissolve" else None],
                         sort_keys=True, default=str).encode())
+    if job.get("sb"):
+        from .scoreboard import signature
+        h.update(repr((signature(job["sb"], job["f0"] / job["fps"], job["f1"] / job["fps"]), badge_mode(shot), badge_mode(job.get("prev")))).encode())
+    h.update(repr((job.get("fade_in"), job.get("fade_out"))).encode())
     h.update(code_stamp().encode())
     h.update(f"crf{CRF[0]}".encode())
     h.update(json.dumps(sorted(SPEAKER_COLORS.items())).encode())
@@ -647,6 +652,16 @@ def _globals(W, H):
     return _G
 
 
+def scoreboard_painter(g, W, H, spec):
+    """The scoreboard painter of this worker (one per scoreboard spec); None when the edit has no scoreboard."""
+    if not spec:
+        return None
+    key = json.dumps(spec, sort_keys=True)
+    if g.get("sb_key") != key:
+        g["sb_key"], g["sb"] = key, ScoreboardPainter(W, H, spec)
+    return g["sb"]
+
+
 def stamp_delay(shot, fps):
     """Frames before the CANON slam begins: its impact lands on the thunk time the audio engine exported (timing.json stamps)."""
     st = shot.get("stamp")
@@ -655,7 +670,7 @@ def stamp_delay(shot, fps):
     return 0
 
 
-def compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card):
+def compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card, sb=None, sb_modes=(0.0, 0.0)):
     fr = scene.frame(i, n)
     if not is_card:
         for c in caps:
@@ -672,6 +687,8 @@ def compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card):
             fr = dissolve(prev_last, fr, i)
         if shot.get("stamp"):                        # CANON stamp: drawn AFTER the transition so a dissolve/flash never dims the slam;
             g["stamp"].draw(fr, shot["stamp"], i, n, fps, stamp_delay(shot, fps))   # upper-right, never reaches the caption zone
+    if sb is not None:                               # scoreboard: always on top, drawn after the transition so a dissolve / flash never dims it
+        sb.draw(fr, gfr / fps, compact_blend(sb_modes[0], sb_modes[1], i))
     return fr
 
 
@@ -685,6 +702,9 @@ def render_segment(job):
     caps = job["caps"]
     is_card = shot.get("type") == "card"
     scene = make_scene(shot, W, H, fps, g["vig"])
+    sb = scoreboard_painter(g, W, H, job.get("sb"))
+    sb_modes = (badge_mode(prev), badge_mode(shot)) if prev else (badge_mode(shot), badge_mode(shot))
+    fade_in, fade_out = job.get("fade_in", FADE_IN_F), job.get("fade_out", FADE_OUT_F)
     prev_last = None
     if shot.get("transition_in") == "dissolve" and prev and not is_card:
         pn = job["pf1"] - job["pf0"]
@@ -701,12 +721,12 @@ def render_segment(job):
     try:
         for i in range(n):
             gfr = f0 + i
-            fr = compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card)
+            fr = compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card, sb, sb_modes)
             g["grain"].apply(fr, gfr)
-            if gfr < FADE_IN_F:
-                fr = cv2.convertScaleAbs(fr, alpha=gfr / FADE_IN_F)
-            if gfr >= total - FADE_OUT_F:
-                fr = cv2.convertScaleAbs(fr, alpha=max(0.0, (total - 1 - gfr) / FADE_OUT_F))
+            if gfr < fade_in:
+                fr = cv2.convertScaleAbs(fr, alpha=gfr / fade_in)
+            if fade_out and gfr >= total - fade_out:
+                fr = cv2.convertScaleAbs(fr, alpha=max(0.0, (total - 1 - gfr) / fade_out))
             proc.stdin.write(fr.tobytes())
         proc.stdin.close()
         rc = proc.wait()
@@ -748,6 +768,11 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
     fr = shot_frames(shots, fps)
     total = fr[-1][1]
     caps_all = expand_captions(edit.get("captions")) if captions else []
+    fade = edit.get("fade") or {}                                   # long-form segments: {"in": s, "out": s}; absent = 12 / 30 frames
+    extra = dict(fade_in=int(round(float(fade["in"]) * fps)) if "in" in fade else FADE_IN_F,
+                 fade_out=int(round(float(fade["out"]) * fps)) if "out" in fade else FADE_OUT_F)
+    if edit.get("scoreboard"):
+        extra["sb"] = edit["scoreboard"]
     jobs = []
     for k, s in enumerate(shots):
         s = dict(s)
@@ -772,7 +797,7 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
         pt = (f0 - 1) / fps
         pcaps = [c for c in caps_all if int(round(c["start"] * fps)) <= f0 - 1 < int(round(c["end"] * fps))]
         jobs.append(dict(shot=s, prev=prev, f0=f0, f1=f1, pf0=fr[k - 1][0] if k else 0, pf1=fr[k - 1][1] if k else 0,
-                         total=total, W=W, H=H, fps=fps, caps=caps, pcaps=pcaps,
+                         total=total, W=W, H=H, fps=fps, caps=caps, pcaps=pcaps, **extra,
                          out=str(outdir / f"{s['id']}.mp4")))
     return jobs, total
 

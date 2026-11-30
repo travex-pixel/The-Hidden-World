@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import re
 import sys
@@ -1107,6 +1108,32 @@ def violations(shots):
     return bad
 
 
+SCOREBOARD_TOP_INSET = 73          # clone-grid page margin reserved for the compact scoreboard badge (see scoreboard.py)
+
+
+def scoreboard_block(script, timing, cfg):
+    """edit.json `scoreboard`: start value + counter events {t, years, beat}.  t = timing.json `counters[].time` (exported by the audio
+    engine), else the start of the beat carrying the `counter`.  None when the project has no scoreboard (old projects stay byte-identical)."""
+    sbc = cfg.get("scoreboard") or {}
+    tb = {b["id"]: b for b in timing["beats"]}
+    exported = {c["beat"]: c for c in timing.get("counters") or [] if c.get("beat")}
+    events = []
+    for ch in script["chapters"]:
+        for b in ch["beats"]:
+            if "counter" not in b:
+                continue
+            ex = exported.get(b["id"])
+            t = float(ex["time"]) if ex and ex.get("time") is not None else float(tb[b["id"]]["start"])
+            events.append(dict(t=round(t, 3), years=b["counter"]["years"], beat=b["id"]))
+    if not events and not sbc:
+        return None
+    blk = dict(start_years=sbc.get("start_years"), events=sorted(events, key=lambda e: e["t"]))
+    for k in ("label", "moment_text", "moment_years"):
+        if k in sbc:
+            blk[k] = sbc[k]
+    return blk
+
+
 def run(pid, estimate=False, write=True):
     proj = ROOT / "copycat/projects" / pid
     script = json.loads((proj / "script.json").read_text())
@@ -1120,12 +1147,15 @@ def run(pid, estimate=False, write=True):
     overrides = {k: v for k, v in ov_all.items() if not k.startswith("_")}
     cfg = project_config(proj, curation, ov_all)
     configure(fr["id"], script, cfg, pid)
+    from . import clone_grid as _cg
+    _cg.TOP_INSET = SCOREBOARD_TOP_INSET if (cfg.get("scoreboard") is not None or any("counter" in b for c in script["chapters"] for b in c["beats"])) else 0
     from . import inserts as inserts_mod
     P["holds"] = inserts_mod.resolve_holds(script, P.get("extra_inserts"))
     wl = None
     P["wl"] = None
-    if P.get("wl_cfg") and (proj / "whitelist.json").exists():
-        wl = wl_mod.WL(proj, P["wl_cfg"], script)
+    wl_file = Path(os.environ.get("COPYCAT_WHITELIST") or cfg.get("whitelist_file") or proj / "whitelist.json")   # override: dry runs against a borrowed whitelist
+    if P.get("wl_cfg") and wl_file.exists():
+        wl = wl_mod.WL(proj, P["wl_cfg"], script, wl_file)
         P["wl"] = wl
         P["lock_seconds"] = wl.min_gap
     assets, missing, vault_n = load_assets(gate, curation, ov_all.get("_retag"), vault_p, wl)
@@ -1194,6 +1224,11 @@ def run(pid, estimate=False, write=True):
     shots = finish_shots(shots, slots, overrides)
     edit = dict(id=pid, width=1920, height=1080, fps=30, duration=timing["duration"], shots=shots,
                 captions=build_captions(script, timing))
+    sbk = scoreboard_block(script, timing, cfg)
+    if sbk:
+        edit["scoreboard"] = sbk
+    if "fade_in_s" in cfg or "fade_out_s" in cfg:                  # long-form segments join without a dip to black
+        edit["fade"] = {"in": float(cfg.get("fade_in_s", 0.4)), "out": float(cfg.get("fade_out_s", 0.0))}
     if write:
         (proj / "edit.json").write_text(json.dumps(edit, indent=1))
     rep = report(slots, shots, assign, by_id, A, script, vault_n, len(assets), missing, warnings, notes, timing)

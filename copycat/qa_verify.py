@@ -194,8 +194,12 @@ def video_metrics(path):
     return dict(black=black, freezes=freezes)
 
 
-def sharpness(path, shots, duration):
-    """Laplacian variance of 1 fps samples at 960x540, aggregated per shot (median)."""
+SB_ZONE = (0, 0, 960 * 360 // 1920, 540 * 170 // 1080)        # scoreboard badge corner at the 960x540 analysis size (x0, y0, x1, y1)
+
+
+def sharpness(path, shots, duration, mask_scoreboard=False):
+    """Laplacian variance of 1 fps samples at 960x540, aggregated per shot (median).  `mask_scoreboard`: the badge corner is blanked first
+    (a crisp plate must not make a soft shot look sharp)."""
     import cv2
     cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-vf", "fps=1,scale=960:540,format=gray", "-f", "rawvideo", "-"]
     p = subprocess.run(cmd, capture_output=True)
@@ -203,6 +207,9 @@ def sharpness(path, shots, duration):
     vals = []
     for k in range(n):
         f = np.frombuffer(p.stdout, np.uint8, 960 * 540, k * 960 * 540).reshape(540, 960)
+        if mask_scoreboard:
+            f = f.copy()
+            f[SB_ZONE[1]:SB_ZONE[3], SB_ZONE[0]:SB_ZONE[2]] = int(f.mean())
         vals.append(float(cv2.Laplacian(f, cv2.CV_64F).var()))
     per = {}
     for s in shots:
@@ -215,6 +222,47 @@ def sharpness(path, shots, duration):
     med = float(np.median(list(per.values()))) if per else 0
     blurry = [k for k, v in per.items() if v < 0.25 * med]
     return dict(median_lapvar=round(med, 1), blurry_shots=blurry, per_shot={k: round(v, 1) for k, v in per.items()})
+
+
+# ------------------------------------------------------------------ scoreboard
+def scoreboard_ticks(path, spec, duration):
+    """Counter ticks found in the real MP4 vs expected from the edit.  The badge corner (0,0,360x170 at 1080p) is sampled at 10 fps; a tick
+    is the burst of change (rolling drums, pop, sparks) in the 1.4 s after an event.  Returns dict(expected, found, missing, events, ...)."""
+    from .scoreboard import Timeline
+    tl = Timeline(spec)
+    ev = tl.events
+    out = dict(present=True, start_years=tl.start, expected=len(ev), found=0, missing=[], events=[dict(t=e["t"], years=e["years"], kind=e["kind"]) for e in ev])
+    if not ev:
+        return out
+    w, h = 360, 170
+    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-an", "-vf", f"fps=10,crop={w}:{h}:0:0,scale=180:85,format=gray", "-f", "rawvideo", "-"]
+    p = subprocess.run(cmd, capture_output=True)
+    sz = 180 * 85
+    n = len(p.stdout) // sz
+    if n < 3:
+        out.update(note="video too short to analyse")
+        return out
+    fr = np.frombuffer(p.stdout, np.uint8, n * sz).reshape(n, 85, 180).astype(np.float32)
+    diff = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))            # diff[k] = change between samples k and k+1 (time (k+1)/10)
+    base = float(np.median(diff)) + 1e-3
+    thr = max(2.2, 5.0 * base)
+    for e in ev:
+        a, b = int(max(0, e["t"] * 10 - 1)), int(min(len(diff), (e["t"] + 1.4) * 10 + 1))
+        peak = float(diff[a:b].max()) if b > a else 0.0
+        e["peak"] = round(peak, 2)
+        if peak >= thr:
+            out["found"] += 1
+        else:
+            out["missing"].append(dict(t=e["t"], years=e["years"], peak=round(peak, 2)))
+    out.update(threshold=round(thr, 2), baseline=round(base, 3))
+    return out
+
+
+def edge_luma(path, t):
+    """Mean luma (0-255) of the frame at time t (clamped), 64x36 gray."""
+    cmd = ["ffmpeg", "-v", "error", "-ss", f"{max(t, 0):.3f}", "-i", str(path), "-frames:v", "1", "-an", "-vf", "scale=64:36,format=gray", "-f", "rawvideo", "-"]
+    p = subprocess.run(cmd, capture_output=True)
+    return float(np.frombuffer(p.stdout, np.uint8).mean()) if p.stdout else 0.0
 
 
 # ------------------------------------------------------------------ audio cast (Fish Audio)
@@ -255,6 +303,14 @@ def pick_frames(edit, n=32):
         if st:
             t = float(st.get("time") or s["start"]) + 0.35
             add(min(t, s["end"] - 0.05), s)
+    sb = edit.get("scoreboard")
+    if sb:                                               # scoreboard ticks: a moment into the roll; the 1,000 moment at its landing + hold
+        from .scoreboard import Timeline, MOMENT_ROLL
+        for e in Timeline(sb).events:
+            if e["kind"] == "moment":
+                add(e["t"] + MOMENT_ROLL + 0.9, next((q for q in shots if q["start"] <= e["t"] + MOMENT_ROLL + 0.9 < q["end"]), shots[-1]))
+            elif e["kind"] == "tick":
+                add(e["t"] + 0.5, next((q for q in shots if q["start"] <= e["t"] + 0.5 < q["end"]), shots[-1]))
     for kind, count in (("clone_grid", 2), ("insert", 2)):
         pool = [s for s in content if s.get("type") == kind and s["end"] - s["start"] > 2.0]
         for j in range(count):
@@ -279,7 +335,7 @@ def pick_frames(edit, n=32):
     return picks[:n]
 
 
-def contact_sheet(video, edit, outdir, sheet_path, n=32, cols=8):
+def contact_sheet(video, edit, outdir, sheet_path, n=32, cols=8):                # 32 frames (4 rows of 8) per ~17-minute segment
     outdir.mkdir(parents=True, exist_ok=True)
     picks = pick_frames(edit, n)
     tiles = []
@@ -298,6 +354,8 @@ def contact_sheet(video, edit, outdir, sheet_path, n=32, cols=8):
             continue
         d = ImageDraw.Draw(im)
         tag = {"card": "CARD", "insert": "INSERT", "clone_grid": "GRID"}.get(s.get("type"), "") + ("  STAMP" if s.get("stamp") else "")
+        if any(e["t"] <= t < e["t"] + 2.2 for e in (edit.get("scoreboard") or {}).get("events", [])):
+            tag += "  TICK"
         label = f"{int(t // 60):02d}:{t % 60:05.2f}  {s['id']}  {tag}".rstrip()
         d.rectangle([0, 0, 8 + d.textlength(label, font=f) + 8, 26], fill=(0, 0, 0))
         d.text((8, 2), label, font=f, fill=(255, 255, 255))
@@ -338,7 +396,13 @@ def run(pid, video=None, edit_path=None, vault_path=None):
     rep["audio"] = audio_metrics(video) if as_ else {}
     rep["video"] = video_metrics(video)
     rep["audio_cast"] = audio_cast(pid)
-    rep["sharpness"] = sharpness(video, edit["shots"], vdur)
+    sbspec = edit.get("scoreboard")
+    rep["sharpness"] = sharpness(video, edit["shots"], vdur, mask_scoreboard=bool(sbspec))
+    rep["scoreboard"] = scoreboard_ticks(video, sbspec, vdur) if sbspec else dict(present=False)
+    if edit.get("fade") is not None:                 # long-form segment: it must join its neighbours without a dip to black
+        fd = edit["fade"]
+        rep["edges"] = dict(first_luma=round(edge_luma(video, 0.04), 1), last_luma=round(edge_luma(video, vdur - 0.08), 1),
+                            fade_in_s=fd.get("in"), fade_out_s=fd.get("out"))
     rep["contact_sheet_frames"] = contact_sheet(video, edit, ROOT / f"build/copycat/{pid}/qa/frames", rel / "qa_contact_sheet.png")
 
     P, A, V = rep["provenance"], rep["audio"], rep["video"]
@@ -378,6 +442,16 @@ def run(pid, video=None, edit_path=None, vault_path=None):
     gate("no black >= 0.6 s", not badblack, len(badblack))
     gate("no frozen video >= 0.7 s", not V["freezes"], len(V["freezes"]))
     gate("blurry shots (info)", not rep["sharpness"]["blurry_shots"], rep["sharpness"]["blurry_shots"], hard=False)
+    SB = rep["scoreboard"]
+    if SB.get("present"):
+        gate("scoreboard ticks found == expected", SB["found"] == SB["expected"], f"{SB['found']} / {SB['expected']}"
+             + (f" missing {[m['years'] for m in SB['missing']]}" if SB["missing"] else ""))
+    if "edges" in rep:
+        E_ = rep["edges"]
+        if not E_["fade_out_s"]:
+            gate("last frame is not a fade-to-black (join)", E_["last_luma"] > 8.0, E_["last_luma"], hard=False)
+        if not E_["fade_in_s"]:
+            gate("first frame is not a fade-from-black (join)", E_["first_luma"] > 12.0, E_["first_luma"], hard=False)
     gate("max shot length <= 12 s (info)", P["max_shot_s"] <= 12, P["max_shot_s"], hard=False)
     rep["gates"] = gates
     rep["pass"] = all(g["ok"] for g in gates if g["hard"])
@@ -391,6 +465,8 @@ def run(pid, video=None, edit_path=None, vault_path=None):
               f"| cache hits {AC['cache_hits']} / API calls {AC['api_calls']} (retries {AC['retries']}, flagged clips {AC['flagged_clips']})")
         for k, n in sorted(AC["per_voice_line_counts"].items(), key=lambda kv: -kv[1]):
             print(f"  {k.split(':')[0]:14} {n:3d} lines  {k.split(':')[-1][:8]}")
+    if SB.get("present"):
+        print(f"SCOREBOARD: ticks found {SB['found']} / expected {SB['expected']} (start {SB['start_years']})")
     print(f"avg cut {P['avg_cut_s']}s (first 30 s: {P['avg_cut_first30s']}s) | unique assets {P['unique_assets']} | "
           f"shots {P['shots']} (cards {P['cards']}) | report -> {rel / 'qa_report.json'}")
     print("OVERALL:", "PASS" if rep["pass"] else "FAIL")

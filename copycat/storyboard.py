@@ -155,6 +155,11 @@ def main(argv=None):
     for f in out.glob("sheet_*.jpg"):
         f.unlink()
     f1, f2 = _font(12), _font(11)
+    sbp = None
+    if edit.get("scoreboard"):                         # the badge as it will be on screen (mid-shot; mid-roll when a counter ticks inside the shot)
+        import numpy as np
+        from .scoreboard import ScoreboardPainter, badge_mode
+        sbp = ScoreboardPainter(CW, CH, edit["scoreboard"])
     n_sheets = (len(shots) + a.per - 1) // a.per
     for si in range(n_sheets):
         chunk = shots[si * a.per:(si + 1) * a.per]
@@ -189,6 +194,14 @@ def main(argv=None):
             else:
                 cell = Image.new("RGB", (CW, CH), (90, 0, 0))
                 ImageDraw.Draw(cell).text((20, 120), "NO ASSET", fill=(255, 255, 255), font=f1)
+            if sbp is not None:
+                ev = [e for e in sbp.tl.events if s["start"] - 1e-6 <= e["t"] < s["end"]]
+                tt = min(ev[0]["t"] + 1.0, s["end"] - 0.02) if ev else (s["start"] + s["end"]) / 2
+                arr = np.array(cell.convert("RGB"))
+                sbp.draw(arr, tt, badge_mode(s))
+                cell = Image.fromarray(arr)
+                if ev:
+                    ImageDraw.Draw(cell).text((CW - 120, 2), f"TICK -> {ev[0]['years']:g}", fill=(255, 170, 60), font=f2)
             sheet.paste(cell, (x, y))
             if s["id"] in weak or s["id"] in unm:
                 d.rectangle([x, y, x + CW - 1, y + CH + LAB - 1], outline=(255, 40, 40), width=3)
