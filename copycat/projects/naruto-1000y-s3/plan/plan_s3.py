@@ -1,4 +1,5 @@
 # Segment 3 picture plan (DSL: pin / duo / grid / cn / ins).  N = night grade, M = mist (Forest of Death), L = lamp.
+# NOTE: the paper inserts (b044 b045 b071 b072 b078 b085 b156 b158) are specified in script.json (which wins over extra_inserts); their default content already matches the lines.
 # pin(key, asset, (x, y, zoom), grade=..., alt=POOL)   duo(key, variant, (asset, crop, SPEAKER, grade, alt), (...), react=...)
 # ================================================================ COLD OPEN  (Kabuto's file, the archive at lamp-light)
 cn(b001=2, b002=2)
@@ -68,12 +69,6 @@ pin("b041#0", "nr_0075", (0.5, 0.5, 1.0)); pin("b041#1", "nr_1546", (0.5, 0.42, 
 cn(b042=2)
 pin("b042#0", "nr_1785", (0.5, 0.42, 1.1)); pin("b042#1", "nr_0178", (0.5, 0.45, 1.0))
 duo("b043#0", "inset", ("nr_0373", (0.5, 0.42, 1.1), "KABUTO"), ("nr_0389", (0.5, 0.42, 1.2), None, None, NC), react=0.45)
-ins("b044", type="info_card", variant="naruto", hold="card", reveal=["n1", "n2"],
-    notes=["Reads sealing at sight.", "Slept nineteen hours straight, once."], underline=True,
-    say={"n1": "Reads sealing at sight", "n2": "Slept nineteen hours"}, views=[{"frm": "card", "to": "notes", "z": [1.0, 1.25]}])
-ins("b045", type="info_card", variant="naruto", hold="card", reveal=["circ"],
-    notes=["Reads sealing at sight.", "Slept nineteen hours straight, once."], underline=True,
-    say={"circ": "not in any file"}, views=[{"frm": "notes", "to": "card", "z": [1.25, 1.0]}])
 pin("b046#0", "nr_0137", (0.5, 0.45, 1.25))
 duo("b047#0", "side", ("nr_1194", (0.5, 0.45, 1.3), "SASUKE", None, SS), ("nr_1409", (0.68, 0.35, 1.5), "NARUTO", None, NC), react=0.4); cn(b048=0)
 duo("b049#0", "side", ("nr_1480", (0.5, 0.45, 1.15), "CLONE"), ("nr_1502", (0.4, 0.45, 1.3), "NARUTO", None, NS), react=0.6); cn(b050=0)
@@ -103,13 +98,9 @@ pin("b067#0", "nr_0162", (0.5, 0.38, 1.7), power={"kind": "impact", "t": 5.2, "p
 cn(b068=2)
 pin("b068#0", "nr_0075", (0.4, 0.5, 1.0)); pin("b068#1", "nr_1815", (0.5, 0.5, 1.0))
 duo("b069#0", "side", ("nr_0856", (0.5, 0.4, 1.5), "IBIKI"), ("nr_1187", (0.5, 0.45, 1.4), "NARUTO", None, NS), react=0.58); cn(b070=0)
-ins("b071", type="cheater_report", hold="ch", reveal=["rows", "circ", "note"],
-    say={"circ": "circled", "note": "three times"}, views=[{"frm": "top", "to": "rows", "z": [1.0, 1.15]}])
-ins("b072", type="cheater_report", hold="ch", views=[{"frm": "rows", "to": "circ", "z": [1.15, 1.3]}])
 duo("b073#0", "side", ("nr_1409", (0.68, 0.35, 1.5), "NARUTO", None, NC), ("nr_1782", (0.5, 0.4, 1.3), "IBIKI"), react=0.6); cn(b074=0)
 pin("b075#0", "nr_1376", None, alt=SS)
 duo("b076#0", "side", ("nr_1194", (0.5, 0.4, 1.5), "SASUKE", None, SS), ("nr_1535", (0.5, 0.4, 1.0), "NARUTO", None, NC), react=0.5); cn(b077=0)
-ins("b078", type="cheater_report", hold="ch", views=[{"frm": "circ", "to": "top", "z": [1.3, 1.0]}])
 # ================================================================ CH11 NINETY SECONDS (Forest of Death, dim)
 cn(b079=2)
 pin("b079#0", "nr_1858", (0.5, 0.5, 1.0), grade=M); pin("b079#1", "nr_1198", (0.5, 0.45, 1.0), grade=M)
@@ -119,8 +110,6 @@ grid(g("g16z", "b081", [0, .5]), g("real", "b081", [.5, 1]))
 pin("b081#1", "nr_0389", (0.5, 0.42, 1.3), grade=M, power={"kind": "memory", "times": [0.3], "echoes": 4}, alt=NC)
 pin("b082#0", "nr_2027", (0.3, 0.55, 1.3), grade=M)
 duo("b083#0", "side", ("nr_1376", (0.5, 0.3, 1.35), "SASUKE", M, SS), ("nr_1380", (0.5, 0.4, 1.3), "NARUTO", M, NC), react=0.42); cn(b084=0)
-ins("b085", type="scout_map", sector=11, note_lines=["Grass team", "3 genin", "2 walk like genin", "the third one?"],
-    say={"ring": "sector eleven", "note": "Grass team"})
 cn(b086=0, b087=1)
 pin("b087#0", "nr_0391", (0.5, 0.36, 1.8), grade=M, power={"kind": "surge", "tone": "gold", "glow": 0.5, "count": 50})
 cn(b088=2, b089=0)

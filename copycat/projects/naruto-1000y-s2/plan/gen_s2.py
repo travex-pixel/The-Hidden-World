@@ -34,6 +34,8 @@ C['cut_n']={}
 C['grid_plan']=[]
 C['extra_inserts']={}
 OV={}
+INSV={}
+def view(key,**kw): INSV[key]={'view':kw}
 def cn(**kw):
     for k,v in kw.items(): C['cut_n'][k]=v
 def grid(*cuts): C['grid_plan'].append({"cuts":list(cuts)})
@@ -81,6 +83,6 @@ for k in OV:
     b,_,i=k.partition('#'); n=int(i.split('.')[0])+1
     if b not in C['cut_n']: C['cut_n'][b]=1
     if C['cut_n'][b]!=0 and C['cut_n'][b]<n: C['cut_n'][b]=n
-out=dict(cfg); out.update(OV)
+out=dict(cfg); out.update(OV); out.update(INSV)
 json.dump(out,open(P+'shot_overrides.json','w'),indent=1)
 print(len(OV),'overrides')
