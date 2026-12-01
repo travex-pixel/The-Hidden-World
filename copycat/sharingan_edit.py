@@ -120,8 +120,8 @@ def iris_mask(rgb, eye, cx, cy, ox, oy, mode=None):
         info["mode"] = "ellipse"
     m = filled.astype(np.float32)
     if max(rx, ry) >= 6:
-        m = cv2.GaussianBlur(m, (0, 0), 0.6)
-        m = _smooth(m, 0.25, 0.85)
+        m = cv2.GaussianBlur(m, (0, 0), 0.5 + 0.03 * min(max(rx, ry), 16))     # ~1 px feather, sub-pixel anti-aliased edge
+        m = _smooth(m, 0.08, 0.92)
     else:
         m = cv2.GaussianBlur(m, (0, 0), 0.45)
     hl = (V > 205) & (S < 80)
@@ -193,7 +193,7 @@ def tomoe_poly(theta, ring, head, length_deg, n=28):
     for i in range(n + 1):
         s = i / n
         phi = theta + math.radians(length_deg) * s
-        rho = ring - 0.07 * s
+        rho = ring - 0.05 * s
         wdt = head * (1 - s) ** 0.9
         pts_out.append(((rho + wdt) * math.cos(phi), (rho + wdt) * math.sin(phi)))
         pts_in.append(((rho - wdt) * math.cos(phi), (rho - wdt) * math.sin(phi)))
@@ -201,50 +201,46 @@ def tomoe_poly(theta, ring, head, length_deg, n=28):
 
 
 def paint_pattern(shape, cx, cy, rx, ry, rot, ox, oy, eye):
-    """ink coverage (0..1, crop-sized) of pupil, ring, tomoe and outer edge; drawn supersampled."""
+    """ink coverage (0..1, crop-sized) of rim, pupil, ring and tomoe; drawn supersampled.  Levels by iris size (geometric-mean radius):
+    >= 20 px pupil 22 %, ring 6.5 % wide at 50 %, tomoe commas (head 17 %, short tail) on the ring, rim; 9-20 px pupil, hairline ring and three dots;
+    4.5-9 px pupil + faint ring; < 4.5 px plain red iris with a dark centre."""
     h, w = shape
-    r_eff = max(rx, ry)
-    ss = int(np.clip(round(176 / (2 * r_eff)), 3, 10))
-    big = np.zeros((h * ss, w * ss), np.uint8)
+    r_eff = math.sqrt(rx * ry)
+    ss = int(np.clip(round(176 / (2 * max(rx, ry))), 3, 10))
     tomoe_n = int(eye.get("tomoe", 3))
     spin = math.radians(float(eye.get("spin", 0.0)))
     base = -math.pi / 2 + spin
 
-    def fill(poly, val=255):
-        cv2.fillPoly(big, [np.round(_pts(poly, cx, cy, rx, ry, rot, ox, oy, ss) * 16).astype(np.int32)], val, lineType=cv2.LINE_AA, shift=4)
+    def layer(polys, holes=()):
+        big = np.zeros((h * ss, w * ss), np.uint8)
+        for poly in polys:
+            cv2.fillPoly(big, [np.round(_pts(poly, cx, cy, rx, ry, rot, ox, oy, ss) * 16).astype(np.int32)], 255, lineType=cv2.LINE_AA, shift=4)
+        for poly in holes:
+            cv2.fillPoly(big, [np.round(_pts(poly, cx, cy, rx, ry, rot, ox, oy, ss) * 16).astype(np.int32)], 0, lineType=cv2.LINE_AA, shift=4)
+        return big.astype(np.float32) / 255
 
-    far = r_eff < 4.5
-    mid = r_eff < 9
-    # outer dark edge
-    o, i_ = _annulus_polys(0.90 if not far else 0.82, 1.08)
-    ring_out = _pts(o, cx, cy, rx, ry, rot, ox, oy, ss)
-    ring_in = _pts(i_, cx, cy, rx, ry, rot, ox, oy, ss)
-    tmp = np.zeros_like(big)
-    cv2.fillPoly(tmp, [np.round(ring_out * 16).astype(np.int32)], 255, lineType=cv2.LINE_AA, shift=4)
-    cv2.fillPoly(tmp, [np.round(ring_in * 16).astype(np.int32)], 0, lineType=cv2.LINE_AA, shift=4)
-    edge = tmp.astype(np.float32) / 255 * (0.55 if far else 0.8)
-    big[:] = 0
-    # pupil
-    pupil_r = 0.32 if far else (0.22 if mid else 0.19)
-    fill(_circle(pupil_r))
-    pupil = big.astype(np.float32) / 255
-    big[:] = 0
+    def annulus(r0, r1):
+        return layer([_circle(r1)], [_circle(r0)])
+
+    def dot(th, rad, head):
+        return [(rad * math.cos(th) + head * math.cos(t), rad * math.sin(th) + head * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 36, endpoint=False)]
+
+    far, tiny, small = r_eff < 4.5, r_eff < 9, r_eff < 20
+    rim = annulus(0.80, 1.06) * 0.5 if far else annulus(0.92 if not tiny else 0.86, 1.06) * (0.85 if not tiny else 0.6)
+    pupil = layer([_circle(0.32 if far else 0.26 if tiny else 0.24 if small else 0.22)])
     ring = np.zeros_like(pupil)
     tom = np.zeros_like(pupil)
-    if not far:
-        r0, r1 = (0.47, 0.64) if mid else (0.53, 0.575)
-        a, b = _annulus_polys(r0, r1)
-        cv2.fillPoly(big, [np.round(_pts(a, cx, cy, rx, ry, rot, ox, oy, ss) * 16).astype(np.int32)], 255, lineType=cv2.LINE_AA, shift=4)
-        cv2.fillPoly(big, [np.round(_pts(b, cx, cy, rx, ry, rot, ox, oy, ss) * 16).astype(np.int32)], 0, lineType=cv2.LINE_AA, shift=4)
-        ring = big.astype(np.float32) / 255 * 0.9
-        big[:] = 0
-        if not mid and tomoe_n > 0:
-            for k in range(tomoe_n):
-                th = base + 2 * math.pi * k / tomoe_n
-                fill(tomoe_poly(th, 0.585, 0.165, 360.0 / tomoe_n * 0.55))
-                fill([(0.585 * math.cos(th) + 0.165 * math.cos(t), 0.585 * math.sin(th) + 0.165 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)])
-            tom = big.astype(np.float32) / 255
-    ink = np.maximum.reduce([edge, pupil, ring, tom])
+    if not far and tomoe_n > 0:
+        if tiny:
+            ring = annulus(0.46, 0.60) * 0.55
+        elif small:
+            ring = annulus(0.485, 0.535) * 0.75
+            tom = layer([dot(base + 2 * math.pi * k / tomoe_n, 0.51, 0.15) for k in range(tomoe_n)])
+        else:
+            ring = annulus(0.465, 0.535) * 0.92
+            tom = layer([tomoe_poly(base + 2 * math.pi * k / tomoe_n, 0.50, 0.17, 38.0) for k in range(tomoe_n)]
+                        + [dot(base + 2 * math.pi * k / tomoe_n, 0.50, 0.17) for k in range(tomoe_n)])
+    ink = np.maximum.reduce([rim, pupil, ring, tom])
     return cv2.resize(ink, (w, h), interpolation=cv2.INTER_AREA)
 
 
@@ -267,6 +263,10 @@ def render_eye(rgb, eye, seed=0):
     crop = rgb[y0:y1, x0:x1].copy()
     m, hl, d, info = iris_mask(crop, eye, cx, cy, x0, y0, eye.get("mask"))
     f = crop.astype(np.float32)
+    Vc = crop.max(axis=2)
+    hsv_ = cv2.cvtColor(crop, cv2.COLOR_RGB2HSV)
+    navy = (hsv_[..., 0] >= info['hue'][0]) & (hsv_[..., 0] <= info['hue'][1]) & (hsv_[..., 1] > 100)     # the iris's own dark-blue outline is recoloured, lashes are not
+    line = cv2.GaussianBlur(((Vc < 64) & (d > 0.64) & ~navy).astype(np.float32), (0, 0), 0.5)    # lid / lash line stays on top of the red
     Y = (0.299 * f[..., 0] + 0.587 * f[..., 1] + 0.114 * f[..., 2]) / 255.0
     sel = (m > 0.5) & (hl < 0.5)
     if sel.sum() >= 4:
@@ -279,7 +279,7 @@ def render_eye(rgb, eye, seed=0):
     t = np.clip(0.6 * tn + 0.4 * ta, 0, 1) ** 0.9
     red = ramp(t)
     hl = cv2.GaussianBlur(hl, (0, 0), 0.7) if max(rx, ry) >= 8 else hl
-    mr = (m * (1 - 0.9 * hl))[..., None]
+    mr = (m * (1 - 0.9 * hl) * (1 - 0.85 * line))[..., None]
     out = f * (1 - mr) + red * mr
     # painted pattern: blur to the source softness, clipped by the iris mask
     ink = paint_pattern(Y.shape, cx, cy, rx, ry, rot, x0, y0, eye)
@@ -288,8 +288,7 @@ def render_eye(rgb, eye, seed=0):
     extra = math.sqrt(max(sig_src ** 2 - 0.45 ** 2, 0.0))
     if extra > 0.15:
         ink = cv2.GaussianBlur(ink, (0, 0), extra)
-    clip = _smooth(m, 0.3, 0.9)
-    cover = ink * clip * (1 - 0.85 * hl)
+    cover = ink * m * (1 - 0.85 * hl) * (1 - line)
     out = out * (1 - cover[..., None]) + INK * cover[..., None]
     # grain / softness of the source on the painted area
     gs = grain_std(gray, gray.shape[1] / 2, gray.shape[0] / 2, reach * 2.0)
@@ -311,8 +310,16 @@ def render_eye(rgb, eye, seed=0):
     return res, info
 
 
-def _seed(entry):
-    return int(hashlib.sha1(json.dumps([entry["src"], entry["eye"]], sort_keys=True).encode()).hexdigest()[:8], 16)
+def entry_eyes(entry):
+    """the eyes of a spec entry: `eye` (one dict) and / or `eyes` (a list, one left eye per visible clone)."""
+    out = ([entry["eye"]] if entry.get("eye") else []) + list(entry.get("eyes") or [])
+    if not out:
+        raise ValueError(f"{entry.get('id')}: no eye")
+    return out
+
+
+def _seed(entry, k=0):
+    return int(hashlib.sha1(json.dumps([entry["src"], entry_eyes(entry)[k], k], sort_keys=True).encode()).hexdigest()[:8], 16)
 
 
 # --------------------------------------------------------------------------------------------------------- spec / vault
@@ -344,7 +351,10 @@ def source_path(src):
 
 def build_entry(entry):
     im = np.asarray(Image.open(source_path(entry["src"])).convert("RGB"))
-    out, info = render_eye(im, entry["eye"], _seed(entry))
+    out, info = im, None
+    for k, eye in enumerate(entry_eyes(entry)):
+        out, inf = render_eye(out, eye, _seed(entry, k))
+        info = info or inf
     return im, out, info
 
 
@@ -421,7 +431,8 @@ def _label(img, text):
 
 def review_row(entry, before, after, tile=300):
     H, W = before.shape[:2]
-    e = entry["eye"]
+    eyes_ = entry_eyes(entry)
+    e = max(eyes_, key=lambda q: q["r"])
     cx, cy = e["cx"] * W, e["cy"] * H
     half = int(max(e["r"], e.get("ry") or 0) * 3.2 + 8)
     x0, y0 = int(np.clip(cx - half, 0, max(W - 2 * half, 0))), int(np.clip(cy - half, 0, max(H - 2 * half, 0)))
@@ -443,7 +454,8 @@ def review_row(entry, before, after, tile=300):
     c100 = cv2.resize(c100, (tile, tile), interpolation=cv2.INTER_NEAREST) if min(c100.shape[:2]) == n100 else np.zeros((tile, tile, 3), np.uint8)
     fb, fa = full(before), full(after)
     for c in (fb, fa):
-        cv2.circle(c, (int(cx * tile / max(H, W)), int(cy * tile / max(H, W))), 10, (255, 255, 0), 1, cv2.LINE_AA)
+        for q in eyes_:
+            cv2.circle(c, (int(q["cx"] * W * tile / max(H, W)), int(q["cy"] * H * tile / max(H, W))), 10 if len(eyes_) == 1 else 5, (255, 255, 0), 1, cv2.LINE_AA)
     cells += [c100, fb, fa]
     row = np.zeros((tile, tile * 3 + fb.shape[1] + fa.shape[1] + 4, 3), np.uint8)
     x = 0
@@ -551,6 +563,7 @@ def cmd_add(a):
         if v is not None:
             eye[k] = v
     eye["tomoe"] = a.tomoe
+    eye.setdefault("tomoe", 3)
     if a.mask:
         eye["mask"] = a.mask
     eye.setdefault("glow", 0.0)
@@ -618,7 +631,7 @@ def main(argv=None):
         save_spec(spec)
     p.set_defaults(fn=_snap)
     p = sp.add_parser("list")
-    p.set_defaults(fn=lambda a: [print(e["id"], e["src"], e["eye"]["r"], e.get("note", "")) for e in load_spec()["frames"]])
+    p.set_defaults(fn=lambda a: [print(e["id"], e["src"], len(entry_eyes(e)), "eye(s) r=%s" % entry_eyes(e)[0]["r"], e.get("note", "")) for e in load_spec()["frames"]])
     a = ap.parse_args(argv)
     a.fn(a)
 
