@@ -395,6 +395,7 @@ def build(ids=None, out_dir=None):
     if out_dir or not new:
         return n
     wanted = {e["id"] for e in spec["frames"]}
+    vault = json.loads(VAULT.read_text())            # re-read right before the write: other tools (the harvester) edit this file too
     assets = []
     for a in vault["assets"]:
         if a["id"].startswith(ID_PREFIX) and a.get("edit") == EDIT_NAME:
@@ -406,7 +407,9 @@ def build(ids=None, out_dir=None):
         assets.append(a)
     assets.extend(new[k] for k in sorted(new))
     vault["assets"] = assets
-    VAULT.write_text(json.dumps(vault, indent=1))
+    tmp = VAULT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(vault, indent=1))
+    tmp.replace(VAULT)                               # atomic swap
     print(f"built {n} frames; vault now has {sum(1 for a in assets if a.get('edit') == EDIT_NAME)} derived entries")
     return n
 

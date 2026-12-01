@@ -889,15 +889,18 @@ class Eyes(_Fx):
         n_auto = int(s.get("auto", 0))
         if n_auto and not pts:
             x0, y0, x1, y1 = s.get("region") or [0.05, 0.15, 0.95, 0.62]
-            mind = 0.55 * math.sqrt((x1 - x0) * (y1 - y0) / max(n_auto, 1)) * 0.9
+            avoid = s.get("avoid") or []                                      # ellipses [cx, cy, rx, ry] (source fractions) that stay dark
             for _ in range(n_auto):                                           # best-candidate sampling: spread, never clumped
                 best, bd = None, -1.0
                 for _c in range(14):
                     c = (float(g.uniform(x0, x1)), float(g.uniform(y0, y1)))
+                    if any(((c[0] - a[0]) / a[2]) ** 2 + ((c[1] - a[1]) / a[3]) ** 2 < 1.0 for a in avoid):
+                        continue
                     d = min([math.hypot(c[0] - q[0], c[1] - q[1]) for q in pts] or [9.0])
                     if d > bd:
                         best, bd = c, d
-                pts.append(best)
+                if best is not None:
+                    pts.append(best)
         self.pts = pts
         n = max(len(pts), 1)
         order = g.permutation(n)
@@ -918,9 +921,9 @@ class Eyes(_Fx):
             rad = int(R * 7) + 2
             yy, xx = np.mgrid[-rad:rad + 1, -rad:rad + 1].astype(np.float32)
             d = np.hypot(xx, yy) / R
-            core = np.exp(-(d / 0.62) ** 2)
-            hot = np.exp(-(d / 0.32) ** 2)
-            glow = np.exp(-(d / 2.6) ** 1.3) * 0.42
+            core = np.exp(-(d / 0.85) ** 2)
+            hot = np.exp(-(d / 0.42) ** 2)
+            glow = np.exp(-(d / 3.3) ** 1.2) * 0.75
             self._spr[key] = (core, hot, glow, rad)
         return self._spr[key]
 
@@ -940,6 +943,7 @@ class Eyes(_Fx):
         W, H = self.W, self.H
         base = fr.astype(np.float32)
         add = np.zeros_like(base)
+        alpha = np.zeros(base.shape[:2], np.float32)
         sm_ = safe_mask(W, H)
         touched = False
         for k, p in enumerate(self.pts):
@@ -964,13 +968,16 @@ class Eyes(_Fx):
             c = core[sl][..., None]
             h = hot[sl][..., None]
             gl = glow[sl][..., None]
-            col = (c * np.array([255, 38, 28], np.float32) + h * np.array([0, 150, 120], np.float32)) * min(e, 2.0) \
-                + gl * np.array([255, 30, 20], np.float32) * self.glow * min(e, 2.2)
+            col = h * np.array([40, 150, 120], np.float32) * min(e, 2.0) + gl * np.array([255, 30, 20], np.float32) * self.glow * min(e, 2.2)
             add[ay0:ay1, ax0:ax1] += col * vis[..., None]
+            alpha[ay0:ay1, ax0:ax1] = np.maximum(alpha[ay0:ay1, ax0:ax1], np.clip(core[sl] * 1.3 * min(e, 1.5), 0, 1) * vis)
             touched = True
         if not touched:
             return fr
-        out = _screen(base * (1.0 - 0.10 * np.clip(add.max(axis=2, keepdims=True) / 255.0, 0, 1)), add)
+        a = alpha[..., None]
+        base = base * (1.0 - a) + np.array([236, 22, 24], np.float32) * a          # opaque red core: reads on day and night frames alike
+        base = base * (1.0 - 0.12 * np.clip(add.max(axis=2, keepdims=True) / 255.0, 0, 1))
+        out = _screen(base, add)
         fr[:] = np.clip(out, 0, 255).astype(np.uint8)
         return fr
 
