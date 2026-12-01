@@ -339,3 +339,45 @@ Everything stays out of the caption band (y > 72 %) and the scoreboard corner, i
 * `wl.frame_only {asset_id: ["b135..b192"]}` - beat ranges a frame may serve (continuity: flashback frames, Rasengan frames, the fox) without editing whitelist.json.
 * `wl.reuse_cap` up to 5 uses of a frame is fine when every use is a different crop (`qa_verify` reads the cap from here).
 * Shot override `cam_amp` (camera travel multiplier) and `power`; `"layout": "fill_force"` with a `crop` is the usual way to pin a re-crop.
+
+
+---------------------------------------------------------------------------------------------------------------------
+# "What If Naruto Had 1,000 SHARINGAN?" (projects `naruto-sharingan-s1` .. `s4`)
+
+The film reuses the whole engine.  Three additions: edited frames (18), a power treatment (19), scoreboard + scaffolding (20).
+
+## 18. Sharingan eye edit (`copycat/sharingan_edit.py`)
+Naruto has ONE Sharingan in his LEFT eye (the eye on the viewer's right when he faces us).  No real frame shows it, so the picture is a REAL frame with
+the eye repainted.  Spec: `copycat/projects/naruto-sharingan-s1/sharingan_frames.json` (committed) = `{"frames": [{"src": "nr_0402", "id": "ns_0002",
+"eye": {"cx", "cy" (fractions of the source), "r" (iris radius, source px), "ry" (default 1.15 r), "rot" deg, "tomoe" 3, "glow" 0..1, "spin", "mask": "ellipse"|"blue",
+"hue": [lo, hi]}, "note"}]}`.
+* **Identity**: derived id `ns_NNNN` (never an `nr_` number, so harvests cannot collide); image `assets/cache/naruto/images/ns_NNNN.jpg` (git-ignored like all
+  vault images: rebuild with `python -m copycat.sharingan_edit build`); vault entry = copy of the source's entry + `derived_from`, `edit: "sharingan_left"`,
+  `edit_note`, new `dhash`, subjects `+ naruto, naruto_sharingan` (the key is in `config/franchises/naruto.json`).  `build` re-reads `vault.json` right before an
+  atomic write and only touches `ns_*` entries (the harvester `--rebuild` rewrites the vault from its registry: run `build` again afterwards).
+* **Pipeline use**: they are ordinary vault frames - whitelist them (`who: [naruto]`, `scene`, `expression`, ...), duo panels, clone grids, `qa_verify` all work.
+  `mapper.load_assets` ignores any asset carrying `edit` unless the project runs in whitelist mode, so other projects never pick them for ordinary beats.
+* **Method**: (1) iris mask inside the dilated ellipse: pixels of the adaptive iris hue (median hue +-24 of the saturated non-skin pixels), plus darker-than-sclera
+  pixels and the dark pupil, only components touching the eye centre, holes filled (pupil / highlights), soft edge; `mask: "ellipse"` = whole ellipse minus
+  eye-white and anything as bright as the surroundings (grey / sepia irises); (2) recolour to a red ramp from the ORIGINAL luminance (shading and the dark outline
+  survive, highlights restored); (3) pupil (0.19 r), ring at 0.55 r, `tomoe` comma shapes on the ring every 360/n degrees (clockwise tails), dark outer edge, drawn 3-10x
+  supersampled and clipped by the SAME mask (eyelids / lashes cover the pattern); (4) the painted layer gets the source's measured edge softness (gradient
+  amplitude / peak slope) and grain, optional red bloom (`glow`).  Deterministic (noise seeded from src + eye).  r < 9 px: no tomoe (pupil + ring); r < 4.5 px: plain red iris, dark centre.
+* **CLI**: `add nr_XXXX --cx .. --cy .. --r .. [--ry --rot --tomoe --glow --spin --mask --note --new]` (same src again = update; `--new` = second edit),
+  `build [ids] [--out DIR]`, `sheet [ids]` -> `build/copycat/naruto-sharingan/eye_review/sheet_NN.jpg` (per row: before zoom / after zoom / 100 % nearest-neighbour
+  crop / full frame before / after), `detect nr_XXXX [--out png]` (blue blob candidates), `snap ids` (experimental: fit centre / radius to the detected iris), `list`.
+  Measure an eye by viewing a zoomed crop with a coordinate grid, always check the sheet at 100 % and full frame; drop a frame whose result is not convincing.
+
+## 19. `eyes` and `eye_open` power kinds (`vfx.py`)
+* `{"kind": "eyes", "src_pts": [[x, y], ..] | "at_pts" | "auto": N, "region": [x0,y0,x1,y1], "avoid": [[cx,cy,rx,ry]], "r": 5 (px at 1080p), "stagger": 2.5 s, "t", "flicker": .35,
+  "glow": .8, "k"}`: every point ignites in a deterministic random order over `stagger` (accelerating wave), with a quick over-bright pop (+110 %, settles in ~0.2 s), then breathes;
+  opaque red core + soft red glow (readable on day and night frames); points follow the camera (`src_at` mapping).  `auto` scatters N spread-out glints (best-candidate sampling) inside
+  `region` minus the `avoid` ellipses (use it for the dark clearing so eyes sit on the crowd); it does not know where clones are - check the still.
+* `{"kind": "eye_open", "src_at": [x, y], "r": 34, "t", "dur": 0.5}`: red flare + one expanding ring on the eye for 0.5 s, then nothing.
+* Both multiply by `safe_mask` (caption band, scoreboard corner).  Demos: `python -m copycat.power_demo naruto-sharingan-s1 --only eyes|eye_open [--clips]` -> `build/copycat/naruto-sharingan-s1/fx_test/`.
+
+## 20. Scoreboard label + project scaffolding
+* `_config.scoreboard {"label": "JUTSU COPIED", "moment_text": "1,000 JUTSU", "start_years": null|61|118|640, "align": "landing"}` flows mapper -> `edit.json scoreboard` -> compositor.  A label wider than 86 % of
+  the plate shrinks (size and tracking) to fit; "YEARS TRAINED" is unchanged.  `python -m copycat.scoreboard test --stills-only --label "JUTSU COPIED" --moment-text "1,000 JUTSU" [--start N] --out DIR` (also writes a compact-mode still).
+* `copycat/projects/naruto-sharingan-s{1..4}/shot_overrides.json` hold only `_config` (tuning of `naruto-1000y-sN`, without grid_plan / windows / extra_inserts / chapters / pins; s1 fade_in 0.4, s4 fade_out 1.5)
+  and `plan/` (`plan.py`, `uses.py`, `cfg_base.json`; project id taken from the folder).  `script.json`, `whitelist.json`, `edit.json` are written by the editors.

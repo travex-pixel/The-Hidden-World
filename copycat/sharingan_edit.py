@@ -217,8 +217,6 @@ def paint_pattern(shape, cx, cy, rx, ry, rot, ox, oy, eye):
     mid = r_eff < 9
     # outer dark edge
     o, i_ = _annulus_polys(0.90 if not far else 0.82, 1.08)
-    for poly in (o,):
-        pass
     ring_out = _pts(o, cx, cy, rx, ry, rot, ox, oy, ss)
     ring_in = _pts(i_, cx, cy, rx, ry, rot, ox, oy, ss)
     tmp = np.zeros_like(big)
@@ -244,7 +242,7 @@ def paint_pattern(shape, cx, cy, rx, ry, rot, ox, oy, eye):
             for k in range(tomoe_n):
                 th = base + 2 * math.pi * k / tomoe_n
                 fill(tomoe_poly(th, 0.585, 0.165, 360.0 / tomoe_n * 0.55))
-                fill(_circle(0.135) if False else [(0.585 * math.cos(th) + 0.165 * math.cos(t), 0.585 * math.sin(th) + 0.165 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)])
+                fill([(0.585 * math.cos(th) + 0.165 * math.cos(t), 0.585 * math.sin(th) + 0.165 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)])
             tom = big.astype(np.float32) / 255
     ink = np.maximum.reduce([edge, pupil, ring, tom])
     return cv2.resize(ink, (w, h), interpolation=cv2.INTER_AREA)
