@@ -426,11 +426,13 @@ def grade_vignette(W, H, name):
 #   surge         count (motes, 70) ramp (start strength, 0.35) glow (0..1, 0.7) tone ("gold" | "blue")
 #   memory        times [s, ...] (offsets of each shimmer, default [0]) len (0.55) echoes (4) spread (px at 1080p, 36) tint (True)
 #   seal          r (0.26) rings (3) glyphs (14) draw (s it takes to be inked, 1.1) color ("ink" | "gold" | "blue") spin (deg/s, 7)
+#   eyes          src_pts [[x, y]..] (source fractions) | auto N + region [x0,y0,x1,y1] | at_pts (output fractions)  r (px at 1080p, 5) stagger (s, 2.5) flicker (0..1, .35) glow (0..1, .8)
+#   eye_open      src_at / at, r (px at 1080p, 34), dur (0.5 s): one red flare + ring pulse for the instant the eye opens
 #
 # Every treatment is clear of the caption zone (y > ~72 % of the height) and of the scoreboard badge (top-left corner),
 # never leaves the frame static (it always moves) and is deterministic from (shot id, kind).
 # ==================================================================================================================
-POWER_KINDS = ("rasengan", "impact", "surge", "memory", "seal")
+POWER_KINDS = ("rasengan", "impact", "surge", "memory", "seal", "eyes", "eye_open")
 _PM: dict = {}
 
 
@@ -866,7 +868,151 @@ class Seal(_Fx):
         return fr
 
 
-_FX = {"rasengan": Rasengan, "impact": Impact, "surge": Surge, "memory": Memory, "seal": Seal}
+class Eyes(_Fx):
+    """A crowd of eyes lighting up red: each point ignites (random but deterministic order over `stagger` seconds) with a quick over-bright
+    pop, then breathes.  Points follow the camera like `src_at`; `auto N` scatters N glints inside `region` (source fractions) when the
+    clones are too small to mark by hand.  Everything is multiplied by `safe_mask` (caption band, scoreboard corner)."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        s = self.spec
+        g = self.rng
+        self.R = float(s.get("r", 5.0)) * self.r
+        self.stagger = float(s.get("stagger", 2.5))
+        self.flicker = float(s.get("flicker", 0.35))
+        self.glow = float(s.get("glow", 0.8))
+        pts = [tuple(p) for p in (s.get("src_pts") or [])]
+        self.mode = "src"
+        if not pts and s.get("at_pts"):
+            pts = [tuple(p) for p in s["at_pts"]]
+            self.mode = "at"
+        n_auto = int(s.get("auto", 0))
+        if n_auto and not pts:
+            x0, y0, x1, y1 = s.get("region") or [0.05, 0.15, 0.95, 0.62]
+            mind = 0.55 * math.sqrt((x1 - x0) * (y1 - y0) / max(n_auto, 1)) * 0.9
+            for _ in range(n_auto):                                           # best-candidate sampling: spread, never clumped
+                best, bd = None, -1.0
+                for _c in range(14):
+                    c = (float(g.uniform(x0, x1)), float(g.uniform(y0, y1)))
+                    d = min([math.hypot(c[0] - q[0], c[1] - q[1]) for q in pts] or [9.0])
+                    if d > bd:
+                        best, bd = c, d
+                pts.append(best)
+        self.pts = pts
+        n = max(len(pts), 1)
+        order = g.permutation(n)
+        self.t_on = [0.0] * len(pts)
+        for rank, i in enumerate(order[:len(pts)]):
+            self.t_on[i] = (rank / max(n - 1, 1)) * self.stagger ** 1.0 + float(g.uniform(0, 0.12))
+        # earlier ones cluster a little (accelerating ignition): t^1.35 shaping keeps it reading as a wave
+        mx = max(self.t_on) if self.t_on else 1.0
+        self.t_on = [mx * (t / mx) ** 1.35 if mx > 0 else 0 for t in self.t_on]
+        self.size = [float(g.uniform(0.75, 1.25)) for _ in pts]
+        self.ph = [float(g.uniform(0, 6.283)) for _ in pts]
+        self.fq = [float(g.uniform(0.6, 1.5)) for _ in pts]
+        self._spr = {}
+
+    def _sprite(self, R):
+        key = round(R, 1)
+        if key not in self._spr:
+            rad = int(R * 7) + 2
+            yy, xx = np.mgrid[-rad:rad + 1, -rad:rad + 1].astype(np.float32)
+            d = np.hypot(xx, yy) / R
+            core = np.exp(-(d / 0.62) ** 2)
+            hot = np.exp(-(d / 0.32) ** 2)
+            glow = np.exp(-(d / 2.6) ** 1.3) * 0.42
+            self._spr[key] = (core, hot, glow, rad)
+        return self._spr[key]
+
+    def env(self, s, k):
+        """brightness envelope of eye k, s seconds after its ignition (None before)."""
+        if s < 0:
+            return 0.0
+        rise = float(_sm(s / 0.09))
+        pop = 1.0 + 1.1 * math.exp(-s / 0.20)                                  # the over-bright pop that settles
+        breath = 1.0 + self.flicker * (0.16 * math.sin(2 * math.pi * self.fq[k] * s + self.ph[k]) + 0.06 * math.sin(2 * math.pi * 3.1 * s + 2 * self.ph[k]))
+        return rise * pop * breath
+
+    def apply(self, fr, t, i, n, src_map=None):
+        tt = self.local(t, n / self.fps)
+        if tt is None or not self.pts:
+            return fr
+        W, H = self.W, self.H
+        base = fr.astype(np.float32)
+        add = np.zeros_like(base)
+        sm_ = safe_mask(W, H)
+        touched = False
+        for k, p in enumerate(self.pts):
+            e = self.env(tt - self.t_on[k], k) * self.k
+            if e <= 0.01:
+                continue
+            if self.mode == "src":
+                m = src_map(float(p[0]), float(p[1])) if src_map is not None else (p[0] * W, p[1] * H)
+            else:
+                m = (p[0] * W, p[1] * H)
+            if m is None:
+                continue
+            cx, cy = m
+            R = self.R * self.size[k]
+            core, hot, glow, rad = self._sprite(R)
+            x0, y0 = int(round(cx)) - rad, int(round(cy)) - rad
+            ax0, ay0, ax1, ay1 = max(0, x0), max(0, y0), min(W, x0 + 2 * rad + 1), min(H, y0 + 2 * rad + 1)
+            if ax1 <= ax0 or ay1 <= ay0:
+                continue
+            sl = (slice(ay0 - y0, ay1 - y0), slice(ax0 - x0, ax1 - x0))
+            vis = sm_[ay0:ay1, ax0:ax1]
+            c = core[sl][..., None]
+            h = hot[sl][..., None]
+            gl = glow[sl][..., None]
+            col = (c * np.array([255, 38, 28], np.float32) + h * np.array([0, 150, 120], np.float32)) * min(e, 2.0) \
+                + gl * np.array([255, 30, 20], np.float32) * self.glow * min(e, 2.2)
+            add[ay0:ay1, ax0:ax1] += col * vis[..., None]
+            touched = True
+        if not touched:
+            return fr
+        out = _screen(base * (1.0 - 0.10 * np.clip(add.max(axis=2, keepdims=True) / 255.0, 0, 1)), add)
+        fr[:] = np.clip(out, 0, 255).astype(np.uint8)
+        return fr
+
+
+class EyeOpen(_Fx):
+    """The instant the Sharingan opens: a hot red flare on the eye and one expanding ring, 0.5 s, then gone (subtle)."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        s = self.spec
+        self.R = float(s.get("r", 34.0)) * self.r
+        self.len = float(s.get("dur", 0.5)) if s.get("dur") else 0.5
+
+    def apply(self, fr, t, i, n, src_map=None):
+        tt = t - self.t0
+        if tt < 0 or tt > self.len:
+            return fr
+        W, H = self.W, self.H
+        cx, cy = self.centre(src_map)
+        u = tt / self.len
+        flare = math.exp(-tt / 0.11) * float(_sm(tt / 0.025)) * self.k
+        ring_r = self.R * (0.5 + 2.6 * float(_sm(u)) ** 0.7)
+        ring_a = (1 - float(_sm(u))) ** 1.3 * float(_sm(tt / 0.03)) * 0.8 * self.k
+        rad = int(self.R * 5.2) + 2
+        x0, y0, x1, y1 = _roi(W, H, cx, cy, rad)
+        if x1 <= x0 or y1 <= y0:
+            return fr
+        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+        d = np.hypot(xx + 0.5 - cx, yy + 0.5 - cy)
+        vis = safe_mask(W, H)[y0:y1, x0:x1]
+        w = max(self.R * 0.16, 1.5)
+        ring = np.exp(-((d - ring_r) / w) ** 2) * ring_a
+        glow = np.exp(-(d / (self.R * 1.1)) ** 2) * flare * 0.9 + np.exp(-(d / (self.R * 2.6)) ** 1.5) * flare * 0.35
+        hot = np.exp(-(d / (self.R * 0.35)) ** 2) * flare
+        roi = fr[y0:y1, x0:x1].astype(np.float32)
+        add = (ring + glow)[..., None] * np.array([255, 36, 26], np.float32) + hot[..., None] * np.array([120, 90, 80], np.float32)
+        roi = _screen(roi, add * vis[..., None])
+        fr[y0:y1, x0:x1] = np.clip(roi, 0, 255).astype(np.uint8)
+        return fr
+
+
+_FX = {"rasengan": Rasengan, "impact": Impact, "surge": Surge, "memory": Memory, "seal": Seal, "eyes": Eyes, "eye_open": EyeOpen}
 
 
 def normalize_power(spec):
