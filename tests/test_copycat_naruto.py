@@ -80,7 +80,7 @@ class Tagging(unittest.TestCase):
 
     def test_vocabulary_covers_franchise_json(self):
         v = fr.load("naruto")["subjects"]
-        known = set(N.SUBJECT_KEYS) | set(N.PAGE_SUBJECT.values()) | {"team7", "young_kakashi", "forest_night", "naruto_clones"}
+        known = set(N.SUBJECT_KEYS) | set(N.PAGE_SUBJECT.values()) | {"team7", "young_kakashi", "forest_night", "naruto_clones", "naruto_sharingan"}  # naruto_sharingan = derived edits (sharingan_edit.py)
         have = {s for grp in ("characters", "places", "objects") for s in v[grp]}
         # every tag the vault can emit is a registry subject (extras are reported, not silently invented)
         self.assertLessEqual(known - have, {"forest"})            # daytime-forest helper tag (now in the registry; tolerated either way)

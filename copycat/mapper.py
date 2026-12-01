@@ -1120,6 +1120,8 @@ def load_assets(gate, curation, retag=None, vault=None, wl=None):
     for a in assets:
         if curation.get(a["id"], {}).get("reject"):
             continue
+        if a.get("edit") and wl is None:                # derived edits (sharingan_edit.py) are only ever used when a project whitelists them
+            continue
         if wl is not None:                              # whitelist mode: only hand-approved frames exist for this project
             if a["id"] not in wl.labels:
                 continue
