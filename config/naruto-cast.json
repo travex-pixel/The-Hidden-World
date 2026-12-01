@@ -1853,39 +1853,37 @@
    }
   },
   "DANZO": {
-   "_id": "e422370a73e4439b8ccc10d58b78819b",
-   "title": "Deep Voice ",
+   "_id": "7db0d091553b4caeb5f28e8e64fece98",
+   "title": "Danzo Shimura",
    "tags": [
-    "male",
-    "old",
-    "narration",
-    "social-media",
-    "educational",
-    "calm",
-    "professional",
-    "authoritative"
+    "name_match"
    ],
    "speed": 1.0,
    "temperature": 0.7,
    "post_fx": "",
-   "variant": "base",
-   "measured": {
-    "f0_hz": 107.0,
-    "f0_range_st": 8.59,
-    "wpm": 129.8,
-    "centroid_hz": 1132,
-    "hnr_db": 9.05,
-    "jitter": 0.0213,
-    "hf_ratio": 0.0018,
-    "dyn_db": 16.4,
-    "loud_db": -19.4,
-    "dur_s": 4.39,
-    "peak": 0.415,
-    "artefacts": []
-   },
-   "dist": 0.079,
-   "letter": "A",
-   "pinned": false,
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled Danzo Shimura (only English Danzo; the other is Spanish). Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "7db0d091553b4caeb5f28e8e64fece98",
+     "title": "Danzo Shimura",
+     "languages": [
+      "en"
+     ],
+     "usage": 278,
+     "likes": 1
+    },
+    {
+     "_id": "b050265622164246ad403f2706f6d7db",
+     "title": "DANZO",
+     "languages": [
+      "es"
+     ],
+     "usage": 45,
+     "likes": 0
+    }
+   ],
    "target": {
     "f0_hz": [
      95,
@@ -1897,87 +1895,133 @@
     ],
     "look": ""
    },
-   "rationale": "Deep Voice : median F0 107.0 Hz (target 95-125), 129.8 wpm (target 100-150); distance 0.079 via base",
-   "options": {
-    "A": {
-     "_id": "e422370a73e4439b8ccc10d58b78819b",
-     "title": "Deep Voice ",
-     "tags": [
-      "male",
-      "old",
-      "narration",
-      "social-media",
-      "educational",
-      "calm",
-      "professional",
-      "authoritative"
-     ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "",
-     "variant": "base",
-     "measured": {
-      "f0_hz": 107.0,
-      "f0_range_st": 8.59,
-      "wpm": 129.8,
-      "centroid_hz": 1132,
-      "hnr_db": 9.05,
-      "jitter": 0.0213,
-      "hf_ratio": 0.0018,
-      "dyn_db": 16.4,
-      "loud_db": -19.4,
-      "dur_s": 4.39,
-      "peak": 0.415,
-      "artefacts": []
-     },
-     "dist": 0.079,
-     "letter": "A"
+   "_previous": {
+    "_id": "e422370a73e4439b8ccc10d58b78819b",
+    "title": "Deep Voice ",
+    "tags": [
+     "male",
+     "old",
+     "narration",
+     "social-media",
+     "educational",
+     "calm",
+     "professional",
+     "authoritative"
+    ],
+    "speed": 1.0,
+    "temperature": 0.7,
+    "post_fx": "",
+    "variant": "base",
+    "measured": {
+     "f0_hz": 107.0,
+     "f0_range_st": 8.59,
+     "wpm": 129.8,
+     "centroid_hz": 1132,
+     "hnr_db": 9.05,
+     "jitter": 0.0213,
+     "hf_ratio": 0.0018,
+     "dyn_db": 16.4,
+     "loud_db": -19.4,
+     "dur_s": 4.39,
+     "peak": 0.415,
+     "artefacts": []
     },
-    "B": {
-     "_id": "bf322df2096a46f18c579d0baa36f41d",
-     "title": "Adrian",
-     "tags": [
-      "male",
-      "middle-aged",
-      "narration",
-      "deep",
-      "slow",
-      "measured",
-      "serious",
-      "dramatic"
+    "dist": 0.079,
+    "letter": "A",
+    "pinned": false,
+    "target": {
+     "f0_hz": [
+      95,
+      125
      ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "",
-     "variant": "base",
-     "measured": {
-      "f0_hz": 106.1,
-      "f0_range_st": 10.38,
-      "wpm": 109.8,
-      "centroid_hz": 971,
-      "hnr_db": 9.44,
-      "jitter": 0.0151,
-      "hf_ratio": 0.0004,
-      "dyn_db": 19.9,
-      "loud_db": -18.5,
-      "dur_s": 5.22,
-      "peak": 0.423,
-      "artefacts": []
+     "wpm": [
+      100,
+      150
+     ],
+     "look": ""
+    },
+    "rationale": "Deep Voice : median F0 107.0 Hz (target 95-125), 129.8 wpm (target 100-150); distance 0.079 via base",
+    "options": {
+     "A": {
+      "_id": "e422370a73e4439b8ccc10d58b78819b",
+      "title": "Deep Voice ",
+      "tags": [
+       "male",
+       "old",
+       "narration",
+       "social-media",
+       "educational",
+       "calm",
+       "professional",
+       "authoritative"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "",
+      "variant": "base",
+      "measured": {
+       "f0_hz": 107.0,
+       "f0_range_st": 8.59,
+       "wpm": 129.8,
+       "centroid_hz": 1132,
+       "hnr_db": 9.05,
+       "jitter": 0.0213,
+       "hf_ratio": 0.0018,
+       "dyn_db": 16.4,
+       "loud_db": -19.4,
+       "dur_s": 4.39,
+       "peak": 0.415,
+       "artefacts": []
+      },
+      "dist": 0.079,
+      "letter": "A"
      },
-     "dist": 0.116,
-     "letter": "B"
-    }
-   },
-   "chosen": "A",
-   "alternates": [
-    {
-     "_id": "bf322df2096a46f18c579d0baa36f41d",
-     "title": "Adrian",
-     "letter": "B",
-     "f0_hz": 106.1,
-     "dist": 0.116
-    }
-   ]
+     "B": {
+      "_id": "bf322df2096a46f18c579d0baa36f41d",
+      "title": "Adrian",
+      "tags": [
+       "male",
+       "middle-aged",
+       "narration",
+       "deep",
+       "slow",
+       "measured",
+       "serious",
+       "dramatic"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "",
+      "variant": "base",
+      "measured": {
+       "f0_hz": 106.1,
+       "f0_range_st": 10.38,
+       "wpm": 109.8,
+       "centroid_hz": 971,
+       "hnr_db": 9.44,
+       "jitter": 0.0151,
+       "hf_ratio": 0.0004,
+       "dyn_db": 19.9,
+       "loud_db": -18.5,
+       "dur_s": 5.22,
+       "peak": 0.423,
+       "artefacts": []
+      },
+      "dist": 0.116,
+      "letter": "B"
+     }
+    },
+    "chosen": "A",
+    "alternates": [
+     {
+      "_id": "bf322df2096a46f18c579d0baa36f41d",
+      "title": "Adrian",
+      "letter": "B",
+      "f0_hz": 106.1,
+      "dist": 0.116
+     }
+    ]
+   }
   },
   "TAZUNA": {
    "_id": "291a58aa51a94326aed08115c06f0e09",
@@ -2107,39 +2151,46 @@
    ]
   },
   "ZABUZA": {
-   "_id": "fd176117735446968cca7911ee4da42b",
-   "title": "DEEP STORY",
+   "_id": "e11c59e849ac48e5b5df8034d9178996",
+   "title": "Zabuza",
    "tags": [
-    "male",
-    "old",
-    "narration",
-    "entertainment",
-    "deep",
-    "authoritative",
-    "mysterious",
-    "cinematic"
+    "name_match"
    ],
    "speed": 1.0,
    "temperature": 0.7,
    "post_fx": "",
-   "variant": "base",
-   "measured": {
-    "f0_hz": 85.7,
-    "f0_range_st": 7.18,
-    "wpm": 146.6,
-    "centroid_hz": 1273,
-    "hnr_db": 8.03,
-    "jitter": 0.0156,
-    "hf_ratio": 0.0022,
-    "dyn_db": 17.1,
-    "loud_db": -11.9,
-    "dur_s": 5.54,
-    "peak": 0.906,
-    "artefacts": []
-   },
-   "dist": 0.151,
-   "letter": "A",
-   "pinned": false,
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled Zabuza, highest usage (766) of 5 English Zabuza models. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "e11c59e849ac48e5b5df8034d9178996",
+     "title": "Zabuza",
+     "languages": [
+      "en"
+     ],
+     "usage": 766,
+     "likes": 2
+    },
+    {
+     "_id": "2c7ef4955e1a40a3a94585c9b4686daa",
+     "title": "Zabuza",
+     "languages": [
+      "en"
+     ],
+     "usage": 188,
+     "likes": 2
+    },
+    {
+     "_id": "5efda814404847378bfe719c5cb0219a",
+     "title": "Zabuza",
+     "languages": [
+      "en"
+     ],
+     "usage": 160,
+     "likes": 1
+    }
+   ],
    "target": {
     "f0_hz": [
      75,
@@ -2151,122 +2202,175 @@
     ],
     "look": ""
    },
-   "rationale": "DEEP STORY: median F0 85.7 Hz (target 75-105), 146.6 wpm (target 110-150); distance 0.151 via base",
-   "options": {
-    "A": {
-     "_id": "fd176117735446968cca7911ee4da42b",
-     "title": "DEEP STORY",
-     "tags": [
-      "male",
-      "old",
-      "narration",
-      "entertainment",
-      "deep",
-      "authoritative",
-      "mysterious",
-      "cinematic"
-     ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "",
-     "variant": "base",
-     "measured": {
-      "f0_hz": 85.7,
-      "f0_range_st": 7.18,
-      "wpm": 146.6,
-      "centroid_hz": 1273,
-      "hnr_db": 8.03,
-      "jitter": 0.0156,
-      "hf_ratio": 0.0022,
-      "dyn_db": 17.1,
-      "loud_db": -11.9,
-      "dur_s": 5.54,
-      "peak": 0.906,
-      "artefacts": []
-     },
-     "dist": 0.151,
-     "letter": "A"
+   "_previous": {
+    "_id": "fd176117735446968cca7911ee4da42b",
+    "title": "DEEP STORY",
+    "tags": [
+     "male",
+     "old",
+     "narration",
+     "entertainment",
+     "deep",
+     "authoritative",
+     "mysterious",
+     "cinematic"
+    ],
+    "speed": 1.0,
+    "temperature": 0.7,
+    "post_fx": "",
+    "variant": "base",
+    "measured": {
+     "f0_hz": 85.7,
+     "f0_range_st": 7.18,
+     "wpm": 146.6,
+     "centroid_hz": 1273,
+     "hnr_db": 8.03,
+     "jitter": 0.0156,
+     "hf_ratio": 0.0022,
+     "dyn_db": 17.1,
+     "loud_db": -11.9,
+     "dur_s": 5.54,
+     "peak": 0.906,
+     "artefacts": []
     },
-    "B": {
-     "_id": "5d3e36762ccb4c1d8c6385e9baed695e",
-     "title": "Creepy Tale",
-     "tags": [
-      "male",
-      "middle-aged",
-      "character-voice",
-      "entertainment",
-      "low",
-      "dark",
-      "smooth",
-      "storytelling"
+    "dist": 0.151,
+    "letter": "A",
+    "pinned": false,
+    "target": {
+     "f0_hz": [
+      75,
+      105
      ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "rubberband=pitch=0.9819",
-     "variant": "base+fx:nudge",
-     "measured": {
-      "f0_hz": 103.8,
-      "f0_range_st": 10.31,
-      "wpm": 145.8,
-      "centroid_hz": 1890,
-      "hnr_db": 7.22,
-      "jitter": 0.0128,
-      "hf_ratio": 0.0128,
-      "dyn_db": 13.1,
-      "loud_db": -12.1,
-      "dur_s": 5.54,
-      "peak": 0.939,
-      "artefacts": []
+     "wpm": [
+      110,
+      150
+     ],
+     "look": ""
+    },
+    "rationale": "DEEP STORY: median F0 85.7 Hz (target 75-105), 146.6 wpm (target 110-150); distance 0.151 via base",
+    "options": {
+     "A": {
+      "_id": "fd176117735446968cca7911ee4da42b",
+      "title": "DEEP STORY",
+      "tags": [
+       "male",
+       "old",
+       "narration",
+       "entertainment",
+       "deep",
+       "authoritative",
+       "mysterious",
+       "cinematic"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "",
+      "variant": "base",
+      "measured": {
+       "f0_hz": 85.7,
+       "f0_range_st": 7.18,
+       "wpm": 146.6,
+       "centroid_hz": 1273,
+       "hnr_db": 8.03,
+       "jitter": 0.0156,
+       "hf_ratio": 0.0022,
+       "dyn_db": 17.1,
+       "loud_db": -11.9,
+       "dur_s": 5.54,
+       "peak": 0.906,
+       "artefacts": []
+      },
+      "dist": 0.151,
+      "letter": "A"
      },
-     "dist": 0.678,
-     "letter": "B"
-    }
-   },
-   "chosen": "A",
-   "alternates": [
-    {
-     "_id": "5d3e36762ccb4c1d8c6385e9baed695e",
-     "title": "Creepy Tale",
-     "letter": "B",
-     "f0_hz": 103.8,
-     "dist": 0.678
-    }
-   ]
+     "B": {
+      "_id": "5d3e36762ccb4c1d8c6385e9baed695e",
+      "title": "Creepy Tale",
+      "tags": [
+       "male",
+       "middle-aged",
+       "character-voice",
+       "entertainment",
+       "low",
+       "dark",
+       "smooth",
+       "storytelling"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "rubberband=pitch=0.9819",
+      "variant": "base+fx:nudge",
+      "measured": {
+       "f0_hz": 103.8,
+       "f0_range_st": 10.31,
+       "wpm": 145.8,
+       "centroid_hz": 1890,
+       "hnr_db": 7.22,
+       "jitter": 0.0128,
+       "hf_ratio": 0.0128,
+       "dyn_db": 13.1,
+       "loud_db": -12.1,
+       "dur_s": 5.54,
+       "peak": 0.939,
+       "artefacts": []
+      },
+      "dist": 0.678,
+      "letter": "B"
+     }
+    },
+    "chosen": "A",
+    "alternates": [
+     {
+      "_id": "5d3e36762ccb4c1d8c6385e9baed695e",
+      "title": "Creepy Tale",
+      "letter": "B",
+      "f0_hz": 103.8,
+      "dist": 0.678
+     }
+    ]
+   }
   },
   "HAKU": {
-   "_id": "02244127f7294064a8342bdac1d7eccf",
-   "title": "creepy kid ",
+   "_id": "b7bfcb3538394b8d8055985219aa3ced",
+   "title": "Haku (Naruto)",
    "tags": [
-    "neutral",
-    "young",
-    "character-voice",
-    "soft",
-    "breathy",
-    "mysterious",
-    "playful",
-    "Horror"
+    "name_match"
    ],
    "speed": 1.0,
    "temperature": 0.7,
-   "post_fx": "rubberband=pitch=0.9807",
-   "variant": "base+fx:nudge",
-   "measured": {
-    "f0_hz": 225.4,
-    "f0_range_st": 5.13,
-    "wpm": 143.2,
-    "centroid_hz": 652,
-    "hnr_db": 17.97,
-    "jitter": 0.01,
-    "hf_ratio": 0.0001,
-    "dyn_db": 22.6,
-    "loud_db": -8.0,
-    "dur_s": 4.1,
-    "peak": 0.826,
-    "artefacts": []
-   },
-   "dist": 0.061,
-   "letter": "A",
-   "pinned": false,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled Haku (Naruto); the other English Haku is Spirited Away. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "b7bfcb3538394b8d8055985219aa3ced",
+     "title": "Haku (Naruto)",
+     "languages": [
+      "en"
+     ],
+     "usage": 351,
+     "likes": 3
+    },
+    {
+     "_id": "5a66def5f5d54a9d972a32a66a234736",
+     "title": "Haku (Spirited Away)",
+     "languages": [
+      "en"
+     ],
+     "usage": 123,
+     "likes": 3
+    },
+    {
+     "_id": "4ad0e15d15e1498ab2c08da2f59ceede",
+     "title": "Haku Yuki",
+     "languages": [
+      "es"
+     ],
+     "usage": 1553,
+     "likes": 20
+    }
+   ],
    "target": {
     "f0_hz": [
      190,
@@ -2278,87 +2382,133 @@
     ],
     "look": ""
    },
-   "rationale": "creepy kid : median F0 225.4 Hz (target 190-260), 143.2 wpm (target 130-175); distance 0.061 via base+fx:nudge",
-   "options": {
-    "A": {
-     "_id": "02244127f7294064a8342bdac1d7eccf",
-     "title": "creepy kid ",
-     "tags": [
-      "neutral",
-      "young",
-      "character-voice",
-      "soft",
-      "breathy",
-      "mysterious",
-      "playful",
-      "Horror"
-     ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "rubberband=pitch=0.9807",
-     "variant": "base+fx:nudge",
-     "measured": {
-      "f0_hz": 225.4,
-      "f0_range_st": 5.13,
-      "wpm": 143.2,
-      "centroid_hz": 652,
-      "hnr_db": 17.97,
-      "jitter": 0.01,
-      "hf_ratio": 0.0001,
-      "dyn_db": 22.6,
-      "loud_db": -8.0,
-      "dur_s": 4.1,
-      "peak": 0.826,
-      "artefacts": []
-     },
-     "dist": 0.061,
-     "letter": "A"
+   "_previous": {
+    "_id": "02244127f7294064a8342bdac1d7eccf",
+    "title": "creepy kid ",
+    "tags": [
+     "neutral",
+     "young",
+     "character-voice",
+     "soft",
+     "breathy",
+     "mysterious",
+     "playful",
+     "Horror"
+    ],
+    "speed": 1.0,
+    "temperature": 0.7,
+    "post_fx": "rubberband=pitch=0.9807",
+    "variant": "base+fx:nudge",
+    "measured": {
+     "f0_hz": 225.4,
+     "f0_range_st": 5.13,
+     "wpm": 143.2,
+     "centroid_hz": 652,
+     "hnr_db": 17.97,
+     "jitter": 0.01,
+     "hf_ratio": 0.0001,
+     "dyn_db": 22.6,
+     "loud_db": -8.0,
+     "dur_s": 4.1,
+     "peak": 0.826,
+     "artefacts": []
     },
-    "B": {
-     "_id": "8906b5268cae414fb9b8d3da6e84413d",
-     "title": "Measured Storyteller",
-     "tags": [
-      "female",
-      "middle-aged",
-      "narration",
-      "educational",
-      "clear",
-      "calm",
-      "measured",
-      "smooth"
+    "dist": 0.061,
+    "letter": "A",
+    "pinned": false,
+    "target": {
+     "f0_hz": [
+      190,
+      260
      ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "rubberband=pitch=1.0186",
-     "variant": "base+fx:nudge",
-     "measured": {
-      "f0_hz": 217.0,
-      "f0_range_st": 12.33,
-      "wpm": 157.4,
-      "centroid_hz": 877,
-      "hnr_db": 13.24,
-      "jitter": 0.0127,
-      "hf_ratio": 0.0004,
-      "dyn_db": 21.1,
-      "loud_db": -7.6,
-      "dur_s": 3.68,
-      "peak": 0.82,
-      "artefacts": []
+     "wpm": [
+      130,
+      175
+     ],
+     "look": ""
+    },
+    "rationale": "creepy kid : median F0 225.4 Hz (target 190-260), 143.2 wpm (target 130-175); distance 0.061 via base+fx:nudge",
+    "options": {
+     "A": {
+      "_id": "02244127f7294064a8342bdac1d7eccf",
+      "title": "creepy kid ",
+      "tags": [
+       "neutral",
+       "young",
+       "character-voice",
+       "soft",
+       "breathy",
+       "mysterious",
+       "playful",
+       "Horror"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "rubberband=pitch=0.9807",
+      "variant": "base+fx:nudge",
+      "measured": {
+       "f0_hz": 225.4,
+       "f0_range_st": 5.13,
+       "wpm": 143.2,
+       "centroid_hz": 652,
+       "hnr_db": 17.97,
+       "jitter": 0.01,
+       "hf_ratio": 0.0001,
+       "dyn_db": 22.6,
+       "loud_db": -8.0,
+       "dur_s": 4.1,
+       "peak": 0.826,
+       "artefacts": []
+      },
+      "dist": 0.061,
+      "letter": "A"
      },
-     "dist": 0.104,
-     "letter": "B"
-    }
-   },
-   "chosen": "A",
-   "alternates": [
-    {
-     "_id": "8906b5268cae414fb9b8d3da6e84413d",
-     "title": "Measured Storyteller",
-     "letter": "B",
-     "f0_hz": 217.0,
-     "dist": 0.104
-    }
-   ]
+     "B": {
+      "_id": "8906b5268cae414fb9b8d3da6e84413d",
+      "title": "Measured Storyteller",
+      "tags": [
+       "female",
+       "middle-aged",
+       "narration",
+       "educational",
+       "clear",
+       "calm",
+       "measured",
+       "smooth"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "rubberband=pitch=1.0186",
+      "variant": "base+fx:nudge",
+      "measured": {
+       "f0_hz": 217.0,
+       "f0_range_st": 12.33,
+       "wpm": 157.4,
+       "centroid_hz": 877,
+       "hnr_db": 13.24,
+       "jitter": 0.0127,
+       "hf_ratio": 0.0004,
+       "dyn_db": 21.1,
+       "loud_db": -7.6,
+       "dur_s": 3.68,
+       "peak": 0.82,
+       "artefacts": []
+      },
+      "dist": 0.104,
+      "letter": "B"
+     }
+    },
+    "chosen": "A",
+    "alternates": [
+     {
+      "_id": "8906b5268cae414fb9b8d3da6e84413d",
+      "title": "Measured Storyteller",
+      "letter": "B",
+      "f0_hz": 217.0,
+      "dist": 0.104
+     }
+    ]
+   }
   },
   "INARI": {
    "_id": "6dc25167fdbe4cf0ba9da3ce44de077b",
@@ -2615,39 +2765,46 @@
    ]
   },
   "KABUTO": {
-   "_id": "722523118ee94709b661502c76b016b7",
-   "title": "Adam ",
+   "_id": "537942b376da4964966254de6ef7d434",
+   "title": "kabuto",
    "tags": [
-    "male",
-    "middle-aged",
-    "social-media",
-    "educational",
-    "energetic",
-    "friendly",
-    "clear",
-    "crisp"
+    "name_match"
    ],
    "speed": 1.0,
    "temperature": 0.7,
-   "post_fx": "rubberband=pitch=1.0517",
-   "variant": "base+fx:nudge",
-   "measured": {
-    "f0_hz": 127.9,
-    "f0_range_st": 11.91,
-    "wpm": 182.7,
-    "centroid_hz": 1149,
-    "hnr_db": 6.27,
-    "jitter": 0.0148,
-    "hf_ratio": 0.001,
-    "dyn_db": 14.4,
-    "loud_db": -17.4,
-    "dur_s": 4.1,
-    "peak": 0.603,
-    "artefacts": []
-   },
-   "dist": 0.362,
-   "letter": "A",
-   "pinned": false,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled kabuto, highest usage (872) of the English Kabuto models; Kabuto Yakushi (e58425e8, 90 uses, says it is from Naruto) is the swap if this is the wrong Kabuto. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "537942b376da4964966254de6ef7d434",
+     "title": "kabuto",
+     "languages": [
+      "en"
+     ],
+     "usage": 872,
+     "likes": 1
+    },
+    {
+     "_id": "20d17b03a3654fabb36484e0a44ea7e3",
+     "title": "Kabuto yakushi",
+     "languages": [
+      "en"
+     ],
+     "usage": 267,
+     "likes": 1
+    },
+    {
+     "_id": "2d391d010500493fac7d5c6d2208deb2",
+     "title": "kabuto",
+     "languages": [
+      "en"
+     ],
+     "usage": 167,
+     "likes": 0
+    }
+   ],
    "target": {
     "f0_hz": [
      115,
@@ -2659,87 +2816,133 @@
     ],
     "look": ""
    },
-   "rationale": "Adam : median F0 127.9 Hz (target 115-155), 182.7 wpm (target 130-175); distance 0.362 via base+fx:nudge",
-   "options": {
-    "A": {
-     "_id": "722523118ee94709b661502c76b016b7",
-     "title": "Adam ",
-     "tags": [
-      "male",
-      "middle-aged",
-      "social-media",
-      "educational",
-      "energetic",
-      "friendly",
-      "clear",
-      "crisp"
-     ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "rubberband=pitch=1.0517",
-     "variant": "base+fx:nudge",
-     "measured": {
-      "f0_hz": 127.9,
-      "f0_range_st": 11.91,
-      "wpm": 182.7,
-      "centroid_hz": 1149,
-      "hnr_db": 6.27,
-      "jitter": 0.0148,
-      "hf_ratio": 0.001,
-      "dyn_db": 14.4,
-      "loud_db": -17.4,
-      "dur_s": 4.1,
-      "peak": 0.603,
-      "artefacts": []
-     },
-     "dist": 0.362,
-     "letter": "A"
+   "_previous": {
+    "_id": "722523118ee94709b661502c76b016b7",
+    "title": "Adam ",
+    "tags": [
+     "male",
+     "middle-aged",
+     "social-media",
+     "educational",
+     "energetic",
+     "friendly",
+     "clear",
+     "crisp"
+    ],
+    "speed": 1.0,
+    "temperature": 0.7,
+    "post_fx": "rubberband=pitch=1.0517",
+    "variant": "base+fx:nudge",
+    "measured": {
+     "f0_hz": 127.9,
+     "f0_range_st": 11.91,
+     "wpm": 182.7,
+     "centroid_hz": 1149,
+     "hnr_db": 6.27,
+     "jitter": 0.0148,
+     "hf_ratio": 0.001,
+     "dyn_db": 14.4,
+     "loud_db": -17.4,
+     "dur_s": 4.1,
+     "peak": 0.603,
+     "artefacts": []
     },
-    "B": {
-     "_id": "368ae171cf0a4a9094857f6db03a3022",
-     "title": "Friendly Alex",
-     "tags": [
-      "male",
-      "young",
-      "conversational",
-      "social-media",
-      "educational",
-      "medium",
-      "smooth",
-      "calm"
+    "dist": 0.362,
+    "letter": "A",
+    "pinned": false,
+    "target": {
+     "f0_hz": [
+      115,
+      155
      ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "",
-     "variant": "base",
-     "measured": {
-      "f0_hz": 138.4,
-      "f0_range_st": 7.04,
-      "wpm": 104.2,
-      "centroid_hz": 897,
-      "hnr_db": 13.26,
-      "jitter": 0.007,
-      "hf_ratio": 0.0002,
-      "dyn_db": 19.4,
-      "loud_db": -15.6,
-      "dur_s": 7.13,
-      "peak": 0.602,
-      "artefacts": []
+     "wpm": [
+      130,
+      175
+     ],
+     "look": ""
+    },
+    "rationale": "Adam : median F0 127.9 Hz (target 115-155), 182.7 wpm (target 130-175); distance 0.362 via base+fx:nudge",
+    "options": {
+     "A": {
+      "_id": "722523118ee94709b661502c76b016b7",
+      "title": "Adam ",
+      "tags": [
+       "male",
+       "middle-aged",
+       "social-media",
+       "educational",
+       "energetic",
+       "friendly",
+       "clear",
+       "crisp"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "rubberband=pitch=1.0517",
+      "variant": "base+fx:nudge",
+      "measured": {
+       "f0_hz": 127.9,
+       "f0_range_st": 11.91,
+       "wpm": 182.7,
+       "centroid_hz": 1149,
+       "hnr_db": 6.27,
+       "jitter": 0.0148,
+       "hf_ratio": 0.001,
+       "dyn_db": 14.4,
+       "loud_db": -17.4,
+       "dur_s": 4.1,
+       "peak": 0.603,
+       "artefacts": []
+      },
+      "dist": 0.362,
+      "letter": "A"
      },
-     "dist": 1.146,
-     "letter": "B"
-    }
-   },
-   "chosen": "A",
-   "alternates": [
-    {
-     "_id": "368ae171cf0a4a9094857f6db03a3022",
-     "title": "Friendly Alex",
-     "letter": "B",
-     "f0_hz": 138.4,
-     "dist": 1.146
-    }
-   ]
+     "B": {
+      "_id": "368ae171cf0a4a9094857f6db03a3022",
+      "title": "Friendly Alex",
+      "tags": [
+       "male",
+       "young",
+       "conversational",
+       "social-media",
+       "educational",
+       "medium",
+       "smooth",
+       "calm"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "",
+      "variant": "base",
+      "measured": {
+       "f0_hz": 138.4,
+       "f0_range_st": 7.04,
+       "wpm": 104.2,
+       "centroid_hz": 897,
+       "hnr_db": 13.26,
+       "jitter": 0.007,
+       "hf_ratio": 0.0002,
+       "dyn_db": 19.4,
+       "loud_db": -15.6,
+       "dur_s": 7.13,
+       "peak": 0.602,
+       "artefacts": []
+      },
+      "dist": 1.146,
+      "letter": "B"
+     }
+    },
+    "chosen": "A",
+    "alternates": [
+     {
+      "_id": "368ae171cf0a4a9094857f6db03a3022",
+      "title": "Friendly Alex",
+      "letter": "B",
+      "f0_hz": 138.4,
+      "dist": 1.146
+     }
+    ]
+   }
   },
   "IBIKI": {
    "_id": "ef9c79b62ef34530bf452c0e50e3c260",
@@ -2996,39 +3199,46 @@
    ]
   },
   "OROCHIMARU": {
-   "_id": "1d52151a55eb4878a997bd06e816b5f6",
-   "title": "alex",
+   "_id": "869f25585e8b4b1dae22b5dc8dd63de0",
+   "title": "Orochimaru",
    "tags": [
-    "male",
-    "young",
-    "narration",
-    "storytelling",
-    "professional",
-    "calm",
-    "clear",
-    "medium"
+    "name_match"
    ],
    "speed": 1.0,
    "temperature": 0.7,
-   "post_fx": "rubberband=pitch=1.1225",
-   "variant": "base+fx:nudge",
-   "measured": {
-    "f0_hz": 127.5,
-    "f0_range_st": 5.49,
-    "wpm": 165.3,
-    "centroid_hz": 1273,
-    "hnr_db": 6.95,
-    "jitter": 0.0086,
-    "hf_ratio": 0.0029,
-    "dyn_db": 17.4,
-    "loud_db": -16.7,
-    "dur_s": 4.88,
-    "peak": 0.635,
-    "artefacts": []
-   },
-   "dist": 1.532,
-   "letter": "A",
-   "pinned": false,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled Orochimaru, highest usage (3806) of the English Orochimaru models. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "869f25585e8b4b1dae22b5dc8dd63de0",
+     "title": "Orochimaru",
+     "languages": [
+      "en"
+     ],
+     "usage": 3806,
+     "likes": 7
+    },
+    {
+     "_id": "8ecce156f83e4fa0bb75f99b30894e63",
+     "title": "Orochimaru",
+     "languages": [
+      "en"
+     ],
+     "usage": 1297,
+     "likes": 3
+    },
+    {
+     "_id": "4584757169e44a629a5798a264fd4232",
+     "title": "Orochimaru",
+     "languages": [
+      "en"
+     ],
+     "usage": 291,
+     "likes": 0
+    }
+   ],
    "target": {
     "f0_hz": [
      130,
@@ -3040,122 +3250,175 @@
     ],
     "look": ""
    },
-   "rationale": "alex: median F0 127.5 Hz (target 130-180), 165.3 wpm (target 100-150); distance 1.532 via base+fx:nudge",
-   "options": {
-    "A": {
-     "_id": "1d52151a55eb4878a997bd06e816b5f6",
-     "title": "alex",
-     "tags": [
-      "male",
-      "young",
-      "narration",
-      "storytelling",
-      "professional",
-      "calm",
-      "clear",
-      "medium"
-     ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "rubberband=pitch=1.1225",
-     "variant": "base+fx:nudge",
-     "measured": {
-      "f0_hz": 127.5,
-      "f0_range_st": 5.49,
-      "wpm": 165.3,
-      "centroid_hz": 1273,
-      "hnr_db": 6.95,
-      "jitter": 0.0086,
-      "hf_ratio": 0.0029,
-      "dyn_db": 17.4,
-      "loud_db": -16.7,
-      "dur_s": 4.88,
-      "peak": 0.635,
-      "artefacts": []
-     },
-     "dist": 1.532,
-     "letter": "A"
+   "_previous": {
+    "_id": "1d52151a55eb4878a997bd06e816b5f6",
+    "title": "alex",
+    "tags": [
+     "male",
+     "young",
+     "narration",
+     "storytelling",
+     "professional",
+     "calm",
+     "clear",
+     "medium"
+    ],
+    "speed": 1.0,
+    "temperature": 0.7,
+    "post_fx": "rubberband=pitch=1.1225",
+    "variant": "base+fx:nudge",
+    "measured": {
+     "f0_hz": 127.5,
+     "f0_range_st": 5.49,
+     "wpm": 165.3,
+     "centroid_hz": 1273,
+     "hnr_db": 6.95,
+     "jitter": 0.0086,
+     "hf_ratio": 0.0029,
+     "dyn_db": 17.4,
+     "loud_db": -16.7,
+     "dur_s": 4.88,
+     "peak": 0.635,
+     "artefacts": []
     },
-    "B": {
-     "_id": "3163221b03e9408687d52375fe40e9e7",
-     "title": "Narrator ",
-     "tags": [
-      "male",
-      "middle-aged",
-      "old",
-      "narration",
-      "entertainment",
-      "educational",
-      "deep",
-      "low"
+    "dist": 1.532,
+    "letter": "A",
+    "pinned": false,
+    "target": {
+     "f0_hz": [
+      130,
+      180
      ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "rubberband=pitch=1.1225",
-     "variant": "base+fx:nudge",
-     "measured": {
-      "f0_hz": 124.2,
-      "f0_range_st": 15.2,
-      "wpm": 127.5,
-      "centroid_hz": 1328,
-      "hnr_db": 5.47,
-      "jitter": 0.0079,
-      "hf_ratio": 0.0033,
-      "dyn_db": 20.7,
-      "loud_db": -12.8,
-      "dur_s": 6.32,
-      "peak": 0.845,
-      "artefacts": []
+     "wpm": [
+      100,
+      150
+     ],
+     "look": ""
+    },
+    "rationale": "alex: median F0 127.5 Hz (target 130-180), 165.3 wpm (target 100-150); distance 1.532 via base+fx:nudge",
+    "options": {
+     "A": {
+      "_id": "1d52151a55eb4878a997bd06e816b5f6",
+      "title": "alex",
+      "tags": [
+       "male",
+       "young",
+       "narration",
+       "storytelling",
+       "professional",
+       "calm",
+       "clear",
+       "medium"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "rubberband=pitch=1.1225",
+      "variant": "base+fx:nudge",
+      "measured": {
+       "f0_hz": 127.5,
+       "f0_range_st": 5.49,
+       "wpm": 165.3,
+       "centroid_hz": 1273,
+       "hnr_db": 6.95,
+       "jitter": 0.0086,
+       "hf_ratio": 0.0029,
+       "dyn_db": 17.4,
+       "loud_db": -16.7,
+       "dur_s": 4.88,
+       "peak": 0.635,
+       "artefacts": []
+      },
+      "dist": 1.532,
+      "letter": "A"
      },
-     "dist": 1.692,
-     "letter": "B"
-    }
-   },
-   "chosen": "A",
-   "alternates": [
-    {
-     "_id": "3163221b03e9408687d52375fe40e9e7",
-     "title": "Narrator ",
-     "letter": "B",
-     "f0_hz": 124.2,
-     "dist": 1.692
-    }
-   ]
+     "B": {
+      "_id": "3163221b03e9408687d52375fe40e9e7",
+      "title": "Narrator ",
+      "tags": [
+       "male",
+       "middle-aged",
+       "old",
+       "narration",
+       "entertainment",
+       "educational",
+       "deep",
+       "low"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "rubberband=pitch=1.1225",
+      "variant": "base+fx:nudge",
+      "measured": {
+       "f0_hz": 124.2,
+       "f0_range_st": 15.2,
+       "wpm": 127.5,
+       "centroid_hz": 1328,
+       "hnr_db": 5.47,
+       "jitter": 0.0079,
+       "hf_ratio": 0.0033,
+       "dyn_db": 20.7,
+       "loud_db": -12.8,
+       "dur_s": 6.32,
+       "peak": 0.845,
+       "artefacts": []
+      },
+      "dist": 1.692,
+      "letter": "B"
+     }
+    },
+    "chosen": "A",
+    "alternates": [
+     {
+      "_id": "3163221b03e9408687d52375fe40e9e7",
+      "title": "Narrator ",
+      "letter": "B",
+      "f0_hz": 124.2,
+      "dist": 1.692
+     }
+    ]
+   }
   },
   "GAARA": {
-   "_id": "d9ce1833c191476db346efb50aa20722",
-   "title": "boy",
+   "_id": "fdb7b1f2b0da4d1285e5f85900ba984c",
+   "title": "Gaara",
    "tags": [
-    "male",
-    "young",
-    "conversational",
-    "entertainment",
-    "relaxed",
-    "calm",
-    "smooth",
-    "friendly"
+    "name_match"
    ],
    "speed": 1.0,
    "temperature": 0.7,
-   "post_fx": "rubberband=pitch=0.9439",
-   "variant": "base+fx:nudge",
-   "measured": {
-    "f0_hz": 123.0,
-    "f0_range_st": 6.67,
-    "wpm": 156.3,
-    "centroid_hz": 867,
-    "hnr_db": 11.73,
-    "jitter": 0.0091,
-    "hf_ratio": 0.0001,
-    "dyn_db": 20.9,
-    "loud_db": -14.7,
-    "dur_s": 4.05,
-    "peak": 0.512,
-    "artefacts": []
-   },
-   "dist": 0.447,
-   "letter": "A",
-   "pinned": false,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled Gaara, highest usage (7048) and likes (31). Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "fdb7b1f2b0da4d1285e5f85900ba984c",
+     "title": "Gaara",
+     "languages": [
+      "en"
+     ],
+     "usage": 7048,
+     "likes": 31
+    },
+    {
+     "_id": "b5bf8536bf3a4491a503bbe33ca3f5ec",
+     "title": "Gaara",
+     "languages": [
+      "en"
+     ],
+     "usage": 2788,
+     "likes": 7
+    },
+    {
+     "_id": "e1e7873382814763a2094caf1864b54b",
+     "title": "Gaara",
+     "languages": [
+      "en"
+     ],
+     "usage": 2760,
+     "likes": 15
+    }
+   ],
    "target": {
     "f0_hz": [
      95,
@@ -3167,122 +3430,175 @@
     ],
     "look": ""
    },
-   "rationale": "boy: median F0 123.0 Hz (target 95-140), 156.3 wpm (target 100-150); distance 0.447 via base+fx:nudge",
-   "options": {
-    "A": {
-     "_id": "d9ce1833c191476db346efb50aa20722",
-     "title": "boy",
-     "tags": [
-      "male",
-      "young",
-      "conversational",
-      "entertainment",
-      "relaxed",
-      "calm",
-      "smooth",
-      "friendly"
-     ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "rubberband=pitch=0.9439",
-     "variant": "base+fx:nudge",
-     "measured": {
-      "f0_hz": 123.0,
-      "f0_range_st": 6.67,
-      "wpm": 156.3,
-      "centroid_hz": 867,
-      "hnr_db": 11.73,
-      "jitter": 0.0091,
-      "hf_ratio": 0.0001,
-      "dyn_db": 20.9,
-      "loud_db": -14.7,
-      "dur_s": 4.05,
-      "peak": 0.512,
-      "artefacts": []
-     },
-     "dist": 0.447,
-     "letter": "A"
+   "_previous": {
+    "_id": "d9ce1833c191476db346efb50aa20722",
+    "title": "boy",
+    "tags": [
+     "male",
+     "young",
+     "conversational",
+     "entertainment",
+     "relaxed",
+     "calm",
+     "smooth",
+     "friendly"
+    ],
+    "speed": 1.0,
+    "temperature": 0.7,
+    "post_fx": "rubberband=pitch=0.9439",
+    "variant": "base+fx:nudge",
+    "measured": {
+     "f0_hz": 123.0,
+     "f0_range_st": 6.67,
+     "wpm": 156.3,
+     "centroid_hz": 867,
+     "hnr_db": 11.73,
+     "jitter": 0.0091,
+     "hf_ratio": 0.0001,
+     "dyn_db": 20.9,
+     "loud_db": -14.7,
+     "dur_s": 4.05,
+     "peak": 0.512,
+     "artefacts": []
     },
-    "B": {
-     "_id": "218048373ed64a60936d325b2e13fa4a",
-     "title": "Friendly Young Storyteller",
-     "tags": [
-      "male",
-      "young",
-      "narration",
-      "conversational",
-      "entertainment",
-      "medium",
-      "warm",
-      "smooth"
+    "dist": 0.447,
+    "letter": "A",
+    "pinned": false,
+    "target": {
+     "f0_hz": [
+      95,
+      140
      ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "rubberband=pitch=1.0595",
-     "variant": "base+fx:nudge",
-     "measured": {
-      "f0_hz": 102.1,
-      "f0_range_st": 5.08,
-      "wpm": 147.4,
-      "centroid_hz": 1201,
-      "hnr_db": 6.4,
-      "jitter": 0.0077,
-      "hf_ratio": 0.0017,
-      "dyn_db": 16.5,
-      "loud_db": -17.2,
-      "dur_s": 4.23,
-      "peak": 0.712,
-      "artefacts": []
+     "wpm": [
+      100,
+      150
+     ],
+     "look": ""
+    },
+    "rationale": "boy: median F0 123.0 Hz (target 95-140), 156.3 wpm (target 100-150); distance 0.447 via base+fx:nudge",
+    "options": {
+     "A": {
+      "_id": "d9ce1833c191476db346efb50aa20722",
+      "title": "boy",
+      "tags": [
+       "male",
+       "young",
+       "conversational",
+       "entertainment",
+       "relaxed",
+       "calm",
+       "smooth",
+       "friendly"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "rubberband=pitch=0.9439",
+      "variant": "base+fx:nudge",
+      "measured": {
+       "f0_hz": 123.0,
+       "f0_range_st": 6.67,
+       "wpm": 156.3,
+       "centroid_hz": 867,
+       "hnr_db": 11.73,
+       "jitter": 0.0091,
+       "hf_ratio": 0.0001,
+       "dyn_db": 20.9,
+       "loud_db": -14.7,
+       "dur_s": 4.05,
+       "peak": 0.512,
+       "artefacts": []
+      },
+      "dist": 0.447,
+      "letter": "A"
      },
-     "dist": 0.527,
-     "letter": "B"
-    }
-   },
-   "chosen": "A",
-   "alternates": [
-    {
-     "_id": "218048373ed64a60936d325b2e13fa4a",
-     "title": "Friendly Young Storyteller",
-     "letter": "B",
-     "f0_hz": 102.1,
-     "dist": 0.527
-    }
-   ]
+     "B": {
+      "_id": "218048373ed64a60936d325b2e13fa4a",
+      "title": "Friendly Young Storyteller",
+      "tags": [
+       "male",
+       "young",
+       "narration",
+       "conversational",
+       "entertainment",
+       "medium",
+       "warm",
+       "smooth"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "rubberband=pitch=1.0595",
+      "variant": "base+fx:nudge",
+      "measured": {
+       "f0_hz": 102.1,
+       "f0_range_st": 5.08,
+       "wpm": 147.4,
+       "centroid_hz": 1201,
+       "hnr_db": 6.4,
+       "jitter": 0.0077,
+       "hf_ratio": 0.0017,
+       "dyn_db": 16.5,
+       "loud_db": -17.2,
+       "dur_s": 4.23,
+       "peak": 0.712,
+       "artefacts": []
+      },
+      "dist": 0.527,
+      "letter": "B"
+     }
+    },
+    "chosen": "A",
+    "alternates": [
+     {
+      "_id": "218048373ed64a60936d325b2e13fa4a",
+      "title": "Friendly Young Storyteller",
+      "letter": "B",
+      "f0_hz": 102.1,
+      "dist": 0.527
+     }
+    ]
+   }
   },
   "JIRAIYA": {
-   "_id": "e686ae649ee44f219a108aacba206c1a",
-   "title": "calm storyteller male",
+   "_id": "0692ee4c94be4aa6a4f799b1f78c147a",
+   "title": "Jiraiya - Naruto",
    "tags": [
-    "male",
-    "middle-aged",
-    "narration",
-    "educational",
-    "deep",
-    "calm",
-    "professional",
-    "measured"
+    "name_match"
    ],
    "speed": 1.0,
    "temperature": 0.7,
    "post_fx": "",
-   "variant": "base",
-   "measured": {
-    "f0_hz": 109.3,
-    "f0_range_st": 9.95,
-    "wpm": 194.5,
-    "centroid_hz": 1035,
-    "hnr_db": 10.38,
-    "jitter": 0.0126,
-    "hf_ratio": 0.0007,
-    "dyn_db": 18.9,
-    "loud_db": -14.2,
-    "dur_s": 4.23,
-    "peak": 0.679,
-    "artefacts": []
-   },
-   "dist": 0.154,
-   "letter": "A",
-   "pinned": false,
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled Jiraiya - Naruto, highest usage (1974) of the English Jiraiya models. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "0692ee4c94be4aa6a4f799b1f78c147a",
+     "title": "Jiraiya - Naruto",
+     "languages": [
+      "en"
+     ],
+     "usage": 1974,
+     "likes": 3
+    },
+    {
+     "_id": "17add2f06ea549e48e58fcf77748c4c8",
+     "title": "Jiraiya",
+     "languages": [
+      "en"
+     ],
+     "usage": 1809,
+     "likes": 5
+    },
+    {
+     "_id": "8bf8c7b8547b4f318b015dabd39f0bc0",
+     "title": "Jiraiya",
+     "languages": [
+      "en"
+     ],
+     "usage": 1109,
+     "likes": 3
+    }
+   ],
    "target": {
     "f0_hz": [
      95,
@@ -3294,87 +3610,133 @@
     ],
     "look": ""
    },
-   "rationale": "calm storyteller male: median F0 109.3 Hz (target 95-135), 194.5 wpm (target 155-205); distance 0.154 via base",
-   "options": {
-    "A": {
-     "_id": "e686ae649ee44f219a108aacba206c1a",
-     "title": "calm storyteller male",
-     "tags": [
-      "male",
-      "middle-aged",
-      "narration",
-      "educational",
-      "deep",
-      "calm",
-      "professional",
-      "measured"
-     ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "",
-     "variant": "base",
-     "measured": {
-      "f0_hz": 109.3,
-      "f0_range_st": 9.95,
-      "wpm": 194.5,
-      "centroid_hz": 1035,
-      "hnr_db": 10.38,
-      "jitter": 0.0126,
-      "hf_ratio": 0.0007,
-      "dyn_db": 18.9,
-      "loud_db": -14.2,
-      "dur_s": 4.23,
-      "peak": 0.679,
-      "artefacts": []
-     },
-     "dist": 0.154,
-     "letter": "A"
+   "_previous": {
+    "_id": "e686ae649ee44f219a108aacba206c1a",
+    "title": "calm storyteller male",
+    "tags": [
+     "male",
+     "middle-aged",
+     "narration",
+     "educational",
+     "deep",
+     "calm",
+     "professional",
+     "measured"
+    ],
+    "speed": 1.0,
+    "temperature": 0.7,
+    "post_fx": "",
+    "variant": "base",
+    "measured": {
+     "f0_hz": 109.3,
+     "f0_range_st": 9.95,
+     "wpm": 194.5,
+     "centroid_hz": 1035,
+     "hnr_db": 10.38,
+     "jitter": 0.0126,
+     "hf_ratio": 0.0007,
+     "dyn_db": 18.9,
+     "loud_db": -14.2,
+     "dur_s": 4.23,
+     "peak": 0.679,
+     "artefacts": []
     },
-    "B": {
-     "_id": "697a707402bf47e9940b95a5f85fbe94",
-     "title": "Grandpa",
-     "tags": [
-      "male",
-      "old",
-      "advertisement",
-      "deep",
-      "authoritative",
-      "professional",
-      "calm",
-      "serious"
+    "dist": 0.154,
+    "letter": "A",
+    "pinned": false,
+    "target": {
+     "f0_hz": [
+      95,
+      135
      ],
-     "speed": 1.0,
-     "temperature": 0.7,
-     "post_fx": "",
-     "variant": "base",
-     "measured": {
-      "f0_hz": 116.6,
-      "f0_range_st": 10.6,
-      "wpm": 151.8,
-      "centroid_hz": 857,
-      "hnr_db": 11.61,
-      "jitter": 0.0184,
-      "hf_ratio": 0.0003,
-      "dyn_db": 17.1,
-      "loud_db": -20.9,
-      "dur_s": 5.41,
-      "peak": 0.309,
-      "artefacts": []
+     "wpm": [
+      155,
+      205
+     ],
+     "look": ""
+    },
+    "rationale": "calm storyteller male: median F0 109.3 Hz (target 95-135), 194.5 wpm (target 155-205); distance 0.154 via base",
+    "options": {
+     "A": {
+      "_id": "e686ae649ee44f219a108aacba206c1a",
+      "title": "calm storyteller male",
+      "tags": [
+       "male",
+       "middle-aged",
+       "narration",
+       "educational",
+       "deep",
+       "calm",
+       "professional",
+       "measured"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "",
+      "variant": "base",
+      "measured": {
+       "f0_hz": 109.3,
+       "f0_range_st": 9.95,
+       "wpm": 194.5,
+       "centroid_hz": 1035,
+       "hnr_db": 10.38,
+       "jitter": 0.0126,
+       "hf_ratio": 0.0007,
+       "dyn_db": 18.9,
+       "loud_db": -14.2,
+       "dur_s": 4.23,
+       "peak": 0.679,
+       "artefacts": []
+      },
+      "dist": 0.154,
+      "letter": "A"
      },
-     "dist": 0.211,
-     "letter": "B"
-    }
-   },
-   "chosen": "A",
-   "alternates": [
-    {
-     "_id": "697a707402bf47e9940b95a5f85fbe94",
-     "title": "Grandpa",
-     "letter": "B",
-     "f0_hz": 116.6,
-     "dist": 0.211
-    }
-   ]
+     "B": {
+      "_id": "697a707402bf47e9940b95a5f85fbe94",
+      "title": "Grandpa",
+      "tags": [
+       "male",
+       "old",
+       "advertisement",
+       "deep",
+       "authoritative",
+       "professional",
+       "calm",
+       "serious"
+      ],
+      "speed": 1.0,
+      "temperature": 0.7,
+      "post_fx": "",
+      "variant": "base",
+      "measured": {
+       "f0_hz": 116.6,
+       "f0_range_st": 10.6,
+       "wpm": 151.8,
+       "centroid_hz": 857,
+       "hnr_db": 11.61,
+       "jitter": 0.0184,
+       "hf_ratio": 0.0003,
+       "dyn_db": 17.1,
+       "loud_db": -20.9,
+       "dur_s": 5.41,
+       "peak": 0.309,
+       "artefacts": []
+      },
+      "dist": 0.211,
+      "letter": "B"
+     }
+    },
+    "chosen": "A",
+    "alternates": [
+     {
+      "_id": "697a707402bf47e9940b95a5f85fbe94",
+      "title": "Grandpa",
+      "letter": "B",
+      "f0_hz": 116.6,
+      "dist": 0.211
+     }
+    ]
+   }
   },
   "DEFAULT": {
    "_id": "406ced1db374417f9db24190f1b1be10",
@@ -3502,6 +3864,164 @@
      "dist": 1.876
     }
    ]
+  },
+  "NEJI": {
+   "_id": "9d70aec477f84f2bb75fb0d4091adca0",
+   "title": "Neji",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled Neji, highest usage (5268) and likes (27). Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "9d70aec477f84f2bb75fb0d4091adca0",
+     "title": "Neji",
+     "languages": [
+      "en"
+     ],
+     "usage": 5268,
+     "likes": 27
+    },
+    {
+     "_id": "7d6c7edfbd32429aad7090cc23925d70",
+     "title": "Neji",
+     "languages": [
+      "en"
+     ],
+     "usage": 1100,
+     "likes": 3
+    },
+    {
+     "_id": "7ff7e1354773403d871cdf9c9a17f2b2",
+     "title": "Kid neji",
+     "languages": [
+      "en"
+     ],
+     "usage": 744,
+     "likes": 4
+    }
+   ],
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "LEE": {
+   "_id": "97a6594b0210449ba56926d9e498853b",
+   "title": "Rock lee",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled Rock lee (only English Rock Lee); pitch is high (about 290 Hz) but he reads energetic and clean. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "97a6594b0210449ba56926d9e498853b",
+     "title": "Rock lee",
+     "languages": [
+      "en"
+     ],
+     "usage": 9583,
+     "likes": 30
+    }
+   ],
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "KISAME": {
+   "_id": "d8c057e5f4b849b1a0dec12adeb58ac3",
+   "title": "kisame",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-01): English model titled kisame, highest usage (1071) of the English Kisame models. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "d8c057e5f4b849b1a0dec12adeb58ac3",
+     "title": "kisame",
+     "languages": [
+      "en"
+     ],
+     "usage": 1071,
+     "likes": 6
+    },
+    {
+     "_id": "a5ff11c694264b0fa3d24dbd56afa95b",
+     "title": "kisame",
+     "languages": [
+      "en"
+     ],
+     "usage": 108,
+     "likes": 0
+    },
+    {
+     "_id": "14def88c7e974a03808e815a640152f6",
+     "title": "Kisame",
+     "languages": [
+      "es"
+     ],
+     "usage": 529,
+     "likes": 4
+    }
+   ],
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "ITACHI": {
+   "_id": "2290527a188e4b7fa50e0d0b60368bfe",
+   "title": "ITACHI UCHIHA",
+   "tags": [
+    "itachi"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "owner",
+   "pinned": true,
+   "rationale": "chosen by the channel owner: https://fish.audio/m/2290527a188e4b7fa50e0d0b60368bfe/ (en, 12145 uses)",
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT",
+   "candidates": [
+    {
+     "_id": "ee741dabfc2f48b98a405004aad1c33e",
+     "title": "Itachi",
+     "languages": [
+      "en"
+     ],
+     "usage": 30862,
+     "likes": 93
+    },
+    {
+     "_id": "2290527a188e4b7fa50e0d0b60368bfe",
+     "title": "ITACHI UCHIHA",
+     "languages": [
+      "en"
+     ],
+     "usage": 12145,
+     "likes": 16
+    },
+    {
+     "_id": "f484aee2151a429baf38351e6177c3c4",
+     "title": "Itachi",
+     "languages": [
+      "en"
+     ],
+     "usage": 11519,
+     "likes": 51
+    }
+   ]
   }
  },
  "warnings": [],
@@ -3530,5 +4050,6 @@
   "credit_before": 1.0,
   "credit_after": 1.0
  },
- "_energy": "Energy lock 2026-11-29: speed/temperature/post_fx/delivery on the pinned roles come from build/copycat/naruto-auditions/energy/ (see energy_index.md, copycat/delivery.py, projects/naruto-whatif-ep01/DELIVERY_NOTES.md). Voice ids and pins untouched."
+ "_energy": "Energy lock 2026-11-29: speed/temperature/post_fx/delivery on the pinned roles come from build/copycat/naruto-auditions/energy/ (see energy_index.md, copycat/delivery.py, projects/naruto-whatif-ep01/DELIVERY_NOTES.md). Voice ids and pins untouched.",
+ "name_match_note": "2026-12-01: ITACHI owner pick; DANZO ZABUZA HAKU OROCHIMARU KABUTO NEJI GAARA LEE KISAME JIRAIYA picked by character-name search (variant name_match, each with top candidates and _previous). TAZUNA INARI GATO IBIKI ANKO kept: no English model for that character."
 }
