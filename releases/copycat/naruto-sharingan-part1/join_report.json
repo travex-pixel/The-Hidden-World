@@ -1,0 +1,117 @@
+{
+ "projects": [
+  "naruto-sharingan-s1",
+  "naruto-sharingan-s2",
+  "naruto-sharingan-s3",
+  "naruto-sharingan-s4"
+ ],
+ "offsets": [
+  0.0,
+  1031.314,
+  2064.288,
+  3131.821
+ ],
+ "segment_durations": [
+  1031.314,
+  1032.974,
+  1067.533,
+  1052.8
+ ],
+ "master": "releases/copycat/naruto-sharingan-part1/master.mp4",
+ "verify": {
+  "ok": false,
+  "checks": [
+   {
+    "name": "duration == sum of segments (+-0.10 s)",
+    "ok": true,
+    "value": "4184.642 vs 4184.621"
+   },
+   {
+    "name": "video / audio stream durations agree (+-0.05 s)",
+    "ok": true,
+    "value": "4184.621 / 4184.641"
+   },
+   {
+    "name": "join 1 @ 1031.31s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 1: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 47.3 ms"
+   },
+   {
+    "name": "join 1: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 1031.335s audio 1031.296s"
+   },
+   {
+    "name": "join 1: no black frames within +-0.6 s",
+    "ok": false,
+    "value": [
+     [
+      "0.621029",
+      "0.887695"
+     ]
+    ]
+   },
+   {
+    "name": "join 2 @ 2064.29s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 2: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 40.7 ms"
+   },
+   {
+    "name": "join 2: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 2064.309s audio 2064.274s"
+   },
+   {
+    "name": "join 2: no black frames within +-0.6 s",
+    "ok": false,
+    "value": [
+     [
+      "0.621029",
+      "0.887695"
+     ]
+    ]
+   },
+   {
+    "name": "join 3 @ 3131.82s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 3: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 33.3 ms"
+   },
+   {
+    "name": "join 3: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 3131.809s audio 3131.808s"
+   },
+   {
+    "name": "join 3: no black frames within +-0.6 s",
+    "ok": false,
+    "value": [
+     [
+      "0.621354",
+      "0.888021"
+     ]
+    ]
+   }
+  ],
+  "joins": [
+   1031.314,
+   2064.288,
+   3131.821
+  ],
+  "duration": 4184.642383
+ }
+}
