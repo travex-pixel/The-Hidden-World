@@ -21,7 +21,23 @@ C['wl']['chapters'] = {
     "ch12": {"scenes": ["village_night", "rooftop_night", "arena", "hokage_office", "neutral_portrait", "object", "training_ground"], "time": "night", "who": ALLWHO, "graded_scenes": G + ["arena", "hokage_office", "village_day"]},
 }
 EYE_R = ["b004", "b007..b040", "b057..b064", "b074..b081", "b101..b137", "b142..b149", "b160..b164", "b003", "b088", "b090", "b110", "b169", "b189"]
-C['wl']['frame_only'] = {"ns_%04d" % i: EYE_R for i in range(1, 29)}
+C['wl']['frame_only'] = {"ns_%04d" % i: EYE_R for i in (1, 3, 4, 6, 7, 9, 12, 13, 19, 22, 23, 24, 26, 28)}
+
+_wl = json.load(open(P + 'whitelist.json'))
+_order = [b['id'] for ch in json.load(open(P + 'script.json'))['chapters'] for b in ch['beats']]
+_GRID = {"b003", "b088", "b090", "b110", "b169", "b189"}
+_rng, _cur = [], None
+for _b in _order:
+    if _b in _GRID:
+        if _cur:
+            _rng.append(_cur[0] + ".." + _cur[1]); _cur = None
+    else:
+        _cur = (_cur[0], _b) if _cur else (_b, _b)
+if _cur:
+    _rng.append(_cur[0] + ".." + _cur[1])
+for _k, _v in _wl.items():
+    if _k.startswith('nr_') and 'naruto' in (_v.get('who') or []) and 'naruto_clones' not in _v['who'] and _v.get('scale') != 'wide':
+        C['wl']['frame_only'][_k] = _rng
 C['wl']['extra_who'] = []
 C['wl']['mention'] = {}
 C['wl']['avoid'] = ["nr_0482", "ns_0010", "ns_0021", "nr_0064", "nr_2379", "nr_0402", "nr_1791"]
@@ -91,7 +107,6 @@ def ins(beat, **spec):
     C['extra_inserts'][beat] = spec
 
 
-exec(open(HERE + '/pools_s3.py').read())
 exec(open(HERE + '/plan_s3.py').read())
 
 order = [b['id'] for ch in json.load(open(P + 'script.json'))['chapters'] for b in ch['beats']]
@@ -149,7 +164,7 @@ for t, k, q in events:
     else:
         node = v['duo'][q]
     prim = (node['asset_id'], node.get('crop'))
-    alts = ALT.get(k, []) if q is None else DALT.get((k, node.pop('_k', None)), [])
+    alts = (ALT.get(k, []) if q is None else DALT.get((k, node.pop('_k', None)), [])) + CLS.get(node['asset_id'], [])
     if q is not None:
         node.pop('_k', None)
     chosen = None
