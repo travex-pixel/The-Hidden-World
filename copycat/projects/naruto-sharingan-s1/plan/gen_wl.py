@@ -81,7 +81,7 @@ W['nr_0168']['who'] = []
 # Naruto ns_ frames (edited eye, left eye red) - labelled from their sources
 V = {a['id']: a for a in json.load(open(ROOT / 'assets/cache/naruto/vault.json'))['assets']}
 sf = json.load(open(P / 'sharingan_frames.json'))['frames']
-SKIP = {'ns_0002', 'ns_0003', 'ns_0007', 'ns_0014', 'ns_0018'}      # Rasengan / rubber-ball frames and a tiny one
+SKIP = {'ns_0002', 'ns_0003', 'ns_0007', 'ns_0010', 'ns_0014', 'ns_0018', 'ns_0021'}      # Rasengan / rubber-ball frames and a tiny one
 for f in sf:
     nid, src = f['id'], f['src']
     if nid not in V or nid in SKIP: continue
