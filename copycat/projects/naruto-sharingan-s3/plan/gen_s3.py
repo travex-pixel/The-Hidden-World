@@ -38,6 +38,11 @@ if _cur:
 for _k, _v in _wl.items():
     if _k.startswith('nr_') and 'naruto' in (_v.get('who') or []) and 'naruto_clones' not in _v['who'] and _v.get('scale') != 'wide':
         C['wl']['frame_only'][_k] = _rng
+C['wl']['beats'] = {
+    "b154..b169": {"time": "day", "scenes": ["arena", "neutral_portrait", "object"], "graded_scenes": []},
+    "b170..b182": {"time": "lamp", "scenes": ["hokage_office", "neutral_portrait", "object"]},
+    "b183..b189": {"time": "day", "scenes": ["village_day", "training_ground", "neutral_portrait", "object"]},
+}
 C['wl']['extra_who'] = []
 C['wl']['mention'] = {}
 C['wl']['avoid'] = ["nr_0482", "ns_0010", "ns_0021", "nr_0064", "nr_2379", "nr_0402", "nr_1791"]

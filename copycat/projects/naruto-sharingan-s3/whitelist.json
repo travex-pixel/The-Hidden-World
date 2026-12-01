@@ -402,20 +402,6 @@
   "w": 1440,
   "h": 1080
  },
- "nr_0144": {
-  "fight": true,
-  "scene": "training_ground",
-  "time": "day",
-  "who": [
-   "sasuke"
-  ],
-  "expression": "determined",
-  "scale": "medium",
-  "note": "Sasuke throws shuriken",
-  "ok_as_night": false,
-  "w": 1440,
-  "h": 1080
- },
  "nr_0155": {
   "scene": "exam_hall",
   "time": "interior",
@@ -2669,21 +2655,6 @@
   "w": 1558,
   "h": 835
  },
- "nr_1862": {
-  "fight": true,
-  "scene": "forest_of_death",
-  "time": "day",
-  "who": [
-   "naruto",
-   "sasuke"
-  ],
-  "expression": "determined",
-  "scale": "wide",
-  "note": "Naruto and Sasuke ready in forest",
-  "ok_as_night": false,
-  "w": 1280,
-  "h": 960
- },
  "nr_1863": {
   "scene": "neutral_portrait",
   "time": "day",
@@ -2921,28 +2892,6 @@
    0.45
   ]
  },
- "nr_2317": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "sasuke"
-  ],
-  "expression": "gentle",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "(2nd pass)",
-  "w": 1080,
-  "h": 1080,
-  "focus": [
-   0.5,
-   0.45
-  ],
-  "crop_only": {
-   "x": 0.5,
-   "y": 0.45,
-   "zoom": 1.4
-  }
- },
  "nr_2343": {
   "power": "seal",
   "scene": "object",
@@ -3010,44 +2959,6 @@
     0.3
    ]
   ],
-  "power": "clones"
- },
- "nr_0084": {
-  "scene": "forest_night_ep1",
-  "time": "day",
-  "who": [
-   "naruto_clones",
-   "mizuki"
-  ],
-  "expression": "shout",
-  "scale": "medium",
-  "ok_as_night": true,
-  "note": "clone barrage dogpile",
-  "w": 1440,
-  "h": 1080,
-  "focus": [
-   0.5,
-   0.5
-  ],
-  "clone_points": [
-   [
-    0.2,
-    0.4
-   ],
-   [
-    0.85,
-    0.2
-   ],
-   [
-    0.6,
-    0.85
-   ],
-   [
-    0.15,
-    0.15
-   ]
-  ],
-  "fight": true,
   "power": "clones"
  },
  "nr_0146": {
@@ -3637,23 +3548,6 @@
   "w": 1440,
   "h": 1080
  },
- "ns_0013": {
-  "scene": "village_day",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "shock",
-  "scale": "medium",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT left eye red: shocked, sky",
-  "w": 1920,
-  "h": 1080,
-  "focus": [
-   0.8,
-   0.5
-  ]
- },
  "ns_0019": {
   "scene": "training_ground",
   "time": "day",
@@ -3684,19 +3578,6 @@
   },
   "w": 1918,
   "h": 1080
- },
- "ns_0022": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "serious",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT left eye red: close-up narrow serious, day",
-  "w": 1388,
-  "h": 1050
  },
  "ns_0023": {
   "scene": "forest_night_ep1",
@@ -3805,32 +3686,31 @@
   "w": 1912,
   "h": 1078
  },
- "nr_0020": {
-  "scene": "exam_hall",
-  "time": "interior",
+ "nr_1104": {
+  "scene": "arena",
+  "time": "day",
   "who": [
-   "sasuke",
-   "sakura"
+   "rock_lee"
   ],
-  "expression": "neutral",
+  "expression": "shout",
   "scale": "medium",
   "ok_as_night": true,
-  "note": "Sasuke and Sakura standing in a hall",
-  "w": 1024,
-  "h": 768
+  "note": "Lee kicking, flames",
+  "w": 1264,
+  "h": 960
  },
- "nr_0183": {
-  "scene": "exam_hall",
-  "time": "interior",
+ "nr_1467": {
+  "scene": "forest_of_death",
+  "time": "day",
   "who": [
-   "sasuke"
+   "naruto"
   ],
-  "expression": "neutral",
+  "expression": "hurt",
   "scale": "wide",
   "ok_as_night": true,
-  "note": "Sasuke in an academy hall",
-  "w": 1440,
-  "h": 1080
+  "note": "Naruto walking away on muddy ground",
+  "w": 1196,
+  "h": 890
  },
  "nr_0240": {
   "scene": "neutral_portrait",
@@ -3842,19 +3722,6 @@
   "scale": "medium",
   "ok_as_night": true,
   "note": "Sasuke close beside someone, night",
-  "w": 1280,
-  "h": 720
- },
- "nr_1433": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "orochimaru"
-  ],
-  "expression": "calm",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "Orochimaru calm",
   "w": 1280,
   "h": 720
  },
@@ -4407,5 +4274,35 @@
   },
   "w": 1280,
   "h": 692
+ },
+ "ns_0013": {
+  "scene": "village_day",
+  "time": "day",
+  "who": [
+   "naruto"
+  ],
+  "expression": "shock",
+  "scale": "medium",
+  "ok_as_night": true,
+  "note": "SHARINGAN-EDIT left eye red: shocked, sky",
+  "w": 1920,
+  "h": 1080,
+  "focus": [
+   0.8,
+   0.5
+  ]
+ },
+ "ns_0022": {
+  "scene": "neutral_portrait",
+  "time": "day",
+  "who": [
+   "naruto"
+  ],
+  "expression": "serious",
+  "scale": "closeup",
+  "ok_as_night": true,
+  "note": "SHARINGAN-EDIT left eye red: close-up narrow serious, day",
+  "w": 1388,
+  "h": 1050
  }
 }

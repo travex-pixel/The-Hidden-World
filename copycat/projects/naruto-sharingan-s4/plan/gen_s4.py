@@ -22,7 +22,7 @@ for k, v in WLJ.items():
 for k in ('nr_0477', 'nr_0953'): FO[k] = ["b107..b111"]
 FO['nr_0141'] = ["b001..b192"]
 C['wl']['frame_only'] = FO
-C['wl']['beats'].update({
+C['wl'].setdefault('beats', {}).update({
  "b108..b123": {"time": "night", "scenes": ["rooftop_night", "village_night", "village_under_attack", "training_ground"], "who": ["naruto", "naruto_clones"]},
 })
 C['lock_seconds'] = 20

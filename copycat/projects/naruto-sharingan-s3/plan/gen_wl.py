@@ -6,8 +6,8 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(P[:-1]))) + '/'
 old = json.load(open(R + 'copycat/projects/naruto-1000y-s3/whitelist.json'))
 s1 = json.load(open(R + 'copycat/projects/naruto-sharingan-s1/whitelist.json'))
 V = {e['id']: e for e in json.load(open(R + 'assets/cache/naruto/vault.json'))['assets']}
-EXC = {'nr_0402', 'nr_1718', 'nr_0346', 'nr_1241', 'nr_0550', 'nr_1791', 'nr_0951', 'nr_0546', 'nr_0141x'}
-src = open(HERE + '/plan_s3.py').read() + ' nr_0382 nr_0090 nr_1039 nr_0316 nr_0094 nr_0220 nr_0874 nr_1433 nr_1771 nr_1066 nr_2240 nr_1382 nr_0020 nr_0240 nr_0183 nr_1316'
+EXC = {'nr_0016', 'nr_0905', 'nr_2317', 'nr_0144', 'nr_0020', 'nr_1862', 'nr_0183', 'nr_1433', 'nr_0402', 'nr_1718', 'nr_0346', 'nr_1241', 'nr_0550', 'nr_1791', 'nr_0951', 'nr_0546', 'nr_0141x'}
+src = open(HERE + '/plan_s3.py').read() + ' nr_0382 nr_0090 nr_1039 nr_0316 nr_0094 nr_0220 nr_0874 nr_1771 nr_1066 nr_2240 nr_1382 nr_0020 nr_0240 nr_0183 nr_1316'
 used = set(re.findall(r'\b(n[rs]_\d{4})\b', src))
 
 
@@ -18,10 +18,9 @@ def L(scene, time, who, expr, scale, note, ok=True, **kw):
 
 
 NEW = {
-    'nr_0020': L('exam_hall', 'interior', ['sasuke', 'sakura'], 'neutral', 'medium', 'Sasuke and Sakura standing in a hall'),
-    'nr_0183': L('exam_hall', 'interior', ['sasuke'], 'neutral', 'wide', 'Sasuke in an academy hall'),
+    'nr_1104': L('arena', 'day', ['rock_lee'], 'shout', 'medium', 'Lee kicking, flames'),
+    'nr_1467': L('forest_of_death', 'day', ['naruto'], 'hurt', 'wide', 'Naruto walking away on muddy ground'),
     'nr_0240': L('neutral_portrait', 'night', ['sasuke'], 'angry', 'medium', 'Sasuke close beside someone, night'),
-    'nr_1433': L('neutral_portrait', 'day', ['orochimaru'], 'calm', 'closeup', 'Orochimaru calm'),
     'nr_1771': L('neutral_portrait', 'interior', ['orochimaru'], 'calm', 'closeup', 'Orochimaru in white'),
     'nr_1316': L('uchiha_flashback', 'night', [], 'neutral', 'wide', 'night cliff, a crow flying up'),
     'nr_0001': L('arena', 'day', [], 'neutral', 'wide', 'chunin arena wide with the statue hands'),
