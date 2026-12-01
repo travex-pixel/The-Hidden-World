@@ -93,7 +93,6 @@ NS = {
  'ns_0006': (['naruto'], 'closeup', 'shocked, dark, wide-eyed'),
  'ns_0009': (['naruto', 'sasuke'], 'medium', 'calm face-off with Sasuke (crop Naruto)'),
  'ns_0012': (['naruto'], 'closeup', 'gritting teeth, extreme close-up, desk'),
- 'ns_0017': (['naruto'], 'closeup', 'grimace, motion blur, ghost overlay'),
  'ns_0023': (['naruto', 'naruto_clones'], 'wide', 'foreground face among clones, lower right'),
  'ns_0024': (['naruto'], 'closeup', 'calm quiet smile, extreme close-up'),
  'ns_0028': (['naruto'], 'medium', 'grin, hand on headband'),
@@ -101,7 +100,7 @@ NS = {
 }
 for i, (who, sc, n) in NS.items():
     A(i, 'neutral_portrait', 'day', who, 'serious', sc, n, maxz=2.2 if sc == 'closeup' else 1.8)
-FACES = {'ns_0004': (.5, .45), 'ns_0006': (.5, .5), 'ns_0012': (.5, .45), 'ns_0017': (.414, .668), 'ns_0001': (.8, .3), 'ns_0003': (.86, .42),
+FACES = {'ns_0004': (.5, .45), 'ns_0006': (.5, .5), 'ns_0012': (.5, .45), 'ns_0001': (.8, .3), 'ns_0003': (.86, .42),
          'ns_0009': (.3, .4), 'ns_0024': (.5, .45), 'ns_0028': (.55, .4), 'ns_0023': (.6, .75), 'ns_0019': (.55, .45)}
 for k, v in W.items():
     if k.startswith('ns_'):

@@ -93,7 +93,7 @@ add('nr_0203','training_ground','day',['naruto','sasuke'],'angry','medium','Naru
 add('nr_0240','training_ground','day',['naruto','sasuke'],'grin','medium','Sasuke and Naruto close, Naruto holds him',False)
 add('nr_0622','woods_morning','day',['haku'],'neutral','closeup','Haku portrait with sparkles',False,focus=[0.5,0.45])
 # --- Sharingan-edited Naruto (ns_), eye open: restricted by wl.frame_only
-KEEP_NS={'ns_00'+x for x in '01 03 04 06 07 09 12 13 14 20 22 23 24 28'.split()}
+KEEP_NS={'ns_00'+x for x in '01 03 04 06 07 09 12 13 14 20 23 24 28'.split()}
 NS=json.load(open(R+'copycat/projects/naruto-sharingan-s1/sharingan_frames.json'))['frames']
 for f in NS:
     i=f['id']
