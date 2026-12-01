@@ -3012,6 +3012,44 @@
   ],
   "power": "clones"
  },
+ "nr_0084": {
+  "scene": "forest_night_ep1",
+  "time": "day",
+  "who": [
+   "naruto_clones",
+   "mizuki"
+  ],
+  "expression": "shout",
+  "scale": "medium",
+  "ok_as_night": true,
+  "note": "clone barrage dogpile",
+  "w": 1440,
+  "h": 1080,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "clone_points": [
+   [
+    0.2,
+    0.4
+   ],
+   [
+    0.85,
+    0.2
+   ],
+   [
+    0.6,
+    0.85
+   ],
+   [
+    0.15,
+    0.15
+   ]
+  ],
+  "fight": true,
+  "power": "clones"
+ },
  "nr_0146": {
   "scene": "object",
   "time": "interior",
@@ -3564,13 +3602,12 @@
   "scale": "medium",
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT left eye red: calm determined, face-off, day",
-  "crop_only": {
-   "x": 0.3,
-   "y": 0.38,
-   "zoom": 1.85
-  },
   "w": 1429,
-  "h": 1080
+  "h": 1080,
+  "focus": [
+   0.3,
+   0.38
+  ]
  },
  "ns_0012": {
   "scene": "classroom_academy",
@@ -3612,11 +3649,10 @@
   "note": "SHARINGAN-EDIT left eye red: shocked, sky",
   "w": 1920,
   "h": 1080,
-  "crop_only": {
-   "x": 0.8,
-   "y": 0.5,
-   "zoom": 1.9
-  }
+  "focus": [
+   0.8,
+   0.5
+  ]
  },
  "ns_0019": {
   "scene": "training_ground",
@@ -4347,11 +4383,6 @@
    0.78,
    0.5
   ],
-  "crop_only": {
-   "x": 0.78,
-   "y": 0.5,
-   "zoom": 1.4
-  },
   "w": 1920,
   "h": 1080
  },

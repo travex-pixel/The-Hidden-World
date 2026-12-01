@@ -872,7 +872,7 @@
    "b029": 1,
    "b030": 1,
    "b031": 1,
-   "b032": 2,
+   "b032": 1,
    "b033": 1,
    "b034": 1,
    "b035": 1,
@@ -1182,27 +1182,14 @@
   "grade": null
  },
  "b008#0": {
-  "asset_id": "nr_0029",
+  "asset_id": "nr_0534",
   "crop": {
    "x": 0.5,
    "y": 0.5,
    "zoom": 1.0
   },
   "layout": "fill_force",
-  "grade": null,
-  "power": {
-   "kind": "eyes",
-   "auto": 8,
-   "region": [
-    0.2,
-    0.28,
-    0.8,
-    0.62
-   ],
-   "t": 0.3,
-   "stagger": 1.8,
-   "r": 5
-  }
+  "grade": "night"
  },
  "b009#0": {
   "asset_id": "nr_1137",
@@ -1310,16 +1297,6 @@
   "grade": null
  },
  "b015#0": {
-  "asset_id": "nr_1061",
-  "crop": {
-   "x": 0.53,
-   "y": 0.5,
-   "zoom": 1.07
-  },
-  "layout": "fill_force",
-  "grade": null
- },
- "b016#0": {
   "asset_id": "nr_1109",
   "crop": {
    "x": 0.53,
@@ -1327,7 +1304,17 @@
    "zoom": 1.07
   },
   "layout": "fill_force",
-  "grade": null
+  "grade": "night"
+ },
+ "b016#0": {
+  "asset_id": "nr_0029",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.0
+  },
+  "layout": "fill_force",
+  "grade": "night"
  },
  "b017#0": {
   "asset_id": "ns_0012",
@@ -1581,26 +1568,16 @@
   "grade": "night"
  },
  "b032#0": {
-  "asset_id": "nr_2362",
-  "crop": {
-   "x": 0.5,
-   "y": 0.45,
-   "zoom": 1.2
-  },
-  "layout": "fill_force",
-  "grade": null
- },
- "b032#1": {
   "duo": {
    "variant": "side",
    "big": 0,
-   "react": 0.5,
+   "react": 0.55,
    "a": {
-    "asset_id": "nr_2368",
+    "asset_id": "nr_2362",
     "crop": {
      "x": 0.5,
      "y": 0.45,
-     "zoom": 1.35
+     "zoom": 1.25
     },
     "speaker": "DANZO"
    },
@@ -1649,9 +1626,9 @@
  "b036#0": {
   "asset_id": "nr_1235",
   "crop": {
-   "x": 0.5,
-   "y": 0.35,
-   "zoom": 1.3
+   "x": 0.53,
+   "y": 0.4,
+   "zoom": 1.07
   },
   "layout": "fill_force",
   "grade": null
@@ -1672,11 +1649,11 @@
    "big": 0,
    "react": 0.4,
    "a": {
-    "asset_id": "nr_2358",
+    "asset_id": "nr_2368",
     "crop": {
      "x": 0.53,
      "y": 0.45,
-     "zoom": 1.07
+     "zoom": 1.27
     }
    },
    "b": {
@@ -1701,11 +1678,11 @@
   "grade": null
  },
  "b040#0": {
-  "asset_id": "nr_2359",
+  "asset_id": "nr_2358",
   "crop": {
-   "x": 0.53,
+   "x": 0.55,
    "y": 0.4,
-   "zoom": 1.17
+   "zoom": 1.5
   },
   "layout": "fill_force",
   "grade": null
@@ -2140,11 +2117,11 @@
   "grade": null
  },
  "b068#0": {
-  "asset_id": "nr_1785",
+  "asset_id": "nr_0092",
   "crop": {
    "x": 0.5,
-   "y": 0.42,
-   "zoom": 1.45
+   "y": 0.45,
+   "zoom": 1.5
   },
   "layout": "fill_force",
   "grade": null
@@ -2427,9 +2404,9 @@
  "b088#0": {
   "asset_id": "nr_1061",
   "crop": {
-   "x": 0.47,
+   "x": 0.53,
    "y": 0.5,
-   "zoom": 1.14
+   "zoom": 1.07
   },
   "layout": "fill_force",
   "grade": "night",
@@ -3508,11 +3485,11 @@
   "grade": "interior_lamp"
  },
  "b153#0": {
-  "asset_id": "nr_1380",
+  "asset_id": "nr_0389",
   "crop": {
    "x": 0.5,
-   "y": 0.5,
-   "zoom": 1.0
+   "y": 0.42,
+   "zoom": 1.2
   },
   "layout": "fill_force",
   "grade": "interior_lamp"
@@ -3653,21 +3630,21 @@
   }
  },
  "b163#0": {
-  "asset_id": "ns_0003",
-  "crop": {
-   "x": 0.78,
-   "y": 0.5,
-   "zoom": 1.55
-  },
-  "layout": "fill_force",
-  "grade": null
- },
- "b164#0": {
   "asset_id": "ns_0006",
   "crop": {
    "x": 0.66,
    "y": 0.46,
    "zoom": 1.51
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b164#0": {
+  "asset_id": "ns_0024",
+  "crop": {
+   "x": 0.56,
+   "y": 0.42,
+   "zoom": 1.54
   },
   "layout": "fill_force",
   "grade": null
@@ -3753,11 +3730,11 @@
   "grade": "interior_lamp"
  },
  "b171#0": {
-  "asset_id": "nr_0389",
+  "asset_id": "nr_1380",
   "crop": {
-   "x": 0.5,
-   "y": 0.42,
-   "zoom": 1.3
+   "x": 0.47,
+   "y": 0.4,
+   "zoom": 1.39
   },
   "layout": "fill_force",
   "grade": "interior_lamp"
@@ -3828,11 +3805,11 @@
     "grade": "interior_lamp"
    },
    "b": {
-    "asset_id": "nr_1380",
+    "asset_id": "nr_0389",
     "crop": {
-     "x": 0.5,
-     "y": 0.4,
-     "zoom": 1.4
+     "x": 0.53,
+     "y": 0.42,
+     "zoom": 1.27
     },
     "grade": "interior_lamp"
    }
@@ -3959,11 +3936,11 @@
   "grade": null
  },
  "b183#1": {
-  "asset_id": "nr_0389",
+  "asset_id": "nr_1380",
   "crop": {
    "x": 0.5,
-   "y": 0.42,
-   "zoom": 1.2
+   "y": 0.45,
+   "zoom": 1.0
   },
   "layout": "fill_force",
   "grade": "interior_lamp"

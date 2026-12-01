@@ -62,7 +62,7 @@ NEW = {
     'nr_1711': L('arena', 'day', ['rock_lee'], 'shout', 'wide', 'Lee green aura in the forest'),
     'nr_2318': L('forest_of_death', 'night', ['root', 'anbu'], 'neutral', 'wide', 'masked agents on a fallen tree'),
     'nr_2386': L('uchiha_flashback', 'day', [], 'neutral', 'wide', 'crow swarm on a pink sky'),
-    'ns_0003': L('neutral_portrait', 'day', ['naruto'], 'shout', 'closeup', 'SHARINGAN-EDIT left eye red: shouting, offering fruit', focus=[0.78, 0.5], crop_only={'x': 0.78, 'y': 0.5, 'zoom': 1.4}),
+    'ns_0003': L('neutral_portrait', 'day', ['naruto'], 'shout', 'closeup', 'SHARINGAN-EDIT left eye red: shouting, offering fruit', focus=[0.78, 0.5]),
     'ns_0007': L('neutral_portrait', 'day', ['naruto'], 'shout', 'closeup', 'SHARINGAN-EDIT left eye red: shouting (crop out the Rasengan)', focus=[0.8, 0.3], crop_only={'x': 0.8, 'y': 0.3, 'zoom': 1.9}),
 }
 WL = {'_note': 'naruto-sharingan-s3: hand-verified frames (picture editor pass); built by plan/gen_wl.py'}
@@ -93,8 +93,9 @@ for k in list(WL):
     if k.startswith('ns_') and int(k[3:]) not in NS_OK:
         del WL[k]
 # crops that must never be shown wide (Sasuke / ostrich / Rasengan neighbours)
-for k, cr in (('ns_0009', (0.3, 0.38, 1.85)), ('ns_0013', (0.8, 0.5, 1.9))):
-    WL[k]['crop_only'] = {'x': cr[0], 'y': cr[1], 'zoom': cr[2]}
+for k, fc in (('ns_0009', (0.3, 0.38)), ('ns_0013', (0.8, 0.5))):
+    WL[k].pop('crop_only', None)
+    WL[k]['focus'] = list(fc)
 WL['nr_0073'].pop('crop_only', None)
 missing = sorted(k for k in used if k not in WL)
 print('whitelist', len(WL), 'missing', missing)

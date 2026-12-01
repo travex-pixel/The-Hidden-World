@@ -72,6 +72,19 @@ A('nr_1311', 'object', 'day', ['itachi'], 'neutral', 'closeup', 'Sharingan eye c
 # ---- night forest clone crowds (the thousand: dark grade + eyes)
 for i, n in (('nr_0029', 'huge clone crowd in a dark forest'), ('nr_1061', 'huge clone crowd in a dark forest'), ('nr_1109', 'huge clone crowd in a dark forest')):
     A(i, 'rooftop_night', 'night', ['naruto_clones'], 'neutral', 'wide', n + ' (stand-in for rooftops)', night=True, maxz=1.8)
+
+# ---- second batch
+A('nr_0212', 'training_ground', 'day', ['kakashi'], 'intense', 'medium', 'Kakashi back view, Chidori lightning in his hand (training)', maxz=1.5)
+A('nr_1386', 'training_ground', 'day', ['sasuke', 'kakashi'], 'intense', 'wide', 'Sasuke attacks Kakashi on a hillside, green hills')
+A('nr_0733', 'arena', 'day', ['gaara'], 'angry', 'medium', 'Gaara half-swallowed by a Shukaku clawed arm', maxz=1.5)
+A('nr_0396', 'arena', 'day', ['gaara'], 'sad', 'medium', 'small Gaara alone on a sand dune')
+A('nr_1305', 'neutral_portrait', 'day', ['gaara'], 'sad', 'closeup', 'Gaara crying close-up (sand skin, black eyes)', maxz=1.4, flashback=True)
+A('nr_0041', 'village_under_attack', 'day', [], 'neutral', 'wide', 'fireball explosion, tiny figures')
+A('nr_0146', 'village_under_attack', 'day', [], 'neutral', 'wide', 'fireball explosion with speed lines', maxz=1.5)
+A('nr_2373', 'uchiha_flashback', 'night', [], 'serious', 'closeup', 'Shisui face, serious, night (flashback)', flashback=True, maxz=1.4)
+A('nr_2364', 'uchiha_flashback', 'dusk', ['itachi'], 'neutral', 'medium', 'Itachi and Shisui at dusk (flashback)', flashback=True, maxz=1.4)
+A('nr_2363', 'uchiha_flashback', 'interior', [], 'serious', 'closeup', 'Shisui Sharingan close-up (flashback)', flashback=True, maxz=1.4)
+A('nr_2354', 'uchiha_flashback', 'day', ['itachi'], 'neutral', 'medium', 'young Itachi and Shisui in the forest (flashback)', flashback=True, maxz=1.4)
 # ---- ns_ Sharingan frames (left eye red).  Only valid in beat ranges set by wl.frame_only
 NS = {
  'ns_0001': (['naruto', 'sakura'], 'closeup', 'furious Naruto, Sakura beside (crop to Naruto)'),
@@ -90,6 +103,12 @@ NS = {
 }
 for i, (who, sc, n) in NS.items():
     A(i, 'neutral_portrait', 'day', who, 'serious', sc, n, maxz=2.2 if sc == 'closeup' else 1.8)
+FACES = {'ns_0004': (.5, .45), 'ns_0006': (.5, .5), 'ns_0012': (.5, .45), 'ns_0017': (.45, .6), 'ns_0001': (.8, .3), 'ns_0003': (.82, .42), 'ns_0022': (.57, .47),
+         'ns_0009': (.3, .4), 'ns_0020': (.6, .3), 'ns_0024': (.5, .45), 'ns_0028': (.55, .4), 'ns_0023': (.6, .75), 'ns_0019': (.55, .45)}
+for k, v in W.items():
+    if k.startswith('ns_'):
+        v['ok_as_night'] = True; v['faces'] = {'naruto': list(FACES[k])}; v['focus'] = list(FACES[k])
+    elif k != '_note' and 'naruto' in (v.get('who') or []): v['ok_as_night'] = True
 for k, v in W.items():
     if k.startswith('nr_') and k not in OLD and 'who' not in v: print('no who', k)
 json.dump(W, open(P + 'whitelist.json', 'w'), indent=1)

@@ -143,11 +143,26 @@ for k, v in OV.items():
         events.append((slot_t(k), k, None))
 events.sort()
 used = {}      # asset -> [(t, crop)]
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(P[:-1]))))
+from copycat import mapper as _m
+_V = {e['id']: e.get('dhash') for e in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(P[:-1]))), 'assets/cache/naruto/vault.json')))['assets']}
+_NEAR = {}
+def near(a):
+    if a not in _NEAR:
+        h = int(_V[a], 16) if _V.get(a) else None
+        _NEAR[a] = [b for b, hb in _V.items() if h is not None and hb and b != a and b[:2] in ('nr', 'ns') and bin(h ^ int(hb, 16)).count('1') <= _m.NEAR_DUP]
+    return _NEAR[a]
 def ok(a, t, crop):
     L = used.get(a, [])
     if len(L) >= 5:
         return False
-    return all(abs(t - t0) >= GAP for t0, _ in L)
+    if not all(abs(t - t0) >= GAP for t0, _ in L):
+        return False
+    for b in near(a):
+        if any(abs(t - t0) < 42.0 for t0, _ in used.get(b, [])):
+            return False
+    return True
 def uniq(a, crop):
     c = dict(crop)
     n = 0
