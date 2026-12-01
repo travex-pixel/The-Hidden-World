@@ -219,7 +219,7 @@ seq("b119", ("ns_0004", (.63, .46, 1.9), {"grade": M}), ("nr_0141", (.5, .5, 1.0
 seq("b120", ("ns_0007", (.8, .3, 1.9), {"grade": M, "power": {"kind": "impact", "t": .1, "punch": .04}}))
 seq("b121", ("nr_1469", (.45, .5, 1.7), {"grade": M, "power": {"kind": "impact", "t": 1.0, "punch": .05, "flash": 4}}), {"pool": NSSHOCK, "grade": M, "power": {"kind": "impact", "t": .2}})
 seq("b122", ORO, grade=M)
-seq("b123", ("ns_0006", (.6, .5, 1.3), {"grade": M, "power": [{"kind": "impact", "t": .2, "punch": .03, "hue": "white"}, {"kind": "seal", "at": [.6, .74], "r": .12, "color": "ink", "draw": 1.0}]}), ("ns_0001", (.76, .34, 1.5), {"grade": M, "power": {"kind": "seal", "at": [.5, .74], "r": .12, "color": "ink", "draw": 1.0}}))
+seq("b123", ("ns_0006", (.6, .5, 1.3), {"grade": M, "power": [{"kind": "impact", "t": .2, "punch": .03, "hue": "white"}, {"kind": "surge", "tone": "blue", "ramp": .5, "glow": .3, "count": 50}]}), ("ns_0001", (.76, .34, 1.5), {"grade": M, "power": {"kind": "impact", "t": .3, "punch": .03, "flash": 2}}))
 seq("b124", ("nr_1029", (.5, .5, 1.1), {"grade": M}))
 seq("b125", ("nr_0959", (.5, .55, 1.0), {"power": {"kind": "surge", "tone": "gold", "ramp": .4}}), {"pool": NSTENSE, "grade": M, "power": {"kind": "surge", "tone": "gold", "ramp": .3}})
 seq("b126", ("nr_2381", (.5, .5, 1.0)))

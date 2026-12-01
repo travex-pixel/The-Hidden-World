@@ -1,0 +1,708 @@
+{
+ "project": "naruto-sharingan-s3",
+ "video": {
+  "black": [],
+  "freezes": []
+ },
+ "provenance": {
+  "off_domain_assets": 0,
+  "shots_without_asset": 0,
+  "shots_with_asset_missing_from_vault": [],
+  "runtime_share": {
+   "real": 0.9603,
+   "generated": 0.0,
+   "cards": 0.0081,
+   "unknown": 0.0,
+   "designed_insert": 0.0,
+   "clone_grid": 0.0317
+  },
+  "unique_assets": 148,
+  "anti_repetition_violations": 0,
+  "anti_repetition_detail": [],
+  "max_shot_s": 7.993,
+  "avg_cut_s": 3.998,
+  "avg_cut_first30s": 4.043,
+  "shots": 267,
+  "cards": 4,
+  "gate_module": true,
+  "max_uses_of_one_asset": 5,
+  "assets_over_cap": [],
+  "repeated_crops": 0,
+  "non_whitelisted": [],
+  "whitelist_checked": true,
+  "clone_grids": {
+   "shots": 6,
+   "panels": 394,
+   "share": 0.0317,
+   "off_domain_panels": []
+  },
+  "designed_inserts": {
+   "shots": 0,
+   "share": 0.0,
+   "seconds_by_type": {},
+   "provenance": "designed_insert"
+  }
+ },
+ "vault_found": true,
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "video_dur": 1067.533333,
+  "audio_dur": 1067.533,
+  "audio_codec": "aac"
+ },
+ "audio": {
+  "integrated_lufs": -14.5,
+  "lra": 3.2,
+  "true_peak_dbtp": -1.8,
+  "silences": [],
+  "peak_db": -1.846523
+ },
+ "audio_cast": {
+  "available": true,
+  "engine": "fish",
+  "model": "s2.1-pro-free",
+  "distinct_voice_ids": 11,
+  "reported_distinct": 11,
+  "per_voice_line_counts": {
+   "NARRATOR:1d52151a55eb4878a997bd06e816b5f6": 98,
+   "CLONE:c658e20af0364df6b73bdcef998b6a8b": 7,
+   "NARUTO:c658e20af0364df6b73bdcef998b6a8b": 35,
+   "KAKASHI:6fb91544d42b4d57a5b408c398459237": 7,
+   "HIRUZEN:9b81059ed90444c2b747433f38b78e69": 11,
+   "DANZO:7db0d091553b4caeb5f28e8e64fece98": 5,
+   "SASUKE:e5feefedc15f416caca37523c949e6c5": 12,
+   "SAKURA:1c8f6398d0314aad9e568ed188d67db6": 8,
+   "KABUTO:537942b376da4964966254de6ef7d434": 1,
+   "OROCHIMARU:869f25585e8b4b1dae22b5dc8dd63de0": 6,
+   "KURAMA:70f2d129460b445d8ec5abb8d906e640": 2,
+   "GAARA:fdb7b1f2b0da4d1285e5f85900ba984c": 1
+  },
+  "lines": 193,
+  "cache_hits": 0,
+  "api_calls": 197,
+  "retries": 0,
+  "flagged_clips": 3,
+  "timeline_beats": 193,
+  "timeline_engine": "fish"
+ },
+ "sharpness": {
+  "median_lapvar": 475.9,
+  "blurry_shots": [
+   "s044",
+   "s061",
+   "s196"
+  ],
+  "per_shot": {
+   "s002": 370.9,
+   "s003": 304.5,
+   "s004": 516.0,
+   "s005": 477.0,
+   "s006": 390.0,
+   "s007": 414.7,
+   "s008": 371.0,
+   "s009": 407.1,
+   "s010": 481.3,
+   "s011": 405.1,
+   "s012": 336.7,
+   "s013": 517.6,
+   "s014": 209.7,
+   "s015": 325.0,
+   "s016": 418.4,
+   "s017": 338.3,
+   "s018": 360.5,
+   "s019": 216.5,
+   "s020": 557.5,
+   "s021": 480.8,
+   "s022": 443.2,
+   "s023": 238.1,
+   "s024": 284.5,
+   "s025": 372.8,
+   "s026": 484.1,
+   "s027": 167.7,
+   "s028": 468.4,
+   "s029": 273.4,
+   "s030": 374.5,
+   "s031": 520.7,
+   "s032": 566.3,
+   "s033": 646.4,
+   "s034": 140.9,
+   "s035": 429.6,
+   "s036": 458.5,
+   "s037": 262.4,
+   "s038": 423.9,
+   "s039": 409.4,
+   "s040": 330.7,
+   "s041": 1362.5,
+   "s042": 415.9,
+   "s043": 736.8,
+   "s044": 114.7,
+   "s045": 525.8,
+   "s046": 422.0,
+   "s047": 505.4,
+   "s048": 280.9,
+   "s049": 357.7,
+   "s050": 933.9,
+   "s051": 538.7,
+   "s052": 433.4,
+   "s053": 619.8,
+   "s054": 740.0,
+   "s055": 484.5,
+   "s056": 504.4,
+   "s057": 487.8,
+   "s058": 469.9,
+   "s059": 202.4,
+   "s060": 284.0,
+   "s061": 21.5,
+   "s063": 636.6,
+   "s064": 909.1,
+   "s065": 709.8,
+   "s066": 558.2,
+   "s067": 718.0,
+   "s068": 356.1,
+   "s069": 301.9,
+   "s070": 542.2,
+   "s071": 526.5,
+   "s072": 780.4,
+   "s073": 249.5,
+   "s074": 396.3,
+   "s075": 509.6,
+   "s076": 516.5,
+   "s077": 449.3,
+   "s078": 388.6,
+   "s079": 443.1,
+   "s080": 388.3,
+   "s081": 791.9,
+   "s082": 257.1,
+   "s083": 566.8,
+   "s084": 723.2,
+   "s085": 510.6,
+   "s086": 738.0,
+   "s087": 384.6,
+   "s088": 1228.2,
+   "s089": 450.5,
+   "s090": 598.5,
+   "s091": 714.9,
+   "s092": 489.7,
+   "s093": 519.8,
+   "s094": 773.0,
+   "s095": 1172.5,
+   "s096": 580.9,
+   "s097": 302.8,
+   "s098": 482.9,
+   "s099": 938.4,
+   "s100": 289.4,
+   "s101": 730.9,
+   "s102": 1041.1,
+   "s103": 534.8,
+   "s104": 1100.8,
+   "s105": 553.4,
+   "s106": 586.9,
+   "s107": 512.9,
+   "s108": 455.1,
+   "s109": 589.6,
+   "s110": 641.2,
+   "s111": 467.5,
+   "s112": 1040.6,
+   "s113": 302.1,
+   "s114": 561.0,
+   "s115": 704.9,
+   "s116": 311.4,
+   "s117": 5124.8,
+   "s118": 504.7,
+   "s120": 245.4,
+   "s121": 1431.2,
+   "s122": 409.2,
+   "s123": 454.7,
+   "s124": 640.9,
+   "s125": 530.3,
+   "s126": 808.6,
+   "s127": 916.9,
+   "s128": 392.7,
+   "s129": 441.5,
+   "s130": 618.3,
+   "s131": 427.3,
+   "s132": 2449.6,
+   "s133": 550.6,
+   "s134": 332.8,
+   "s135": 410.2,
+   "s136": 471.9,
+   "s137": 342.5,
+   "s138": 383.7,
+   "s139": 357.6,
+   "s140": 720.1,
+   "s141": 427.6,
+   "s142": 464.6,
+   "s143": 419.2,
+   "s144": 599.9,
+   "s145": 330.9,
+   "s146": 476.1,
+   "s147": 592.9,
+   "s148": 380.2,
+   "s149": 500.8,
+   "s150": 217.6,
+   "s151": 770.2,
+   "s152": 597.9,
+   "s153": 396.6,
+   "s154": 580.8,
+   "s155": 517.3,
+   "s156": 657.0,
+   "s157": 258.9,
+   "s158": 771.4,
+   "s159": 612.7,
+   "s160": 630.9,
+   "s161": 249.8,
+   "s162": 753.9,
+   "s163": 599.6,
+   "s164": 138.9,
+   "s165": 518.6,
+   "s166": 324.5,
+   "s167": 229.4,
+   "s168": 314.8,
+   "s169": 602.3,
+   "s170": 247.8,
+   "s171": 478.3,
+   "s172": 528.4,
+   "s173": 372.4,
+   "s174": 183.2,
+   "s175": 388.6,
+   "s176": 602.9,
+   "s177": 591.3,
+   "s178": 315.0,
+   "s179": 535.9,
+   "s180": 3032.9,
+   "s181": 557.5,
+   "s182": 516.8,
+   "s183": 590.7,
+   "s184": 514.9,
+   "s185": 276.5,
+   "s186": 393.9,
+   "s187": 346.2,
+   "s188": 254.3,
+   "s189": 357.4,
+   "s190": 866.0,
+   "s191": 323.8,
+   "s192": 241.0,
+   "s194": 406.3,
+   "s195": 341.0,
+   "s196": 80.1,
+   "s197": 333.7,
+   "s198": 516.1,
+   "s199": 493.7,
+   "s200": 377.9,
+   "s201": 407.9,
+   "s202": 370.0,
+   "s203": 439.4,
+   "s204": 349.7,
+   "s205": 303.9,
+   "s206": 421.6,
+   "s207": 409.8,
+   "s208": 499.4,
+   "s209": 462.6,
+   "s210": 355.1,
+   "s211": 631.0,
+   "s212": 522.7,
+   "s213": 737.6,
+   "s214": 575.9,
+   "s215": 478.7,
+   "s216": 523.3,
+   "s217": 398.8,
+   "s218": 651.4,
+   "s219": 440.3,
+   "s220": 411.2,
+   "s221": 312.8,
+   "s222": 724.5,
+   "s223": 581.7,
+   "s224": 547.8,
+   "s225": 722.9,
+   "s226": 653.6,
+   "s227": 549.9,
+   "s228": 266.7,
+   "s229": 597.8,
+   "s230": 593.3,
+   "s231": 472.4,
+   "s232": 571.4,
+   "s233": 1253.3,
+   "s234": 369.5,
+   "s235": 478.5,
+   "s236": 475.9,
+   "s237": 370.4,
+   "s238": 480.4,
+   "s239": 777.2,
+   "s240": 471.7,
+   "s241": 455.9,
+   "s242": 560.6,
+   "s243": 656.4,
+   "s244": 301.3,
+   "s245": 353.9,
+   "s246": 379.4,
+   "s247": 513.5,
+   "s248": 526.4,
+   "s249": 452.5,
+   "s250": 556.6,
+   "s251": 516.5,
+   "s252": 305.7,
+   "s253": 466.9,
+   "s254": 533.0,
+   "s255": 546.0,
+   "s256": 717.5,
+   "s257": 567.9,
+   "s258": 392.0,
+   "s259": 197.4,
+   "s260": 249.5,
+   "s261": 244.6,
+   "s262": 1974.6,
+   "s263": 288.4,
+   "s264": 627.3,
+   "s265": 415.3,
+   "s266": 451.0,
+   "s267": 407.8
+  }
+ },
+ "scoreboard": {
+  "present": true,
+  "start_years": 118,
+  "expected": 3,
+  "found": 3,
+  "missing": [],
+  "events": [
+   {
+    "t": 475.327,
+    "years": 163.0,
+    "kind": "tick"
+   },
+   {
+    "t": 757.857,
+    "years": 402.0,
+    "kind": "tick"
+   },
+   {
+    "t": 1043.058,
+    "years": 640.0,
+    "kind": "tick"
+   }
+  ],
+  "threshold": 3.95,
+  "baseline": 0.79
+ },
+ "edges": {
+  "first_luma": 0.9,
+  "last_luma": 73.7,
+  "fade_in_s": 0.0,
+  "fade_out_s": 0.0
+ },
+ "contact_sheet_frames": [
+  {
+   "shot": "s001",
+   "t": 1.0,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/00_s001_0001.00.png"
+  },
+  {
+   "shot": "s001",
+   "t": 1.43,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/01_s001_0001.43.png"
+  },
+  {
+   "shot": "s002",
+   "t": 4.17,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/02_s002_0004.17.png"
+  },
+  {
+   "shot": "s013",
+   "t": 51.37,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/03_s013_0051.37.png"
+  },
+  {
+   "shot": "s024",
+   "t": 92.84,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/04_s024_0092.84.png"
+  },
+  {
+   "shot": "s035",
+   "t": 134.44,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/05_s035_0134.44.png"
+  },
+  {
+   "shot": "s046",
+   "t": 176.46,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/06_s046_0176.46.png"
+  },
+  {
+   "shot": "s051",
+   "t": 203.65,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/07_s051_0203.65.png"
+  },
+  {
+   "shot": "s056",
+   "t": 225.71,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/08_s056_0225.71.png"
+  },
+  {
+   "shot": "s062",
+   "t": 249.27,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/09_s062_0249.27.png"
+  },
+  {
+   "shot": "s068",
+   "t": 273.69,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/10_s068_0273.69.png"
+  },
+  {
+   "shot": "s079",
+   "t": 316.5,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/11_s079_0316.50.png"
+  },
+  {
+   "shot": "s090",
+   "t": 361.22,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/12_s090_0361.22.png"
+  },
+  {
+   "shot": "s101",
+   "t": 402.11,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/13_s101_0402.11.png"
+  },
+  {
+   "shot": "s112",
+   "t": 454.45,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/14_s112_0454.45.png"
+  },
+  {
+   "shot": "s117",
+   "t": 475.83,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/15_s117_0475.83.png"
+  },
+  {
+   "shot": "s119",
+   "t": 483.86,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/16_s119_0483.86.png"
+  },
+  {
+   "shot": "s121",
+   "t": 489.48,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/17_s121_0489.48.png"
+  },
+  {
+   "shot": "s124",
+   "t": 503.5,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/18_s124_0503.50.png"
+  },
+  {
+   "shot": "s134",
+   "t": 544.01,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/19_s134_0544.01.png"
+  },
+  {
+   "shot": "s145",
+   "t": 588.06,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/20_s145_0588.06.png"
+  },
+  {
+   "shot": "s156",
+   "t": 630.61,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/21_s156_0630.61.png"
+  },
+  {
+   "shot": "s167",
+   "t": 670.77,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/22_s167_0670.77.png"
+  },
+  {
+   "shot": "s178",
+   "t": 709.18,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/23_s178_0709.18.png"
+  },
+  {
+   "shot": "s189",
+   "t": 746.01,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/24_s189_0746.01.png"
+  },
+  {
+   "shot": "s192",
+   "t": 758.36,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/25_s192_0758.36.png"
+  },
+  {
+   "shot": "s193",
+   "t": 760.71,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/26_s193_0760.71.png"
+  },
+  {
+   "shot": "s200",
+   "t": 792.45,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/27_s200_0792.45.png"
+  },
+  {
+   "shot": "s201",
+   "t": 796.44,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/28_s201_0796.44.png"
+  },
+  {
+   "shot": "s233",
+   "t": 930.4,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/29_s233_0930.40.png"
+  },
+  {
+   "shot": "s262",
+   "t": 1043.56,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/30_s262_1043.56.png"
+  },
+  {
+   "shot": "s267",
+   "t": 1064.81,
+   "file": "build/copycat/naruto-sharingan-s3/qa/frames/31_s267_1064.81.png"
+  }
+ ],
+ "gates": [
+  {
+   "name": "off-domain assets == 0",
+   "ok": true,
+   "value": 0,
+   "hard": true
+  },
+  {
+   "name": "non-card shots without asset == 0",
+   "ok": true,
+   "value": 0,
+   "hard": true
+  },
+  {
+   "name": "all shot assets resolve in vault",
+   "ok": true,
+   "value": [],
+   "hard": true
+  },
+  {
+   "name": "anti-repetition (45 s between uses of one asset)",
+   "ok": true,
+   "value": 0,
+   "hard": true
+  },
+  {
+   "name": "0 non-whitelisted stills / panels / insert backdrops",
+   "ok": true,
+   "value": [],
+   "hard": true
+  },
+  {
+   "name": "no real asset used more than 4x as a single frame",
+   "ok": true,
+   "value": "max 5",
+   "hard": true
+  },
+  {
+   "name": "never the same crop twice",
+   "ok": true,
+   "value": 0,
+   "hard": true
+  },
+  {
+   "name": "0 off-franchise assets",
+   "ok": true,
+   "value": 0,
+   "hard": true
+  },
+  {
+   "name": "provenance split (info): real stills / inserts / grids / cards",
+   "ok": true,
+   "value": {
+    "real": 0.9603,
+    "cards": 0.0081,
+    "clone_grid": 0.0317
+   },
+   "hard": false
+  },
+  {
+   "name": "format 1920x1080 30fps h264 yuv420p",
+   "ok": true,
+   "value": "1920x1080 30.00 h264 yuv420p",
+   "hard": true
+  },
+  {
+   "name": "A/V duration diff <= 0.05 s",
+   "ok": true,
+   "value": 0.0,
+   "hard": true
+  },
+  {
+   "name": "integrated loudness -14 +-1 LUFS",
+   "ok": true,
+   "value": -14.5,
+   "hard": true
+  },
+  {
+   "name": "true peak < -1.0 dBTP",
+   "ok": true,
+   "value": -1.8,
+   "hard": true
+  },
+  {
+   "name": "no silence >= 2.0 s @ -45 dB",
+   "ok": true,
+   "value": 0,
+   "hard": true
+  },
+  {
+   "name": "no 0 dBFS clipping",
+   "ok": true,
+   "value": -1.846523,
+   "hard": true
+  },
+  {
+   "name": "audio cast: distinct Fish voices >= 8",
+   "ok": true,
+   "value": 11,
+   "hard": true
+  },
+  {
+   "name": "no black >= 0.6 s",
+   "ok": true,
+   "value": 0,
+   "hard": true
+  },
+  {
+   "name": "no frozen video >= 0.7 s",
+   "ok": true,
+   "value": 0,
+   "hard": true
+  },
+  {
+   "name": "blurry shots (info)",
+   "ok": false,
+   "value": [
+    "s044",
+    "s061",
+    "s196"
+   ],
+   "hard": false
+  },
+  {
+   "name": "scoreboard ticks found == expected",
+   "ok": true,
+   "value": "3 / 3",
+   "hard": true
+  },
+  {
+   "name": "last frame is not a fade-to-black (join)",
+   "ok": true,
+   "value": 73.7,
+   "hard": false
+  },
+  {
+   "name": "first frame is not a fade-from-black (join)",
+   "ok": false,
+   "value": 0.9,
+   "hard": false
+  },
+  {
+   "name": "max shot length <= 12 s (info)",
+   "ok": true,
+   "value": 7.993,
+   "hard": false
+  }
+ ],
+ "pass": true
+}

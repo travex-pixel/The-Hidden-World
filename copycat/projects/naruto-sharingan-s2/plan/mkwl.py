@@ -36,7 +36,6 @@ add('nr_2388','object','interior',[],'neutral','closeup','Sharingan eye wide',Tr
 add('nr_2389','object','interior',[],'neutral','closeup','Sharingan eye wide',True)
 add('nr_1265','object','day',[],'neutral','closeup','Sharingan eye close-up',True)
 add('nr_1311','object','day',[],'neutral','closeup','Sharingan eye close-up',True)
-add('nr_0755','training_ground','night',['sasuke'],'angry','closeup','Sasuke red eyes (crop the eyes only)',True,focus=[0.5,0.3])
 add('nr_0220','neutral_portrait','day',['naruto','sasuke'],'angry','medium','Naruto and Sasuke face off, Sasuke red eyes',True)
 # --- Zabuza / Haku / bridge
 add('nr_0599','bridge_battle_mist','mist',['haku','naruto'],'neutral','medium','Haku and Naruto in the mist',True,focus=[0.5,0.5])
