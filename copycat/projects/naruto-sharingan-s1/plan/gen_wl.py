@@ -93,6 +93,7 @@ for f in sf:
     W[nid] = d
 for k, v in W.items():
     if k == '_note': continue
+    if v.get('who') and set(v['who']) <= {'naruto', 'naruto_clones'}: v['ok_as_night'] = True      # day frames may be night-graded (clone grids, pins)
     f = IMG / (k + '.jpg')
     if f.exists():
         im = Image.open(f); v['w'], v['h'] = im.size

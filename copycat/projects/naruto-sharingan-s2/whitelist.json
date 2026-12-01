@@ -48,7 +48,29 @@
   "w": 1429,
   "h": 1080,
   "fight": true,
-  "power": "clones"
+  "power": "clones",
+  "clone_points": [
+   [
+    0.15,
+    0.3
+   ],
+   [
+    0.85,
+    0.3
+   ],
+   [
+    0.2,
+    0.75
+   ],
+   [
+    0.8,
+    0.75
+   ],
+   [
+    0.5,
+    0.9
+   ]
+  ]
  },
  "nr_0018": {
   "scene": "shore_fight",
@@ -3078,7 +3100,7 @@
  },
  "nr_1061": {
   "scene": "forest_night_ep1",
-  "time": "night",
+  "time": "day",
   "who": [
    "naruto_clones"
   ],
@@ -3088,11 +3110,37 @@
   "note": "huge clone army in forest",
   "w": 1362,
   "h": 764,
-  "power": "clones"
+  "power": "clones",
+  "clone_points": [
+   [
+    0.2,
+    0.3
+   ],
+   [
+    0.5,
+    0.3
+   ],
+   [
+    0.8,
+    0.3
+   ],
+   [
+    0.3,
+    0.65
+   ],
+   [
+    0.7,
+    0.65
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
  },
  "nr_1109": {
   "scene": "forest_night_ep1",
-  "time": "night",
+  "time": "day",
   "who": [
    "naruto_clones"
   ],
@@ -3102,11 +3150,37 @@
   "note": "huge clone army around Naruto",
   "w": 1245,
   "h": 703,
-  "power": "clones"
+  "power": "clones",
+  "clone_points": [
+   [
+    0.2,
+    0.3
+   ],
+   [
+    0.5,
+    0.25
+   ],
+   [
+    0.8,
+    0.3
+   ],
+   [
+    0.3,
+    0.7
+   ],
+   [
+    0.7,
+    0.7
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
  },
  "nr_0029": {
   "scene": "forest_night_ep1",
-  "time": "night",
+  "time": "day",
   "who": [
    "naruto_clones"
   ],
@@ -3116,7 +3190,29 @@
   "note": "clone army forest night",
   "w": 1912,
   "h": 1080,
-  "power": "clones"
+  "power": "clones",
+  "clone_points": [
+   [
+    0.25,
+    0.3
+   ],
+   [
+    0.5,
+    0.3
+   ],
+   [
+    0.75,
+    0.35
+   ],
+   [
+    0.3,
+    0.7
+   ],
+   [
+    0.7,
+    0.7
+   ]
+  ]
  },
  "nr_0084": {
   "scene": "training_ground",
@@ -3305,20 +3401,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT close-up, furious, forest day, Sakura beside",
   "w": 1429,
-  "h": 1080
- },
- "ns_0002": {
-  "scene": "training_ground",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "determined",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT grin through rasengan, day",
-  "w": 1440,
-  "h": 1080
+  "h": 1080,
+  "faces": {
+   "naruto": [
+    0.805,
+    0.313
+   ]
+  },
+  "focus": [
+   0.805,
+   0.283
+  ]
  },
  "ns_0003": {
   "scene": "training_ground",
@@ -3331,7 +3424,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT shouting, day, offering fruit",
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "faces": {
+   "naruto": [
+    0.813,
+    0.568
+   ]
+  },
+  "focus": [
+   0.813,
+   0.537
+  ]
  },
  "ns_0004": {
   "scene": "neutral_portrait",
@@ -3344,7 +3447,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT extreme close-up eyes, serious",
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "faces": {
+   "naruto": [
+    0.628,
+    0.511
+   ]
+  },
+  "focus": [
+   0.628,
+   0.481
+  ]
  },
  "ns_0006": {
   "scene": "neutral_portrait",
@@ -3357,7 +3470,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT shocked, dark",
   "w": 1152,
-  "h": 657
+  "h": 657,
+  "faces": {
+   "naruto": [
+    0.598,
+    0.534
+   ]
+  },
+  "focus": [
+   0.598,
+   0.504
+  ]
  },
  "ns_0007": {
   "scene": "training_ground",
@@ -3370,20 +3493,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT shouting, rasengan, cold light",
   "w": 1280,
-  "h": 692
- },
- "ns_0008": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "grin",
-  "scale": "medium",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT wink with the right eye, left open",
-  "w": 1280,
-  "h": 960
+  "h": 692,
+  "faces": {
+   "naruto": [
+    0.792,
+    0.391
+   ]
+  },
+  "focus": [
+   0.792,
+   0.36
+  ]
  },
  "ns_0009": {
   "scene": "neutral_portrait",
@@ -3396,33 +3516,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT calm determined, face-off, day",
   "w": 1429,
-  "h": 1080
- },
- "ns_0010": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT rain, hurt, dark",
-  "w": 1429,
-  "h": 1080
- },
- "ns_0011": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT calm kid in forest",
-  "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "faces": {
+   "naruto": [
+    0.301,
+    0.421
+   ]
+  },
+  "focus": [
+   0.301,
+   0.391
+  ]
  },
  "ns_0013": {
   "scene": "neutral_portrait",
@@ -3435,7 +3539,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT shocked, sky",
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "faces": {
+   "naruto": [
+    0.789,
+    0.581
+   ]
+  },
+  "focus": [
+   0.789,
+   0.551
+  ]
  },
  "ns_0014": {
   "scene": "training_ground",
@@ -3448,85 +3562,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT sunset warm grade",
   "w": 1126,
-  "h": 850
- },
- "ns_0015": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "grin",
-  "scale": "medium",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT clenched, team photo, day",
-  "w": 1124,
-  "h": 923
- },
- "ns_0016": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT goggles, serious",
-  "w": 1366,
-  "h": 768
- },
- "ns_0017": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT grimace, motion blur",
-  "w": 900,
-  "h": 675
- },
- "ns_0005": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT exam hall group, calm face",
-  "w": 2087,
-  "h": 864
- },
- "ns_0018": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT far/medium: tiny iris, studio set",
-  "w": 1440,
-  "h": 1080
- },
- "ns_0019": {
-  "scene": "training_ground",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "medium",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT low angle, calm, sky",
-  "w": 1918,
-  "h": 1080
+  "h": 850,
+  "faces": {
+   "naruto": [
+    0.77,
+    0.424
+   ]
+  },
+  "focus": [
+   0.77,
+   0.394
+  ]
  },
  "ns_0020": {
   "scene": "neutral_portrait",
@@ -3539,20 +3585,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT profile, staring down Sasuke",
   "w": 1916,
-  "h": 1080
- },
- "ns_0021": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT profile, alarmed, forest",
-  "w": 1440,
-  "h": 1080
+  "h": 1080,
+  "faces": {
+   "naruto": [
+    0.569,
+    0.369
+   ]
+  },
+  "focus": [
+   0.569,
+   0.339
+  ]
  },
  "ns_0012": {
   "scene": "classroom_academy",
@@ -3565,7 +3608,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT extreme close-up, gritting teeth, exam desk, indoor",
   "w": 1440,
-  "h": 1080
+  "h": 1080,
+  "faces": {
+   "naruto": [
+    0.55,
+    0.423
+   ]
+  },
+  "focus": [
+   0.55,
+   0.393
+  ]
  },
  "ns_0022": {
   "scene": "neutral_portrait",
@@ -3578,7 +3631,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT close-up narrow serious, day",
   "w": 1388,
-  "h": 1050
+  "h": 1050,
+  "faces": {
+   "naruto": [
+    0.568,
+    0.562
+   ]
+  },
+  "focus": [
+   0.568,
+   0.532
+  ]
  },
  "ns_0023": {
   "scene": "forest_night_ep1",
@@ -3591,7 +3654,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT foreground face among clones, day, lower right; + shouting Naruto upper left and a clone mid-frame (eyes list)",
   "w": 1440,
-  "h": 1080
+  "h": 1080,
+  "faces": {
+   "naruto": [
+    0.765,
+    0.9
+   ]
+  },
+  "focus": [
+   0.765,
+   0.942
+  ]
  },
  "ns_0024": {
   "scene": "neutral_portrait",
@@ -3604,46 +3677,17 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT calm smile, extreme close-up eye, day",
   "w": 1440,
-  "h": 1076
- },
- "ns_0025": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT calm smile, night forest edge",
-  "w": 2208,
-  "h": 1283
- },
- "ns_0026": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT profile, calm, forest day",
-  "w": 3832,
-  "h": 2151
- },
- "ns_0027": {
-  "scene": "neutral_portrait",
-  "time": "day",
-  "who": [
-   "naruto"
-  ],
-  "expression": "neutral",
-  "scale": "closeup",
-  "ok_as_night": true,
-  "note": "SHARINGAN-EDIT bent over, striking, interior",
-  "w": 1388,
-  "h": 1050
+  "h": 1076,
+  "faces": {
+   "naruto": [
+    0.588,
+    0.482
+   ]
+  },
+  "focus": [
+   0.588,
+   0.452
+  ]
  },
  "ns_0028": {
   "scene": "training_ground",
@@ -3656,6 +3700,16 @@
   "ok_as_night": true,
   "note": "SHARINGAN-EDIT grin, hand on headband, day",
   "w": 1435,
-  "h": 1079
+  "h": 1079,
+  "faces": {
+   "naruto": [
+    0.545,
+    0.467
+   ]
+  },
+  "focus": [
+   0.545,
+   0.437
+  ]
  }
 }

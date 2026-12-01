@@ -74,9 +74,9 @@ add('nr_1528','danzo_room','interior',['root'],'neutral','wide','Root masked age
 add('nr_2308','road_day','day',['root'],'neutral','medium','four masked agents in forest',False,focus=[0.15,0.4])
 add('nr_0922','road_day','day',['anbu'],'neutral','medium','ANBU cat mask in forest',False)
 # --- clone crowds
-add('nr_1061','forest_night_ep1','night',['naruto_clones'],'neutral','wide','huge clone army in forest',True,power='clones')
-add('nr_1109','forest_night_ep1','night',['naruto_clones'],'neutral','wide','huge clone army around Naruto',True,power='clones')
-add('nr_0029','forest_night_ep1','night',['naruto_clones'],'neutral','wide','clone army forest night',True,power='clones')
+add('nr_1061','forest_night_ep1','day',['naruto_clones'],'neutral','wide','huge clone army in forest',True,power='clones')
+add('nr_1109','forest_night_ep1','day',['naruto_clones'],'neutral','wide','huge clone army around Naruto',True,power='clones')
+add('nr_0029','forest_night_ep1','day',['naruto_clones'],'neutral','wide','clone army forest night',True,power='clones')
 add('nr_0010','training_ground','day',['naruto_clones','sasuke'],'shout','wide','clone circle around Sasuke',False,fight=True,power='clones')
 add('nr_0084','training_ground','day',['naruto_clones'],'shout','medium','clone pile impact',False,fight=True)
 add('nr_0238','training_ground','day',['naruto_clones'],'shout','medium','clones with swords',False,fight=True)
@@ -93,14 +93,19 @@ add('nr_0203','training_ground','day',['naruto','sasuke'],'angry','medium','Naru
 add('nr_0240','training_ground','day',['naruto','sasuke'],'grin','medium','Sasuke and Naruto close, Naruto holds him',False)
 add('nr_0622','woods_morning','day',['haku'],'neutral','closeup','Haku portrait with sparkles',False,focus=[0.5,0.45])
 # --- Sharingan-edited Naruto (ns_), eye open: restricted by wl.frame_only
+KEEP_NS={'ns_00'+x for x in '01 03 04 06 07 09 12 13 14 20 22 23 24 28'.split()}
 NS=json.load(open(R+'copycat/projects/naruto-sharingan-s1/sharingan_frames.json'))['frames']
 for f in NS:
     i=f['id']
-    if i not in vault: continue
+    if i not in vault or i not in KEEP_NS: continue
     src=old.get(f['src']) or {}
     a=vault[i]
     d=dict(scene=src.get('scene','neutral_portrait'),time=src.get('time','day'),who=['naruto'],expression=src.get('expression','neutral'),
            scale=src.get('scale','closeup'),ok_as_night=True,note='SHARINGAN-EDIT '+f.get('note',''),w=a['width'],h=a['height'])
+    e=f['eye']; d['faces']={'naruto':[round(e['cx'],3),round(min(e['cy']+0.08,0.9),3)]}; d['focus']=[round(e['cx'],3),round(e['cy']+0.05,3)]
     W[i]=d
+for i,pts in (('nr_1061',[[0.2,0.3],[0.5,0.3],[0.8,0.3],[0.3,0.65],[0.7,0.65],[0.5,0.5]]),('nr_1109',[[0.2,0.3],[0.5,0.25],[0.8,0.3],[0.3,0.7],[0.7,0.7],[0.5,0.5]]),
+              ('nr_0029',[[0.25,0.3],[0.5,0.3],[0.75,0.35],[0.3,0.7],[0.7,0.7]]),('nr_0010',[[0.15,0.3],[0.85,0.3],[0.2,0.75],[0.8,0.75],[0.5,0.9]])):
+    W[i]['clone_points']=pts
 json.dump(W,open(R+'copycat/projects/naruto-sharingan-s2/whitelist.json','w'),indent=1)
 print(len(W))

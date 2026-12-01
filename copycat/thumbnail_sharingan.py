@@ -242,18 +242,18 @@ def clone_wall(seed=5, dark=1.0):
     hd = clone_head()
     img, a, red = hd["img"], hd["a"], hd["red"]
     lum = np.clip(img.astype(np.float32) / 255 @ np.float32([0.3, 0.55, 0.15]), 0, 1)
-    sil = T.gradient_map(np.dstack([lum] * 3), [[5, 7, 14], [13, 19, 36], [28, 40, 66], [56, 76, 108]])
+    sil = T.gradient_map(np.dstack([lum] * 3), [[7, 9, 18], [17, 24, 44], [36, 50, 80], [70, 92, 128]])
     rgba4 = np.dstack([sil * a[..., None], a]).astype(np.float32)
     rng = np.random.default_rng(seed)
     canvas = np.zeros((H, W, 3), np.float32) + rgbf((7, 9, 16))
     # soft ember light low down, so the wall reads as a crowd in front of a hot sky
     canvas = glow_at(canvas, W * 0.55, H * 1.0, 700, (90, 10, 14), 0.8, ry=420)
     glints = np.zeros((H, W), np.float32)
-    rows = 9
+    rows = 7
     for k in range(rows):
         t = k / (rows - 1)
-        s = 0.135 + 0.10 * t                              # far rows small, near rows bigger
-        eye_y = 40 + 700 * (t ** 1.1) * 0.93
+        s = 0.17 + 0.11 * t                              # far rows small, near rows bigger
+        eye_y = 50 + 690 * (t ** 1.1) * 0.93
         step = hd["img"].shape[1] * s * 0.72
         x = -rng.uniform(0, step) + (step / 2 if k % 2 else 0)
         while x < W + step:
@@ -277,7 +277,7 @@ def clone_wall(seed=5, dark=1.0):
     g3 = blur(glints, 14)
     canvas = screen(canvas, np.clip(glints, 0, 1)[..., None] * rgbf((255, 70, 55)) * 1.0)
     canvas = screen(canvas, (g1 * 1.8)[..., None] * rgbf((255, 40, 35)))
-    canvas = screen(canvas, (g2 * 3.0)[..., None] * rgbf((235, 20, 25)) * 0.9)
+    canvas = screen(canvas, (g2 * 4.2)[..., None] * rgbf((235, 20, 25)) * 0.9)
     canvas = screen(canvas, (g3 * 3.2)[..., None] * rgbf((150, 10, 18)) * 0.8)
     return canvas
 
@@ -292,8 +292,8 @@ def thumb_a():
     out = out * (1 - 0.7 * pool)
     # hero
     img, a = hero_alpha_0004()
-    s = 0.68
-    eye_dst = (1030, 312)
+    s = 0.64
+    eye_dst = (1040, 332)
     col, al = place(img, a, EYE_0004[:2], eye_dst, s)
     col = T.grade((col * 255).astype(np.uint8), 1.1, 1.12)
     hero_r = EYE_0004[2] * s
@@ -320,7 +320,7 @@ def naruto_eye_crop(U=1.6, box=(880, 200, 1500, 700), seed=7):
     f = f + 0.9 * (f - cv2.GaussianBlur(f, (0, 0), 1.6))
     g = f @ np.float32([0.299, 0.587, 0.114])
     ink = np.clip((cv2.GaussianBlur(g, (0, 0), 5) - g) / 55.0, 0, 1)         # thin dark strokes (line art) get crisper / darker
-    up = np.clip(f * (1 - 0.55 * ink[..., None]), 0, 255).astype(np.uint8)
+    up = np.clip(f * (1 - 0.8 * ink[..., None]), 0, 255).astype(np.uint8)
     spec = next(e for e in SE.load_spec()["frames"] if e["id"] == "ns_0004")
     cx, cy = (EYE_0004[0] - x0) * U, (EYE_0004[1] - y0) * U
     eye = dict(spec["eye"], cx=cx / up.shape[1], cy=cy / up.shape[0], r=45.0 * U, ry=51.0 * U)
@@ -371,35 +371,41 @@ def thumb_b():
     return img.convert("RGB")
 
 
+POLY_0874 = [(228, 0), (1000, 0), (960, 140), (900, 300), (870, 400), (880, 470), (830, 545), (800, 610), (850, 700), (850, 735), (100, 735), (150, 640),
+             (210, 540), (250, 470), (265, 360), (240, 300), (233, 198), (228, 60)]
+EYE_0874 = (776.0, 312.0)
+
+
 def thumb_c():
-    USED["c"] = ["nr_0755 (Sasuke, flipped)", "ns_0004 (nr_1187)"]
+    """Sasuke (Part I, black eyes, no curse mark) glares across the frame at Naruto's one red eye, the only red in the picture."""
+    USED["c"] = ["nr_0874 (Sasuke cut-out)", "ns_0004 (nr_1187)"]
     X, Y = T.grid()
-    sas = np.asarray(Image.open(ROOT / "assets/cache/naruto/images/nr_0755.jpg").convert("RGB"))
-    sas = sas[:, ::-1].copy()                                          # Sasuke's symmetrical: flip so the dark side of the frame is on the right
-    hsv = cv2.cvtColor(sas, cv2.COLOR_RGB2HSV).astype(np.float32)
-    pur = ((hsv[..., 0] >= 120) & (hsv[..., 0] <= 158) & (hsv[..., 1] > 60)).astype(np.float32)
-    pur = blur(pur, 1.5)
-    hsv[..., 1] *= 1 - 0.72 * pur
-    hsv[..., 2] *= 1 - 0.1 * pur
-    sas = cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2RGB)
-    ss = 0.92
-    M = np.float32([[ss, 0, -150], [0, ss, -70]])
-    out = cv2.warpAffine(sas, M, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 255
-    out = T.grade((out * 255).astype(np.uint8), 1.12, 1.0) * 0.86
-    out = vignette(out, 0.5)
-    # dark right side for the type
-    out = out * (1 - 0.35 * T.smooth((X - 0.55) / 0.4) * T.smooth(1 - Y / 0.45))[..., None]
+    out = np.zeros((H, W, 3), np.float32) + rgbf((14, 5, 12))
+    out = glow_at(out, 900, 360, 620, (120, 12, 24), 0.9, ry=520)
+    out = rays(out, (1020, 340), (200, 40, 40), 0.16, n=36, seed=4, r0=200)
+    # Sasuke
+    img, a = cut("nr_0874", POLY_0874, 50, clean=False)
+    ss = 0.9
+    dst = (470, 340)
+    col, al = place(img, a, EYE_0874, dst, ss)
+    col = T.grade((col * 255).astype(np.uint8), 1.12, 1.0)
+    fade = T.smooth((np.arange(H, dtype=np.float32) - (dst[1] - EYE_0874[1] * ss)) / 70)[:, None]       # flat top of the source frame melts into the dark
+    fade_b = 1 - T.smooth((np.arange(H, dtype=np.float32) - 600) / 120)[:, None]                         # chest melts away (hides Naruto's hand)
+    al = al * fade * fade_b
+    col = col * (0.82 + 0.18 * fade_b[..., None])
+    out = sticker(out, col, al, rim=(255, 236, 228), rim_w=0, glow=(90, 20, 40), glow_r=26, glow_gain=0.6)
+    # Naruto
     img, a = hero_alpha_0004()
-    s = 0.5
-    eye_dst = (1072, 528)
+    s = 0.62
+    eye_dst = (1022, 342)
     col, al = place(img, a, EYE_0004[:2], eye_dst, s)
     col = T.grade((col * 255).astype(np.uint8), 1.12, 1.1)
     out = T.drop_shadow(out, al, 0.8, (-14, 8), 22)
-    out = glow_at(out, eye_dst[0] - 40, eye_dst[1] - 20, 330, (150, 8, 18), 0.8, ry=330)
-    out = sticker(out, col, al, rim=(255, 236, 228), rim_w=4, glow=(225, 20, 30), glow_r=30, glow_gain=0.9)
-    out = eye_light(out, al, eye_dst, EYE_0004[2] * s, spill=1.0, dim=0.55, dim_r=11.0)
+    out = sticker(out, col, al, rim=(255, 236, 228), rim_w=4, glow=(225, 20, 30), glow_r=30, glow_gain=1.0)
+    out = eye_light(out, al, eye_dst, EYE_0004[2] * s, spill=1.3, dim=0.5, dim_r=10.0, bloom=1.35)
+    out = vignette(out, 0.4)
     img_ = to_img(out)
-    text_block(img_, [("THAT'S MY", WHITE, 116, 520, (170, 20, 20)), ("CLAN'S EYE", YELLOW, 116, 520, (170, 20, 20))], (1262, 20), angle=-2, gap=-92, stroke=11, align="right", ref="tr")
+    text_block(img_, [("THAT'S MY", WHITE, 128, 520, (170, 20, 20)), ("CLAN'S EYE", YELLOW, 128, 520, (170, 20, 20))], (24, 18), angle=-2, gap=-96, stroke=11, align="left", ref="tl")
     return img_.convert("RGB")
 
 

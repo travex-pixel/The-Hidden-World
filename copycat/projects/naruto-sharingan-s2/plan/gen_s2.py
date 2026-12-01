@@ -7,7 +7,7 @@ C=cfg['_config']
 C['avg_by_chapter']={"cold_open":4.4,"ch5":4.8,"ch6":4.8,"ch7":4.6,"ch8":4.8}
 C['lock_seconds']=15; C['lock_shots']=3; C['avg_shot_s']=5.0; C['max_shot']=10.5
 C['scoreboard']={"start_years":61,"label":"JUTSU COPIED","moment_text":"1,000 JUTSU","align":"landing"}
-C['wl']['reuse_cap']=5; C['wl']['min_gap_s']=15
+C['wl']['reuse_cap']=5; C['wl']['min_gap_s']=15; C['wl']['grid_faces']='auto'
 EYE=["b004..b032","b057..b060","b078..b087","b100..b120","b133","b157..b170","b176..b192"]
 wl=json.load(open(P+'whitelist.json'))
 C['wl']['frame_only']={k:EYE for k in wl if k.startswith('ns_')}

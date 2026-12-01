@@ -31,7 +31,6 @@ C['wl']['chapters'] = {
 C['wl']['beats'] = {
  "b082..b089": {"scenes": ["village_day", "neutral_portrait", "training_ground", "object"], "time": "day", "who": ["naruto", "naruto_clones", "iruka"]},
  "b198..b202": {"scenes": ["seal_mindscape", "object"], "time": "night", "who": ["naruto", "kurama"]},
- "b090..b093": {"scenes": ["hokage_office", "neutral_portrait", "object"], "time": "lamp", "who": ["naruto", "hiruzen"]},
 }
 C['wl']['frame_only'] = {}
 EYE_OPEN = ["b004", "b045..b077", "b171..b182", "b191..b197"]
@@ -74,6 +73,15 @@ for k in OV:
     b, _, i = k.partition('#'); n = int(i.split('.')[0]) + 1
     if b not in C['cut_n']: C['cut_n'][b] = 1
     if C['cut_n'][b] != 0 and C['cut_n'][b] < n: C['cut_n'][b] = n
+PROTECT = set('nr_1187 nr_0389 nr_0073 nr_0220 nr_1480 nr_1409 nr_1535 nr_0094 nr_1547 nr_0482 nr_1185 nr_0111 nr_1056 nr_1061 nr_1109 nr_0029 nr_0141'.split())
+def _beats(k):
+    b = k.partition('#')[0]; out = [b]; i = order.index(b)
+    while i + 1 < len(order) and C['cut_n'].get(order[i + 1]) == 0: i += 1; out.append(order[i])
+    return out
+for k, v in OV.items():
+    ids = [v['asset_id']] if 'asset_id' in v else [v['duo'][q]['asset_id'] for q in 'abc' if q in v['duo']]
+    for a in ids:
+        if a in PROTECT: C['wl']['frame_only'].setdefault(a, []).extend(_beats(k))
 out = dict(cfg); out.update(OV)
 json.dump(out, open(P / 'shot_overrides.json', 'w'), indent=1)
 print(len(OV), 'overrides')
