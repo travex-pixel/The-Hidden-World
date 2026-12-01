@@ -292,8 +292,8 @@ def thumb_a():
     out = out * (1 - 0.7 * pool)
     # hero
     img, a = hero_alpha_0004()
-    s = 0.64
-    eye_dst = (1040, 332)
+    s = 0.68
+    eye_dst = (1036, 314)
     col, al = place(img, a, EYE_0004[:2], eye_dst, s)
     col = T.grade((col * 255).astype(np.uint8), 1.1, 1.12)
     hero_r = EYE_0004[2] * s
@@ -371,8 +371,9 @@ def thumb_b():
     return img.convert("RGB")
 
 
-POLY_0874 = [(228, 0), (1000, 0), (960, 140), (900, 300), (870, 400), (880, 470), (830, 545), (800, 610), (850, 700), (850, 735), (100, 735), (150, 640),
-             (210, 540), (250, 470), (265, 360), (240, 300), (233, 198), (228, 60)]
+POLY_0874 = [(245, 0), (940, 0), (935, 90), (878, 150), (872, 240), (852, 330), (842, 420), (852, 455), (806, 480), (792, 520), (748, 562), (735, 588),
+             (800, 632), (812, 700), (790, 735), (128, 735), (200, 660), (285, 585), (290, 480), (282, 380), (300, 340), (268, 300), (300, 255), (240, 192),
+             (330, 150), (370, 108), (240, 48)]
 EYE_0874 = (776.0, 312.0)
 
 
@@ -384,20 +385,20 @@ def thumb_c():
     out = glow_at(out, 900, 360, 620, (120, 12, 24), 0.9, ry=520)
     out = rays(out, (1020, 340), (200, 40, 40), 0.16, n=36, seed=4, r0=200)
     # Sasuke
-    img, a = cut("nr_0874", POLY_0874, 50, clean=False)
-    ss = 0.9
-    dst = (470, 340)
+    img, a = cut("nr_0874", POLY_0874, 22, clean=False)
+    ss = 1.0
+    dst = (440, 405)
     col, al = place(img, a, EYE_0874, dst, ss)
     col = T.grade((col * 255).astype(np.uint8), 1.12, 1.0)
-    fade = T.smooth((np.arange(H, dtype=np.float32) - (dst[1] - EYE_0874[1] * ss)) / 70)[:, None]       # flat top of the source frame melts into the dark
+    fade = T.smooth((np.arange(H, dtype=np.float32) - (dst[1] - EYE_0874[1] * ss)) / 110)[:, None]       # flat top of the source frame melts into the dark
     fade_b = 1 - T.smooth((np.arange(H, dtype=np.float32) - 600) / 120)[:, None]                         # chest melts away (hides Naruto's hand)
     al = al * fade * fade_b
     col = col * (0.82 + 0.18 * fade_b[..., None])
     out = sticker(out, col, al, rim=(255, 236, 228), rim_w=0, glow=(90, 20, 40), glow_r=26, glow_gain=0.6)
     # Naruto
     img, a = hero_alpha_0004()
-    s = 0.62
-    eye_dst = (1022, 342)
+    s = 0.72
+    eye_dst = (1062, 336)
     col, al = place(img, a, EYE_0004[:2], eye_dst, s)
     col = T.grade((col * 255).astype(np.uint8), 1.12, 1.1)
     out = T.drop_shadow(out, al, 0.8, (-14, 8), 22)
@@ -405,7 +406,7 @@ def thumb_c():
     out = eye_light(out, al, eye_dst, EYE_0004[2] * s, spill=1.3, dim=0.5, dim_r=10.0, bloom=1.35)
     out = vignette(out, 0.4)
     img_ = to_img(out)
-    text_block(img_, [("THAT'S MY", WHITE, 128, 520, (170, 20, 20)), ("CLAN'S EYE", YELLOW, 128, 520, (170, 20, 20))], (24, 18), angle=-2, gap=-96, stroke=11, align="left", ref="tl")
+    text_block(img_, [("THAT'S MY", WHITE, 112, 480, (170, 20, 20)), ("CLAN'S EYE", YELLOW, 112, 480, (170, 20, 20))], (24, 16), angle=-2, gap=-96, stroke=11, align="left", ref="tl")
     return img_.convert("RGB")
 
 
