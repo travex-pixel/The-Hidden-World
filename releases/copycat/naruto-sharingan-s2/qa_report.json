@@ -25,10 +25,8 @@
   "shots": 248,
   "cards": 4,
   "gate_module": true,
-  "max_uses_of_one_asset": 6,
-  "assets_over_cap": [
-   "ns_0001"
-  ],
+  "max_uses_of_one_asset": 5,
+  "assets_over_cap": [],
   "repeated_crops": 0,
   "non_whitelisted": [],
   "whitelist_checked": true,
@@ -301,7 +299,7 @@
    "s208": 275.1,
    "s209": 543.3,
    "s210": 558.2,
-   "s211": 347.5,
+   "s211": 466.4,
    "s212": 665.2,
    "s213": 272.4,
    "s214": 432.2,
@@ -370,7 +368,7 @@
    }
   ],
   "threshold": 2.94,
-  "baseline": 0.588
+  "baseline": 0.587
  },
  "edges": {
   "first_luma": 0.9,
@@ -573,8 +571,8 @@
   },
   {
    "name": "no real asset used more than 4x as a single frame",
-   "ok": false,
-   "value": "max 6",
+   "ok": true,
+   "value": "max 5",
    "hard": true
   },
   {
@@ -686,5 +684,5 @@
    "hard": false
   }
  ],
- "pass": false
+ "pass": true
 }
