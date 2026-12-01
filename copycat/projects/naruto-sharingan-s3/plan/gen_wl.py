@@ -83,7 +83,7 @@ for k, v in NEW.items():
     v.setdefault('h', e['height'])
     WL[k] = v
 # ns eye frames: s1 labels (looked at) for the ones used; the rest are labelled above
-NS_OK = (1, 3, 4, 6, 7, 8, 9, 11, 12, 19, 23, 24, 26, 28)
+NS_OK = (1, 3, 4, 6, 7, 8, 9, 11, 12, 19, 23, 24, 28)
 for i in NS_OK:
     k = 'ns_%04d' % i
     if k not in WL and k in s1:
