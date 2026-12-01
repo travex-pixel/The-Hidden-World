@@ -649,15 +649,6 @@
      "b170..b188",
      "b190..b193"
     ],
-    "nr_1502": [
-     "b001..b002",
-     "b004..b087",
-     "b089..b089",
-     "b091..b109",
-     "b111..b168",
-     "b170..b188",
-     "b190..b193"
-    ],
     "nr_1535": [
      "b001..b002",
      "b004..b087",
@@ -1127,11 +1118,11 @@
   "grade": "night"
  },
  "b005#0": {
-  "asset_id": "nr_1502",
+  "asset_id": "nr_1187",
   "crop": {
-   "x": 0.4,
+   "x": 0.5,
    "y": 0.45,
-   "zoom": 1.4
+   "zoom": 1.25
   },
   "layout": "fill_force",
   "grade": "night"
@@ -1155,7 +1146,7 @@
   }
  },
  "b006#1": {
-  "asset_id": "nr_1141",
+  "asset_id": "nr_0814",
   "crop": {
    "x": 0.5,
    "y": 0.45,
@@ -1384,9 +1375,9 @@
  "b019#0": {
   "asset_id": "ns_0003",
   "crop": {
-   "x": 0.78,
+   "x": 0.83,
    "y": 0.5,
-   "zoom": 1.4
+   "zoom": 2.0
   },
   "layout": "fill_force",
   "grade": "night"
@@ -1877,11 +1868,11 @@
   "grade": null
  },
  "b052#0": {
-  "asset_id": "nr_1193",
+  "asset_id": "nr_0172",
   "crop": {
-   "x": 0.5,
+   "x": 0.55,
    "y": 0.45,
-   "zoom": 1.15
+   "zoom": 1.2
   },
   "layout": "fill_force",
   "grade": null
@@ -2012,11 +2003,11 @@
   "grade": null
  },
  "b061#0": {
-  "asset_id": "nr_1193",
+  "asset_id": "nr_1376",
   "crop": {
-   "x": 0.45,
-   "y": 0.45,
-   "zoom": 1.3
+   "x": 0.53,
+   "y": 0.4,
+   "zoom": 1.32
   },
   "layout": "fill_force",
   "grade": null
@@ -2042,11 +2033,11 @@
   "grade": null
  },
  "b063#1": {
-  "asset_id": "nr_1376",
+  "asset_id": "nr_1194",
   "crop": {
-   "x": 0.5,
-   "y": 0.4,
-   "zoom": 1.5
+   "x": 0.53,
+   "y": 0.45,
+   "zoom": 1.37
   },
   "layout": "fill_force",
   "grade": null
@@ -2266,11 +2257,11 @@
   "grade": null
  },
  "b077#0": {
-  "asset_id": "nr_1193",
+  "asset_id": "nr_0172",
   "crop": {
-   "x": 0.4,
-   "y": 0.5,
-   "zoom": 1.3
+   "x": 0.58,
+   "y": 0.45,
+   "zoom": 1.27
   },
   "layout": "fill_force",
   "grade": null
@@ -2695,9 +2686,9 @@
  "b104#0": {
   "asset_id": "nr_1376",
   "crop": {
-   "x": 0.53,
+   "x": 0.47,
    "y": 0.4,
-   "zoom": 1.32
+   "zoom": 1.39
   },
   "layout": "fill_force",
   "grade": "mist"
@@ -2765,9 +2756,9 @@
  "b109#0": {
   "asset_id": "ns_0003",
   "crop": {
-   "x": 0.78,
+   "x": 0.86,
    "y": 0.5,
-   "zoom": 1.6
+   "zoom": 2.07
   },
   "layout": "fill_force",
   "grade": "mist"
@@ -2846,9 +2837,9 @@
  "b114#0": {
   "asset_id": "nr_0172",
   "crop": {
-   "x": 0.55,
+   "x": 0.52,
    "y": 0.45,
-   "zoom": 1.2
+   "zoom": 1.34
   },
   "layout": "fill_force",
   "grade": "mist"
@@ -2871,9 +2862,9 @@
    "b": {
     "asset_id": "nr_1376",
     "crop": {
-     "x": 0.47,
+     "x": 0.56,
      "y": 0.4,
-     "zoom": 1.39
+     "zoom": 1.46
     },
     "speaker": "SASUKE",
     "grade": "mist"
@@ -2881,11 +2872,11 @@
   }
  },
  "b116#0": {
-  "asset_id": "nr_1193",
+  "asset_id": "nr_0220",
   "crop": {
-   "x": 0.5,
+   "x": 0.8,
    "y": 0.45,
-   "zoom": 1.2
+   "zoom": 1.7
   },
   "layout": "fill_force",
   "grade": "mist"
@@ -2993,22 +2984,30 @@
  "b123#0": {
   "asset_id": "ns_0003",
   "crop": {
-   "x": 0.78,
+   "x": 0.8,
    "y": 0.5,
-   "zoom": 1.45
+   "zoom": 2.14
   },
   "layout": "fill_force",
   "grade": "mist",
-  "power": {
-   "kind": "seal",
-   "at": [
-    0.5,
-    0.66
-   ],
-   "r": 0.3,
-   "color": "ink",
-   "draw": 1.0
-  }
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.2,
+    "punch": 0.03,
+    "hue": "white"
+   },
+   {
+    "kind": "seal",
+    "at": [
+     0.6,
+     0.74
+    ],
+    "r": 0.12,
+    "color": "ink",
+    "draw": 1.0
+   }
+  ]
  },
  "b123#1": {
   "asset_id": "ns_0024",
@@ -3022,10 +3021,10 @@
   "power": {
    "kind": "seal",
    "at": [
-    0.52,
-    0.6
+    0.5,
+    0.74
    ],
-   "r": 0.28,
+   "r": 0.12,
    "color": "ink",
    "draw": 1.0
   }
@@ -3056,11 +3055,11 @@
   }
  },
  "b125#1": {
-  "asset_id": "ns_0009",
+  "asset_id": "ns_0028",
   "crop": {
-   "x": 0.33,
-   "y": 0.38,
-   "zoom": 1.92
+   "x": 0.58,
+   "y": 0.4,
+   "zoom": 1.57
   },
   "layout": "fill_force",
   "grade": "mist",
@@ -3091,10 +3090,10 @@
   "grade": null
  },
  "b128#0": {
-  "asset_id": "ns_0028",
+  "asset_id": "ns_0019",
   "crop": {
-   "x": 0.58,
-   "y": 0.4,
+   "x": 0.53,
+   "y": 0.47,
    "zoom": 1.57
   },
   "layout": "fill_force",
@@ -3281,20 +3280,20 @@
   "grade": null
  },
  "b140#1": {
-  "asset_id": "nr_1193",
+  "asset_id": "nr_0220",
   "crop": {
-   "x": 0.53,
+   "x": 0.83,
    "y": 0.45,
-   "zoom": 1.27
+   "zoom": 1.77
   },
   "layout": "fill_force",
   "grade": "night"
  },
  "b141#0": {
-  "asset_id": "nr_0240",
+  "asset_id": "nr_0874",
   "crop": {
-   "x": 0.28,
-   "y": 0.5,
+   "x": 0.27,
+   "y": 0.45,
    "zoom": 1.7
   },
   "layout": "fill_force",
@@ -3303,9 +3302,9 @@
  "b142#0": {
   "asset_id": "ns_0003",
   "crop": {
-   "x": 0.81,
+   "x": 0.89,
    "y": 0.5,
-   "zoom": 1.52
+   "zoom": 2.21
   },
   "layout": "fill_force",
   "grade": "interior_lamp",
@@ -3321,21 +3320,21 @@
   }
  },
  "b143#0": {
-  "asset_id": "nr_1090",
+  "asset_id": "nr_0240",
   "crop": {
-   "x": 0.82,
-   "y": 0.45,
+   "x": 0.28,
+   "y": 0.5,
    "zoom": 1.7
   },
   "layout": "fill_force",
   "grade": "night"
  },
  "b144#0": {
-  "asset_id": "ns_0009",
+  "asset_id": "ns_0012",
   "crop": {
-   "x": 0.3,
-   "y": 0.38,
-   "zoom": 1.8
+   "x": 0.58,
+   "y": 0.4,
+   "zoom": 1.42
   },
   "layout": "fill_force",
   "grade": "night"
@@ -3348,19 +3347,19 @@
    "a": {
     "asset_id": "nr_0172",
     "crop": {
-     "x": 0.58,
+     "x": 0.61,
      "y": 0.45,
-     "zoom": 1.27
+     "zoom": 1.41
     },
     "speaker": "SASUKE",
     "grade": "night"
    },
    "b": {
-    "asset_id": "ns_0012",
+    "asset_id": "ns_0001",
     "crop": {
-     "x": 0.58,
-     "y": 0.4,
-     "zoom": 1.42
+     "x": 0.81,
+     "y": 0.3,
+     "zoom": 1.67
     },
     "speaker": "NARUTO",
     "grade": "night"
@@ -3368,11 +3367,11 @@
   }
  },
  "b146#0": {
-  "asset_id": "nr_1194",
+  "asset_id": "nr_1090",
   "crop": {
-   "x": 0.53,
+   "x": 0.82,
    "y": 0.45,
-   "zoom": 1.37
+   "zoom": 1.7
   },
   "layout": "fill_force",
   "grade": "night"
@@ -3388,16 +3387,6 @@
   "grade": "night"
  },
  "b147#1": {
-  "asset_id": "ns_0001",
-  "crop": {
-   "x": 0.81,
-   "y": 0.3,
-   "zoom": 1.67
-  },
-  "layout": "fill_force",
-  "grade": "night"
- },
- "b148#0": {
   "asset_id": "ns_0024",
   "crop": {
    "x": 0.56,
@@ -3407,21 +3396,31 @@
   "layout": "fill_force",
   "grade": "night"
  },
+ "b148#0": {
+  "asset_id": "ns_0028",
+  "crop": {
+   "x": 0.52,
+   "y": 0.4,
+   "zoom": 1.64
+  },
+  "layout": "fill_force",
+  "grade": "night"
+ },
  "b149#0": {
-  "asset_id": "ns_0011",
+  "asset_id": "ns_0009",
   "crop": {
    "x": 0.33,
-   "y": 0.3,
-   "zoom": 2.57
+   "y": 0.38,
+   "zoom": 1.97
   },
   "layout": "fill_force",
   "grade": "night"
  },
  "b149#1": {
-  "asset_id": "nr_0240",
+  "asset_id": "nr_0874",
   "crop": {
-   "x": 0.31,
-   "y": 0.5,
+   "x": 0.3,
+   "y": 0.45,
    "zoom": 1.77
   },
   "layout": "fill_force",
@@ -3478,11 +3477,11 @@
   "grade": "interior_lamp"
  },
  "b153#0": {
-  "asset_id": "nr_1380",
+  "asset_id": "nr_1409",
   "crop": {
-   "x": 0.47,
-   "y": 0.4,
-   "zoom": 1.39
+   "x": 0.71,
+   "y": 0.35,
+   "zoom": 1.57
   },
   "layout": "fill_force",
   "grade": "interior_lamp"
@@ -3617,11 +3616,11 @@
   }
  },
  "b162#0": {
-  "asset_id": "ns_0009",
+  "asset_id": "ns_0028",
   "crop": {
-   "x": 0.27,
-   "y": 0.38,
-   "zoom": 1.99
+   "x": 0.61,
+   "y": 0.4,
+   "zoom": 1.71
   },
   "layout": "fill_force",
   "grade": null,
@@ -3637,11 +3636,11 @@
   }
  },
  "b163#0": {
-  "asset_id": "ns_0028",
+  "asset_id": "ns_0019",
   "crop": {
-   "x": 0.52,
-   "y": 0.4,
-   "zoom": 1.64
+   "x": 0.5,
+   "y": 0.47,
+   "zoom": 2.3
   },
   "layout": "fill_force",
   "grade": null
@@ -3709,9 +3708,9 @@
  "b168#0": {
   "asset_id": "nr_1409",
   "crop": {
-   "x": 0.71,
+   "x": 0.65,
    "y": 0.35,
-   "zoom": 1.57
+   "zoom": 1.64
   },
   "layout": "fill_force",
   "grade": null
@@ -3777,11 +3776,11 @@
   "grade": null
  },
  "b173#0": {
-  "asset_id": "nr_0172",
+  "asset_id": "nr_1090",
   "crop": {
-   "x": 0.52,
+   "x": 0.85,
    "y": 0.45,
-   "zoom": 1.34
+   "zoom": 1.77
   },
   "layout": "fill_force",
   "grade": "night"
@@ -3863,11 +3862,11 @@
   "grade": "interior_lamp"
  },
  "b178#0": {
-  "asset_id": "nr_1502",
+  "asset_id": "nr_1409",
   "crop": {
-   "x": 0.5,
-   "y": 0.45,
-   "zoom": 1.3
+   "x": 0.74,
+   "y": 0.35,
+   "zoom": 1.71
   },
   "layout": "fill_force",
   "grade": "interior_lamp"
@@ -3913,10 +3912,10 @@
   "grade": "interior_lamp"
  },
  "b182#0": {
-  "asset_id": "nr_0240",
+  "asset_id": "nr_0220",
   "crop": {
-   "x": 0.25,
-   "y": 0.5,
+   "x": 0.77,
+   "y": 0.45,
    "zoom": 1.84
   },
   "layout": "fill_force",
@@ -3989,11 +3988,11 @@
   "grade": null
  },
  "b185#0": {
-  "asset_id": "nr_1409",
+  "asset_id": "nr_1535",
   "crop": {
-   "x": 0.62,
-   "y": 0.35,
-   "zoom": 1.6
+   "x": 0.5,
+   "y": 0.42,
+   "zoom": 1.0
   },
   "layout": "fill_force",
   "grade": "interior_lamp"
@@ -4009,11 +4008,11 @@
   "grade": "interior_lamp"
  },
  "b187#0": {
-  "asset_id": "nr_1535",
+  "asset_id": "nr_1187",
   "crop": {
-   "x": 0.5,
-   "y": 0.42,
-   "zoom": 1.0
+   "x": 0.53,
+   "y": 0.45,
+   "zoom": 1.32
   },
   "layout": "fill_force",
   "grade": "interior_lamp"
@@ -4039,11 +4038,11 @@
   "grade": "night"
  },
  "b190#1": {
-  "asset_id": "nr_1187",
+  "asset_id": "nr_0073",
   "crop": {
-   "x": 0.5,
-   "y": 0.45,
-   "zoom": 1.25
+   "x": 0.53,
+   "y": 0.4,
+   "zoom": 1.37
   },
   "layout": "fill_force",
   "grade": "night"
@@ -4059,7 +4058,7 @@
   "grade": "night"
  },
  "b192#0": {
-  "asset_id": "nr_1502",
+  "asset_id": "nr_1480",
   "crop": {
    "x": 0.5,
    "y": 0.45,
@@ -4076,16 +4075,32 @@
    "zoom": 1.5
   },
   "layout": "fill_force",
-  "grade": "night",
-  "power": {
-   "kind": "eye_open",
-   "src_at": [
-    0.46,
-    0.37
-   ],
-   "r": 26,
-   "t": 0.3,
-   "dur": 0.8
-  }
+  "grade": null,
+  "power": [
+   {
+    "kind": "eyes",
+    "src_pts": [
+     [
+      0.462,
+      0.372
+     ]
+    ],
+    "r": 14,
+    "t": 0.0,
+    "stagger": 0.1,
+    "glow": 1.0,
+    "flicker": 0.15
+   },
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.462,
+     0.372
+    ],
+    "r": 30,
+    "t": 0.3,
+    "dur": 0.8
+   }
+  ]
  }
 }
