@@ -1025,7 +1025,7 @@
     {
      "id": "b034",
      "speaker": "NARRATOR",
-     "text": "It was the fastest road to winning anything, ever, and he has just walked away from it. His hand doesn't stop shaking.",
+     "text": "He has just turned down the fastest road to winning anything, ever. His hand won't stop shaking.",
      "direction": "[low]",
      "emotion": "low",
      "pause_class": "turn",
@@ -1431,7 +1431,7 @@
     {
      "id": "b049",
      "speaker": "KAKASHI",
-     "text": "Do you know how rare that is? Don't waste it.",
+     "text": "Do you know how rare that is? Don't waste it. Mine has put me in a hospital bed more times than I can count.",
      "direction": "[serious]",
      "emotion": "serious",
      "pause_class": "turn",
@@ -1915,7 +1915,7 @@
     {
      "id": "b066",
      "speaker": "NARRATOR",
-     "text": "Sasuke has watched Naruto's left eye for a week without a word, and the silence has finally cracked.",
+     "text": "Sasuke has been silent around Naruto since the bell test, and the silence has finally cracked.",
      "direction": "[low]",
      "emotion": "low",
      "pause_class": "turn",
@@ -2309,7 +2309,7 @@
     {
      "id": "b079",
      "speaker": "SAKURA",
-     "text": "Naruto, your eye! It's red! It's just like Sasuke's!",
+     "text": "Naruto, your eye! It's doing it again!",
      "direction": "[gasping]",
      "emotion": "gasping",
      "pause_class": "turn",
@@ -2333,7 +2333,7 @@
     {
      "id": "b080",
      "speaker": "SASUKE",
-     "text": "So that's it. That's the eye.",
+     "text": "That's the eye. That's the one.",
      "direction": "[quiet, hard]",
      "emotion": "quiet, hard",
      "pause_class": "banter",
@@ -2737,7 +2737,7 @@
     {
      "id": "b094",
      "speaker": "NARRATOR",
-     "text": "At dawn Team Seven walks out of the Leaf gate on a job everybody calls easy. A bridge builder. A village by the sea.",
+     "text": "Three weeks later, Team Seven walks out of the Leaf gate on a job everybody calls easy. A bridge builder. A village by the sea.",
      "direction": "[steady]",
      "emotion": "steady",
      "pause_class": "turn",
@@ -3759,6 +3759,30 @@
     },
     {
      "id": "b128",
+     "speaker": "SAKURA",
+     "text": "Sensei! Sensei, wake up!",
+     "direction": "[frightened]",
+     "emotion": "frightened",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "sakura"
+       ],
+       "location": "training_ground",
+       "mood": "ominous",
+       "shot": "medium",
+       "query": "Sakura watching with her hand over her mouth",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b129",
      "speaker": "NARRATOR",
      "text": "Ninety three jutsu copied. Thirteen he can do. The Water Prison isn't one of them, and neither is anything Zabuza did with a sword.",
      "direction": "[dry, honest]",
@@ -3787,7 +3811,7 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "bell"
@@ -3797,7 +3821,7 @@
      }
     },
     {
-     "id": "b129",
+     "id": "b130",
      "speaker": "KAKASHI",
      "text": "Two hundred clones in ninety seconds. Next time, send five. Eyes are for looking.",
      "direction": "[tired, dry]",
@@ -3826,12 +3850,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b130",
+     "id": "b131",
      "speaker": "NARRATOR",
      "text": "Kakashi spends a week in bed. Naruto spends it falling out of trees.",
      "direction": "[wry]",
@@ -3850,12 +3874,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b131",
+     "id": "b132",
      "speaker": "NARRATOR",
      "text": "The eye shows him just where to put his chakra, and his feet won't listen.",
      "direction": "[wry]",
@@ -3874,12 +3898,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b132",
+     "id": "b133",
      "speaker": "NARRATOR",
      "text": "So the clones do it. Forty climb at once. By dusk thirty nine have slid off the bark, and the fortieth has a toe on the trunk.",
      "direction": "[steady]",
@@ -3905,30 +3929,6 @@
        "mood": "emotional",
        "shot": "medium",
        "query": "Naruto walking through the morning woods with a basket",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b133",
-     "speaker": "SAKURA",
-     "text": "Is he breathing? Sensei? Sensei!",
-     "direction": "[frightened]",
-     "emotion": "frightened",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "sakura"
-       ],
-       "location": "training_ground",
-       "mood": "ominous",
-       "shot": "medium",
-       "query": "Sakura watching with her hand over her mouth",
        "non_canon": false
       }
      ],
@@ -4455,7 +4455,7 @@
     {
      "id": "b152",
      "speaker": "NARRATOR",
-     "text": "On the seventh day the mist rolls back over a half-built bridge, and out of it steps the hunter-nin's mask.",
+     "text": "On the seventh day the mist rolls back over the half-built bridge. The hunter-nin lifts his mask, and under it is the boy who picks herbs.",
      "direction": "[low, driving]",
      "emotion": "low, driving",
      "pause_class": "turn",
@@ -4864,7 +4864,7 @@
     {
      "id": "b166",
      "speaker": "NARUTO",
-     "text": "Every needle's aimed at a nerve, a tendon, a pressure point! None of them is going for the heart!",
+     "text": "Every needle's aimed at a nerve, a tendon, a pressure point! None of them hits the heart!",
      "direction": "[gasping]",
      "emotion": "gasping",
      "pause_class": "turn",
@@ -5126,7 +5126,7 @@
     {
      "id": "b175",
      "speaker": "NARRATOR",
-     "text": "Sasuke looks at the boy bleeding on the planks. The dead last. The one he has spent a year looking down on. Something in him breaks open.",
+     "text": "Sasuke looks at the boy bleeding on the planks. The dead last. The one he has spent years looking down on. Something in him breaks open.",
      "direction": "[low]",
      "emotion": "low",
      "pause_class": "turn",
@@ -6184,7 +6184,7 @@
     {
      "id": "b209",
      "speaker": "DANZO",
-     "text": "So that's where Itachi hid it. Shisui's other eye. Bring me the boy.",
+     "text": "So that is where Itachi hid it. Shisui's other eye. Bring me the boy.",
      "direction": "[low, cold]",
      "emotion": "low, cold",
      "pause_class": "reveal",

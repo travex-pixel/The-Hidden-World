@@ -216,7 +216,7 @@ def report(s):
     print("Speaker share: " + ", ".join(f"{k}={v / tot:.0%}" for k, v in per_sp.most_common()))
     print(f"Narrator {per_sp['NARRATOR'] / tot:.0%} / characters {1 - per_sp['NARRATOR'] / tot:.0%}")
     print(f"Est. runtime at {wpm} wpm (words only): {tot / wpm:.2f} min; with pauses+cards: {(sec_all + cards) / 60:.2f} min")
-    print(f"Beats: {beats}   Visual cuts: {cuts}   Avg s/cut overall: {sec_all / cuts:.2f}   cold open: {cold_sec / cold_cuts:.2f} ({cold_cuts} cuts)")
+    print(f"Beats: {beats}   Visual cuts: {cuts}   Avg s/cut overall: {sec_all / cuts:.2f}   cold open: {(cold_sec / cold_cuts) if cold_cuts else 0:.2f} ({cold_cuts} cuts)")
     print(f"non_canon visuals: {nonc}/{cuts} ({1 - nonc / cuts:.0%} canon)   sfx cues: {sfx}   punch zooms: {punch}   long holds (>=400ms): {longholds}")
     pc_ = lambda L: f"min {min(L)} / avg {sum(L) / len(L):.0f} / max {max(L)}"
     print(f"Chars per beat: all {pc_(lens)}; narrator ({len(nlens)}) {pc_(nlens)}; characters ({len(clens)}) {pc_(clens)}")
