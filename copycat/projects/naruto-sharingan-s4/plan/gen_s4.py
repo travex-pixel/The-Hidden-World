@@ -21,7 +21,7 @@ for k, v in WLJ.items():
     if k.startswith('ns_'): FO[k] = OPEN
     elif k.startswith('nr_') and 'naruto' in (v.get('who') or []) and v.get('scale') in ('closeup', 'medium'): FO[k] = SHUT
 for k in ('nr_0477', 'nr_0953'): FO[k] = ["b107..b111"]
-FO['nr_0141'] = ["b001..b192"]
+FO['nr_0141'] = ["b020..b020"]
 for k in ('nr_0065', 'nr_0534', 'nr_1109', 'nr_0029', 'nr_1061', 'nr_0060', 'nr_0443', 'nr_0907', 'nr_0010'):
     FO[k] = ["b001..b111", "b113..b192"]
 C['wl']['frame_only'] = FO
