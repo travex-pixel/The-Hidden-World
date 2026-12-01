@@ -309,6 +309,11 @@ class _Sprites:
             K = self.K
             f = font("bebas", pt * K)
             tw = sum(f.getlength(c) for c in text) + track * K * (len(text) - 1)
+            if tw > self.pw * 0.86:                       # a longer label shrinks (size and tracking) to fit the plate; "YEARS TRAINED" never does
+                k = self.pw * 0.86 / tw
+                pt, track = pt * k, track * k
+                f = font("bebas", pt * K)
+                tw = sum(f.getlength(c) for c in text) + track * K * (len(text) - 1)
             m = Image.new("L", (self.pw, int(round(pt * 1.1 * K))), 0)
             d = ImageDraw.Draw(m)
             x = (self.pw - tw) / 2
@@ -732,7 +737,7 @@ def _test_scene(path_a, path_b, W, H, fps):
     return [(s, make_scene(s, W, H, fps, vig)) for s in shots]
 
 
-def run_test(out, W=1920, H=1080, fps=30, frames=None):
+def run_test(out, W=1920, H=1080, fps=30, frames=None, label=None, moment_text=None, start=None):
     import subprocess
     root = Path(__file__).resolve().parent.parent
     out = Path(out)
@@ -740,7 +745,11 @@ def run_test(out, W=1920, H=1080, fps=30, frames=None):
     a = str(root / "assets/cache/naruto/images/nr_0792.jpg")
     b = str(root / "assets/cache/naruto/images/nr_0950.jpg")
     scenes = _test_scene(a, b, W, H, fps)
-    pt = ScoreboardPainter(W, H, dict(events=[dict(t=t, years=y, beat=f"b{i}") for i, (t, y) in enumerate(TEST_EVENTS)]))
+    spec = dict(events=[dict(t=t, years=y, beat=f"b{i}") for i, (t, y) in enumerate(TEST_EVENTS)])
+    for k_, v_ in (("label", label), ("moment_text", moment_text), ("start_years", start)):
+        if v_ is not None:
+            spec[k_] = v_
+    pt = ScoreboardPainter(W, H, spec)
     total = int(12 * fps)
 
     def frame_at(f):
@@ -752,6 +761,10 @@ def run_test(out, W=1920, H=1080, fps=30, frames=None):
     for name, t in TEST_STILLS:
         f = min(int(round(t * fps)), total - 1)
         Image.fromarray(frame_at(f)).save(out / f"still_{name}.png")
+    f = int(round(5.0 * fps))                                       # compact mode (paper insert / clone grid shots)
+    s_, sc_ = scenes[0]
+    fr = sc_.frame(f, int(round((s_["end"] - s_["start"]) * fps)))
+    Image.fromarray(pt.draw(np.ascontiguousarray(fr), 5.0, 1.0)).save(out / "still_14_compact.png")
     if frames:
         return
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
@@ -770,8 +783,11 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["test"])
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "build/copycat/scoreboard_test"))
     ap.add_argument("--stills-only", action="store_true")
+    ap.add_argument("--label")
+    ap.add_argument("--moment-text")
+    ap.add_argument("--start", type=float)
     a = ap.parse_args(argv)
-    run_test(a.out, frames=a.stills_only)
+    run_test(a.out, frames=a.stills_only, label=a.label, moment_text=a.moment_text, start=a.start)
     return 0
 
 

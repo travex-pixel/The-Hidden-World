@@ -183,8 +183,8 @@
      "id": "b005",
      "speaker": "NARUTO",
      "text": "Eleven?! Who sends eleven men after one kid?",
-     "direction": "[whispering, tense]",
-     "emotion": "whispering, tense",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -232,7 +232,7 @@
     {
      "id": "b007",
      "speaker": "NARRATOR",
-     "text": "Naruto's left eye opens in the dark and the room slows down. A tile shifts. A blade leaves its sheath before he could have heard it.",
+     "text": "Naruto's left eye opens in the dark and the room slows down. A tile shifts. A blade slides from its sheath.",
      "direction": "[hushed, building]",
      "emotion": "hushed, building",
      "pause_class": "turn",
@@ -358,8 +358,8 @@
      "id": "b012",
      "speaker": "NARUTO",
      "text": "That's THREE! Who's next?!",
-     "direction": "[shouting, grinning]",
-     "emotion": "shouting, grinning",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -405,7 +405,7 @@
     {
      "id": "b014",
      "speaker": "NARRATOR",
-     "text": "Then Sasuke's Fireball, copied perfectly and made small, because fire is a nature Naruto has never trained. It still chars a mask.",
+     "text": "Then Sasuke's Fireball, copied perfectly and made small, because Naruto has never trained fire. It still chars a mask.",
      "direction": "[quick, dry]",
      "emotion": "quick, dry",
      "pause_class": "turn",
@@ -455,6 +455,30 @@
     },
     {
      "id": "b016",
+     "speaker": "CLONE",
+     "text": "Boss, the one in front is different! Be careful!",
+     "direction": "[urgent, whispering]",
+     "emotion": "urgent, whispering",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "naruto_clones"
+       ],
+       "location": "rooftop",
+       "mood": "ominous",
+       "shot": "medium",
+       "query": "a Naruto clone crouched on a night rooftop, watching",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b017",
      "speaker": "NARRATOR",
      "text": "The clones on the roofs pop one by one, and the tiredness comes home with every picture. His knees start to shake.",
      "direction": "[grim, steady]",
@@ -473,14 +497,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b017",
+     "id": "b018",
      "speaker": "NARRATOR",
      "text": "The lead man's blade comes in faster than anything Naruto has copied, and stops one finger from his left eye.",
      "direction": "[tense, low]",
@@ -500,12 +524,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b018",
+     "id": "b019",
      "speaker": "NARUTO",
      "text": "You want it? You'll have to dig it out of my head!",
      "direction": "[shouting, gasping]",
@@ -524,12 +548,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b019",
+     "id": "b020",
      "speaker": "NARRATOR",
      "text": "Light crackles down the alley, white and screaming. The blade spins into the dark, and Kakashi lands between them.",
      "direction": "[fast, rising]",
@@ -555,7 +579,7 @@
      ]
     },
     {
-     "id": "b020",
+     "id": "b021",
      "speaker": "KAKASHI",
      "text": "Maa. Eleven men in masks, for one twelve-year-old. Root must be getting desperate.",
      "direction": "[dry, low]",
@@ -574,16 +598,16 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b021",
+     "id": "b022",
      "speaker": "NARUTO",
      "text": "Sensei! You came!",
-     "direction": "[gasping, relieved]",
-     "emotion": "gasping, relieved",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -598,12 +622,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b022",
+     "id": "b023",
      "speaker": "KAKASHI",
      "text": "Your clone was rude and out of breath. I assumed it was serious.",
      "direction": "[dry, warm]",
@@ -622,14 +646,14 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b023",
+     "id": "b024",
      "speaker": "NARRATOR",
-     "text": "Behind him the Third Hokage walks into the alley in his robes, no guards and no hat, and every mask stops moving.",
+     "text": "Behind him the Third Hokage walks into the alley in his robes, alone, and every mask stops moving.",
      "direction": "[grave, steady]",
      "emotion": "grave, steady",
      "pause_class": "turn",
@@ -646,14 +670,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b024",
+     "id": "b025",
      "speaker": "HIRUZEN",
-     "text": "Danzo. I know you're here. Come out where I can see you.",
+     "text": "Danzo. I know you are here. Come out where I can see you.",
      "direction": "[quiet, hard]",
      "emotion": "quiet, hard",
      "pause_class": "banter",
@@ -670,14 +694,14 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b025",
+     "id": "b026",
      "speaker": "NARRATOR",
-     "text": "At the dark end of the alley, a bandaged man leans on a cane, one eye covered, one arm bound to his chest.",
+     "text": "At the dark end of the alley, a bandaged man leans on a cane, one eye covered, one arm bound.",
      "direction": "[low, cold]",
      "emotion": "low, cold",
      "pause_class": "turn",
@@ -694,30 +718,6 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b026",
-     "speaker": "DANZO",
-     "text": "Hiruzen. Forty years, and you still can't leave a thing alone.",
-     "direction": "[dry, patient]",
-     "emotion": "dry, patient",
-     "pause_class": "banter",
-     "visuals": [
-      {
-       "subjects": [
-        "danzo"
-       ],
-       "location": "konoha_village",
-       "mood": "ominous",
-       "shot": "closeup",
-       "query": "Danzo's bandaged face, one eye covered, cold",
-       "non_canon": false
-      }
-     ],
-     "pause_after_ms": 190,
      "camera": "drift_up",
      "vfx": [],
      "sfx": []
@@ -725,9 +725,9 @@
     {
      "id": "b027",
      "speaker": "DANZO",
-     "text": "That eye is Shisui Uchiha's. It belongs to the village, not to a child with a rooftop and a hobby.",
-     "direction": "[flat, certain]",
-     "emotion": "flat, certain",
+     "text": "Hiruzen. Forty years, and you still cannot leave a thing alone.",
+     "direction": "[dry, patient]",
+     "emotion": "dry, patient",
      "pause_class": "banter",
      "visuals": [
       {
@@ -748,6 +748,30 @@
     },
     {
      "id": "b028",
+     "speaker": "DANZO",
+     "text": "That eye is Shisui Uchiha's. It belongs to the village, not to a child with a rooftop and a hobby.",
+     "direction": "[flat, certain]",
+     "emotion": "flat, certain",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "danzo"
+       ],
+       "location": "konoha_village",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "Danzo's bandaged face, one eye covered, cold",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b029",
      "speaker": "NARUTO",
      "text": "Shisui Uchiha.",
      "direction": "[stunned, whispering]",
@@ -766,14 +790,14 @@
       }
      ],
      "pause_after_ms": 650,
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b029",
+     "id": "b030",
      "speaker": "NARRATOR",
-     "text": "Four years the eye has sat in his head with no name. Now it has one, and he can barely breathe.",
+     "text": "Four years in his head with no name. Now the eye has one, and he can barely breathe.",
      "direction": "[hushed, slow]",
      "emotion": "hushed, slow",
      "pause_class": "turn",
@@ -790,12 +814,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b030",
+     "id": "b031",
      "speaker": "HIRUZEN",
      "text": "You sent masks into a boy's bedroom, Danzo. In my village.",
      "direction": "[cold, quiet]",
@@ -814,14 +838,14 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b031",
+     "id": "b032",
      "speaker": "DANZO",
-     "text": "In OUR village. Someone hid what belongs to the Leaf in the one boy no one was watching. I'm asking for it back.",
+     "text": "In OUR village. Someone hid what belongs to the Leaf in the one boy no one was watching. I am asking for it back.",
      "direction": "[dry, soft]",
      "emotion": "dry, soft",
      "pause_class": "banter",
@@ -838,12 +862,36 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b032",
+     "id": "b033",
+     "speaker": "KAKASHI",
+     "text": "Lord Hokage. Say the word.",
+     "direction": "[low, dry]",
+     "emotion": "low, dry",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "kakashi"
+       ],
+       "location": "konoha_village",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "Kakashi with his headband pushed up, red Sharingan open",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b034",
      "speaker": "HIRUZEN",
      "text": "Touch him and I will forget we were ever friends.",
      "direction": "[slow, steady]",
@@ -864,10 +912,12 @@
      "pause_after_ms": 650,
      "camera": "impact_punch_zoom",
      "vfx": [],
-     "sfx": []
+     "sfx": [
+      "bass_drop"
+     ]
     },
     {
-     "id": "b033",
+     "id": "b035",
      "speaker": "NARRATOR",
      "text": "Two old men with the same teacher and forty years between them, and neither one blinks.",
      "direction": "[hushed, grave]",
@@ -887,12 +937,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b034",
+     "id": "b036",
      "speaker": "DANZO",
      "text": "We stopped being friends the day you chose to be loved instead of right.",
      "direction": "[soft, dry]",
@@ -911,12 +961,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b035",
+     "id": "b037",
      "speaker": "HIRUZEN",
      "text": "Then we stopped. Go home, Danzo.",
      "direction": "[tired, final]",
@@ -935,14 +985,38 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b036",
+     "id": "b038",
      "speaker": "NARRATOR",
-     "text": "Danzo studies Naruto's left eye for three long seconds. Then he lifts two fingers, and the masks go up over the rooftops as one.",
+     "text": "Danzo studies Naruto's left eye for three long seconds, and the boy doesn't look away.",
+     "direction": "[cold, slow]",
+     "emotion": "cold, slow",
+     "pause_class": "turn",
+     "visuals": [
+      {
+       "subjects": [
+        "danzo"
+       ],
+       "location": "konoha_village",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "Danzo's bandaged face, one eye covered, cold",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 300,
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b039",
+     "speaker": "NARRATOR",
+     "text": "Then he lifts two fingers, and the masks go up over the rooftops as one.",
      "direction": "[cold, slow]",
      "emotion": "cold, slow",
      "pause_class": "turn",
@@ -959,16 +1033,16 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b037",
+     "id": "b040",
      "speaker": "DANZO",
-     "text": "An eye like that doesn't stay in a child, Hiruzen. One day you'll need me to take it.",
+     "text": "An eye like that does not stay in a child, Hiruzen. One day you will need me to take it.",
      "direction": "[receding, cold]",
      "emotion": "receding, cold",
      "pause_class": "banter",
@@ -985,12 +1059,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b038",
+     "id": "b041",
      "speaker": "NARRATOR",
      "text": "The alley empties. Naruto's legs finally give out, and Kakashi's hand is already under his arm.",
      "direction": "[quiet, steady]",
@@ -1010,12 +1084,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b039",
+     "id": "b042",
      "speaker": "KAKASHI",
      "text": "Easy. I've got you. You held until we got here, and that's the whole job.",
      "direction": "[low, warm]",
@@ -1034,12 +1108,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b040",
+     "id": "b043",
      "speaker": "NARUTO",
      "text": "Old man. Shisui. That's a person's eye, isn't it? A real person?",
      "direction": "[shaky, small]",
@@ -1058,12 +1132,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b041",
+     "id": "b044",
      "speaker": "HIRUZEN",
      "text": "It is, Naruto. A good man's.",
      "direction": "[gentle, grave]",
@@ -1082,12 +1156,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b042",
+     "id": "b045",
      "speaker": "NARUTO",
      "text": "Then who put it in me? Who did that?",
      "direction": "[quiet, raw]",
@@ -1106,12 +1180,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b043",
+     "id": "b046",
      "speaker": "HIRUZEN",
      "text": "Not yet.",
      "direction": "[soft, firm]",
@@ -1130,7 +1204,7 @@
       }
      ],
      "pause_after_ms": 650,
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     }
@@ -1144,9 +1218,9 @@
    "music": "rising_heroic",
    "beats": [
     {
-     "id": "b044",
+     "id": "b047",
      "speaker": "NARRATOR",
-     "text": "Three months after the bridge the Chunin Exam opens, and a hundred and fifty-three genin from six villages crowd into one building.",
+     "text": "A month after the bridge the Chunin Exam opens, and a hundred and fifty-three genin from six villages crowd into one building.",
      "direction": "[bright, rising]",
      "emotion": "bright, rising",
      "pause_class": "turn",
@@ -1163,14 +1237,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "crowd_murmur"
      ]
     },
     {
-     "id": "b045",
+     "id": "b048",
      "speaker": "NARRATOR",
      "text": "Naruto stands in the middle with his eye shut and his head full of arithmetic.",
      "direction": "[fast, eager]",
@@ -1189,12 +1263,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b046",
+     "id": "b049",
      "speaker": "NARRATOR",
      "text": "Six villages, six sets of tricks, and every one is a free lesson.",
      "direction": "[fast, eager]",
@@ -1213,14 +1287,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b047",
+     "id": "b050",
      "speaker": "NARRATOR",
-     "text": "First, though, a boy in a green jumpsuit with a bowl haircut and enormous eyebrows plants himself in front of Team Seven. He bows, and asks Sasuke Uchiha for a fight.",
+     "text": "First, though, a boy in a green jumpsuit, with a bowl haircut and enormous eyebrows, bows to Sasuke Uchiha. His name is Rock Lee, and he wants a fight.",
      "direction": "[bright, quick]",
      "emotion": "bright, quick",
      "pause_class": "turn",
@@ -1238,12 +1312,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b048",
+     "id": "b051",
      "speaker": "SASUKE",
      "text": "Fine. I could use the warm-up.",
      "direction": "[cold, dry]",
@@ -1262,12 +1336,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b049",
+     "id": "b052",
      "speaker": "NARRATOR",
      "text": "Sasuke's Sharingan comes up red and he sees all of it. Every kick, half a second before it lands. The kick lands anyway.",
      "direction": "[fast, tense]",
@@ -1286,14 +1360,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b050",
+     "id": "b053",
      "speaker": "SASUKE",
      "text": "I saw it! I saw every move! Why couldn't I MOVE?!",
      "direction": "[shouting, furious]",
@@ -1312,14 +1386,38 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b051",
+     "id": "b054",
+     "speaker": "SAKURA",
+     "text": "Sasuke-kun! Are you okay?!",
+     "direction": "[shocked, shouting]",
+     "emotion": "shocked, shouting",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "sakura"
+       ],
+       "location": "forest_of_death",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "Sakura trembling, tears in her eyes, unable to move",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b055",
      "speaker": "NARRATOR",
-     "text": "The boy in green explains it plainly. Good eyes need a body that has done the work, and his has done it every day for years.",
+     "text": "The boy in green explains it plainly. Good eyes need a body that has done the work, every day, for years.",
      "direction": "[steady, quick]",
      "emotion": "steady, quick",
      "pause_class": "turn",
@@ -1336,12 +1434,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b052",
+     "id": "b056",
      "speaker": "NARUTO",
      "text": "Okay. My turn. I want to see it for myself.",
      "direction": "[grinning, tense]",
@@ -1360,12 +1458,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b053",
+     "id": "b057",
      "speaker": "NARRATOR",
      "text": "He opens the eye right there on the landing, and for ninety seconds the world goes red and slow.",
      "direction": "[building, awed]",
@@ -1384,16 +1482,16 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b054",
+     "id": "b058",
      "speaker": "NARRATOR",
-     "text": "He sees the kick start. He sees it come around. He has all the time in the world to watch it and none to move, and it puts him flat on the landing.",
+     "text": "He sees the kick start and sees it come around. He has all the time in the world to watch it, and none to move.",
      "direction": "[tense, rueful]",
      "emotion": "tense, rueful",
      "pause_class": "turn",
@@ -1417,7 +1515,7 @@
      ]
     },
     {
-     "id": "b055",
+     "id": "b059",
      "speaker": "NARUTO",
      "text": "Ow. Okay. Okay! I SEE it. I just can't DO it.",
      "direction": "[wheezing, grinning]",
@@ -1436,12 +1534,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b056",
+     "id": "b060",
      "speaker": "SAKURA",
      "text": "Two Sharingan! Two! And a boy in a jumpsuit flattened both of you!",
      "direction": "[exasperated, shouting]",
@@ -1460,12 +1558,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b057",
+     "id": "b061",
      "speaker": "SASUKE",
      "text": "Seeing it isn't enough.",
      "direction": "[grudging, rough]",
@@ -1484,16 +1582,16 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b058",
+     "id": "b062",
      "speaker": "NARUTO",
      "text": "Nope. Seeing it just makes losing more embarrassing.",
-     "direction": "[wry, laughing]",
-     "emotion": "wry, laughing",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -1508,12 +1606,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b059",
+     "id": "b063",
      "speaker": "NARRATOR",
      "text": "The boy in green bows and walks away. Sasuke watches him go, and for once there's respect on his face.",
      "direction": "[quiet, warm]",
@@ -1533,60 +1631,36 @@
       }
      ],
      "pause_after_ms": 300,
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b064",
+     "speaker": "NARRATOR",
+     "text": "On the landing above, a long-haired Hyuga with pale eyes has watched all of it. His gaze stops on Naruto's left eye, and he says nothing.",
+     "direction": "[low, curious]",
+     "emotion": "low, curious",
+     "pause_class": "turn",
+     "visuals": [
+      {
+       "subjects": [
+        "neji"
+       ],
+       "location": "exam_hall",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "Neji with his pale Byakugan eyes, watching coldly",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 300,
      "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b060",
-     "speaker": "NARRATOR",
-     "text": "On the landing above, a long-haired Hyuga with pale eyes has watched all of it.",
-     "direction": "[low, curious]",
-     "emotion": "low, curious",
-     "pause_class": "turn",
-     "visuals": [
-      {
-       "subjects": [
-        "neji"
-       ],
-       "location": "exam_hall",
-       "mood": "ominous",
-       "shot": "closeup",
-       "query": "Neji with his pale Byakugan eyes, watching coldly",
-       "non_canon": false
-      }
-     ],
-     "pause_after_ms": 300,
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b061",
-     "speaker": "NARRATOR",
-     "text": "His gaze stops on Naruto's left eye. He says nothing, and he's going to remember.",
-     "direction": "[low, curious]",
-     "emotion": "low, curious",
-     "pause_class": "turn",
-     "visuals": [
-      {
-       "subjects": [
-        "neji"
-       ],
-       "location": "exam_hall",
-       "mood": "ominous",
-       "shot": "closeup",
-       "query": "Neji with his pale Byakugan eyes, watching coldly",
-       "non_canon": false
-      }
-     ],
-     "pause_after_ms": 300,
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b062",
+     "id": "b065",
      "speaker": "NARRATOR",
      "text": "Inside the hall, a boy with round glasses fans out a deck of cards. Kabuto Yakushi has sat this exam seven times.",
      "direction": "[bright, easy]",
@@ -1605,12 +1679,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b063",
+     "id": "b066",
      "speaker": "NARUTO",
      "text": "Gaara of the Sand. The red-haired one who never talks.",
      "direction": "[curious, low]",
@@ -1629,12 +1703,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b064",
+     "id": "b067",
      "speaker": "KABUTO",
      "text": "Ah, him. Not one scratch on him in any mission. I would stay far away from that one, Naruto.",
      "direction": "[pleasant, careful]",
@@ -1653,12 +1727,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b065",
+     "id": "b068",
      "speaker": "NARRATOR",
      "text": "Behind his glasses, Kabuto's gaze rests on Naruto's shut left eye a second longer than on anything else.",
      "direction": "[soft, uneasy]",
@@ -1677,38 +1751,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b066",
-     "speaker": "NARRATOR",
-     "text": "Then a Sound genin swings a gauntlet at him across the hall, and Kabuto dodges every blow and still throws up on the floor.",
-     "direction": "[quick, puzzled]",
-     "emotion": "quick, puzzled",
-     "pause_class": "turn",
-     "visuals": [
-      {
-       "subjects": [
-        "genin_crowd"
-       ],
-       "location": "exam_hall",
-       "mood": "action",
-       "shot": "medium",
-       "query": "a Sound genin swinging a gauntlet in the exam hall",
-       "non_canon": false
-      }
-     ],
-     "pause_after_ms": 300,
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": [
-      "whoosh"
-     ]
-    },
-    {
-     "id": "b067",
+     "id": "b069",
      "speaker": "CLONE",
      "text": "Boss! The Sand guy moves his puppet with strings, and you can SEE them! Chakra strings!",
      "direction": "[excited, whispering]",
@@ -1727,12 +1775,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b068",
+     "id": "b070",
      "speaker": "NARUTO",
      "text": "They don't even know I'm taking it.",
      "direction": "[low, awed]",
@@ -1751,12 +1799,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b069",
+     "id": "b071",
      "speaker": "NARRATOR",
      "text": "A Rain team's wire trap. A puppeteer's chakra threads. A Sound echo he can't use yet. By noon the eye has eaten all of it.",
      "direction": "[fast, delighted]",
@@ -1775,12 +1823,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b070",
+     "id": "b072",
      "speaker": "NARRATOR",
      "text": "Then Ibiki Morino takes the front of the room and gives the rule of his written test.",
      "direction": "[grave, low]",
@@ -1799,14 +1847,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "bell"
      ]
     },
     {
-     "id": "b071",
+     "id": "b073",
      "speaker": "NARRATOR",
      "text": "Cheating is allowed. Get caught five times and your team goes home.",
      "direction": "[grave, low]",
@@ -1825,14 +1873,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b072",
+     "id": "b074",
      "speaker": "NARRATOR",
-     "text": "Naruto folds his arms and drops his hair over his eyes, and under the hair his left eye is open. Three desks ahead, a pencil moves, and so does his.",
+     "text": "Arms folded, chin on his fist, Naruto opens his left eye behind his own hand.",
      "direction": "[hushed, amused]",
      "emotion": "hushed, amused",
      "pause_class": "turn",
@@ -1849,12 +1897,36 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b073",
+     "id": "b075",
+     "speaker": "NARRATOR",
+     "text": "Three desks ahead, a girl's pencil moves across her paper, and his pencil moves with it.",
+     "direction": "[hushed, amused]",
+     "emotion": "hushed, amused",
+     "pause_class": "turn",
+     "visuals": [
+      {
+       "subjects": [
+        "exam_paper"
+       ],
+       "location": "exam_hall",
+       "mood": "establishing",
+       "shot": "closeup",
+       "query": "an exam paper on a desk, a pencil moving across it",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 300,
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b076",
      "speaker": "NARRATOR",
      "text": "Her answers mean nothing to him. He copies the hand, stroke for stroke, and the answers come along.",
      "direction": "[quick, smug]",
@@ -1873,12 +1945,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b074",
+     "id": "b077",
      "speaker": "NARRATOR",
      "text": "Two seats down, Sasuke's pencil copies someone else's strokes, with red in his eyes. Their heads turn at the same instant.",
      "direction": "[fast, tense]",
@@ -1897,12 +1969,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b075",
+     "id": "b078",
      "speaker": "NARRATOR",
      "text": "Red meets red across the aisle, and for one second neither of them breathes.",
      "direction": "[hushed, still]",
@@ -1922,12 +1994,14 @@
       }
      ],
      "pause_after_ms": 650,
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
-     "sfx": []
+     "sfx": [
+      "heartbeat"
+     ]
     },
     {
-     "id": "b076",
+     "id": "b079",
      "speaker": "SASUKE",
      "text": "Cheater.",
      "direction": "[whispering, dry]",
@@ -1946,16 +2020,16 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b077",
+     "id": "b080",
      "speaker": "NARUTO",
      "text": "Takes one to know one.",
-     "direction": "[whispering, grinning]",
-     "emotion": "whispering, grinning",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -1970,12 +2044,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b078",
+     "id": "b081",
      "speaker": "NARRATOR",
      "text": "The corner of Sasuke's mouth twitches, which is the closest he's come to a smile in a year.",
      "direction": "[soft, warm]",
@@ -1994,12 +2068,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b079",
+     "id": "b082",
      "speaker": "NARRATOR",
      "text": "Then Ibiki lays down the tenth question. Answer wrong and you never sit this exam again. Leave now, and try next year.",
      "direction": "[grave, slow]",
@@ -2018,14 +2092,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "crowd_murmur"
      ]
     },
     {
-     "id": "b080",
+     "id": "b083",
      "speaker": "NARUTO",
      "text": "I'm not leaving! Ask your stupid question! I'm going to be Hokage, so I'm not running from a QUESTION!",
      "direction": "[shouting, shaking]",
@@ -2049,7 +2123,31 @@
      "sfx": []
     },
     {
-     "id": "b081",
+     "id": "b084",
+     "speaker": "SASUKE",
+     "text": "Tch. Idiot. I'm not leaving either.",
+     "direction": "[dry, low]",
+     "emotion": "dry, low",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "sasuke"
+       ],
+       "location": "exam_hall",
+       "mood": "comedy",
+       "shot": "closeup",
+       "query": "Sasuke's mouth twitching toward a smirk",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b085",
      "speaker": "NARRATOR",
      "text": "The tenth question was never a question, Ibiki says, and then the window explodes and Anko Mitarashi lands in the room with a banner.",
      "direction": "[bright, fast]",
@@ -2068,14 +2166,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b082",
+     "id": "b086",
      "speaker": "NARRATOR",
      "text": "The second exam is the Forest of Death. One hundred and sixty-three jutsu sit in Naruto's head, and sixty of them he can really do.",
      "direction": "[low, driving]",
@@ -2097,14 +2195,14 @@
       "years": 163
      },
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b083",
+     "id": "b087",
      "speaker": "NARRATOR",
      "text": "Past the forest gate, a Grass genin with a smile too wide for his face is already waiting.",
      "direction": "[low, ominous]",
@@ -2123,7 +2221,7 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     }
@@ -2137,9 +2235,9 @@
    "music": "dark_mystery",
    "beats": [
     {
-     "id": "b084",
+     "id": "b088",
      "speaker": "NARRATOR",
-     "text": "Five days, one scroll each, and the whole forest to cross. Naruto doesn't go in alone. Three hundred clones go first.",
+     "text": "Five days and a whole forest to cross. Naruto doesn't go in alone. Three hundred clones go first.",
      "direction": "[fast, building]",
      "emotion": "fast, building",
      "pause_class": "turn",
@@ -2156,12 +2254,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b085",
+     "id": "b089",
      "speaker": "NARRATOR",
      "text": "Eyes open, swapped every ninety seconds. Every fight in the forest comes home to him in red.",
      "direction": "[quick, hushed]",
@@ -2180,14 +2278,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b086",
+     "id": "b090",
      "speaker": "CLONE",
-     "text": "Boss! Rain team, tree nine, a three-man pincer. The one in front throws wire. I get it, I totally get it!",
+     "text": "Boss! Rain team, tree nine, three-man pincer, wire from the front man. I totally get it!",
      "direction": "[panting, excited]",
      "emotion": "panting, excited",
      "pause_class": "banter",
@@ -2204,12 +2302,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b087",
+     "id": "b091",
      "speaker": "NARRATOR",
      "text": "By dusk it's a heap of tricks. A mud wall. A trap that fires when a twig bends.",
      "direction": "[fast, delighted]",
@@ -2228,14 +2326,38 @@
       }
      ],
      "pause_after_ms": 300,
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b092",
+     "speaker": "NARRATOR",
+     "text": "Then one clone goes quiet. A Rain team has stopped in a clearing.",
+     "direction": "[slow, ominous]",
+     "emotion": "slow, ominous",
+     "pause_class": "turn",
+     "visuals": [
+      {
+       "subjects": [
+        "gaara"
+       ],
+       "location": "forest_of_death",
+       "mood": "ominous",
+       "shot": "medium",
+       "query": "Gaara in the forest, sand rising around him",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 300,
      "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b088",
+     "id": "b093",
      "speaker": "NARRATOR",
-     "text": "Then one clone goes quiet. A Rain team has stopped in a clearing, and a red-haired boy lifts his hand. The sand closes.",
+     "text": "A red-haired boy lifts one hand, and the sand closes over the whole team.",
      "direction": "[slow, ominous]",
      "emotion": "slow, ominous",
      "pause_class": "turn",
@@ -2259,31 +2381,7 @@
      ]
     },
     {
-     "id": "b089",
-     "speaker": "NARRATOR",
-     "text": "The clone pops with the sound still in its ears. Naruto sits up on his branch, and his face is white.",
-     "direction": "[hushed, low]",
-     "emotion": "hushed, low",
-     "pause_class": "turn",
-     "visuals": [
-      {
-       "subjects": [
-        "naruto"
-       ],
-       "location": "forest_of_death",
-       "mood": "ominous",
-       "shot": "closeup",
-       "query": "Naruto's face going pale, shocked",
-       "non_canon": false
-      }
-     ],
-     "pause_after_ms": 300,
-     "camera": "drift_up",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b090",
+     "id": "b094",
      "speaker": "NARUTO",
      "text": "What's THAT? I can't copy it. I can't even see how it works!",
      "direction": "[shaken, low]",
@@ -2302,12 +2400,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b091",
+     "id": "b095",
      "speaker": "NARRATOR",
      "text": "The eye copies what people learn. It can't copy what they're born with, and that red-haired boy was born with something.",
      "direction": "[low, uneasy]",
@@ -2326,12 +2424,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b092",
+     "id": "b096",
      "speaker": "NARRATOR",
      "text": "Day two, afternoon. A Grass genin steps onto the path ahead of Team Seven, and the whole forest goes silent.",
      "direction": "[hushed, tense]",
@@ -2350,16 +2448,40 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b093",
+     "id": "b097",
+     "speaker": "CLONE",
+     "text": "Boss, that guy looked straight at me. He knew I was there.",
+     "direction": "[hushed, shaky]",
+     "emotion": "hushed, shaky",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "naruto_clones"
+       ],
+       "location": "forest_of_death",
+       "mood": "action",
+       "shot": "closeup",
+       "query": "a Naruto clone crouched on a branch, whispering a report",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b098",
      "speaker": "NARRATOR",
-     "text": "The killing intent hits all at once. Sasuke's knees lock. Sakura's kunai slips from her fingers. Both of them watch their own deaths in perfect detail.",
+     "text": "The killing intent hits all at once. Sasuke's knees lock and Sakura's kunai slips from her fingers.",
      "direction": "[tense, low]",
      "emotion": "tense, low",
      "pause_class": "turn",
@@ -2381,7 +2503,31 @@
      "sfx": []
     },
     {
-     "id": "b094",
+     "id": "b099",
+     "speaker": "NARRATOR",
+     "text": "Both of them watch their own deaths, slowly, in perfect detail.",
+     "direction": "[tense, low]",
+     "emotion": "tense, low",
+     "pause_class": "turn",
+     "visuals": [
+      {
+       "subjects": [
+        "sakura"
+       ],
+       "location": "forest_of_death",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "Sakura trembling, tears in her eyes, unable to move",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 300,
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b100",
      "speaker": "SAKURA",
      "text": "I can't move. Naruto, I can't MOVE!",
      "direction": "[terrified, gasping]",
@@ -2400,14 +2546,14 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b095",
+     "id": "b101",
      "speaker": "NARRATOR",
-     "text": "Naruto's left eye is open before he decides to open it. It reads killing intent the way it reads everything, as chakra thrown on purpose.",
+     "text": "Naruto's left eye is open before he decides to open it, and the world turns red.",
      "direction": "[fast, steady]",
      "emotion": "fast, steady",
      "pause_class": "turn",
@@ -2424,14 +2570,38 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b096",
+     "id": "b102",
+     "speaker": "NARRATOR",
+     "text": "It reads killing intent the way it reads everything, as chakra thrown on purpose.",
+     "direction": "[fast, steady]",
+     "emotion": "fast, steady",
+     "pause_class": "turn",
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "forest_of_death",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "SHARINGAN-EDIT Naruto's open red left eye, staring down killing intent, close-up",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 300,
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b103",
      "speaker": "NARUTO",
      "text": "Look at me! Not at him, at me! It's just chakra! It's a wall, and you can walk around a wall!",
      "direction": "[shouting, firm]",
@@ -2450,12 +2620,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b097",
+     "id": "b104",
      "speaker": "NARRATOR",
      "text": "Sasuke breathes. Sakura breathes. The weight lifts, and the Grass genin tilts his head, delighted, as if a puppy has done a trick.",
      "direction": "[relieved, then uneasy]",
@@ -2474,12 +2644,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b098",
+     "id": "b105",
      "speaker": "SAKURA",
      "text": "How did you move? How did you MOVE?",
      "direction": "[shaky, gasping]",
@@ -2498,16 +2668,88 @@
       }
      ],
      "pause_after_ms": 190,
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b106",
+     "speaker": "NARUTO",
+     "text": "I could see it. Once you can see it, it's just chakra.",
+     "direction": "",
+     "emotion": "",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "forest_of_death",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Naruto steady and firm, looking at Sasuke",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b107",
+     "speaker": "OROCHIMARU",
+     "text": "Oh, that is lovely. No one has ever just walked out of it before.",
+     "direction": "[soft, amused]",
+     "emotion": "soft, amused",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "orochimaru"
+       ],
+       "location": "forest_of_death",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "a Grass genin's smile, yellow eyes in shadow",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b108",
+     "speaker": "NARRATOR",
+     "text": "The genin's face splits at the jaw and peels away. Underneath is a pale man with yellow eyes. Orochimaru, the Leaf's most wanted traitor.",
+     "direction": "[cold, slow]",
+     "emotion": "cold, slow",
+     "pause_class": "turn",
+     "visuals": [
+      {
+       "subjects": [
+        "orochimaru"
+       ],
+       "location": "forest_of_death",
+       "mood": "ominous",
+       "shot": "medium",
+       "query": "Orochimaru peeling off a Grass genin's face in the forest",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 300,
      "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b099",
+     "id": "b109",
      "speaker": "NARUTO",
-     "text": "I could see it. Once you can see it, it's just chakra.",
-     "direction": "[quick, steady]",
-     "emotion": "quick, steady",
+     "text": "Who ARE you?!",
+     "direction": "[barely a whisper]",
+     "emotion": "barely a whisper",
      "pause_class": "banter",
      "visuals": [
       {
@@ -2527,79 +2769,7 @@
      "sfx": []
     },
     {
-     "id": "b100",
-     "speaker": "OROCHIMARU",
-     "text": "Oh, that is lovely. No one has ever just walked out of it before.",
-     "direction": "[soft, amused]",
-     "emotion": "soft, amused",
-     "pause_class": "banter",
-     "visuals": [
-      {
-       "subjects": [
-        "orochimaru"
-       ],
-       "location": "forest_of_death",
-       "mood": "ominous",
-       "shot": "closeup",
-       "query": "a Grass genin's smile, yellow eyes in shadow",
-       "non_canon": false
-      }
-     ],
-     "pause_after_ms": 190,
-     "camera": "pan_rl",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b101",
-     "speaker": "NARRATOR",
-     "text": "The genin's face splits at the jaw and peels away. Underneath is a pale man with yellow eyes, and the smile has stopped pretending.",
-     "direction": "[cold, slow]",
-     "emotion": "cold, slow",
-     "pause_class": "turn",
-     "visuals": [
-      {
-       "subjects": [
-        "orochimaru"
-       ],
-       "location": "forest_of_death",
-       "mood": "ominous",
-       "shot": "medium",
-       "query": "Orochimaru peeling off a Grass genin's face in the forest",
-       "non_canon": false
-      }
-     ],
-     "pause_after_ms": 300,
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b102",
-     "speaker": "NARUTO",
-     "text": "Orochimaru.",
-     "direction": "[barely a whisper]",
-     "emotion": "barely a whisper",
-     "pause_class": "banter",
-     "visuals": [
-      {
-       "subjects": [
-        "naruto"
-       ],
-       "location": "forest_of_death",
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "Naruto steady and firm, looking at Sasuke",
-       "non_canon": false
-      }
-     ],
-     "pause_after_ms": 190,
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b103",
+     "id": "b110",
      "speaker": "NARRATOR",
      "text": "Naruto's answer is forty clones from every branch, all with red eyes, all with a kunai.",
      "direction": "[fast, fierce]",
@@ -2623,7 +2793,7 @@
      "sfx": []
     },
     {
-     "id": "b104",
+     "id": "b111",
      "speaker": "NARRATOR",
      "text": "Orochimaru ignores them all. His whole attention is on the eye.",
      "direction": "[soft, cold]",
@@ -2642,12 +2812,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b105",
+     "id": "b112",
      "speaker": "OROCHIMARU",
      "text": "I came for an Uchiha. And what do I find in a child's face? Shisui's eye. Oh, Itachi. You sentimental child.",
      "direction": "[soft, thrilled]",
@@ -2666,12 +2836,14 @@
       }
      ],
      "pause_after_ms": 650,
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
-     "sfx": []
+     "sfx": [
+      "heartbeat"
+     ]
     },
     {
-     "id": "b106",
+     "id": "b113",
      "speaker": "NARRATOR",
      "text": "Sasuke goes white. His brother's name, in a snake's mouth, and he can't breathe.",
      "direction": "[hushed, grave]",
@@ -2690,12 +2862,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b107",
+     "id": "b114",
      "speaker": "SASUKE",
      "text": "What did you say?",
      "direction": "[barely audible]",
@@ -2714,12 +2886,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b108",
+     "id": "b115",
      "speaker": "OROCHIMARU",
      "text": "Your brother hid his best friend's eye in a little fox, Sasuke. He didn't tell you? How rude of him.",
      "direction": "[soft, amused]",
@@ -2738,12 +2910,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b109",
+     "id": "b116",
      "speaker": "NARRATOR",
      "text": "Sasuke's hands are shaking, and Orochimaru has been waiting for that.",
      "direction": "[fast, rising]",
@@ -2769,7 +2941,7 @@
      ]
     },
     {
-     "id": "b110",
+     "id": "b117",
      "speaker": "NARRATOR",
      "text": "His neck stretches across the clearing, fangs bared, aimed at Sasuke's throat.",
      "direction": "[fast, rising]",
@@ -2788,14 +2960,38 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b111",
+     "id": "b118",
+     "speaker": "NARUTO",
+     "text": "Sasuke! Snap out of it! SASUKE!",
+     "direction": "[shouting, urgent]",
+     "emotion": "shouting, urgent",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "forest_of_death",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Naruto steady and firm, looking at Sasuke",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b119",
      "speaker": "NARRATOR",
-     "text": "The eye sees it a full second ahead. The line of the neck, the angle of the teeth, the place they'll land. Naruto's legs are already moving.",
+     "text": "The eye sees it a full second ahead. The line of the neck, the angle of the teeth. Naruto's legs are already moving.",
      "direction": "[fast, breathless]",
      "emotion": "fast, breathless",
      "pause_class": "turn",
@@ -2805,19 +3001,19 @@
         "naruto"
        ],
        "location": "forest_of_death",
-       "mood": "ominous",
-       "shot": "closeup",
-       "query": "SHARINGAN-EDIT Naruto's open red left eye, staring down killing intent, close-up",
+       "mood": "action",
+       "shot": "extreme_closeup",
+       "query": "SHARINGAN-EDIT Naruto's red left eye wide, tracking a strike, extreme close-up",
        "non_canon": false
       }
      ],
      "pause_after_ms": 300,
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b112",
+     "id": "b120",
      "speaker": "NARUTO",
      "text": "Sasuke, NO!",
      "direction": "[shouting]",
@@ -2842,7 +3038,7 @@
      "sfx": []
     },
     {
-     "id": "b113",
+     "id": "b121",
      "speaker": "NARRATOR",
      "text": "He shoves Sasuke clear by the collar and steps into the strike himself, and the teeth go into the left side of his neck.",
      "direction": "[fast, tense]",
@@ -2862,14 +3058,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "bass_drop"
      ]
     },
     {
-     "id": "b114",
+     "id": "b122",
      "speaker": "OROCHIMARU",
      "text": "Oh. How curious.",
      "direction": "[startled, soft]",
@@ -2888,12 +3084,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b115",
+     "id": "b123",
      "speaker": "NARRATOR",
      "text": "Black flames race out of the bite, three marks crawling across his skin, up the jaw and toward the eye.",
      "direction": "[tense, low]",
@@ -2913,14 +3109,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b116",
+     "id": "b124",
      "speaker": "SAKURA",
      "text": "NARUTO! No, no, no!",
      "direction": "[screaming]",
@@ -2939,12 +3135,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b117",
+     "id": "b125",
      "speaker": "NARRATOR",
      "text": "It lasts four seconds. Then red comes up from the cage, and the flames die with a hiss.",
      "direction": "[hushed, fast]",
@@ -2963,12 +3159,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b118",
+     "id": "b126",
      "speaker": "KURAMA",
      "text": "Something of the snake's tried to move in, brat. I ate it.",
      "direction": "[low, bored]",
@@ -2988,12 +3184,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b119",
+     "id": "b127",
      "speaker": "KURAMA",
      "text": "Not for you. I don't share.",
      "direction": "[rumbling, final]",
@@ -3013,12 +3209,39 @@
       }
      ],
      "pause_after_ms": 650,
-     "camera": "slow_push_in",
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": [
+      "chain_rattle"
+     ]
+    },
+    {
+     "id": "b128",
+     "speaker": "NARUTO",
+     "text": "You ATE it?! You ate a curse seal?!",
+     "direction": "",
+     "emotion": "",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "naruto",
+        "sakura"
+       ],
+       "location": "forest_of_death",
+       "mood": "emotional",
+       "shot": "medium",
+       "query": "Naruto on his knees, Sakura catching him",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b120",
+     "id": "b129",
      "speaker": "NARRATOR",
      "text": "Orochimaru stares at the clean skin of Naruto's neck, and his smile comes back wider than before.",
      "direction": "[soft, stunned]",
@@ -3037,12 +3260,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b121",
+     "id": "b130",
      "speaker": "OROCHIMARU",
      "text": "Four seconds. The Nine-Tails ate my seal in four seconds. The Uchiha was a prize. Now there are two.",
      "direction": "[soft, thrilled]",
@@ -3061,12 +3284,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b122",
+     "id": "b131",
      "speaker": "OROCHIMARU",
      "text": "Live, little ones. Both of you. I'll be watching the finals.",
      "direction": "[gentle, final]",
@@ -3085,12 +3308,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b123",
+     "id": "b132",
      "speaker": "NARRATOR",
      "text": "He sinks into the roots of the nearest tree. Naruto drops to his knees with ninety seconds of burn pouring down his legs.",
      "direction": "[quiet, steady]",
@@ -3109,12 +3332,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b124",
+     "id": "b133",
      "speaker": "SAKURA",
      "text": "Your neck. There was a mark, I SAW it. Where did it go?",
      "direction": "[shaky, fast]",
@@ -3134,16 +3357,16 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b125",
+     "id": "b134",
      "speaker": "NARUTO",
      "text": "Ate it. Fox says. Ow.",
-     "direction": "[wheezing, dazed]",
-     "emotion": "wheezing, dazed",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -3159,12 +3382,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b126",
+     "id": "b135",
      "speaker": "SASUKE",
      "text": "Why did you do that?",
      "direction": "[low, shaken]",
@@ -3183,12 +3406,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b127",
+     "id": "b136",
      "speaker": "NARUTO",
      "text": "You froze up, you jerk. What kind of question is that?",
      "direction": "[tired, blunt]",
@@ -3207,14 +3430,14 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b128",
+     "id": "b137",
      "speaker": "NARRATOR",
-     "text": "Sasuke doesn't answer. He's staring at the red eye still open in Naruto's face, and he looks at it as if it has become a different eye.",
+     "text": "Sasuke doesn't answer. He's staring at the red eye still open in Naruto's face, as if it has become a different eye.",
      "direction": "[hushed, grave]",
      "emotion": "hushed, grave",
      "pause_class": "turn",
@@ -3231,12 +3454,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b129",
+     "id": "b138",
      "speaker": "NARRATOR",
      "text": "Three more days of fights go by. Naruto limps up the tower steps with both scrolls, and four hundred and two jutsu in his head.",
      "direction": "[steady, rising]",
@@ -3255,16 +3478,16 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "bell"
      ]
     },
     {
-     "id": "b130",
+     "id": "b139",
      "speaker": "NARRATOR",
-     "text": "Seventy of those he can really do. Sasuke hasn't spoken to him since the clearing, and the silence follows them up every step.",
+     "text": "Seventy of those he can really do. Sasuke hasn't spoken a word since the clearing, and Naruto can feel the question coming.",
      "direction": "[low, uneasy]",
      "emotion": "low, uneasy",
      "pause_class": "turn",
@@ -3284,7 +3507,7 @@
       "years": 402
      },
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     }
@@ -3298,7 +3521,7 @@
    "music": "pastoral_melancholy",
    "beats": [
     {
-     "id": "b131",
+     "id": "b140",
      "speaker": "NARRATOR",
      "text": "That night, by a fire outside the tower, Sasuke finally speaks. He doesn't raise his voice, and the quiet is worse.",
      "direction": "[low, tense]",
@@ -3317,12 +3540,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b132",
+     "id": "b141",
      "speaker": "SASUKE",
      "text": "Open it.",
      "direction": "[cold, quiet]",
@@ -3341,12 +3564,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b133",
+     "id": "b142",
      "speaker": "NARRATOR",
      "text": "Naruto opens his left eye in the firelight. It's the one thing he can't refuse Sasuke.",
      "direction": "[soft, hushed]",
@@ -3365,12 +3588,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b134",
+     "id": "b143",
      "speaker": "SASUKE",
      "text": "He said Itachi. Like they'd shared a table. Like he owned the thing.",
      "direction": "[tight, low]",
@@ -3389,12 +3612,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b135",
+     "id": "b144",
      "speaker": "NARUTO",
      "text": "I didn't know, Sasuke. I swear. I didn't know whose it was, and I didn't know about Itachi.",
      "direction": "[honest, small]",
@@ -3413,12 +3636,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b136",
+     "id": "b145",
      "speaker": "SASUKE",
      "text": "My brother. Gave YOU. His best friend's eye.",
      "direction": "[shaking, low]",
@@ -3439,10 +3662,12 @@
      "pause_after_ms": 650,
      "camera": "impact_punch_zoom",
      "vfx": [],
-     "sfx": []
+     "sfx": [
+      "heartbeat"
+     ]
     },
     {
-     "id": "b137",
+     "id": "b146",
      "speaker": "NARRATOR",
      "text": "He holds the shout down. His hands are fists, and his shoulders shake with the effort.",
      "direction": "[hushed, grave]",
@@ -3461,12 +3686,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b138",
+     "id": "b147",
      "speaker": "SASUKE",
      "text": "Out of the whole village. He walked past me. He left me a dead clan and a name, and he gave YOU the eye.",
      "direction": "[raw, breaking]",
@@ -3485,12 +3710,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b139",
+     "id": "b148",
      "speaker": "NARUTO",
      "text": "I'll give it back. If it comes out, if there's any way. I'll give it to you, I mean it.",
      "direction": "[pleading, hushed]",
@@ -3509,12 +3734,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b140",
+     "id": "b149",
      "speaker": "SASUKE",
      "text": "It isn't mine to take. He didn't choose me. Do you understand? He looked at everyone, and he chose YOU.",
      "direction": "[bitter, low]",
@@ -3533,12 +3758,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b141",
+     "id": "b150",
      "speaker": "NARRATOR",
      "text": "He gets up. He doesn't look back, and Naruto doesn't call after him. The dark takes his shoulders first, then the rest of him.",
      "direction": "[quiet, heavy]",
@@ -3557,12 +3782,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b142",
+     "id": "b151",
      "speaker": "NARRATOR",
      "text": "Sasuke was never bitten. The seal never touched him, and Naruto spent four seconds of his life to make sure of it. It cut deeper anyway.",
      "direction": "[grave, slow]",
@@ -3581,12 +3806,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b143",
+     "id": "b152",
      "speaker": "SAKURA",
      "text": "He'll come around, you know. He just needs to hit something that can't hit back.",
      "direction": "[gentle, wry]",
@@ -3605,16 +3830,16 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b144",
+     "id": "b153",
      "speaker": "NARUTO",
      "text": "If I were him, I'd want to hit me too, Sakura. It's his brother.",
-     "direction": "[small, rueful]",
-     "emotion": "small, rueful",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -3629,12 +3854,12 @@
       }
      ],
      "pause_after_ms": 190,
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b145",
+     "id": "b154",
      "speaker": "NARRATOR",
      "text": "Too many teams survive, so the Leaf holds preliminaries in the arena, one fight at a time.",
      "direction": "[brisk, steady]",
@@ -3653,16 +3878,16 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "crowd_murmur"
      ]
     },
     {
-     "id": "b146",
+     "id": "b155",
      "speaker": "NARRATOR",
-     "text": "Naruto beats Kiba Inuzuka in under a minute, then climbs to the balcony for Rock Lee against the red-haired boy.",
+     "text": "Naruto beats Kiba Inuzuka in under a minute, then climbs to the balcony for Rock Lee against Gaara.",
      "direction": "[fast, bright]",
      "emotion": "fast, bright",
      "pause_class": "turn",
@@ -3679,12 +3904,12 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b147",
+     "id": "b156",
      "speaker": "NARRATOR",
      "text": "Lee opens a gate in his own body and crosses the arena in a blink. The eye follows every step. The body can't.",
      "direction": "[fast, building]",
@@ -3703,14 +3928,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b148",
+     "id": "b157",
      "speaker": "NARRATOR",
      "text": "It still isn't enough. The sand rises, takes Lee by the arm and the leg, and closes.",
      "direction": "[grim, hushed]",
@@ -3730,14 +3955,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "bass_drop"
      ]
     },
     {
-     "id": "b149",
+     "id": "b158",
      "speaker": "NARUTO",
      "text": "Stop! He's DONE! Somebody stop it!",
      "direction": "[shouting, horrified]",
@@ -3756,14 +3981,38 @@
       }
      ],
      "pause_after_ms": 190,
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b159",
+     "speaker": "SAKURA",
+     "text": "He's not moving. Why isn't he moving?",
+     "direction": "[scared, small]",
+     "emotion": "scared, small",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "sakura"
+       ],
+       "location": "forest",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Sakura beside the fire, quietly worried",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
      "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b150",
+     "id": "b160",
      "speaker": "NARRATOR",
-     "text": "The match ends and Lee doesn't get up. The red-haired boy turns and looks up at the balcony, straight at Naruto's left eye.",
+     "text": "The match ends and Lee doesn't get up. Gaara turns and looks up at the balcony, straight at Naruto's left eye.",
      "direction": "[low, tight]",
      "emotion": "low, tight",
      "pause_class": "turn",
@@ -3785,7 +4034,7 @@
      "sfx": []
     },
     {
-     "id": "b151",
+     "id": "b161",
      "speaker": "GAARA",
      "text": "Your eye. It looks at me as though it knew me.",
      "direction": "[flat, curious]",
@@ -3809,7 +4058,7 @@
      "sfx": []
     },
     {
-     "id": "b152",
+     "id": "b162",
      "speaker": "NARRATOR",
      "text": "Naruto's eye is open, and behind the boy it sees a second shape.",
      "direction": "[hushed, awed]",
@@ -3823,7 +4072,7 @@
        "location": "arena",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Naruto at the railing, jaw clenched, horrified",
+       "query": "SHARINGAN-EDIT Naruto's open red left eye at the arena railing, staring down at the floor, close-up",
        "non_canon": false
       }
      ],
@@ -3833,7 +4082,7 @@
      "sfx": []
     },
     {
-     "id": "b153",
+     "id": "b163",
      "speaker": "NARRATOR",
      "text": "A tail's worth of sand-colored chakra curled around his spine. It looks back.",
      "direction": "[hushed, awed]",
@@ -3847,7 +4096,7 @@
        "location": "arena",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Naruto at the railing, jaw clenched, horrified",
+       "query": "SHARINGAN-EDIT Naruto's open red left eye at the arena railing, staring down at the floor, close-up",
        "non_canon": false
       }
      ],
@@ -3857,7 +4106,7 @@
      "sfx": []
     },
     {
-     "id": "b154",
+     "id": "b164",
      "speaker": "NARUTO",
      "text": "He's got something inside him too, doesn't he?",
      "direction": "[low, uneasy]",
@@ -3881,7 +4130,7 @@
      "sfx": []
     },
     {
-     "id": "b155",
+     "id": "b165",
      "speaker": "NARRATOR",
      "text": "Then Neji Hyuga takes the floor against Hinata, calls her a failure, and says fate never changes. She keeps getting up.",
      "direction": "[grave, driving]",
@@ -3905,11 +4154,11 @@
      "sfx": []
     },
     {
-     "id": "b156",
+     "id": "b166",
      "speaker": "NARUTO",
      "text": "Hinata! Get UP! You don't have to win, you just have to stand there!",
-     "direction": "[shouting, fierce]",
-     "emotion": "shouting, fierce",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -3929,7 +4178,7 @@
      "sfx": []
     },
     {
-     "id": "b157",
+     "id": "b167",
      "speaker": "NARRATOR",
      "text": "She falls and stays down. Neji looks up at the balcony, and Naruto leans over the rail and points straight at him.",
      "direction": "[slow, tense]",
@@ -3953,7 +4202,7 @@
      "sfx": []
     },
     {
-     "id": "b158",
+     "id": "b168",
      "speaker": "NARUTO",
      "text": "You're making the finals, I know it! I'll be there! I'm going to beat that fate right out of you, Neji!",
      "direction": "[shouting, fierce]",
@@ -3977,9 +4226,9 @@
      "sfx": []
     },
     {
-     "id": "b159",
+     "id": "b169",
      "speaker": "NARRATOR",
-     "text": "Sixteen matches in a day, three hundred clones in the stands. Naruto walks out of the arena with a promise to keep.",
+     "text": "Three hundred clones watch every match from the stands. Naruto walks out of the arena with a promise to keep.",
      "direction": "[steady, rising]",
      "emotion": "steady, rising",
      "pause_class": "turn",
@@ -4003,9 +4252,9 @@
      ]
     },
     {
-     "id": "b160",
+     "id": "b170",
      "speaker": "NARRATOR",
-     "text": "That evening, the Third Hokage sends for him. The office is warm and quiet, and the old man's pipe has gone out.",
+     "text": "That evening the Third Hokage sends for him. The office is quiet, and the old man's pipe has gone out.",
      "direction": "[quiet, steady]",
      "emotion": "quiet, steady",
      "pause_class": "turn",
@@ -4028,7 +4277,7 @@
      "sfx": []
     },
     {
-     "id": "b161",
+     "id": "b171",
      "speaker": "NARUTO",
      "text": "Orochimaru said Itachi. I want to hear you say it, old man.",
      "direction": "[quiet, steady]",
@@ -4052,7 +4301,7 @@
      "sfx": []
     },
     {
-     "id": "b162",
+     "id": "b172",
      "speaker": "HIRUZEN",
      "text": "Itachi Uchiha, Naruto. The night he left the village, four years ago, he carried his best friend's eye to your bed.",
      "direction": "[gentle, grave]",
@@ -4076,7 +4325,7 @@
      "sfx": []
     },
     {
-     "id": "b163",
+     "id": "b173",
      "speaker": "NARRATOR",
      "text": "Outside the door, Sasuke has stopped with his hand flat on the wood.",
      "direction": "[hushed, slow]",
@@ -4100,7 +4349,7 @@
      "sfx": []
     },
     {
-     "id": "b164",
+     "id": "b174",
      "speaker": "NARRATOR",
      "text": "He came for the truth, and he's hearing it through an inch of oak.",
      "direction": "[hushed, slow]",
@@ -4124,9 +4373,9 @@
      "sfx": []
     },
     {
-     "id": "b165",
+     "id": "b175",
      "speaker": "HIRUZEN",
-     "text": "I was too late to stop him, and only just in time to seal it. He asked me to forgive him. He said, use it better than we did.",
+     "text": "I was too late to stop him, and only just in time to seal it. He begged me to hide it. I have never known him to beg.",
      "direction": "[tired, tender]",
      "emotion": "tired, tender",
      "pause_class": "banter",
@@ -4148,11 +4397,11 @@
      "sfx": []
     },
     {
-     "id": "b166",
+     "id": "b176",
      "speaker": "NARUTO",
      "text": "Why me? Why did he pick me?",
-     "direction": "[small, raw]",
-     "emotion": "small, raw",
+     "direction": "",
+     "emotion": "",
      "pause_class": "banter",
      "visuals": [
       {
@@ -4172,7 +4421,7 @@
      "sfx": []
     },
     {
-     "id": "b167",
+     "id": "b177",
      "speaker": "HIRUZEN",
      "text": "You were the one place Danzo would never look. And your body could take what no other body could.",
      "direction": "[gentle, steady]",
@@ -4196,7 +4445,7 @@
      "sfx": []
     },
     {
-     "id": "b168",
+     "id": "b178",
      "speaker": "NARUTO",
      "text": "Nobody looked at me. I figure that was the whole point.",
      "direction": "[quiet, bitter]",
@@ -4220,9 +4469,9 @@
      "sfx": []
     },
     {
-     "id": "b169",
+     "id": "b179",
      "speaker": "HIRUZEN",
-     "text": "I looked, Naruto. I should have looked harder. That's mine to carry.",
+     "text": "I looked, Naruto. I should have looked harder. That is mine to carry.",
      "direction": "[soft, grave]",
      "emotion": "soft, grave",
      "pause_class": "banter",
@@ -4244,7 +4493,7 @@
      "sfx": []
     },
     {
-     "id": "b170",
+     "id": "b180",
      "speaker": "NARRATOR",
      "text": "Itachi Uchiha believed he was protecting the village. The old man won't say more than that tonight, and the boy doesn't ask.",
      "direction": "[slow, quiet]",
@@ -4268,7 +4517,7 @@
      "sfx": []
     },
     {
-     "id": "b171",
+     "id": "b181",
      "speaker": "HIRUZEN",
      "text": "Sasuke. The door is thin. Come in, or go. Either one is allowed.",
      "direction": "[calm, gentle]",
@@ -4292,7 +4541,7 @@
      "sfx": []
     },
     {
-     "id": "b172",
+     "id": "b182",
      "speaker": "NARRATOR",
      "text": "A long breath on the other side of the wood. Then footsteps, slow, and then faster, going away down the corridor.",
      "direction": "[hushed, quiet]",
@@ -4316,22 +4565,22 @@
      "sfx": []
     },
     {
-     "id": "b173",
+     "id": "b183",
      "speaker": "NARRATOR",
-     "text": "A month passes, one training ground at a time. Kakashi takes Sasuke away to teach him something with lightning in it.",
-     "direction": "[brisk, steady]",
-     "emotion": "brisk, steady",
+     "text": "The final is a month away. On a rooftop at dusk, Kakashi finds Naruto with his legs over the edge.",
+     "direction": "[quiet, steady]",
+     "emotion": "quiet, steady",
      "pause_class": "turn",
      "visuals": [
       {
        "subjects": [
         "kakashi",
-        "sasuke"
+        "naruto"
        ],
-       "location": "training_ground",
-       "mood": "establishing",
+       "location": "rooftop",
+       "mood": "emotional",
        "shot": "medium",
-       "query": "Kakashi and Sasuke at a training ground",
+       "query": "Kakashi and Naruto on a rooftop at dusk",
        "non_canon": false
       }
      ],
@@ -4341,9 +4590,9 @@
      "sfx": []
     },
     {
-     "id": "b174",
+     "id": "b184",
      "speaker": "KAKASHI",
-     "text": "It's a technique built for a Sharingan, Naruto. It's his. Let him have one thing this month that only he can do.",
+     "text": "Sasuke's with me this month, learning a lightning technique built for a Sharingan. Let him have one thing that's only his.",
      "direction": "[quiet, kind]",
      "emotion": "quiet, kind",
      "pause_class": "banter",
@@ -4365,7 +4614,7 @@
      "sfx": []
     },
     {
-     "id": "b175",
+     "id": "b185",
      "speaker": "NARUTO",
      "text": "Yeah. Okay. I'll keep out of his way.",
      "direction": "[small, honest]",
@@ -4390,7 +4639,80 @@
      "sfx": []
     },
     {
-     "id": "b176",
+     "id": "b186",
+     "speaker": "KAKASHI",
+     "text": "How's the eye?",
+     "direction": "[quiet, dry]",
+     "emotion": "quiet, dry",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "kakashi"
+       ],
+       "location": "rooftop",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Kakashi looking at Naruto, calm and kind",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b187",
+     "speaker": "NARUTO",
+     "text": "Quiet. Too quiet, sensei.",
+     "direction": "",
+     "emotion": "",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "kakashi",
+        "naruto"
+       ],
+       "location": "rooftop",
+       "mood": "emotional",
+       "shot": "medium",
+       "query": "Kakashi and Naruto on a rooftop at dusk",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b188",
+     "speaker": "KAKASHI",
+     "text": "Enjoy it. It won't last the month.",
+     "direction": "[dry, grave]",
+     "emotion": "dry, grave",
+     "pause_class": "banter",
+     "visuals": [
+      {
+       "subjects": [
+        "kakashi"
+       ],
+       "location": "rooftop",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Kakashi looking at Naruto, calm and kind",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 190,
+     "camera": "slow_pull_out",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b189",
      "speaker": "NARRATOR",
      "text": "Clones on every rooftop in the Leaf, a whole month of them, all coming home in red. Six hundred and forty jutsu.",
      "direction": "[steady, rising]",
@@ -4412,14 +4734,14 @@
       "years": 640
      },
      "pause_after_ms": 300,
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "bell"
      ]
     },
     {
-     "id": "b177",
+     "id": "b190",
      "speaker": "NARRATOR",
      "text": "The night before the final, Naruto can't sleep. Tomorrow the whole village fills the stands, and Neji Hyuga waits in the arena.",
      "direction": "[quiet, uneasy]",
@@ -4438,14 +4760,14 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b178",
+     "id": "b191",
      "speaker": "NARRATOR",
-     "text": "Something taps on the glass. A crow lands on his windowsill, black as the night behind it, and turns its head to look straight at him.",
+     "text": "Something taps on the glass, and a crow lands on his windowsill, black as the night behind it.",
      "direction": "[hushed, slow]",
      "emotion": "hushed, slow",
      "pause_class": "turn",
@@ -4462,14 +4784,38 @@
       }
      ],
      "pause_after_ms": 300,
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b179",
+     "id": "b192",
+     "speaker": "NARRATOR",
+     "text": "It tilts its head and looks straight at him, and Naruto stops breathing.",
+     "direction": "[hushed, slow]",
+     "emotion": "hushed, slow",
+     "pause_class": "turn",
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "naruto_apartment",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Naruto's face in the moonlight by the window",
+       "non_canon": false
+      }
+     ],
+     "pause_after_ms": 300,
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b193",
      "speaker": "NARRATOR",
      "text": "Its left eye is red, and three black marks turn slowly inside it.",
      "direction": "[barely a whisper]",
@@ -4488,7 +4834,7 @@
       }
      ],
      "pause_after_ms": 650,
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "heartbeat"
