@@ -7,6 +7,7 @@ C = cfg['_config']
 C['avg_by_chapter'] = {"cold_open": 5.0, "ch1": 5.0, "ch2": 5.0, "ch3": 4.0, "ch4": 5.2}
 C['cold_avg'] = 5.0
 C['wl']['reuse_cap'] = 5
+C['wl']['grid_faces'] = 'auto'
 C['fade_in_s'] = 0.0
 C['fade_out_s'] = 1.5
 C['wl']['extra_who'] = ["itachi", "kisame", "aoba", "neji", "hinata", "gaara", "orochimaru", "anbu"]
@@ -21,8 +22,11 @@ for k, v in WLJ.items():
     elif k.startswith('nr_') and 'naruto' in (v.get('who') or []) and v.get('scale') in ('closeup', 'medium'): FO[k] = SHUT
 for k in ('nr_0477', 'nr_0953'): FO[k] = ["b107..b111"]
 FO['nr_0141'] = ["b001..b192"]
+for k in ('nr_0065', 'nr_0534', 'nr_1109', 'nr_0029', 'nr_1061', 'nr_0060', 'nr_0443', 'nr_0907', 'nr_0010'):
+    FO[k] = ["b001..b111", "b113..b192"]
 C['wl']['frame_only'] = FO
 C['wl'].setdefault('beats', {}).update({
+ "b112": {"time": "night", "scenes": ["neutral_portrait"], "who": ["naruto"]},
  "b108..b123": {"time": "night", "scenes": ["rooftop_night", "village_night", "village_under_attack", "training_ground"], "who": ["naruto", "naruto_clones"]},
 })
 C['lock_seconds'] = 20

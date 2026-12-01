@@ -21,7 +21,7 @@ C['wl']['chapters'] = {
     "ch12": {"scenes": ["village_night", "rooftop_night", "arena", "hokage_office", "neutral_portrait", "object", "training_ground"], "time": "night", "who": ALLWHO, "graded_scenes": G + ["arena", "hokage_office", "village_day"]},
 }
 EYE_R = ["b004", "b007..b040", "b057..b064", "b074..b081", "b101..b137", "b142..b149", "b160..b164", "b003", "b088", "b090", "b110", "b169", "b189"]
-C['wl']['frame_only'] = {"ns_%04d" % i: EYE_R for i in (1, 3, 4, 6, 7, 9, 12, 13, 19, 22, 23, 24, 26, 28)}
+C['wl']['frame_only'] = {"ns_%04d" % i: EYE_R for i in (1, 3, 4, 6, 7, 8, 9, 11, 12, 19, 23, 24, 26, 28)}
 
 _wl = json.load(open(P + 'whitelist.json'))
 _order = [b['id'] for ch in json.load(open(P + 'script.json'))['chapters'] for b in ch['beats']]

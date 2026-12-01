@@ -7,7 +7,7 @@ old = json.load(open(R + 'copycat/projects/naruto-1000y-s3/whitelist.json'))
 s1 = json.load(open(R + 'copycat/projects/naruto-sharingan-s1/whitelist.json'))
 V = {e['id']: e for e in json.load(open(R + 'assets/cache/naruto/vault.json'))['assets']}
 EXC = {'nr_0016', 'nr_0905', 'nr_2317', 'nr_0144', 'nr_0020', 'nr_1862', 'nr_0183', 'nr_1433', 'nr_0402', 'nr_1718', 'nr_0346', 'nr_1241', 'nr_0550', 'nr_1791', 'nr_0951', 'nr_0546', 'nr_0141x'}
-src = open(HERE + '/plan_s3.py').read() + ' nr_0382 nr_0090 nr_1039 nr_0316 nr_0094 nr_0220 nr_0874 nr_1771 nr_1066 nr_2240 nr_1382 nr_0020 nr_0240 nr_0183 nr_1316'
+src = open(HERE + '/plan_s3.py').read() + ' nr_0382 nr_0090 nr_1039 nr_0316 nr_0094 nr_0220 nr_0874 nr_1771 nr_1066 nr_2240 nr_1382 nr_0240 nr_1316'
 used = set(re.findall(r'\b(n[rs]_\d{4})\b', src))
 
 
@@ -83,7 +83,7 @@ for k, v in NEW.items():
     v.setdefault('h', e['height'])
     WL[k] = v
 # ns eye frames: s1 labels (looked at) for the ones used; the rest are labelled above
-NS_OK = (1, 3, 4, 6, 7, 9, 12, 13, 19, 22, 23, 24, 26, 28)
+NS_OK = (1, 3, 4, 6, 7, 8, 9, 11, 12, 19, 23, 24, 26, 28)
 for i in NS_OK:
     k = 'ns_%04d' % i
     if k not in WL and k in s1:
@@ -92,7 +92,7 @@ for k in list(WL):
     if k.startswith('ns_') and int(k[3:]) not in NS_OK:
         del WL[k]
 # crops that must never be shown wide (Sasuke / ostrich / Rasengan neighbours)
-for k, fc in (('ns_0009', (0.3, 0.38)), ('ns_0013', (0.8, 0.5))):
+for k, fc in (('ns_0009', (0.3, 0.38)), ('ns_0011', (0.33, 0.3)), ('ns_0008', (0.56, 0.385))):
     WL[k].pop('crop_only', None)
     WL[k]['focus'] = list(fc)
 WL['nr_0073'].pop('crop_only', None)
