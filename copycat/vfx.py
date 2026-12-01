@@ -918,13 +918,15 @@ class Eyes(_Fx):
     def _sprite(self, R):
         key = round(R, 1)
         if key not in self._spr:
-            rad = int(R * 7) + 2
+            rad = int(R * 6) + 2
             yy, xx = np.mgrid[-rad:rad + 1, -rad:rad + 1].astype(np.float32)
             d = np.hypot(xx, yy) / R
-            core = np.exp(-(d / 0.85) ** 2)
-            hot = np.exp(-(d / 0.42) ** 2)
-            glow = np.exp(-(d / 3.3) ** 1.2) * 0.75
-            self._spr[key] = (core, hot, glow, rad)
+            core = np.clip(1.6 * (1.0 - _sm((d - 0.55) / 0.55)), 0, 1)          # small, sharp-edged core
+            hot = np.exp(-(d / 0.34) ** 2)
+            glow = np.exp(-(d / 2.5) ** 1.3) * 0.6                               # night: soft red bloom
+            tight = np.exp(-(d / 1.5) ** 1.6) * 0.5                              # day: tight glow
+            halo = np.exp(-(d / 1.9) ** 2)                                       # day: a faint dark ring so the red reads on bright ground
+            self._spr[key] = (core, hot, glow, tight, halo, rad)
         return self._spr[key]
 
     def env(self, s, k):
@@ -944,8 +946,11 @@ class Eyes(_Fx):
         base = fr.astype(np.float32)
         add = np.zeros_like(base)
         alpha = np.zeros(base.shape[:2], np.float32)
+        dark = np.zeros(base.shape[:2], np.float32)
         sm_ = safe_mask(W, H)
         touched = False
+        night_c, day_c = np.array([240, 26, 26], np.float32), np.array([176, 8, 16], np.float32)
+        colmap = np.zeros(base.shape, np.float32)
         for k, p in enumerate(self.pts):
             e = self.env(tt - self.t_on[k], k) * self.k
             if e <= 0.01:
@@ -958,25 +963,30 @@ class Eyes(_Fx):
                 continue
             cx, cy = m
             R = self.R * self.size[k]
-            core, hot, glow, rad = self._sprite(R)
+            core, hot, glow, tight, halo, rad = self._sprite(R)
             x0, y0 = int(round(cx)) - rad, int(round(cy)) - rad
             ax0, ay0, ax1, ay1 = max(0, x0), max(0, y0), min(W, x0 + 2 * rad + 1), min(H, y0 + 2 * rad + 1)
             if ax1 <= ax0 or ay1 <= ay0:
                 continue
             sl = (slice(ay0 - y0, ay1 - y0), slice(ax0 - x0, ax1 - x0))
             vis = sm_[ay0:ay1, ax0:ax1]
-            c = core[sl][..., None]
-            h = hot[sl][..., None]
-            gl = glow[sl][..., None]
-            col = h * np.array([40, 150, 120], np.float32) * min(e, 2.0) + gl * np.array([255, 30, 20], np.float32) * self.glow * min(e, 2.2)
-            add[ay0:ay1, ax0:ax1] += col * vis[..., None]
-            alpha[ay0:ay1, ax0:ax1] = np.maximum(alpha[ay0:ay1, ax0:ax1], np.clip(core[sl] * 1.3 * min(e, 1.5), 0, 1) * vis)
+            # local luminance of the picture around the eye picks the look: 0 = night / dark ground, 1 = bright daylight
+            win = base[max(0, int(cy) - rad):int(cy) + rad + 1, max(0, int(cx) - rad):int(cx) + rad + 1]
+            lum = float(win.mean() / 255.0) if win.size else 0.3
+            dk = float(_sm((lum - 0.36) / 0.22))
+            ee = min(e, 1.7)
+            gl = (glow[sl] * (1 - dk) * 0.8 + tight[sl] * dk * 0.45) * self.glow * ee
+            add[ay0:ay1, ax0:ax1] += (gl * vis)[..., None] * np.array([255, 30, 20], np.float32) + (hot[sl] * vis * ee * (0.5 + 0.5 * dk))[..., None] * np.array([40, 140, 110], np.float32)
+            a = np.clip(core[sl] * min(e, 1.4), 0, 1) * vis
+            colmap[ay0:ay1, ax0:ax1] = np.where((a > alpha[ay0:ay1, ax0:ax1])[..., None], (night_c * (1 - dk) + day_c * dk), colmap[ay0:ay1, ax0:ax1])
+            alpha[ay0:ay1, ax0:ax1] = np.maximum(alpha[ay0:ay1, ax0:ax1], a)
+            dark[ay0:ay1, ax0:ax1] = np.maximum(dark[ay0:ay1, ax0:ax1], halo[sl] * dk * 0.38 * vis)
             touched = True
         if not touched:
             return fr
+        base = base * (1.0 - dark[..., None])
         a = alpha[..., None]
-        base = base * (1.0 - a) + np.array([236, 22, 24], np.float32) * a          # opaque red core: reads on day and night frames alike
-        base = base * (1.0 - 0.12 * np.clip(add.max(axis=2, keepdims=True) / 255.0, 0, 1))
+        base = base * (1.0 - a) + colmap * a
         out = _screen(base, add)
         fr[:] = np.clip(out, 0, 255).astype(np.uint8)
         return fr
