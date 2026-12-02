@@ -6583,12 +6583,12 @@
    "start": 742.485,
    "end": 746.16,
    "type": "still",
-   "asset_id": "nr_1089",
-   "asset_path": "assets/cache/naruto/images/nr_1089.jpg",
+   "asset_id": "nr_2621",
+   "asset_path": "assets/cache/naruto/images/nr_2621.jpg",
    "layout": "fill_force",
    "focus": [
-    0.74,
-    0.4
+    1.0,
+    0.26
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -6600,9 +6600,9 @@
    "chapter": "ch11",
    "card": null,
    "crop": {
-    "x": 0.74,
-    "y": 0.4,
-    "zoom": 2.0
+    "x": 1.0,
+    "y": 0.26,
+    "zoom": 1.5
    },
    "crop_kind": "manual",
    "grade": "mist",
@@ -7012,8 +7012,19 @@
    "cam_amp": 1.02,
    "power": [
     {
+     "kind": "rasengan",
+     "src_at": [
+      0.5,
+      0.56
+     ],
+     "t": 0.05,
+     "r": 0.3,
+     "grow": 1.0,
+     "arms": 8
+    },
+    {
      "kind": "impact",
-     "t": 0.15,
+     "t": 1.05,
      "hue": "white",
      "flash": 8,
      "punch": 0.06
@@ -7021,7 +7032,7 @@
     {
      "kind": "surge",
      "tone": "blue",
-     "t": 0.2,
+     "t": 0.9,
      "glow": 0.9,
      "count": 160
     }
@@ -7925,7 +7936,11 @@
      "r": 0.2,
      "rings": 3,
      "spin": 1.0,
-     "draw": 1.4
+     "draw": 1.4,
+     "src_at": [
+      0.6281,
+      0.4306
+     ]
     },
     {
      "kind": "eye_open",
@@ -7993,12 +8008,16 @@
     {
      "kind": "seal",
      "color": "gold",
-     "t": 0.2,
-     "r": 0.24,
+     "t": 0.15,
+     "r": 0.2,
      "rings": 3,
-     "spin": 1.5,
-     "draw": 1.0,
-     "dur": 2.9
+     "spin": 1.6,
+     "draw": 0.8,
+     "dur": 2.2,
+     "src_at": [
+      0.6281,
+      0.4306
+     ]
     }
    ],
    "lock_exempt": true,
