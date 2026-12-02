@@ -113,6 +113,8 @@ def main(argv=None) -> int:
     ap.add_argument("--quality", choices=QUALITY, default="final")
     ap.add_argument("--target-duration", type=float, default=None, help="optional; narration speed is nudged toward it")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--end-card", choices=["full", "question"], default="full",
+                    help="question = keep the end card only down to its question (drops the send/follow/next-file lines; for long-form cuts)")
     ap.add_argument("--visual", choices=["art", "svg"], default=None, help="art = illustrated panels (episode default); svg = code-drawn scenes")
     ap.add_argument("--plan-only", action="store_true", help="stop after writing plan.json (for quick stills with pipeline/stills.mjs)")
     ap.add_argument("--reuse-video", action="store_true", help="skip frame rendering and reuse out/<id>/video_silent.mp4 (audio-only iteration)")
@@ -128,6 +130,9 @@ def main(argv=None) -> int:
         ep = load_episode(args.episode)
     except EpisodeError as e:
         log(f"ERROR {e}"); return 2
+    if args.end_card == "question" and (ep.get("end_title") or {}).get("lines"):
+        ls_ = ep["end_title"]["lines"]; last_q = max((i for i, l in enumerate(ls_) if "?" in l.get("text", "")), default=len(ls_) - 1)
+        ep["end_title"]["lines"] = ls_[:last_q + 1]
     seed = random.randrange(1, 10**6) if args.seed == "random" else int(args.seed)
     q = QUALITY[args.quality]
     out_dir = Path(args.out) if args.out else ROOT / "out" / ep["id"]
