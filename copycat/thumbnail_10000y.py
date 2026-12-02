@@ -8,9 +8,8 @@ The gold "YEARS TRAINED 10,000" plate is drawn by the film's own odometer (copyc
 
     A  Naruto (15) in Sage Mode (nr_2528), huge, off-centre right, in front of a wall of his own Sage-Mode clones (the same
        frame repeated as near-silhouettes with lit toad eyes); the gold badge; "10,000 / YEARS".
-    B  Itachi's Mangekyo (nr_2409, iris the only hot colour) beside bloodied twelve-year-old Naruto gritting his teeth (nr_2632)
-       against the Tsukuyomi moon (nr_2402); the hand that grips his head in the source frame is kept but turned into the
-       red world's red/black; "72 HOURS. / HE COUNTED."
+    B  Itachi's Mangekyo (nr_2409, iris the only hot colour) beside twelve-year-old Naruto, strained, teeth gritted (nr_1480,
+       1:1 close-up, a little blood painted in); "72 HOURS. / HE COUNTED."
     C  Pain's Rinnegan (Deva Path close-up nr_2512, the Rain village nr_2496 behind) looming over Naruto in Sage Mode
        (nr_2513, same episode); "10,000 YEARS / NOT ENOUGH?"
 
@@ -341,23 +340,45 @@ def thumb_a():
 
 
 # ------------------------------------------------------------------------------------------------ B: Tsukuyomi
-# nr_2632: Naruto (12), bloodied, teeth gritted.  POLY = face, left hair, collar (up to the gloved hand gripping his headband in
-# the source); SHADOW = the rest of the head under the hand; ARM = the hand and forearm, drawn over him in Tsukuyomi colours.
-POLY_2632 = [(640, 140), (600, 190), (535, 165), (520, 240), (430, 245), (450, 300), (365, 340), (430, 372), (395, 450), (420, 520),
-             (405, 560), (445, 620), (470, 690), (455, 790), (440, 830), (400, 880), (330, 960), (300, 1080), (950, 1080), (930, 960),
-             (900, 880), (862, 840), (850, 760), (862, 700), (875, 640), (905, 575), (850, 600), (800, 628), (745, 648), (700, 640),
-             (668, 612), (650, 560), (645, 500), (640, 400)]
-SHADOW_2632 = [(640, 140), (675, 138), (712, 235), (800, 150), (797, 250), (905, 212), (882, 310), (962, 300), (935, 380), (915, 460),
-               (905, 575), (850, 600), (800, 628), (745, 648), (700, 640), (668, 612), (650, 560), (645, 500), (640, 400)]
-ARM_2632 = [(615, 505), (640, 468), (700, 440), (750, 410), (850, 378), (900, 345), (960, 318), (1060, 278), (1110, 258), (1110, 550),
-            (1000, 555), (950, 560), (905, 573), (850, 598), (800, 626), (745, 646), (700, 638), (668, 610), (650, 560)]
-GRASS_2632 = ((33, 90, 50, 255, 40, 255),)
-EYES_2632 = ((640, 672), (812, 656))
+# nr_1480: Naruto (12), strained, teeth gritted, front-on close-up (Part I, night).  At 1.0x the left panel is his face alone: the
+# masked men flanking him in the source fall outside the panel and behind the seam.  A little blood is painted in (multiply, so the
+# line art stays): a cut under the headband running down beside the nose, and a nosebleed to the lip ("his nose is bleeding").
+EYES_1480 = ((425, 290), (690, 290))
+BLOOD_1480 = [([(589, 249), (588, 268), (586, 290), (583, 312), (580, 332), (578, 350)], 16, 6),
+              ([(606, 250), (607, 266), (606, 284)], 9, 4),
+              ([(551, 376), (549, 386), (547, 400)], 11, 6)]
 IRIS_2409 = (958, 538, 212)
 
 
+def crisp(rgb):
+    """Old DVD frame: flatten the mush in flat colour areas, then sharpen and darken the ink lines a little."""
+    up = cv2.bilateralFilter(rgb, 7, 24, 5).astype(np.float32)
+    up = up + 0.7 * (up - cv2.GaussianBlur(up, (0, 0), 1.4))
+    g = up @ np.float32([0.299, 0.587, 0.114])
+    ink = np.clip((cv2.GaussianBlur(g, (0, 0), 4) - g) / 50.0, 0, 1)
+    return np.clip(up * (1 - 0.6 * ink[..., None]), 0, 255).astype(np.uint8)
+
+
+def paint_blood(rgb, strokes, color=(112, 8, 14), ss=4):
+    """Tapered blood trickles, multiplied onto the cel (anti-aliased: drawn at `ss`x and box-filtered down)."""
+    h, w = rgb.shape[:2]
+    m = np.zeros((h * ss, w * ss), np.uint8)
+    for pts, w0, w1 in strokes:
+        n = len(pts)
+        for i in range(n - 1):
+            for t in np.linspace(0, 1, 12):
+                x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t
+                y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t
+                k = (i + t) / (n - 1)
+                r = (w0 + (w1 - w0) * k) / 2
+                cv2.circle(m, (int(x * ss), int(y * ss)), max(1, int(r * ss)), 255, -1)
+    m = cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255 * 0.92
+    f = rgb.astype(np.float32)
+    return np.clip(f * (1 - m) + f * (np.array(color, np.float32) / 255 * 1.12) * m, 0, 255).astype(np.uint8)
+
+
 def thumb_b():
-    USED["b"] = ["nr_2409 (Itachi's Mangekyo)", "nr_2632 (Naruto, 12, bloodied)", "nr_2402 (Tsukuyomi moon)"]
+    USED["b"] = ["nr_2409 (Itachi's Mangekyo)", "nr_1480 (Naruto, 12, strained; blood painted)"]
     Xp, Yp = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
     # right: Itachi's eye.  Skin and sclera go to red-black, the iris is the one hot thing
     ix, iy, ir = IRIS_2409
@@ -374,31 +395,19 @@ def thumb_b():
     R = skin * (1 - iris[..., None]) + ic * iris[..., None]
     hot = iris * T.smooth((l - 0.25) / 0.2)
     R = eye_glow(R, hot, (255, 20, 20), bloom=0.9, core=0.25)
-    # left: the Tsukuyomi moon (nr_2402), Naruto's head a silhouette against it, only his face lit
-    ns = 1.05
-    nmid = ((EYES_2632[0][0] + EYES_2632[1][0]) / 2, (EYES_2632[0][1] + EYES_2632[1][1]) / 2)
-    ndst = (300, 292)
-    L = frame("nr_2402", (960, 490), (392, 118), 0.72)
-    L = T.grade((L * 255).astype(np.uint8), 1.1, 1.15) * rgbf((200, 150, 150)) * 0.62
-    L = L * (1 - 0.85 * T.smooth((Yp - 330) / 300))[..., None]                              # the world sinks to black below the moon
-    img, a = cut("nr_2632", POLY_2632, 18, kill=GRASS_2632, zone=50)
-    _, a_sh = cut("nr_2632", SHADOW_2632, 10, kill=GRASS_2632, zone=50)
-    arm_img, a_arm = cut("nr_2632", ARM_2632, 14, kill=GRASS_2632, zone=50, choke=0)
-    a_arm = cv2.dilate(a_arm, np.ones((5, 5), np.uint8))                                     # covers the face cut's top edge
-    col, full = place(img, np.maximum(a, a_sh), nmid, ndst, ns)
-    col = T.grade((col * 255).astype(np.uint8), 1.12, 1.05) * rgbf((255, 236, 230))
-    face_light = 0.55 + 0.45 * radial(ndst[0] + 30, ndst[1] + 60, 330, 320)
-    col = col * face_light[..., None]
-    L = T.over(L, col, full)
-    # the hand on his head belongs to the red world: Tsukuyomi negative colours (red / black), lit from the moon
-    acol, aal = place(arm_img, a_arm, nmid, ndst, ns)
-    acol = T.gradient_map(acol, [[0, 0, 0], [16, 1, 3], [70, 6, 12], [200, 60, 50]])
-    acol = acol * (0.6 + 0.4 * T.smooth(1 - Xp / 640))[..., None]
-    L = T.drop_shadow(L, aal, 0.6, (0, 8), 10)
-    L = T.over(L, acol, aal)
-    # red light from the eye on the side of his face that looks at it
-    edge = np.clip(full - cv2.warpAffine(full, np.float32([[1, 0, -9], [0, 1, 0]]), (W, H)), 0, 1) * (1 - aal)
-    L = screen(L, (blur(edge, 2.5) * 1.3)[..., None] * rgbf((255, 40, 30)) * T.smooth((Yp - 250) / 80)[..., None])
+    # left: Naruto's face, full panel, 1:1 (no upscale)
+    src = paint_blood(crisp(T.load("nr_1480")), BLOOD_1480)
+    nmid = ((EYES_1480[0][0] + EYES_1480[1][0]) / 2, EYES_1480[0][1])
+    ndst = (300, 290)
+    M = np.float32([[1, 0, ndst[0] - nmid[0]], [0, 1, ndst[1] - nmid[1]]])
+    L = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    L = np.clip(L.astype(np.float32) / 212.0, 0, 1)                                         # levels: the frame's white point is ~212
+    L = T.grade((L * 255).astype(np.uint8), 1.18, 1.3) * rgbf((255, 238, 226))
+    # light: the face is lit, the panel edges go to Tsukuyomi red-black, red light comes from the eye's side
+    lit = radial(ndst[0] + 10, ndst[1] + 70, 380, 330)
+    L = L * (0.42 + 0.58 * lit)[..., None] + (1 - lit)[..., None] * rgbf((60, 4, 10)) * 0.5
+    L = screen(L, (T.smooth((Xp - 380) / 260) * radial(600, 330, 260, 300))[..., None] * rgbf((255, 30, 24)) * 0.35)
+    L = L * (1 - 0.95 * T.smooth((Yp - 520) / 130))[..., None]                                 # collar sinks into the dark
     # seam
     sx = 660 + (585 - 660) * (Yp / H)
     m = T.smooth((Xp - sx) / 3.0 * 0.5 + 0.5)
