@@ -446,10 +446,38 @@ def render(name: str, dur: float | None = None, seed: int = 0, **params) -> np.n
     return normalise_peak(fn(**kw))
 
 
-def plan_events(beats: list[dict], card_starts: list[float], stamp_offset: float = 0.25) -> list[dict]:
+def odometer_moment(beats: list[dict], cfg: dict) -> str | None:
+    """Beat id of the scoreboard MOMENT under the CONTRACT section 21 keys (`cfg` = the project's `_config.scoreboard`),
+    the same rule as scoreboard.Timeline: `moment_beat` wins (that counter beat, whatever its value); else the first
+    counter event that reaches `moment_years` from below (none when the segment starts at or above it, or the key is null)."""
+    ev = [(b.get("id"), float(b["counter"].get("years", 0))) for b in beats if b.get("counter")]
+    mb = cfg.get("moment_beat")
+    if mb is not None:
+        if mb not in [i for i, _y in ev]:
+            raise ValueError(f"_config.scoreboard.moment_beat {mb!r} is not a beat with a \"counter\" in script.json")
+        return mb
+    my = cfg.get("moment_years", ODO_BIG_YEARS)
+    if my is None:
+        return None
+    cur = cfg.get("start_years")
+    if cur is not None and not isinstance(cur, (int, float)):
+        raise ValueError(f"_config.scoreboard.start_years {cur!r} is a placeholder")
+    if cur is not None and float(cur) >= float(my):
+        return None
+    for bid, y in ev:
+        if cur is not None and y >= float(my) > float(cur):
+            return bid
+        cur = y
+    return None
+
+
+def plan_events(beats: list[dict], card_starts: list[float], stamp_offset: float = 0.25, odo: dict | None = None) -> list[dict]:
     """Turn beat sfx cues into placed events [{name,start,dur,rel_db,kind}] (start may be < 0 -> clamp later).
 
     beats: [{start,end,sfx:[...]}] (seconds). Beds in consecutive beats are merged into one bed.
+    odo: None = Part 1 odometer rule (the big roll on the first counter >= ODO_BIG_YEARS of the segment); else
+    {"moment": beat id or None, "start": start_years} from the project's `_config.scoreboard` (audio_drama.odometer_config):
+    the big roll only on the moment beat, and a repeated value (no tick on the picture) gets no roll unless it is the moment.
     """
     ev: list[dict] = []
     open_beds: dict[str, dict] = {}
@@ -479,11 +507,19 @@ def plan_events(beats: list[dict], card_starts: list[float], stamp_offset: float
             ev.append({"name": "stamp_thunk", "start": b["start"] + stamp_offset, "dur": None})
     for c in card_starts:
         ev.append({"name": "card_boom", "start": c, "dur": None})
+    cur = None if odo is None else odo.get("start")
     for i, b in enumerate(beats):         # YEARS TRAINED odometer: the landing click ~0.25 s after the speech ends
         if not b.get("counter"):
             continue
         yrs = float(b["counter"].get("years", 0))
-        big = yrs >= ODO_BIG_YEARS and not any(float(p["counter"].get("years", 0)) >= ODO_BIG_YEARS for p in beats[:i] if p.get("counter"))
+        if odo is None:
+            big = yrs >= ODO_BIG_YEARS and not any(float(p["counter"].get("years", 0)) >= ODO_BIG_YEARS for p in beats[:i] if p.get("counter"))
+        else:
+            big = b.get("id") is not None and b.get("id") == odo.get("moment")
+            repeated = cur is not None and abs(yrs - float(cur)) < 1e-9
+            cur = yrs
+            if repeated and not big:
+                continue
         land_in = ODO_BIG_LAND_S if big else ODO_LAND_S
         land = b["end"] + ODO_AFTER_S
         nxt = beats[i + 1]["start"] if i + 1 < len(beats) else None

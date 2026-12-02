@@ -91,7 +91,7 @@
     {
      "id": "b001",
      "speaker": "NARRATOR",
-     "text": "Two and a half years after he walked out, Naruto Uzumaki walks back through the gate of the Leaf, fifteen years old, with his father's kunai at his hip.",
+     "text": "Two and a half years after he left, Naruto Uzumaki walks back through the gate of the Leaf, fifteen, with seven and a half thousand years behind his eyes.",
      "register": "low",
      "direction": "[hushed]",
      "emotion": "hushed",
@@ -128,32 +128,7 @@
     {
      "id": "b002",
      "speaker": "NARRATOR",
-     "text": "He's taller, though nowhere near tall, and seven and a half thousand years of training sit quietly behind his eyes.",
-     "register": "level",
-     "direction": "",
-     "emotion": "",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "naruto"
-       ],
-       "location": "konoha_village",
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "fifteen-year-old Naruto in black and orange, a quiet smile",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b003",
-     "speaker": "NARRATOR",
-     "text": "A little girl on the wall spots the orange first and waves with her whole arm. At Ichiraku, Teuchi starts a bowl before anybody asks.",
+     "text": "A little girl on the wall spots the orange first and waves at him with her whole arm.",
      "register": "low",
      "direction": "[warm]",
      "emotion": "warm",
@@ -169,7 +144,24 @@
        "shot": "medium",
        "query": "villagers in the street smiling and waving",
        "non_canon": false
-      },
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": [
+      "crowd_murmur"
+     ]
+    },
+    {
+     "id": "b003",
+     "speaker": "NARRATOR",
+     "text": "At Ichiraku, Teuchi sees him go past the curtain and starts a bowl before anyone asks.",
+     "register": "level",
+     "direction": "",
+     "emotion": "",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
       {
        "subjects": [
         "teuchi",
@@ -184,14 +176,12 @@
      ],
      "camera": "slow_pull_out",
      "vfx": [],
-     "sfx": [
-      "crowd_murmur"
-     ]
+     "sfx": []
     },
     {
      "id": "b004",
      "speaker": "JIRAIYA",
-     "text": "Well, kid, that's my job done. Go on. Somebody in there's been counting the days.",
+     "text": "That's my job done, kid. Go on. Somebody's been counting the days.",
      "register": "level",
      "direction": "[amused]",
      "emotion": "amused",
@@ -230,7 +220,7 @@
        "location": "konoha_village",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Naruto at the gate, eyes bright, breathing in",
+       "query": "teenage Naruto at the gate, eyes bright, breathing in",
        "non_canon": false
       }
      ],
@@ -241,7 +231,7 @@
     {
      "id": "b006",
      "speaker": "NARRATOR",
-     "text": "He follows the sound of breaking stone to the hospital yard. A girl with short pink hair is squaring up to a wall as thick as a door.",
+     "text": "He follows the sound of breaking stone to the hospital yard, where a girl with short pink hair is squaring up to a wall.",
      "register": "drive",
      "direction": "[quick]",
      "emotion": "quick",
@@ -255,7 +245,7 @@
        "location": "hospital",
        "mood": "action",
        "shot": "medium",
-       "query": "Sakura with short pink hair, fists raised in a training yard",
+       "query": "teenage Sakura with short pink hair, fists raised in a training yard",
        "non_canon": false
       }
      ],
@@ -275,6 +265,7 @@
      "visuals": [
       {
        "subjects": [
+        "tsunade",
         "sakura"
        ],
        "location": "hospital",
@@ -382,7 +373,7 @@
        "location": "hospital",
        "mood": "comedy",
        "shot": "medium",
-       "query": "Naruto gaping at the rubble, pointing",
+       "query": "teenage Naruto gaping at the rubble, pointing",
        "non_canon": false
       }
      ],
@@ -402,12 +393,12 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "tsunade"
        ],
        "location": "hospital",
        "mood": "comedy",
        "shot": "medium",
-       "query": "Tsunade smirking beside Sakura",
+       "query": "Tsunade smirking, hands on her hips",
        "non_canon": false
       }
      ],
@@ -433,7 +424,7 @@
        "location": "hospital",
        "mood": "emotional",
        "shot": "medium",
-       "query": "Sakura and Naruto, fifteen, face to face in a sunlit yard",
+       "query": "teenage Sakura and Naruto face to face in a sunlit yard",
        "non_canon": false
       }
      ],
@@ -443,6 +434,31 @@
     },
     {
      "id": "b014",
+     "speaker": "NARUTO",
+     "text": "Missed you too, Sakura-chan.",
+     "register": "low",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "hospital",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Naruto rubbing his shoulder, smiling softly",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_pull_out",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b015",
      "speaker": "SAKURA",
      "text": "He's at the training ground. He's been there all morning. He'll tell you he wasn't waiting.",
      "register": "level",
@@ -462,20 +478,30 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b015",
+     "id": "b016",
      "speaker": "NARRATOR",
-     "text": "In the show, by this morning, Sasuke Uchiha has been gone for two and a half years, his name in the bingo book with the other missing ninja.",
+     "text": "In the show, by this morning, Sasuke has been gone for two and a half years, and the Leaf calls him a missing ninja.",
      "register": "low",
      "direction": "[hushed]",
      "emotion": "hushed",
      "pause_class": "turn",
      "pause_after_ms": 300,
      "visuals": [
+      {
+       "subjects": [
+        "sasuke"
+       ],
+       "location": "konoha_village",
+       "mood": "ominous",
+       "shot": "wide",
+       "query": "Sasuke walking away from the village alone at night",
+       "non_canon": false
+      },
       {
        "subjects": [
         "uchiha_district"
@@ -485,28 +511,18 @@
        "shot": "wide",
        "query": "the empty Uchiha district under a grey sky",
        "non_canon": false
-      },
-      {
-       "subjects": [
-        "bingo_book"
-       ],
-       "location": null,
-       "mood": "ominous",
-       "shot": "extreme_closeup",
-       "query": "a page of the bingo book",
-       "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b016",
+     "id": "b017",
      "speaker": "NARRATOR",
-     "text": "Here, he's sitting on the fence of training ground three, arms folded, a thin thread of lightning running between his fingers.",
+     "text": "Here, he's sitting on the fence of training ground three, arms folded, lightning running between his fingers.",
      "register": "level",
      "direction": "",
      "emotion": "",
@@ -520,7 +536,7 @@
        "location": "training_ground",
        "mood": "emotional",
        "shot": "medium",
-       "query": "fifteen-year-old Sasuke sitting with his arms folded",
+       "query": "teenage Sasuke sitting with his arms folded",
        "non_canon": false
       },
       {
@@ -535,12 +551,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b017",
+     "id": "b018",
      "speaker": "NARRATOR",
      "text": "The Chidori that used to shriek now only hums, and he can stretch it into a blade as long as his arm.",
      "register": "drive",
@@ -557,18 +573,18 @@
        "location": "training_ground",
        "mood": "action",
        "shot": "action",
-       "query": "Sasuke holding a crackling Chidori",
+       "query": "teenage Sasuke holding a crackling Chidori",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "sword_ring"
      ]
     },
     {
-     "id": "b018",
+     "id": "b019",
      "speaker": "SASUKE",
      "text": "You're late, dead last.",
      "register": "level",
@@ -584,16 +600,16 @@
        "location": "training_ground",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Sasuke close up, a crooked smile",
+       "query": "teenage Sasuke close up, a crooked smile",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b019",
+     "id": "b020",
      "speaker": "NARUTO",
      "text": "Ha! Two and a half years, and that's all I get? Ha ha!",
      "register": "break",
@@ -609,16 +625,16 @@
        "location": "training_ground",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Naruto laughing, eyes wet",
+       "query": "teenage Naruto laughing, eyes wet",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b020",
+     "id": "b021",
      "speaker": "NARRATOR",
      "text": "Sasuke smiles. A real one, crooked and quick, the kind Naruto has seen maybe three times in his life.",
      "register": "low",
@@ -638,12 +654,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b021",
+     "id": "b022",
      "speaker": "SASUKE",
      "text": "I've beaten forty of your clones every morning for two and a half years. Today I want the real one.",
      "register": "level",
@@ -659,16 +675,16 @@
        "location": "training_ground",
        "mood": "action",
        "shot": "medium",
-       "query": "Sasuke standing, hands in pockets, challenging",
+       "query": "teenage Sasuke standing, hands in pockets, challenging",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b022",
+     "id": "b023",
      "speaker": "NARUTO",
      "text": "Then what are we waiting for? Come on, right now!",
      "register": "drive",
@@ -684,16 +700,16 @@
        "location": "training_ground",
        "mood": "action",
        "shot": "medium",
-       "query": "Naruto grinning, fists up",
+       "query": "teenage Naruto grinning, fists up",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b023",
+     "id": "b024",
      "speaker": "KAKASHI",
      "text": "Maa, maa. Not before you two flatten my training ground.",
      "register": "level",
@@ -713,12 +729,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b024",
+     "id": "b025",
      "speaker": "NARRATOR",
      "text": "Kakashi sits in the tree above them with a little orange book and two silver bells. Same field. Same posts. Same test.",
      "register": "low",
@@ -748,14 +764,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "bell"
      ]
     },
     {
-     "id": "b025",
+     "id": "b026",
      "speaker": "KAKASHI",
      "text": "Same rules as last time, with one change. This time, the book goes away.",
      "register": "level",
@@ -775,14 +791,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b026",
+     "id": "b027",
      "speaker": "NARRATOR",
-     "text": "He tucks the book into his vest and pushes up his headband, and the Sharingan opens over his left eye, red and patient.",
+     "text": "He tucks it into his vest and pushes up his headband, and the Sharingan opens, red and patient.",
      "register": "low",
      "direction": "[low]",
      "emotion": "low",
@@ -800,14 +816,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b027",
+     "id": "b028",
      "speaker": "NARUTO",
      "text": "Okay. He's serious.",
      "register": "whisper",
@@ -823,18 +839,18 @@
        "location": "training_ground",
        "mood": "ominous",
        "shot": "closeup",
-       "query": "Naruto crouched low, eyes narrowed",
+       "query": "teenage Naruto crouched low, eyes narrowed",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b028",
+     "id": "b029",
      "speaker": "NARRATOR",
-     "text": "Sakura goes first and skips the kunai. Her fist hits the field, and the ground splits in a line forty yards long, right under Kakashi's feet.",
+     "text": "Sakura goes first. Her fist hits the field, and the ground splits in a line forty yards long, right under Kakashi's feet.",
      "register": "drive",
      "direction": "[fast]",
      "emotion": "fast",
@@ -859,7 +875,7 @@
      ]
     },
     {
-     "id": "b029",
+     "id": "b030",
      "speaker": "SASUKE",
      "text": "He's going up! NARUTO!",
      "register": "shout",
@@ -879,14 +895,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b030",
+     "id": "b031",
      "speaker": "NARRATOR",
-     "text": "Kakashi goes up, the only way left, and Sasuke has already thrown a three-pronged kunai into the empty air beside him.",
+     "text": "Kakashi goes up, the only way left, and Sasuke has already thrown a three-pronged kunai into the air beside him.",
      "register": "drive",
      "direction": "[fast]",
      "emotion": "fast",
@@ -896,23 +912,23 @@
       {
        "subjects": [
         "sasuke",
-        "kunai"
+        "three_prong_kunai"
        ],
        "location": "training_ground",
        "mood": "action",
        "shot": "action",
-       "query": "Sasuke throwing a kunai, Sharingan blazing",
+       "query": "Sasuke throwing a three-pronged kunai, Sharingan blazing",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b031",
+     "id": "b032",
      "speaker": "NARRATOR",
      "text": "A yellow flash, and Naruto is in the air beside the kunai, right at Kakashi's shoulder.",
      "register": "drive",
@@ -939,7 +955,7 @@
      ]
     },
     {
-     "id": "b032",
+     "id": "b033",
      "speaker": "NARRATOR",
      "text": "Kakashi knows that light. The last time he saw it move that fast, it belonged to his teacher, and for half a second the jonin forgets to move.",
      "register": "low",
@@ -969,14 +985,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b033",
+     "id": "b034",
      "speaker": "NARRATOR",
      "text": "Half a second is plenty. Two hands close at once, one from above and one from below, and both bells come off together.",
      "register": "drive",
@@ -996,14 +1012,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "bell"
      ]
     },
     {
-     "id": "b034",
+     "id": "b035",
      "speaker": "NARUTO",
      "text": "Both of them! We GOT them!",
      "register": "shout",
@@ -1019,16 +1035,16 @@
        "location": "training_ground",
        "mood": "triumphant",
        "shot": "medium",
-       "query": "Naruto landing with a bell held high",
+       "query": "teenage Naruto landing with a bell held high",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b035",
+     "id": "b036",
      "speaker": "SAKURA",
      "text": "You two planned that!",
      "register": "drive",
@@ -1048,12 +1064,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b036",
+     "id": "b037",
      "speaker": "SASUKE",
      "text": "We didn't. He was half a second slow.",
      "register": "level",
@@ -1073,12 +1089,37 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b037",
+     "id": "b038",
+     "speaker": "NARUTO",
+     "text": "I wasn't SLOW!",
+     "register": "shout",
+     "direction": "[shouting]",
+     "emotion": "shouting",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "training_ground",
+       "mood": "comedy",
+       "shot": "closeup",
+       "query": "Naruto bristling, fist raised",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b039",
      "speaker": "KAKASHI",
      "text": "That was Minato-sensei's jutsu. I haven't seen it in fifteen years.",
      "register": "low",
@@ -1098,12 +1139,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b038",
+     "id": "b040",
      "speaker": "NARUTO",
      "text": "He wrote it all down for me. I just read it four thousand times at once.",
      "register": "low",
@@ -1115,7 +1156,7 @@
       {
        "subjects": [
         "naruto",
-        "kunai"
+        "three_prong_kunai"
        ],
        "location": "training_ground",
        "mood": "emotional",
@@ -1124,12 +1165,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b039",
+     "id": "b041",
      "speaker": "KAKASHI",
      "text": "Ha! Of course you did. Two of you at once. Fine. Fine! You win.",
      "register": "break",
@@ -1149,12 +1190,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b040",
+     "id": "b042",
      "speaker": "SAKURA",
      "text": "Hey! I split the field in HALF! Where's my bell?!",
      "register": "shout",
@@ -1174,12 +1215,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b041",
+     "id": "b043",
      "speaker": "NARRATOR",
      "text": "Sasuke tosses his bell to Sakura without looking. Naruto stares at him with his mouth open.",
      "register": "level",
@@ -1195,16 +1236,16 @@
        "location": "training_ground",
        "mood": "comedy",
        "shot": "group",
-       "query": "Team Seven, fifteen, together on the training ground",
+       "query": "teenage Team Seven together on the training ground",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b042",
+     "id": "b044",
      "speaker": "NARUTO",
      "text": "You just gave away a BELL!",
      "register": "shout",
@@ -1224,12 +1265,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b043",
+     "id": "b045",
      "speaker": "SASUKE",
      "text": "I learned it from an idiot.",
      "register": "low",
@@ -1249,14 +1290,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b044",
+     "id": "b046",
      "speaker": "NARRATOR",
-     "text": "After that the days run fast. Four thousand clones in the fields, eleven years of training every day, and every morning, Sasuke against the real one.",
+     "text": "After that the days run fast. Four thousand clones in the fields, eleven years every day, and every morning, Sasuke against the real one.",
      "register": "drive",
      "direction": "[driving]",
      "emotion": "driving",
@@ -1281,18 +1322,18 @@
        "location": "training_ground",
        "mood": "action",
        "shot": "action",
-       "query": "Naruto and Sasuke clashing on the training ground",
+       "query": "teenage Naruto and Sasuke clashing on the training ground",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b045",
+     "id": "b047",
      "speaker": "NARRATOR",
      "text": "And every night, when four thousand clones let go at once, the fox takes the weight of every one.",
      "register": "low",
@@ -1312,12 +1353,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b046",
+     "id": "b048",
      "speaker": "KURAMA",
      "text": "Four thousand idiots every night, brat. My skull is ringing.",
      "register": "low",
@@ -1337,12 +1378,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b047",
+     "id": "b049",
      "speaker": "NARUTO",
      "text": "I know. Thanks, Kurama. Same again tomorrow?",
      "register": "level",
@@ -1362,12 +1403,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b048",
+     "id": "b050",
      "speaker": "NARRATOR",
      "text": "A hundred days home, eleven hundred more years in his hands, and Sasuke has to fight for every morning he still wins.",
      "register": "drive",
@@ -1383,11 +1424,11 @@
        "location": "rooftop",
        "mood": "triumphant",
        "shot": "medium",
-       "query": "Naruto on a rooftop at sunset, the village below",
+       "query": "teenage Naruto on a rooftop at sunset, the village below",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "bell"
@@ -1397,9 +1438,9 @@
      }
     },
     {
-     "id": "b049",
+     "id": "b051",
      "speaker": "NARRATOR",
-     "text": "Far to the west, over the Sand, a small white bird made of clay circles the Kazekage's tower once, and flies away.",
+     "text": "Far to the west, a small white bird made of clay circles the Kazekage's tower once, and flies away.",
      "register": "low",
      "direction": "[hushed]",
      "emotion": "hushed",
@@ -1408,16 +1449,16 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "clay_bird"
        ],
-       "location": "night_sky",
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "wide",
-       "query": "a white clay bird circling over a desert village at dusk",
+       "query": "a white clay bird circling over the Sand village at dusk",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "wind"
@@ -1426,11 +1467,11 @@
    ],
    "music_changes": [
     {
-     "beat": "b024",
+     "beat": "b025",
      "cue": "bell_test_taut"
     },
     {
-     "beat": "b044",
+     "beat": "b046",
      "cue": "iruka_warm"
     }
    ]
@@ -1443,9 +1484,9 @@
    "music": "dark_mystery",
    "beats": [
     {
-     "id": "b050",
+     "id": "b052",
      "speaker": "NARRATOR",
-     "text": "Late in the summer, a clone in a straw hat sits on a wet rooftop in the Rain and watches two black cloaks leave the tallest tower.",
+     "text": "Late in the summer, a clone in a straw hat on a wet roof in the Rain watches two black cloaks leave the tallest tower.",
      "register": "low",
      "direction": "[hushed]",
      "emotion": "hushed",
@@ -1454,35 +1495,36 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "rain_village"
        ],
-       "location": "night_sky",
-       "mood": "ominous",
+       "location": "rain_village",
+       "mood": "establishing",
        "shot": "wide",
        "query": "the Rain village, dark towers under heavy rain",
        "non_canon": false
       },
       {
        "subjects": [
-        "itachi"
+        "deidara",
+        "sasori"
        ],
-       "location": null,
+       "location": "rain_village",
        "mood": "ominous",
        "shot": "wide",
-       "query": "two figures in black cloaks with red clouds walking in the rain",
+       "query": "Deidara and Sasori in Akatsuki cloaks, walking in the rain",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b051",
+     "id": "b053",
      "speaker": "NARRATOR",
-     "text": "One rides a great white bird made of clay, laughing. The other walks hunched inside a wooden shell with a scorpion's tail, and says nothing.",
+     "text": "One rides a white bird made of clay, laughing. The other walks hunched inside a wooden shell with a scorpion's tail.",
      "register": "level",
      "direction": "",
      "emotion": "",
@@ -1491,9 +1533,10 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "deidara",
+        "clay_bird"
        ],
-       "location": "night_sky",
+       "location": null,
        "mood": "ominous",
        "shot": "wide",
        "query": "Deidara riding a great white clay bird through the clouds",
@@ -1501,21 +1544,22 @@
       },
       {
        "subjects": [
-        "kankuro"
+        "sasori",
+        "puppet"
        ],
        "location": null,
        "mood": "ominous",
        "shot": "medium",
-       "query": "Sasori's hunched puppet shell Hiruko, scorpion tail raised",
+       "query": "Sasori's hunched puppet Hiruko, scorpion tail raised",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b052",
+     "id": "b054",
      "speaker": "CLONE",
      "text": "Boss. They're moving. West, toward the desert.",
      "register": "whisper",
@@ -1528,19 +1572,19 @@
        "subjects": [
         "naruto_clones"
        ],
-       "location": "night_sky",
+       "location": "rain_village",
        "mood": "ominous",
        "shot": "closeup",
        "query": "a Naruto clone crouched on a dark rooftop in the rain",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b053",
+     "id": "b055",
      "speaker": "NARRATOR",
      "text": "The clone lets go. Two countries away, Naruto stands up in the middle of breakfast, and his chopsticks hit the floor.",
      "register": "drive",
@@ -1557,7 +1601,7 @@
        "location": "ichiraku",
        "mood": "action",
        "shot": "medium",
-       "query": "Naruto jumping up from a bowl of ramen",
+       "query": "teenage Naruto jumping up from a bowl of ramen",
        "non_canon": false
       }
      ],
@@ -1568,7 +1612,7 @@
      ]
     },
     {
-     "id": "b054",
+     "id": "b056",
      "speaker": "NARUTO",
      "text": "Kakashi-sensei! It's the list! They're going for GAARA!",
      "register": "shout",
@@ -1584,16 +1628,16 @@
        "location": "konoha_village",
        "mood": "action",
        "shot": "closeup",
-       "query": "Naruto shouting, eyes hard",
+       "query": "teenage Naruto shouting, eyes hard",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b055",
+     "id": "b057",
      "speaker": "NARRATOR",
      "text": "The Third Hokage signs the mission before the ink is dry. Team Seven, to the Sand, today.",
      "register": "level",
@@ -1614,16 +1658,16 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "page_flutter"
      ]
     },
     {
-     "id": "b056",
+     "id": "b058",
      "speaker": "HIRUZEN",
-     "text": "The Sand is three days away. I suspect you will be there a little sooner, Naruto.",
+     "text": "The Sand is three days away. I suspect you will be there sooner.",
      "register": "low",
      "direction": "[serious]",
      "emotion": "serious",
@@ -1641,12 +1685,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b057",
+     "id": "b059",
      "speaker": "NARUTO",
      "text": "A LOT sooner, old man!",
      "register": "drive",
@@ -1662,16 +1706,16 @@
        "location": "hokage_office",
        "mood": "action",
        "shot": "medium",
-       "query": "Naruto grinning, already at the door",
+       "query": "teenage Naruto grinning, already at the door",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b058",
+     "id": "b060",
      "speaker": "NARRATOR",
      "text": "Eight months ago, four of his clones crossed the desert and buried a three-pronged kunai in every wall of the Sand.",
      "register": "level",
@@ -1682,22 +1726,22 @@
      "visuals": [
       {
        "subjects": [
-        "kunai",
+        "three_prong_kunai",
         "seal_mark"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "establishing",
        "shot": "extreme_closeup",
        "query": "a three-pronged kunai buried in a sandstone wall",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b059",
+     "id": "b061",
      "speaker": "NARRATOR",
      "text": "Naruto reaches for a seal three days' run away, and steps. A yellow flash in the Leaf. A yellow flash in the Sand.",
      "register": "drive",
@@ -1724,7 +1768,7 @@
      ]
     },
     {
-     "id": "b060",
+     "id": "b062",
      "speaker": "SAKURA",
      "text": "He just LEFT us?!",
      "register": "shout",
@@ -1744,12 +1788,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b061",
+     "id": "b063",
      "speaker": "KAKASHI",
      "text": "He does that now. Run.",
      "register": "level",
@@ -1769,37 +1813,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b062",
-     "speaker": "NARRATOR",
-     "text": "Kakashi, Sasuke and Sakura run for three days. Naruto staggers onto a wall in the Sand less than a blink after he left.",
-     "register": "level",
-     "direction": "",
-     "emotion": "",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "team7"
-       ],
-       "location": "forest",
-       "mood": "action",
-       "shot": "wide",
-       "query": "Kakashi, Sasuke and Sakura racing through the trees",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b063",
+     "id": "b064",
      "speaker": "NARUTO",
      "text": "Whoa. Okay. That's. That's a LONG way to jump.",
      "register": "break",
@@ -1812,19 +1831,19 @@
        "subjects": [
         "naruto"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "comedy",
        "shot": "medium",
-       "query": "Naruto staggering on a sandstone wall, catching his breath",
+       "query": "teenage Naruto staggering on a sandstone wall, catching his breath",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b064",
+     "id": "b065",
      "speaker": "NARRATOR",
      "text": "The Sand is a ring of round stone towers in the desert. On the highest roof, in the Kazekage's robes, Gaara is waiting.",
      "register": "low",
@@ -1835,9 +1854,9 @@
      "visuals": [
       {
        "subjects": [
-        "gaara"
+        "sand_village"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "establishing",
        "shot": "wide",
        "query": "the Sand village, round sandstone towers in the desert",
@@ -1847,21 +1866,21 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Gaara in the Kazekage robes and hat",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b065",
+     "id": "b066",
      "speaker": "GAARA",
      "text": "Uzumaki. You are early. I was told three days.",
      "register": "level",
@@ -1874,19 +1893,19 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "medium",
        "query": "Gaara as Kazekage on a rooftop, arms folded",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b066",
+     "id": "b067",
      "speaker": "NARUTO",
      "text": "I cheated. They're coming, Gaara. Both of them. They left the Rain last night.",
      "register": "drive",
@@ -1899,19 +1918,19 @@
        "subjects": [
         "naruto"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "medium",
-       "query": "fifteen-year-old Naruto on a sandstone roof, urgent",
+       "query": "teenage Naruto on a sandstone roof, urgent",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b067",
+     "id": "b068",
      "speaker": "NARRATOR",
      "text": "Gaara takes a letter out of his coat. Naruto's handwriting, a year old, the paper gone soft from being read.",
      "register": "low",
@@ -1924,21 +1943,46 @@
        "subjects": [
         "letter"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "extreme_closeup",
        "query": "a folded letter in a hand, the paper worn soft",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "page_flutter"
      ]
     },
     {
-     "id": "b068",
+     "id": "b069",
+     "speaker": "NARUTO",
+     "text": "You kept it.",
+     "register": "whisper",
+     "direction": "[whispering]",
+     "emotion": "whispering",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "sand_village",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Naruto staring at the letter, quiet",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b070",
      "speaker": "GAARA",
      "text": "You told me they would come. I have been ready every night since.",
      "register": "low",
@@ -1951,21 +1995,21 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Gaara close up, steady eyes",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b069",
+     "id": "b071",
      "speaker": "NARRATOR",
-     "text": "For a year the Sand has drilled for one night. Sensors on every wall, sand packed into the clouds, and a hundred of Naruto's clones in Sand jackets, walking the walls.",
+     "text": "For a year the Sand has drilled for one night. Sensors on every wall, sand packed into the clouds, a hundred of Naruto's clones in Sand jackets.",
      "register": "drive",
      "direction": "[driving]",
      "emotion": "driving",
@@ -1974,9 +2018,9 @@
      "visuals": [
       {
        "subjects": [
-        "gaara"
+        "sand_village"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "wide",
        "query": "Sand ninja on the village walls under a sky full of sand",
@@ -1986,19 +2030,19 @@
        "subjects": [
         "naruto_clones"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "wide",
        "query": "Naruto clones lined up on a wall",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b070",
+     "id": "b072",
      "speaker": "NARRATOR",
      "text": "And Gaara sleeps now, four hours a night, with one orange clone outside his door. He asked for that one himself.",
      "register": "level",
@@ -2011,7 +2055,7 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Gaara asleep, the sand still around him",
@@ -2021,21 +2065,21 @@
        "subjects": [
         "naruto_clones"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "medium",
        "query": "a Naruto clone sitting cross-legged by a door at night",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b071",
+     "id": "b073",
      "speaker": "NARRATOR",
-     "text": "Three days later the others walk in out of the desert. At home the clones keep training, and every night eleven more years find him. Nearly nine and a half thousand now.",
+     "text": "Three days later the others walk in out of the desert. At home the clones keep training, eleven years a night. Nearly nine and a half thousand now.",
      "register": "drive",
      "direction": "[rising]",
      "emotion": "rising",
@@ -2046,7 +2090,7 @@
        "subjects": [
         "team7"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "establishing",
        "shot": "wide",
        "query": "Kakashi, Sasuke and Sakura walking out of the desert toward the Sand",
@@ -2063,7 +2107,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "bell"
@@ -2073,9 +2117,9 @@
      }
     },
     {
-     "id": "b072",
+     "id": "b074",
      "speaker": "NARRATOR",
-     "text": "Then the cloaks stop at the edge of the desert and wait. A week goes by, then another, and nothing comes over the dunes but the wind.",
+     "text": "Then the cloaks stop at the edge of the desert and wait. A week goes by, then another. Nothing comes over the dunes but wind.",
      "register": "low",
      "direction": "[hushed]",
      "emotion": "hushed",
@@ -2084,7 +2128,7 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "sand_village"
        ],
        "location": null,
        "mood": "ominous",
@@ -2093,14 +2137,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b073",
+     "id": "b075",
      "speaker": "NARRATOR",
      "text": "Sasori of the Red Sand hates waiting. He waits anyway, because every night he looks at those walls, and they're ready.",
      "register": "level",
@@ -2111,21 +2155,22 @@
      "visuals": [
       {
        "subjects": [
-        "kankuro"
+        "sasori",
+        "puppet"
        ],
        "location": null,
        "mood": "ominous",
        "shot": "medium",
-       "query": "Sasori's hunched puppet shell Hiruko crouched in the dunes",
+       "query": "Sasori's hunched puppet Hiruko crouched in the dunes",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b074",
+     "id": "b076",
      "speaker": "DEIDARA",
      "text": "I'm BORED, Master Sasori! One bird, one bang, yeah?!",
      "register": "shout",
@@ -2136,21 +2181,22 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "deidara",
+        "clay_bird"
        ],
-       "location": "night_sky",
+       "location": null,
        "mood": "comedy",
        "shot": "medium",
        "query": "Deidara grinning on his clay bird under the stars",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b075",
+     "id": "b077",
      "speaker": "SASORI",
      "text": "No. Someone told the Kazekage we were coming. I want to know who.",
      "register": "low",
@@ -2161,7 +2207,8 @@
      "visuals": [
       {
        "subjects": [
-        "kankuro"
+        "sasori",
+        "puppet"
        ],
        "location": null,
        "mood": "ominous",
@@ -2170,12 +2217,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b076",
+     "id": "b078",
      "speaker": "SASUKE",
      "text": "Two weeks, and they haven't moved. They're waiting for us to get bored.",
      "register": "level",
@@ -2188,19 +2235,19 @@
        "subjects": [
         "sasuke"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "medium",
-       "query": "Sasuke on a sandstone wall, watching the desert",
+       "query": "teenage Sasuke on a sandstone wall, watching the desert",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b077",
+     "id": "b079",
      "speaker": "NARRATOR",
      "text": "In the third week Kankuro chases a clay bird into the dunes and comes home with one scratch on his arm and poison in his blood.",
      "register": "drive",
@@ -2211,21 +2258,22 @@
      "visuals": [
       {
        "subjects": [
-        "kankuro"
+        "kankuro",
+        "sasori"
        ],
        "location": null,
        "mood": "action",
        "shot": "action",
-       "query": "Kankuro fighting Sasori's tail in the desert",
+       "query": "Kankuro fighting Sasori's puppet tail in the desert",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b078",
+     "id": "b080",
      "speaker": "SAKURA",
      "text": "Hold him DOWN! It's already in his blood!",
      "register": "shout",
@@ -2239,19 +2287,19 @@
         "sakura",
         "kankuro"
        ],
-       "location": "hospital",
+       "location": "sand_village",
        "mood": "action",
        "shot": "closeup",
        "query": "Sakura leaning over Kankuro, hands glowing green",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b079",
+     "id": "b081",
      "speaker": "NARRATOR",
      "text": "Sakura pulls the poison out with her bare hands, then sits up four nights making antidotes. She makes three.",
      "register": "level",
@@ -2265,19 +2313,19 @@
         "sakura",
         "kankuro"
        ],
-       "location": "hospital",
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "medium",
        "query": "Sakura drawing poison out with glowing green hands",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b080",
+     "id": "b082",
      "speaker": "SAKURA",
      "text": "Three doses. That's all there is. Don't anybody get cut.",
      "register": "low",
@@ -2290,21 +2338,21 @@
        "subjects": [
         "sakura"
        ],
-       "location": "hospital",
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Sakura exhausted, holding up three small vials",
+       "query": "Sakura exhausted, holding up small vials",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b081",
+     "id": "b083",
      "speaker": "NARRATOR",
-     "text": "Old Chiyo comes down from the hills to look at the poison, the oldest puppet master in the Sand. She knows the recipe. She taught it to her grandson.",
+     "text": "Old Chiyo, the Sand's oldest puppet master, comes out of retirement to look at it. She knows this poison. She taught it to her grandson.",
      "register": "low",
      "direction": "[hushed]",
      "emotion": "hushed",
@@ -2313,21 +2361,21 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "chiyo"
        ],
-       "location": "hospital",
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "medium",
-       "query": "old Chiyo bent over a bowl beside Sakura",
+       "query": "old Chiyo bent over a bowl, eyes sharp",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b082",
+     "id": "b084",
      "speaker": "NARRATOR",
      "text": "On the last night of the seventh week, Gaara and Naruto sit on his roof, under the sand that hangs over the village like a second sky.",
      "register": "level",
@@ -2341,7 +2389,7 @@
         "gaara",
         "naruto"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "wide",
        "query": "Gaara and Naruto sitting on a rooftop at night",
@@ -2358,12 +2406,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b083",
+     "id": "b085",
      "speaker": "GAARA",
      "text": "Once, I would have welcomed them. Now I have a village to lose.",
      "register": "low",
@@ -2376,19 +2424,19 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Gaara looking out over the village at night",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b084",
+     "id": "b086",
      "speaker": "NARUTO",
      "text": "Yeah. That's the scary part. That's the good part too.",
      "register": "whisper",
@@ -2401,19 +2449,44 @@
        "subjects": [
         "naruto"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Naruto looking out at the night, quiet",
+       "query": "teenage Naruto looking out at the night, quiet",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b085",
+     "id": "b087",
+     "speaker": "GAARA",
+     "text": "Then we are both lucky, Uzumaki.",
+     "register": "low",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "gaara"
+       ],
+       "location": "sand_village",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Gaara with the ghost of a smile, looking at the stars",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b088",
      "speaker": "NARRATOR",
      "text": "At midnight Deidara decides he hates waiting more than Sasori does, and the sky over the dunes fills up with white wings.",
      "register": "drive",
@@ -2424,7 +2497,7 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "clay_bird"
        ],
        "location": "night_sky",
        "mood": "ominous",
@@ -2433,14 +2506,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b086",
+     "id": "b089",
      "speaker": "DEIDARA",
      "text": "Art is an EXPLOSION!",
      "register": "shout",
@@ -2451,7 +2524,8 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "deidara",
+        "clay_bird"
        ],
        "location": "night_sky",
        "mood": "action",
@@ -2460,12 +2534,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b087",
+     "id": "b090",
      "speaker": "NARRATOR",
      "text": "A hundred white birds come over the walls. Above the village the clouds of sand split open, and four thousand Narutos drop out of them.",
      "register": "drive",
@@ -2478,7 +2552,7 @@
        "subjects": [
         "naruto_clones"
        ],
-       "location": "night_sky",
+       "location": "sand_village",
        "mood": "action",
        "shot": "wide",
        "query": "thousands of Naruto clones leaping into the night sky",
@@ -2492,7 +2566,32 @@
      ]
     },
     {
-     "id": "b088",
+     "id": "b091",
+     "speaker": "CLONE",
+     "text": "Birds on the north wall! Get them!",
+     "register": "shout",
+     "direction": "[shouting]",
+     "emotion": "shouting",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto_clones"
+       ],
+       "location": "sand_village",
+       "mood": "action",
+       "shot": "medium",
+       "query": "Naruto clones charging along a wall at night",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b092",
      "speaker": "NARUTO",
      "text": "Four thousand of me! GO!",
      "register": "shout",
@@ -2508,16 +2607,16 @@
        "location": "night_sky",
        "mood": "action",
        "shot": "closeup",
-       "query": "Naruto in mid-air, shouting, hands in a seal",
+       "query": "teenage Naruto in mid-air, shouting, hands in a seal",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b089",
+     "id": "b093",
      "speaker": "GAARA",
      "text": "Uzumaki. The sand is mine. The birds are yours.",
      "register": "level",
@@ -2530,25 +2629,25 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "medium",
        "query": "Gaara on his rooftop raising a hand, sand rising",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     }
    ],
    "music_changes": [
     {
-     "beat": "b054",
+     "beat": "b056",
      "cue": "rising_heroic"
     },
     {
-     "beat": "b072",
+     "beat": "b074",
      "cue": "tension_pulse"
     }
    ]
@@ -2561,9 +2660,9 @@
    "music": "ominous_grand",
    "beats": [
     {
-     "id": "b090",
+     "id": "b094",
      "speaker": "NARRATOR",
-     "text": "The sky over the Sand goes white and orange. Clay birds dive, clones leap to meet them, and every collision ends in a flash and a puff of smoke.",
+     "text": "The sky over the Sand goes white and orange. Clay birds dive, clones leap to meet them, and every collision ends in smoke.",
      "register": "drive",
      "direction": "[fast]",
      "emotion": "fast",
@@ -2572,7 +2671,8 @@
      "visuals": [
       {
        "subjects": [
-        "naruto_clones"
+        "naruto_clones",
+        "clay_bird"
        ],
        "location": "night_sky",
        "mood": "action",
@@ -2581,14 +2681,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "bass_drop"
      ]
     },
     {
-     "id": "b091",
+     "id": "b095",
      "speaker": "DEIDARA",
      "text": "Ha! Look at them POP! That's art, yeah!",
      "register": "shout",
@@ -2599,7 +2699,7 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "deidara"
        ],
        "location": "night_sky",
        "mood": "action",
@@ -2608,12 +2708,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b092",
+     "id": "b096",
      "speaker": "NARRATOR",
      "text": "One clone gets close enough to slap a palm flat on the wing of Deidara's own bird before it's blown apart.",
      "register": "level",
@@ -2624,7 +2724,8 @@
      "visuals": [
       {
        "subjects": [
-        "naruto_clones"
+        "naruto_clones",
+        "clay_bird"
        ],
        "location": "night_sky",
        "mood": "action",
@@ -2633,12 +2734,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b093",
+     "id": "b097",
      "speaker": "DEIDARA",
      "text": "You touched my bird? That's your big move? Cute, yeah.",
      "register": "level",
@@ -2649,7 +2750,7 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "deidara"
        ],
        "location": "night_sky",
        "mood": "comedy",
@@ -2658,12 +2759,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b094",
+     "id": "b098",
      "speaker": "NARRATOR",
      "text": "Every clone that dies goes home and brings the blast with it, and under the seal the fox takes all of it.",
      "register": "drive",
@@ -2683,16 +2784,16 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "chain_rattle"
      ]
     },
     {
-     "id": "b095",
+     "id": "b099",
      "speaker": "KURAMA",
-     "text": "Four thousand up there and four thousand at home, brat! EIGHT THOUSAND!",
+     "text": "Four thousand here, four thousand at home! EIGHT THOUSAND, brat!",
      "register": "shout",
      "direction": "[shouting]",
      "emotion": "shouting",
@@ -2710,12 +2811,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b096",
+     "id": "b100",
      "speaker": "NARUTO",
      "text": "I know! Hold it! Just hold it a little longer!",
      "register": "drive",
@@ -2731,18 +2832,18 @@
        "location": "night_sky",
        "mood": "action",
        "shot": "closeup",
-       "query": "Naruto mid-air, teeth gritted",
+       "query": "teenage Naruto mid-air, teeth gritted",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b097",
+     "id": "b101",
      "speaker": "NARRATOR",
-     "text": "Then Deidara stops playing. He drops a clay figure the size of a temple over the middle of the village, and makes the sign.",
+     "text": "Then Deidara stops playing. He drops a clay figure the size of a temple over the village, and makes the sign.",
      "register": "drive",
      "direction": "[rising]",
      "emotion": "rising",
@@ -2751,23 +2852,24 @@
      "visuals": [
       {
        "subjects": [
-        "gaara"
+        "deidara",
+        "clay_bird"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "wide",
        "query": "a giant clay bomb falling toward the Sand village",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b098",
+     "id": "b102",
      "speaker": "GAARA",
      "text": "Not my village.",
      "register": "low",
@@ -2780,19 +2882,19 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "closeup",
        "query": "Gaara raising both hands, eyes hard",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b099",
+     "id": "b103",
      "speaker": "NARRATOR",
      "text": "The sand in the sky folds down over the whole village, a shell three hundred yards across, and the blast rolls over it and goes nowhere.",
      "register": "drive",
@@ -2803,9 +2905,10 @@
      "visuals": [
       {
        "subjects": [
-        "gaara"
+        "gaara",
+        "sand_village"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "triumphant",
        "shot": "wide",
        "query": "Gaara's giant sand shield over the village taking the blast",
@@ -2819,9 +2922,34 @@
      ]
     },
     {
-     "id": "b100",
+     "id": "b104",
+     "speaker": "DEIDARA",
+     "text": "You put a LID on my art?!",
+     "register": "shout",
+     "direction": "[shouting]",
+     "emotion": "shouting",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "deidara"
+       ],
+       "location": "night_sky",
+       "mood": "action",
+       "shot": "closeup",
+       "query": "Deidara furious on his bird, the sand dome below",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b105",
      "speaker": "NARRATOR",
-     "text": "Under the shell, a whole village looks up at the sand that saved it, and at the young man holding it.",
+     "text": "Under the shell, the whole village looks up at the young man holding up its sky.",
      "register": "low",
      "direction": "[hushed]",
      "emotion": "hushed",
@@ -2832,10 +2960,10 @@
        "subjects": [
         "villagers"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "wide",
-       "query": "villagers looking up at a dome of sand overhead",
+       "query": "Sand villagers looking up at a dome of sand overhead",
        "non_canon": false
       }
      ],
@@ -2844,9 +2972,9 @@
      "sfx": []
     },
     {
-     "id": "b101",
+     "id": "b106",
      "speaker": "NARRATOR",
-     "text": "On the ground, a hunched wooden shell walks in through the main gate, and three Sand ninja fall before they know they've been cut.",
+     "text": "On the ground, a hunched wooden shell walks in through the gate, and three Sand ninja fall before they know they're cut.",
      "register": "drive",
      "direction": "[driving]",
      "emotion": "driving",
@@ -2855,9 +2983,10 @@
      "visuals": [
       {
        "subjects": [
-        "kankuro"
+        "sasori",
+        "puppet"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "medium",
        "query": "Hiruko, the hunched puppet shell, walking through a gate",
@@ -2869,7 +2998,7 @@
      "sfx": []
     },
     {
-     "id": "b102",
+     "id": "b107",
      "speaker": "NARRATOR",
      "text": "Sasuke and Sakura are waiting in the street, side by side. Old Chiyo leans on a wall behind them, hands in her sleeves.",
      "register": "level",
@@ -2883,20 +3012,20 @@
         "sasuke",
         "sakura"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "medium",
-       "query": "fifteen-year-old Sasuke and Sakura side by side, ready",
+       "query": "teenage Sasuke and Sakura side by side, ready",
        "non_canon": false
       },
       {
        "subjects": [
-        "sakura"
+        "chiyo"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "medium",
-       "query": "old Chiyo behind Sakura, hands in her sleeves",
+       "query": "old Chiyo with her hands in her sleeves",
        "non_canon": false
       }
      ],
@@ -2905,7 +3034,7 @@
      "sfx": []
     },
     {
-     "id": "b103",
+     "id": "b108",
      "speaker": "SASORI",
      "text": "Leaf children. Step aside. Seven weeks I waited, and I hate to wait.",
      "register": "low",
@@ -2916,12 +3045,13 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "sasori",
+        "puppet"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "medium",
-       "query": "Hiruko facing Sakura in a sandstone street",
+       "query": "Hiruko facing two young ninja in a sandstone street",
        "non_canon": false
       }
      ],
@@ -2930,7 +3060,7 @@
      "sfx": []
     },
     {
-     "id": "b104",
+     "id": "b109",
      "speaker": "SASUKE",
      "text": "Then you shouldn't have.",
      "register": "level",
@@ -2943,10 +3073,10 @@
        "subjects": [
         "sasuke"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "closeup",
-       "query": "Sasuke, Sharingan on, unimpressed",
+       "query": "teenage Sasuke, Sharingan on, unimpressed",
        "non_canon": false
       }
      ],
@@ -2955,7 +3085,7 @@
      "sfx": []
     },
     {
-     "id": "b105",
+     "id": "b110",
      "speaker": "SAKURA",
      "text": "Sasuke-kun, everything on him is poisoned. Don't let ANY of it touch you!",
      "register": "drive",
@@ -2968,7 +3098,7 @@
        "subjects": [
         "sakura"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "closeup",
        "query": "Sakura pulling on her gloves, eyes sharp",
@@ -2980,9 +3110,9 @@
      "sfx": []
     },
     {
-     "id": "b106",
+     "id": "b111",
      "speaker": "NARRATOR",
-     "text": "Sasuke's Sharingan picks out what nobody else can see. Thin blue threads of chakra, running from Sasori's fingers into the shell and the tail and both arms.",
+     "text": "Sasuke's Sharingan picks out what nobody else can see, thin blue threads of chakra running from Sasori's fingers into the shell.",
      "register": "drive",
      "direction": "[fast]",
      "emotion": "fast",
@@ -2993,7 +3123,7 @@
        "subjects": [
         "sasuke"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "extreme_closeup",
        "query": "Sasuke's Sharingan, three tomoe spinning",
@@ -3005,7 +3135,7 @@
      "sfx": []
     },
     {
-     "id": "b107",
+     "id": "b112",
      "speaker": "SASUKE",
      "text": "I see his strings. Tail first. NOW, Sakura!",
      "register": "shout",
@@ -3018,7 +3148,7 @@
        "subjects": [
         "sasuke"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "medium",
        "query": "Sasuke pointing, shouting",
@@ -3030,7 +3160,7 @@
      "sfx": []
     },
     {
-     "id": "b108",
+     "id": "b113",
      "speaker": "NARRATOR",
      "text": "Sakura goes through the tail, then the shell. Hiruko comes apart in splinters, and a red-haired young man steps out of it without a scratch.",
      "register": "drive",
@@ -3041,9 +3171,10 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "sakura",
+        "puppet"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "action",
        "query": "Sakura smashing through Hiruko's shell",
@@ -3057,7 +3188,7 @@
      ]
     },
     {
-     "id": "b109",
+     "id": "b114",
      "speaker": "SASORI",
      "text": "You broke Hiruko. A pity. Then it must be my favourite.",
      "register": "low",
@@ -3068,9 +3199,9 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "sasori"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "medium",
        "query": "Sasori, red-haired and calm, unrolling a scroll",
@@ -3082,9 +3213,9 @@
      "sfx": []
     },
     {
-     "id": "b110",
+     "id": "b115",
      "speaker": "NARRATOR",
-     "text": "He opens a scroll, and the Third Kazekage stands up out of it, dead for years and made into a weapon, wrapped in a storm of black iron sand.",
+     "text": "He opens a scroll, and the Third Kazekage stands up out of it, dead for years, wrapped in black iron sand.",
      "register": "drive",
      "direction": "[driving]",
      "emotion": "driving",
@@ -3093,9 +3224,10 @@
      "visuals": [
       {
        "subjects": [
-        "kazekage"
+        "sasori",
+        "puppet"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "wide",
        "query": "the Third Kazekage puppet rising in a storm of black iron sand",
@@ -3109,7 +3241,7 @@
      ]
     },
     {
-     "id": "b111",
+     "id": "b116",
      "speaker": "NARRATOR",
      "text": "The iron sand fills the street with spikes. Sasuke reads every one but the last, and the last opens a red line across his arm.",
      "register": "drive",
@@ -3122,7 +3254,7 @@
        "subjects": [
         "sasuke"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "action",
        "query": "Sasuke dodging black spikes of iron sand",
@@ -3136,7 +3268,7 @@
      ]
     },
     {
-     "id": "b112",
+     "id": "b117",
      "speaker": "SASUKE",
      "text": "Ngh. It's fine. It's. Sakura. My arm.",
      "register": "break",
@@ -3149,7 +3281,7 @@
        "subjects": [
         "sasuke"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Sasuke clutching his arm, sweat on his face",
@@ -3161,7 +3293,7 @@
      "sfx": []
     },
     {
-     "id": "b113",
+     "id": "b118",
      "speaker": "SAKURA",
      "text": "Don't you DARE fall down on me!",
      "register": "shout",
@@ -3174,7 +3306,7 @@
        "subjects": [
         "sakura"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "closeup",
        "query": "Sakura catching Sasuke, furious",
@@ -3186,7 +3318,7 @@
      "sfx": []
     },
     {
-     "id": "b114",
+     "id": "b119",
      "speaker": "NARRATOR",
      "text": "The first of her three antidotes is in his blood before his knees reach the ground. He blinks, and stands.",
      "register": "drive",
@@ -3200,7 +3332,7 @@
         "sakura",
         "sasuke"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "triumphant",
        "shot": "medium",
        "query": "Sakura steadying Sasuke as he stands back up",
@@ -3212,7 +3344,32 @@
      "sfx": []
     },
     {
-     "id": "b115",
+     "id": "b120",
+     "speaker": "SASUKE",
+     "text": "Tch. Thanks.",
+     "register": "level",
+     "direction": "[dry]",
+     "emotion": "dry",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "sasuke"
+       ],
+       "location": "sand_village",
+       "mood": "action",
+       "shot": "closeup",
+       "query": "Sasuke on his feet again, Sharingan turning",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b121",
      "speaker": "SASORI",
      "text": "An antidote. To my poison. In seven weeks.",
      "register": "low",
@@ -3223,21 +3380,21 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "sasori"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "closeup",
        "query": "Sasori's calm face, eyes narrowing",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b116",
+     "id": "b122",
      "speaker": "NARRATOR",
      "text": "Behind them, Chiyo lowers her hands. She came to face her grandson herself. Two children of the Leaf are doing it for her.",
      "register": "low",
@@ -3248,21 +3405,21 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "chiyo"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "old Chiyo watching, her hands lowered",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b117",
+     "id": "b123",
      "speaker": "NARRATOR",
      "text": "On the roof above, Kakashi keeps his hands in his pockets. He wants to step in. He stays where he is.",
      "register": "level",
@@ -3282,12 +3439,37 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b118",
+     "id": "b124",
+     "speaker": "KAKASHI",
+     "text": "Go on, you two.",
+     "register": "whisper",
+     "direction": "[whispering]",
+     "emotion": "whispering",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "kakashi"
+       ],
+       "location": "rooftop",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Kakashi watching from the roof, eye narrowed",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b125",
      "speaker": "NARRATOR",
      "text": "Above them the clones are running out. Two thousand gone. Three thousand. Under the seal, the fox is roaring.",
      "register": "drive",
@@ -3307,14 +3489,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "bass_drop"
      ]
     },
     {
-     "id": "b119",
+     "id": "b126",
      "speaker": "KURAMA",
      "text": "Brat. Too many. I can't. I cannot hold them all.",
      "register": "break",
@@ -3334,12 +3516,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b120",
+     "id": "b127",
      "speaker": "NARUTO",
      "text": "Kurama! Stay with me! STAY WITH ME!",
      "register": "shout",
@@ -3355,16 +3537,16 @@
        "location": "night_sky",
        "mood": "action",
        "shot": "closeup",
-       "query": "Naruto shouting into the dark",
+       "query": "teenage Naruto shouting into the dark",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b121",
+     "id": "b128",
      "speaker": "NARRATOR",
      "text": "Three days east, on a training ground in the Leaf, the last clone of the day sits down by the river in the moonlight. Its hands are shaking.",
      "register": "low",
@@ -3384,12 +3566,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b122",
+     "id": "b129",
      "speaker": "CLONE",
      "text": "Okay, Boss. That's the day. Take it.",
      "register": "whisper",
@@ -3409,12 +3591,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b123",
+     "id": "b130",
      "speaker": "NARRATOR",
      "text": "Pop. One day of work crosses two countries in a heartbeat, and in the burning sky over the Sand, Naruto Uzumaki, fifteen years old, has trained for ten thousand years.",
      "register": "drive",
@@ -3430,7 +3612,7 @@
        "location": "night_sky",
        "mood": "triumphant",
        "shot": "closeup",
-       "query": "Naruto in the night sky, eyes wide, wind tearing around him",
+       "query": "teenage Naruto in the night sky, eyes wide, wind tearing around him",
        "non_canon": false
       },
       {
@@ -3456,7 +3638,7 @@
      }
     },
     {
-     "id": "b124",
+     "id": "b131",
      "speaker": "NARUTO",
      "text": "Oh. Oh, there it is. Kurama, it's. It's all there. ALL of it.",
      "register": "break",
@@ -3472,16 +3654,16 @@
        "location": "night_sky",
        "mood": "triumphant",
        "shot": "closeup",
-       "query": "Naruto breathless, a wild grin breaking out",
+       "query": "teenage Naruto breathless, a wild grin breaking out",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b125",
+     "id": "b132",
      "speaker": "KURAMA",
      "text": "Then stop staring at it, brat, and use it.",
      "register": "low",
@@ -3501,12 +3683,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b126",
+     "id": "b133",
      "speaker": "NARRATOR",
      "text": "On the Kazekage's roof, three clones have sat perfectly still since the first bird came over the wall. He calls them home.",
      "register": "level",
@@ -3519,21 +3701,21 @@
        "subjects": [
         "naruto_clones"
        ],
-       "location": "rooftop",
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "medium",
        "query": "three Naruto clones sitting in meditation on a roof",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b127",
+     "id": "b134",
      "speaker": "NARRATOR",
-     "text": "Orange spreads around his eyes, the pupils turn to bars, and he can feel every bird in the sky and every grain of clay inside them.",
+     "text": "Sage Mode. Orange spreads around his eyes, the pupils turn to bars, and he can feel every bird in the sky and the clay inside them.",
      "register": "drive",
      "direction": "[rising]",
      "emotion": "rising",
@@ -3544,23 +3726,48 @@
        "subjects": [
         "naruto"
        ],
-       "location": null,
+       "location": "night_sky",
        "mood": "triumphant",
        "shot": "extreme_closeup",
        "query": "Naruto's eyes in Sage Mode, orange pigment, toad pupils",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b128",
+     "id": "b135",
+     "speaker": "GAARA",
+     "text": "Uzumaki. Your eyes.",
+     "register": "low",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "gaara"
+       ],
+       "location": "sand_village",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Gaara turning his head, eyes widening",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b136",
      "speaker": "NARRATOR",
-     "text": "He jumps, and jumps again, tower to kunai to falling bird, each yellow flash faster than the last, until he's standing on Deidara's own bird.",
+     "text": "Then the Flying Thunder God at full speed, tower to kunai to falling bird, each yellow flash faster than the last, until he's standing on Deidara's own bird.",
      "register": "drive",
      "direction": "[fast]",
      "emotion": "fast",
@@ -3585,7 +3792,7 @@
      ]
     },
     {
-     "id": "b129",
+     "id": "b137",
      "speaker": "NARRATOR",
      "text": "He lands right on the spot where the clone slapped its palm. The handprint was a seal all along.",
      "register": "low",
@@ -3596,21 +3803,22 @@
      "visuals": [
       {
        "subjects": [
-        "seal_mark"
+        "seal_mark",
+        "clay_bird"
        ],
-       "location": null,
+       "location": "night_sky",
        "mood": "ominous",
        "shot": "extreme_closeup",
        "query": "a seal formula glowing on white clay",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b130",
+     "id": "b138",
      "speaker": "NARUTO",
      "text": "Yeah. That was my big move.",
      "register": "level",
@@ -3630,12 +3838,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b131",
+     "id": "b139",
      "speaker": "DEIDARA",
      "text": "What. How did you. You were DOWN there! What ARE you?!",
      "register": "break",
@@ -3646,7 +3854,7 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "deidara"
        ],
        "location": "night_sky",
        "mood": "ominous",
@@ -3655,12 +3863,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b132",
+     "id": "b140",
      "speaker": "NARUTO",
      "text": "Ten thousand years of practice.",
      "register": "low",
@@ -3680,12 +3888,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b133",
+     "id": "b141",
      "speaker": "NARRATOR",
      "text": "A Rasengan spins up in his palm, no bigger than a fist, packed so tight the wind around it screams.",
      "register": "drive",
@@ -3705,14 +3913,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b134",
+     "id": "b142",
      "speaker": "NARUTO",
      "text": "RASENGAN!",
      "register": "shout",
@@ -3728,18 +3936,18 @@
        "location": "night_sky",
        "mood": "action",
        "shot": "action",
-       "query": "Naruto driving a Rasengan forward",
+       "query": "teenage Naruto driving a Rasengan forward",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b135",
+     "id": "b143",
      "speaker": "NARRATOR",
-     "text": "It goes straight through the bird. Deidara drops out of the sky in a rain of white clay, and Gaara's sand catches his left arm and closes.",
+     "text": "It goes straight through the bird. Deidara falls in a rain of white clay, and Gaara's sand catches his left arm and closes.",
      "register": "drive",
      "direction": "[fast]",
      "emotion": "fast",
@@ -3748,9 +3956,10 @@
      "visuals": [
       {
        "subjects": [
-        "gaara"
+        "gaara",
+        "deidara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "action",
        "query": "Gaara's sand closing around Deidara's arm in mid-air",
@@ -3764,7 +3973,7 @@
      ]
     },
     {
-     "id": "b136",
+     "id": "b144",
      "speaker": "DEIDARA",
      "text": "My ARM! You. You little. That was my best BIRD!",
      "register": "break",
@@ -3775,23 +3984,23 @@
      "visuals": [
       {
        "subjects": [
-        "gaara"
+        "deidara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "medium",
        "query": "Deidara caught in Gaara's sand, cloak torn",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b137",
+     "id": "b145",
      "speaker": "NARRATOR",
-     "text": "He bites into a lump of clay with the hand he has left, and a last ragged bird carries him off over the dunes, one-armed and smoking.",
+     "text": "He bites into a lump of clay with the hand he has left, and a ragged bird carries him off over the dunes, smoking.",
      "register": "level",
      "direction": "",
      "emotion": "",
@@ -3800,21 +4009,22 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "deidara",
+        "clay_bird"
        ],
-       "location": "night_sky",
+       "location": null,
        "mood": "ominous",
        "shot": "wide",
        "query": "a ragged clay bird fleeing over the dunes at night",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b138",
+     "id": "b146",
      "speaker": "GAARA",
      "text": "Let him go. Someone should tell them what happened here.",
      "register": "low",
@@ -3827,19 +4037,19 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "medium",
        "query": "Gaara standing on his sand in the sky, calm",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b139",
+     "id": "b147",
      "speaker": "NARRATOR",
      "text": "In the street below, the iron sand comes at Sakura in one black wave.",
      "register": "drive",
@@ -3852,19 +4062,19 @@
        "subjects": [
         "sakura"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "wide",
        "query": "a black wave of iron sand rushing at Sakura",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b140",
+     "id": "b148",
      "speaker": "SASUKE",
      "text": "Right hand. Two threads. They're MINE!",
      "register": "shout",
@@ -3878,19 +4088,19 @@
         "sasuke",
         "lightning_blade"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "closeup",
        "query": "Sasuke with a Chidori crackling down a kunai",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b141",
+     "id": "b149",
      "speaker": "NARRATOR",
      "text": "A Chidori runs down Sasuke's kunai and the threads part with a snap. The puppet stops dead, and Sakura's fist goes through its chest.",
      "register": "drive",
@@ -3901,9 +4111,10 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "sakura",
+        "puppet"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "action",
        "query": "Sakura punching straight through a puppet",
@@ -3917,7 +4128,7 @@
      ]
     },
     {
-     "id": "b142",
+     "id": "b150",
      "speaker": "NARRATOR",
      "text": "Sasori opens his cloak. He's a puppet too, all of him but one small cylinder in his chest, where a living heart still beats.",
      "register": "low",
@@ -3928,23 +4139,23 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "sasori"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "ominous",
        "shot": "medium",
        "query": "Sasori opening his cloak to show his puppet body",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b143",
+     "id": "b151",
      "speaker": "SAKURA",
      "text": "Sasuke-kun. Together.",
      "register": "whisper",
@@ -3957,21 +4168,21 @@
        "subjects": [
         "sakura"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Sakura glancing at Sasuke, fists ready",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b144",
+     "id": "b152",
      "speaker": "NARRATOR",
-     "text": "They go in at the same moment from both sides, one fist and one blade of lightning, and meet on the one piece of him that's still alive.",
+     "text": "They go in from both sides at once, one fist and one blade of lightning, and meet on the one piece of him that's still alive.",
      "register": "drive",
      "direction": "[fast]",
      "emotion": "fast",
@@ -3983,7 +4194,7 @@
         "sasuke",
         "sakura"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "action",
        "shot": "action",
        "query": "Sasuke and Sakura striking together",
@@ -3997,7 +4208,7 @@
      ]
     },
     {
-     "id": "b145",
+     "id": "b153",
      "speaker": "SASORI",
      "text": "Two of you. Together. I never learned that.",
      "register": "whisper",
@@ -4008,21 +4219,21 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "sasori"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Sasori, eyes going dim",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b146",
+     "id": "b154",
      "speaker": "NARRATOR",
      "text": "Sasori of the Red Sand doesn't get up again. At the end of the street, his grandmother closes her eyes.",
      "register": "low",
@@ -4033,21 +4244,21 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "chiyo"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "medium",
        "query": "old Chiyo closing her eyes at the end of the street",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b147",
+     "id": "b155",
      "speaker": "NARRATOR",
      "text": "In the show, the Akatsuki take Gaara tonight. He dies, and old Chiyo gives her own life to bring him back.",
      "register": "level",
@@ -4060,21 +4271,21 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Gaara lying still, eyes closed",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b148",
+     "id": "b156",
      "speaker": "NARRATOR",
-     "text": "Tonight Gaara steps down off his sand onto his own wall, and Chiyo sits on a step below, alive, scolding a medic.",
+     "text": "Tonight Gaara steps down off his sand onto his own wall, alive, and starts counting his people.",
      "register": "low",
      "direction": "[warm]",
      "emotion": "warm",
@@ -4085,19 +4296,19 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "triumphant",
        "shot": "medium",
        "query": "Gaara standing on the village wall at dawn",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b149",
+     "id": "b157",
      "speaker": "KAKASHI",
      "text": "Sasori of the Red Sand. They didn't need any of us.",
      "register": "level",
@@ -4117,12 +4328,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b150",
+     "id": "b158",
      "speaker": "SAKURA",
      "text": "We did it. Sasuke-kun, we. We actually DID it!",
      "register": "break",
@@ -4135,19 +4346,19 @@
        "subjects": [
         "sakura"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "triumphant",
        "shot": "closeup",
        "query": "Sakura laughing and crying at once",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b151",
+     "id": "b159",
      "speaker": "SASUKE",
      "text": "Tch. Don't tell Naruto. You hit harder than he does.",
      "register": "level",
@@ -4160,25 +4371,25 @@
        "subjects": [
         "sasuke"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Sasuke, battered, a small smile",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     }
    ],
    "music_changes": [
     {
-     "beat": "b121",
+     "beat": "b128",
      "cue": "archive_hushed"
     },
     {
-     "beat": "b123",
+     "beat": "b130",
      "cue": "rising_heroic"
     }
    ]
@@ -4191,9 +4402,9 @@
    "music": "iruka_warm",
    "beats": [
     {
-     "id": "b152",
+     "id": "b160",
      "speaker": "NARRATOR",
-     "text": "In the morning the whole of the Sand fills the square under the Kazekage's tower, children on their fathers' shoulders, the council in its best robes.",
+     "text": "In the morning the whole Sand fills the square under the Kazekage's tower, children on their fathers' shoulders.",
      "register": "level",
      "direction": "",
      "emotion": "",
@@ -4204,21 +4415,21 @@
        "subjects": [
         "villagers"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "establishing",
        "shot": "wide",
        "query": "a crowd filling a sandstone square in the Sand village",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "crowd_murmur"
      ]
     },
     {
-     "id": "b153",
+     "id": "b161",
      "speaker": "NARRATOR",
      "text": "Gaara comes down the steps, stops in front of Naruto, and takes off the Kazekage's hat.",
      "register": "low",
@@ -4231,19 +4442,19 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "medium",
        "query": "Gaara in Kazekage robes, hat in his hands",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b154",
+     "id": "b162",
      "speaker": "NARRATOR",
      "text": "Then the Fifth Kazekage bows to a ninja of the Leaf, low and slow. Behind him the council bows. Then the walls. Then the whole square.",
      "register": "drive",
@@ -4257,7 +4468,7 @@
         "gaara",
         "naruto"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "triumphant",
        "shot": "wide",
        "query": "Gaara bowing to Naruto before a crowd",
@@ -4267,21 +4478,21 @@
        "subjects": [
         "villagers"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "wide",
        "query": "a whole crowd bowing in a sandstone square",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b155",
+     "id": "b163",
      "speaker": "GAARA",
      "text": "Three years ago, a thousand of you stood on a roof so that I could sleep. Last night, four thousand of you stood in my sky.",
      "register": "low",
@@ -4294,19 +4505,19 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
        "query": "Gaara close up, a small real smile",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b156",
+     "id": "b164",
      "speaker": "GAARA",
      "text": "The Sand will not forget, Naruto Uzumaki. Neither will I.",
      "register": "level",
@@ -4319,19 +4530,19 @@
        "subjects": [
         "gaara"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "triumphant",
        "shot": "medium",
        "query": "Gaara as Kazekage before his people",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b157",
+     "id": "b165",
      "speaker": "NARUTO",
      "text": "Gaara, come on, you don't have to. I'm not. Okay. Okay, I'm not crying.",
      "register": "break",
@@ -4344,21 +4555,21 @@
        "subjects": [
         "naruto"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Naruto wiping his eyes, grinning",
+       "query": "teenage Naruto wiping his eyes, grinning",
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b158",
+     "id": "b166",
      "speaker": "NARRATOR",
-     "text": "At the back of the crowd, Chiyo sits on a warm step with her eyes closed. She was ready to give her life for that boy. She gets to keep it.",
+     "text": "At the back of the crowd, Chiyo sits on a warm step, eyes closed. She was ready to give her life for that boy. She gets to keep it.",
      "register": "low",
      "direction": "[softly]",
      "emotion": "softly",
@@ -4367,21 +4578,21 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "chiyo"
        ],
-       "location": null,
+       "location": "sand_village",
        "mood": "emotional",
        "shot": "medium",
        "query": "old Chiyo sitting in the sun, eyes closed",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b159",
+     "id": "b167",
      "speaker": "NARRATOR",
      "text": "The news beats them home, and by the time Team Seven walks back through the gate, the Third Hokage has sent for Naruto.",
      "register": "drive",
@@ -4397,16 +4608,16 @@
        "location": "konoha_village",
        "mood": "triumphant",
        "shot": "wide",
-       "query": "Team Seven walking back through the gate of the Leaf",
+       "query": "teenage Team Seven walking back through the gate of the Leaf",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b160",
+     "id": "b168",
      "speaker": "HIRUZEN",
      "text": "Ha ha ha! Sit down, Naruto. No, not there. There. That is a council chair.",
      "register": "break",
@@ -4426,12 +4637,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b161",
+     "id": "b169",
      "speaker": "NARUTO",
      "text": "The COUNCIL? Old man, I'm fifteen!",
      "register": "shout",
@@ -4447,16 +4658,16 @@
        "location": "hokage_office",
        "mood": "comedy",
        "shot": "medium",
-       "query": "Naruto gaping in the Hokage office",
+       "query": "teenage Naruto gaping in the Hokage office",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b162",
+     "id": "b170",
      "speaker": "HIRUZEN",
      "text": "I am old. I would like a successor who can do the paperwork with four thousand hands.",
      "register": "level",
@@ -4477,12 +4688,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b163",
+     "id": "b171",
      "speaker": "NARRATOR",
      "text": "Tsunade leans in the doorway with her arms folded, and Sakura stands beside her pretending not to listen.",
      "register": "low",
@@ -4493,6 +4704,7 @@
      "visuals": [
       {
        "subjects": [
+        "tsunade",
         "sakura"
        ],
        "location": "hokage_office",
@@ -4502,14 +4714,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b164",
+     "id": "b172",
      "speaker": "TSUNADE",
-     "text": "Don't look at me. I only taught her to hit things. She and the Uchiha boy took apart Sasori of the Red Sand!",
+     "text": "Don't look at me. I only taught her to hit things. She and Sasuke took apart Sasori of the Red Sand!",
      "register": "drive",
      "direction": "[proud]",
      "emotion": "proud",
@@ -4518,23 +4730,23 @@
      "visuals": [
       {
        "subjects": [
-        "sakura"
+        "tsunade"
        ],
        "location": "hokage_office",
        "mood": "triumphant",
        "shot": "closeup",
-       "query": "Tsunade grinning, hand on Sakura's shoulder",
+       "query": "Tsunade grinning, proud",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b165",
+     "id": "b173",
      "speaker": "SAKURA",
-     "text": "Tsunade-sama. You. You've never said that before.",
+     "text": "Tsunade-sama. I. Thank you.",
      "register": "break",
      "direction": "[voice breaking]",
      "emotion": "voice breaking",
@@ -4552,14 +4764,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b166",
+     "id": "b174",
      "speaker": "JIRAIYA",
-     "text": "Ten thousand years. Ha! Minato would've fallen off his chair. Then he'd have bragged about it for a month.",
+     "text": "Ten thousand years. Ha! Minato would've fallen off his chair, then bragged about it for a month.",
      "register": "level",
      "direction": "[amused]",
      "emotion": "amused",
@@ -4577,14 +4789,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b167",
+     "id": "b175",
      "speaker": "NARRATOR",
-     "text": "That evening Kakashi stops at the memorial stone on his way home, the way he does every evening, and stays a little longer.",
+     "text": "That evening Kakashi stops at the memorial stone, the way he does every evening, and stays a little longer.",
      "register": "low",
      "direction": "[hushed]",
      "emotion": "hushed",
@@ -4603,12 +4815,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b168",
+     "id": "b176",
      "speaker": "KAKASHI",
      "text": "Sensei. Your boy's faster than you were.",
      "register": "whisper",
@@ -4628,12 +4840,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b169",
+     "id": "b177",
      "speaker": "NARRATOR",
      "text": "At Ichiraku that night three stools are taken, side by side, and Sasuke eats a second bowl without complaining once.",
      "register": "level",
@@ -4654,12 +4866,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b170",
+     "id": "b178",
      "speaker": "SASUKE",
      "text": "Tomorrow. Six o'clock. Bring the real one.",
      "register": "level",
@@ -4675,16 +4887,16 @@
        "location": "ichiraku",
        "mood": "emotional",
        "shot": "closeup",
-       "query": "Sasuke with chopsticks, not looking up",
+       "query": "teenage Sasuke with chopsticks, not looking up",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b171",
+     "id": "b179",
      "speaker": "NARUTO",
      "text": "Ha! You're ON!",
      "register": "shout",
@@ -4701,16 +4913,16 @@
        "location": "ichiraku",
        "mood": "comedy",
        "shot": "closeup",
-       "query": "Naruto grinning over a bowl of ramen",
+       "query": "teenage Naruto grinning over a bowl of ramen",
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b172",
+     "id": "b180",
      "speaker": "NARRATOR",
      "text": "Late that night he climbs the monument and lies on his father's stone head, and for one night he doesn't make a single clone.",
      "register": "low",
@@ -4740,12 +4952,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b173",
+     "id": "b181",
      "speaker": "NARUTO",
      "text": "Ten thousand years, Kurama. We made it.",
      "register": "low",
@@ -4765,12 +4977,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b174",
+     "id": "b182",
      "speaker": "KURAMA",
      "text": "You made it, brat. I only carried the noise.",
      "register": "level",
@@ -4790,12 +5002,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b175",
+     "id": "b183",
      "speaker": "NARUTO",
      "text": "You carried every one of them. I know you did.",
      "register": "whisper",
@@ -4815,12 +5027,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b176",
+     "id": "b184",
      "speaker": "NARRATOR",
      "text": "The fox is quiet for so long that Naruto thinks he's gone to sleep.",
      "register": "level",
@@ -4840,12 +5052,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b177",
+     "id": "b185",
      "speaker": "KURAMA",
      "text": "Go to sleep, Naruto.",
      "register": "whisper",
@@ -4865,12 +5077,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b178",
+     "id": "b186",
      "speaker": "NARRATOR",
      "text": "Naruto's eyes come open in the dark. Under the seal, the fox has already turned his back and curled his tails around his nose.",
      "register": "low",
@@ -4900,12 +5112,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b179",
+     "id": "b187",
      "speaker": "NARUTO",
      "text": "You. You said my name. Kurama, you said my name.",
      "register": "break",
@@ -4925,12 +5137,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b180",
+     "id": "b188",
      "speaker": "KURAMA",
      "text": "Tell anyone, and I will eat you.",
      "register": "low",
@@ -4950,12 +5162,37 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b181",
+     "id": "b189",
+     "speaker": "NARUTO",
+     "text": "Goodnight, Kurama.",
+     "register": "whisper",
+     "direction": "[whispering]",
+     "emotion": "whispering",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "hokage_monument",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Naruto closing his eyes, smiling",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b190",
      "speaker": "NARRATOR",
      "text": "He falls asleep up there grinning at the stars, ten thousand years of training in a fifteen-year-old body, and a fight with Sasuke at six.",
      "register": "level",
@@ -4975,7 +5212,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "bell"
@@ -4985,7 +5222,7 @@
      }
     },
     {
-     "id": "b182",
+     "id": "b191",
      "speaker": "NARRATOR",
      "text": "Next time, the Rain comes to the Leaf, and ten thousand years will have to be enough.",
      "register": "drive",
@@ -5005,14 +5242,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b183",
+     "id": "b192",
      "speaker": "NARRATOR",
      "text": "In the Rain, at the top of the tallest tower, a man with ringed eyes holds a list of nine names. Two are crossed out. The third, Gaara's, is not.",
      "register": "low",
@@ -5023,35 +5260,35 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "pain"
        ],
-       "location": "night_sky",
+       "location": "rain_village",
        "mood": "ominous",
        "shot": "wide",
-       "query": "the Rain village towers under heavy rain",
+       "query": "Pain standing at the top of a tower in the Rain village",
        "non_canon": false
       },
       {
        "subjects": [
         "document"
        ],
-       "location": null,
+       "location": "rain_village",
        "mood": "ominous",
        "shot": "extreme_closeup",
        "query": "a list of names, two crossed out",
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b184",
+     "id": "b193",
      "speaker": "NARRATOR",
-     "text": "Beside it lies Deidara's report, scrawled with the one hand he has left. It ends on one line. Ten thousand years of practice.",
+     "text": "Beside it lies Deidara's report, scrawled with the hand he has left. Its last line reads, ten thousand years of practice.",
      "register": "level",
      "direction": "",
      "emotion": "",
@@ -5063,21 +5300,21 @@
         "document",
         "letter"
        ],
-       "location": null,
+       "location": "rain_village",
        "mood": "ominous",
        "shot": "closeup",
        "query": "a crumpled report on a stone table, rain on the window",
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "page_flutter"
      ]
     },
     {
-     "id": "b185",
+     "id": "b194",
      "speaker": "PAIN",
      "text": "Ten thousand years. Then I will go myself.",
      "register": "low",
@@ -5088,16 +5325,16 @@
      "visuals": [
       {
        "subjects": [
-        "night_sky"
+        "pain"
        ],
-       "location": "night_sky",
+       "location": "rain_village",
        "mood": "ominous",
        "shot": "closeup",
-       "query": "ringed purple eyes in the dark, rain falling",
+       "query": "Pain's ringed purple eyes in the dark, rain falling",
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "heartbeat"
@@ -5106,11 +5343,11 @@
    ],
    "music_changes": [
     {
-     "beat": "b172",
+     "beat": "b180",
      "cue": "kurama_cavernous"
     },
     {
-     "beat": "b183",
+     "beat": "b192",
      "cue": "dark_mystery"
     }
    ]

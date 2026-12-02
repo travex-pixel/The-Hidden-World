@@ -67,7 +67,8 @@ def beat_pause_ms(bs: list[dict], i: int, prof: dict | None = None) -> int:
     """Pause after beats[i]. Profiles may overlap consecutive same-voice banter (e.g. clone vs clone): negative pause."""
     p = pause_for(bs[i], prof)
     if prof and prof.get("counter_pause_ms") and bs[i].get("counter"):      # room for the odometer's landing click
-        big = float(bs[i]["counter"].get("years", 0)) >= SFX.ODO_BIG_YEARS
+        odo = prof.get("odo")             # project scoreboard config (CONTRACT section 21): only the moment gets the long pause
+        big = bs[i].get("id") == odo["moment"] if odo else float(bs[i]["counter"].get("years", 0)) >= SFX.ODO_BIG_YEARS
         p = max(p, int(prof["counter_big_pause_ms"] if big else prof["counter_pause_ms"]))
     if prof and prof.get("overlap_ms") and i + 1 < len(bs) and str(bs[i].get("pause_class") or "").lower() == "banter" \
             and (bs[i]["speaker"], bs[i + 1]["speaker"]) in prof["overlap_pairs"]:
@@ -194,6 +195,19 @@ def duck_curve(tl: dict, total: float, rate: int = 100, below_db: float = MUSIC_
 
 
 # ----------------------------------------------------------------------------- script loading
+
+def odometer_config(project: str, script: dict) -> dict | None:
+    """The scoreboard moment for the odometer sound, from copycat/projects/<project>/shot_overrides.json `_config.scoreboard`.
+    None (Part 1 rule: the big roll on the first counter >= 1,000) unless the config sets `moment_years` or `moment_beat`."""
+    f = ROOT / "copycat" / "projects" / project / "shot_overrides.json"
+    if not f.exists():
+        return None
+    cfg = (json.loads(f.read_text()).get("_config") or {}).get("scoreboard") or {}
+    if "moment_years" not in cfg and "moment_beat" not in cfg:
+        return None
+    beats = [b for c in script["chapters"] for b in c["beats"]]
+    return {"moment": SFX.odometer_moment(beats, cfg), "start": cfg.get("start_years")}
+
 
 def load_script(path: Path) -> dict:
     s = json.loads(Path(path).read_text())
@@ -508,6 +522,9 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     regs_on = RG.enabled(script)          # Part 2 voice registers: only scripts with top-level "registers": true
     if regs_on:
         prof = RG.profile(prof)
+    odo = odometer_config(project, script)
+    if odo is not None:
+        prof = {**prof, "odo": odo}
     chapters = script["chapters"]
     if only_chapter:
         chapters = [c for c in chapters if c["id"] == only_chapter]
@@ -577,7 +594,7 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
                              fade_in_s=prof["music_fade_in_s"], end_fade_s=prof["end_fade_s"])[:N]
     if len(mus) < N:
         mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
-    ev = SFX.plan_events(tl["beats"], [c["start"] for c in tl["cards"]], prof["stamp_offset_s"])
+    ev = SFX.plan_events(tl["beats"], [c["start"] for c in tl["cards"]], prof["stamp_offset_s"], odo=prof.get("odo"))
     dips = [(e["landing"] - 0.5, e["landing"] + 2.4, 8.0) for e in ev if e["name"] == "odometer_roll" and e.get("big")]
     if regs_on:                       # music steps further back under whispers and low lines
         dips += RG.duck_dips(tl["beats"], reg_of)
