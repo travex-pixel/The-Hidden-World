@@ -411,6 +411,25 @@ for _k, _v in LANG_RE_EXTRA.items():
     elif _k in PLACE_RE: PLACE_RE[_k] = ALL_RE[_k]
     else: OBJ_RE[_k] = ALL_RE[_k]
 PLACE_RE.setdefault("library", r"biblioteca|library")
+# Part 2 subjects (10,000 YEARS / SHARINGAN Part 2): taggable so every registry subject stays emit-able
+for _k, _r in {"tsunade": r"tsunade", "shizune": r"shizune", "fukasaku": r"fukasaku", "shima": r"\bshima\b",
+               "deidara": r"deidara", "sasori": r"sasori|hiruko", "pain": r"\bpain\b|\bnagato\b|\bpein\b", "konan": r"konan",
+               "kisame": r"kisame", "akatsuki": r"akatsuki", "chiyo": r"\bchiyo\b", "sound_four": r"sound four|sound ninja four|tayuya|kidōmaru|kidomaru|jirōbō|jirobo|sakon",
+               "kimimaro": r"kimimaro", "choji": r"ch[oō]ji", "kiba": r"\bkiba\b", "hinata": r"hinata", "asuma": r"asuma", "kurenai": r"kurenai",
+               "gamabunta": r"gamabunta", "katsuyu": r"katsuyu", "manda": r"\bmanda\b", "elders": r"homura|koharu|elders",
+               "shisui": r"shisui", "hiashi": r"hiashi"}.items():
+    CHAR_RE.setdefault(_k, _r)
+for _k, _r in {"samehada": r"samehada", "clay_bird": r"clay (bird|owl|dragon|spider)", "puppet": r"puppet",
+               "three_prong_kunai": r"three-pronged kunai|flying thunder god kunai|hiraishin kunai", "necklace": r"necklace",
+               "statue": r"statue"}.items():
+    OBJ_RE.setdefault(_k, _r)
+for _k, _r in {"tanzaku_town": r"tanzaku", "mount_myoboku": r"my[oō]boku", "rain_village": r"amegakure|village hidden by rain|rain village",
+               "sand_village": r"sunagakure|village hidden by sand|sand village", "akatsuki_cave": r"akatsuki hideout|demonic statue",
+               "valley_of_the_end": r"valley of the end", "orochimaru_hideout": r"orochimaru'?s hideout|otogakure hideout",
+               "inn": r"\binn\b|hotel"}.items():
+    PLACE_RE.setdefault(_k, _r)
+ALL_RE.update({**CHAR_RE, **OBJ_RE, **PLACE_RE})
+
 ALL_RE.setdefault("library", PLACE_RE["library"])
 SUBJECT_KEYS = list(CHAR_RE) + list(OBJ_RE) + list(PLACE_RE)
 
