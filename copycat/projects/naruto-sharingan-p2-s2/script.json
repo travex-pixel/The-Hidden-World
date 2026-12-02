@@ -83,15 +83,15 @@
       "music": "archive_hushed",
       "music_changes": [
         {
-          "beat": "b016",
+          "beat": "b015",
           "cue": "iruka_warm"
         },
         {
-          "beat": "b035",
+          "beat": "b034",
           "cue": "pastoral_melancholy"
         },
         {
-          "beat": "b048",
+          "beat": "b047",
           "cue": "rising_heroic"
         }
       ],
@@ -100,20 +100,21 @@
           "id": "b001",
           "speaker": "HIRUZEN",
           "register": "low",
-          "text": "No. The eye stays where Itachi put it. No one cuts into that child.",
-          "direction": "[low]",
-          "emotion": "low",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
+          "text": "No. Not while I am Hokage. This council is over.",
+          "direction": "[cold]",
+          "emotion": "cold",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
           "visuals": [
             {
               "subjects": [
-                "hiruzen"
+                "hiruzen",
+                "elders"
               ],
               "location": "hokage_office",
               "mood": "ominous",
               "shot": "medium",
-              "query": "the Third Hokage at the council table, pipe in hand, grim",
+              "query": "the Third Hokage at the council table with the elders, grim",
               "non_canon": false
             }
           ],
@@ -125,7 +126,7 @@
           "id": "b002",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "Danzo holds the Third's gaze with his one uncovered eye, then bows. The bow frightens the old man more than any argument could.",
+          "text": "The elders leave without saying no. Danzo only bows, and after forty years the old man knows that bow is worse than any argument.",
           "direction": "[hushed]",
           "emotion": "hushed",
           "pause_class": "turn",
@@ -143,12 +144,13 @@
             },
             {
               "subjects": [
-                "hiruzen"
+                "hiruzen",
+                "elders"
               ],
               "location": "hokage_office",
               "mood": "ominous",
               "shot": "medium",
-              "query": "the Third Hokage at the council table, pipe in hand, grim",
+              "query": "the Third Hokage at the council table with the elders, grim",
               "non_canon": false
             }
           ],
@@ -160,22 +162,22 @@
         },
         {
           "id": "b003",
-          "speaker": "NARRATOR",
+          "speaker": "JIRAIYA",
           "register": "level",
-          "text": "By midnight the Third has sent for the one man Danzo has never managed to frighten.",
-          "direction": "",
-          "emotion": "",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
+          "text": "Well. That went about as well as I figured, sensei.",
+          "direction": "[sigh]",
+          "emotion": "sigh",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
           "visuals": [
             {
               "subjects": [
                 "jiraiya"
               ],
-              "location": "hokage_office",
-              "mood": "comedy",
-              "shot": "medium",
-              "query": "Jiraiya crouched in an open window at night, grinning",
+              "location": null,
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Jiraiya's face, serious, red lines under his eyes",
               "non_canon": false
             }
           ],
@@ -187,31 +189,6 @@
         },
         {
           "id": "b004",
-          "speaker": "JIRAIYA",
-          "register": "level",
-          "text": "Midnight, sensei? Either somebody's dying, or you lost at cards again.",
-          "direction": "[sigh]",
-          "emotion": "sigh",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "jiraiya"
-              ],
-              "location": "hokage_office",
-              "mood": "comedy",
-              "shot": "medium",
-              "query": "Jiraiya crouched in an open window at night, grinning",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_rl",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b005",
           "speaker": "HIRUZEN",
           "register": "low",
           "text": "Kakashi and Sasuke are still lost in Itachi's genjutsu. Only Tsunade can bring them out.",
@@ -231,12 +208,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b006",
+          "id": "b005",
           "speaker": "HIRUZEN",
           "register": "level",
           "text": "Find her. And take Naruto with you.",
@@ -256,12 +233,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b007",
+          "id": "b006",
           "speaker": "JIRAIYA",
           "register": "drive",
           "text": "The fox kid? Sensei, I travel alone! I've got research to do!",
@@ -281,15 +258,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b008",
+          "id": "b007",
           "speaker": "HIRUZEN",
           "register": "whisper",
-          "text": "Danzo will not wait for the council. Get that boy out of my village.",
+          "text": "Danzo will not wait for another council. Get that boy out of my village.",
           "direction": "[whispering]",
           "emotion": "whispering",
           "pause_class": "turn",
@@ -306,15 +283,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b009",
+          "id": "b008",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "An hour before dawn, Naruto stands between two hospital beds. Kakashi lies on the left, headband down over the eye he can't close. Sasuke lies on the right, fists still clenched.",
+          "text": "An hour before dawn, Naruto stands between two hospital beds. Kakashi on the left, the scar over his shut eye. Sasuke on the right, his broken wrist in a splint.",
           "direction": "[hushed]",
           "emotion": "hushed",
           "pause_class": "turn",
@@ -351,14 +328,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b010",
+          "id": "b009",
           "speaker": "NARUTO",
           "register": "whisper",
           "text": "Hang on, sensei. I'm bringing somebody.",
@@ -378,12 +355,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b011",
+          "id": "b010",
           "speaker": "NARUTO",
           "register": "low",
           "text": "You too, Sasuke. I still owe you forty-four seals.",
@@ -413,17 +390,42 @@
               "non_canon": false
             }
           ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b011",
+          "speaker": "NARRATOR",
+          "register": "level",
+          "text": "Sakura's asleep in the chair by the window. The creaking door wakes her, and she sees the pack on his back.",
+          "direction": "",
+          "emotion": "",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "sakura"
+              ],
+              "location": "hospital",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Sakura in a hospital room, eyes wet",
+              "non_canon": false
+            }
+          ],
           "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
           "id": "b012",
-          "speaker": "NARRATOR",
-          "register": "level",
-          "text": "Sakura's asleep in the chair by the window. The creaking door wakes her, and she sees the pack on his back.",
-          "direction": "",
-          "emotion": "",
+          "speaker": "SAKURA",
+          "register": "break",
+          "text": "You're leaving? Now? They could. They might never wake up, and you're going?",
+          "direction": "[voice breaking]",
+          "emotion": "voice breaking",
           "pause_class": "turn",
           "pause_after_ms": 300,
           "visuals": [
@@ -444,31 +446,6 @@
         },
         {
           "id": "b013",
-          "speaker": "SAKURA",
-          "register": "break",
-          "text": "You're leaving? Now? They could. They might never wake up, and you're going?",
-          "direction": "[voice breaking]",
-          "emotion": "voice breaking",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "sakura"
-              ],
-              "location": "hospital",
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Sakura in a hospital room, eyes wet",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_pull_out",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b014",
           "speaker": "NARUTO",
           "register": "level",
           "text": "That's why I'm going. The one person who can wake them isn't here.",
@@ -488,12 +465,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b015",
+          "id": "b014",
           "speaker": "SAKURA",
           "register": "break",
           "text": "Then bring her back. Please. Just bring her back.",
@@ -513,15 +490,15 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b016",
+          "id": "b015",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "At sunrise Jiraiya strolls out of the gate with his hands behind his back, and Naruto jogs after him, looking back at the village the whole way.",
+          "text": "At sunrise Jiraiya strolls out of the gate, and Naruto jogs after him, looking back at the village the whole way.",
           "direction": "[rising]",
           "emotion": "rising",
           "pause_class": "turn",
@@ -539,14 +516,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "wind"
           ]
         },
         {
-          "id": "b017",
+          "id": "b016",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "On the wall above the gate, a man in a plain mask watches them go.",
@@ -566,12 +543,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b018",
+          "id": "b017",
           "speaker": "JIRAIYA",
           "register": "level",
           "text": "Rule one, kid. When I say I'm doing research, you go somewhere else.",
@@ -602,15 +579,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b019",
+          "id": "b018",
           "speaker": "NARUTO",
           "register": "shout",
-          "text": "Research?! You were PEEPING at the bathhouse, Pervy Sage!",
+          "text": "Research?! You mean PEEPING, Pervy Sage!",
           "direction": "[shouting]",
           "emotion": "shouting",
           "pause_class": "banter",
@@ -628,12 +605,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b020",
+          "id": "b019",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "On the second day, by a river, Jiraiya sits on a rock and asks to see the eye.",
@@ -654,19 +631,19 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b021",
+          "id": "b020",
           "speaker": "JIRAIYA",
           "register": "level",
-          "text": "So that's what the whole village saw. Go on. Open it, and watch close.",
+          "text": "So that's what the whole village saw. Open it. Watch close.",
           "direction": "[curious]",
           "emotion": "curious",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
+          "pause_class": "banter",
+          "pause_after_ms": 190,
           "visuals": [
             {
               "subjects": [
@@ -679,15 +656,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b022",
+          "id": "b021",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "Then he runs through his own jutsu as fast as his hands will go. Needle Jizo, his white hair hardening into spikes. Swamp of the Underworld, the riverbank turning to black mud.",
+          "text": "Then he runs through his own jutsu as fast as his hands will go. Needle Jizo, white hair hardening into spikes. Swamp of the Underworld, the riverbank turning to mud.",
           "direction": "[fast]",
           "emotion": "fast",
           "pause_class": "turn",
@@ -714,14 +691,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b023",
+          "id": "b022",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "By sunset he's thrown ninety jutsu across that river, and the red eye has taken every one without missing a hand sign.",
@@ -752,7 +729,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [
             "red_glow"
           ],
@@ -761,7 +738,7 @@
           ]
         },
         {
-          "id": "b024",
+          "id": "b023",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "NINETY! Ha! I got every single one, Pervy Sage!",
@@ -788,7 +765,7 @@
           "sfx": []
         },
         {
-          "id": "b025",
+          "id": "b024",
           "speaker": "JIRAIYA",
           "register": "level",
           "text": "Every one, huh? Then take this one.",
@@ -808,12 +785,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b026",
+          "id": "b025",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "He holds out an empty hand. No seals. Chakra turns above his palm, faster and faster, until a ball of blue light spins there without a sound.",
@@ -833,14 +810,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "riser"
           ]
         },
         {
-          "id": "b027",
+          "id": "b026",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "He drives it into a tree, and the trunk tears open in a spiral and comes down in two pieces.",
@@ -869,10 +846,10 @@
           ]
         },
         {
-          "id": "b028",
+          "id": "b027",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "The eye shows him chakra spinning every way at once, thousands of turns a second. There's no seal to copy. No timing to read.",
+          "text": "The eye shows him chakra spinning every way at once, thousands of turns a second. There's no seal to copy. It all happens inside the hand.",
           "direction": "[hushed]",
           "emotion": "hushed",
           "pause_class": "reveal",
@@ -899,14 +876,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [
             "red_glow"
           ],
           "sfx": []
         },
         {
-          "id": "b029",
+          "id": "b028",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Wait. Wait, do it again. I didn't. I didn't get it.",
@@ -926,12 +903,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b030",
+          "id": "b029",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Jiraiya does it twenty times. The eye records every turn, and when Naruto tries, a puff of chakra fizzles out of his palm and dies.",
@@ -961,12 +938,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b031",
+          "id": "b030",
           "speaker": "JIRAIYA",
           "register": "low",
           "text": "It's called the Rasengan. No seals. It's all shape and spin, inside the hand. You can't look your way into it.",
@@ -986,12 +963,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b032",
+          "id": "b031",
           "speaker": "JIRAIYA",
           "register": "level",
           "text": "The Fourth Hokage made it. Took him three years.",
@@ -1011,12 +988,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b033",
+          "id": "b032",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "The FOURTH Hokage's?! Teach me! Teach me right now!",
@@ -1036,6 +1013,31 @@
               "non_canon": false
             }
           ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b033",
+          "speaker": "NARRATOR",
+          "register": "level",
+          "text": "Jiraiya tosses him a water balloon. Burst it from inside with spinning chakra, and that's step one of three.",
+          "direction": "[dry]",
+          "emotion": "dry",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto"
+              ],
+              "location": "forest",
+              "mood": "emotional",
+              "shot": "medium",
+              "query": "Naruto attempting the first step of the Rasengan training, a water balloon in his hand",
+              "non_canon": false
+            }
+          ],
           "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
@@ -1043,10 +1045,10 @@
         {
           "id": "b034",
           "speaker": "NARRATOR",
-          "register": "level",
-          "text": "Jiraiya tosses him a water balloon. Pop it from inside with nothing but spinning chakra, and that's step one of three.",
-          "direction": "[dry]",
-          "emotion": "dry",
+          "register": "drive",
+          "text": "Day one, the balloon wobbles. Day two, the water inside turns in one lazy circle and sits there, fat and whole.",
+          "direction": "[fast]",
+          "emotion": "fast",
           "pause_class": "turn",
           "pause_after_ms": 300,
           "visuals": [
@@ -1068,33 +1070,8 @@
         {
           "id": "b035",
           "speaker": "NARRATOR",
-          "register": "drive",
-          "text": "Day one, the balloon wobbles. Day two, the water inside turns in one lazy circle and sits there, fat and whole.",
-          "direction": "[fast]",
-          "emotion": "fast",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": "forest",
-              "mood": "emotional",
-              "shot": "medium",
-              "query": "Naruto attempting the first step of the Rasengan training, a water balloon in his hand",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_pull_out",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b036",
-          "speaker": "NARRATOR",
           "register": "low",
-          "text": "For eight months that eye has never failed him. Now it shows him how he's failing, in perfect detail, and it can't show him how to stop.",
+          "text": "For eight months that eye has never failed him. Now it shows him how he's failing, in perfect detail, and can't show him how to stop.",
           "direction": "[low]",
           "emotion": "low",
           "pause_class": "turn",
@@ -1111,7 +1088,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [
             "red_glow"
           ],
@@ -1120,10 +1097,10 @@
           ]
         },
         {
-          "id": "b037",
+          "id": "b036",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "On day three, forty clones sit in a row on the riverbank, a balloon in every hand. At sunset all forty pop and come home failed.",
+          "text": "On day three, forty clones sit on the riverbank with a balloon each. At sunset all forty pop and come home failed.",
           "direction": "[rising]",
           "emotion": "rising",
           "pause_class": "turn",
@@ -1140,14 +1117,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b038",
+          "id": "b037",
           "speaker": "KURAMA",
           "register": "low",
           "text": "Twelve years I have watched you fail at things, brat. This is the first time you have looked surprised.",
@@ -1168,14 +1145,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "chain_rattle"
           ]
         },
         {
-          "id": "b039",
+          "id": "b038",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Shut UP, fox! I'm not failing! It's the BALLOON!",
@@ -1195,15 +1172,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b040",
+          "id": "b039",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "On the fourth night it rains. Naruto sits on the riverbank, palm split and bleeding, the red eye fixed on the balloon in his fist.",
+          "text": "On the fourth night it rains. Naruto sits on the riverbank, palm split and bleeding, eye fixed on the balloon in his fist.",
           "direction": "[quiet]",
           "emotion": "quiet",
           "pause_class": "turn",
@@ -1220,14 +1197,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "wind"
           ]
         },
         {
-          "id": "b041",
+          "id": "b040",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Why won't it work? It always works. It ALWAYS works!",
@@ -1247,12 +1224,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b042",
+          "id": "b041",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "I quit! It's broken! The stupid eye's BROKEN!",
@@ -1272,15 +1249,15 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b043",
+          "id": "b042",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "The balloon floats off into the dark. Jiraiya shuts his notebook, and this time there's no joke ready.",
+          "text": "The balloon floats off into the dark. Jiraiya shuts his notebook, and there's no joke this time.",
           "direction": "",
           "emotion": "",
           "pause_class": "turn",
@@ -1298,19 +1275,44 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "page_flutter"
           ]
         },
         {
-          "id": "b044",
+          "id": "b043",
           "speaker": "JIRAIYA",
           "register": "low",
           "text": "Everything you've got, kid, somebody else sweated for. You just watched. You've never had to want a thing twice.",
           "direction": "[serious]",
           "emotion": "serious",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "jiraiya"
+              ],
+              "location": null,
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Jiraiya's face, serious, red lines under his eyes",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_push_in",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b044",
+          "speaker": "JIRAIYA",
+          "register": "low",
+          "text": "This one, nobody can hand you. Not me. Not that eye. You make it yourself, or you never have it.",
+          "direction": "[quiet]",
+          "emotion": "quiet",
           "pause_class": "turn",
           "pause_after_ms": 300,
           "visuals": [
@@ -1331,31 +1333,6 @@
         },
         {
           "id": "b045",
-          "speaker": "JIRAIYA",
-          "register": "low",
-          "text": "This one, nobody can hand you. Not me. Not that eye. You make it yourself, or you never have it.",
-          "direction": "[quiet]",
-          "emotion": "quiet",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "jiraiya"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Jiraiya's face, serious, red lines under his eyes",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_pull_out",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b046",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Naruto sits in the rain a long while. Then he wades into the river, fishes out the balloon, and sits back down.",
@@ -1375,12 +1352,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b047",
+          "id": "b046",
           "speaker": "NARUTO",
           "register": "low",
           "text": "Okay. Again.",
@@ -1400,15 +1377,15 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b048",
+          "id": "b047",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "On the fifth morning the water inside starts fighting itself, bulging every way at once, and the balloon bursts all over his face.",
+          "text": "On the fifth morning the water inside starts fighting itself, and the balloon bursts all over his face.",
           "direction": "[rising]",
           "emotion": "rising",
           "pause_class": "turn",
@@ -1434,7 +1411,7 @@
           ]
         },
         {
-          "id": "b049",
+          "id": "b048",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Ha! HA! It burst! Pervy Sage, it BURST!",
@@ -1454,12 +1431,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b050",
+          "id": "b049",
           "speaker": "JIRAIYA",
           "register": "level",
           "text": "Step one of three. Wipe your face.",
@@ -1479,15 +1456,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b051",
+          "id": "b050",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "Eleven hundred and eighty jutsu, all of them free with a look. One burst balloon, and it cost him five days and a split palm.",
+          "text": "Eleven hundred and eighty jutsu, all free with a look. One burst balloon, and it cost five days and a split palm.",
           "direction": "[low]",
           "emotion": "low",
           "pause_class": "reveal",
@@ -1514,7 +1491,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "bell"
@@ -1524,7 +1501,7 @@
           }
         },
         {
-          "id": "b052",
+          "id": "b051",
           "speaker": "JIRAIYA",
           "register": "level",
           "text": "Tanzaku Town's two days east. Tsunade never could walk past a gambling hall.",
@@ -1545,7 +1522,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         }
@@ -1559,24 +1536,24 @@
       "music": "ominous_grand",
       "music_changes": [
         {
-          "beat": "b073",
+          "beat": "b072",
           "cue": "clone_comedy"
         },
         {
-          "beat": "b097",
+          "beat": "b096",
           "cue": "iruka_warm"
         },
         {
-          "beat": "b103",
+          "beat": "b102",
           "cue": "dark_mystery"
         }
       ],
       "beats": [
         {
-          "id": "b053",
+          "id": "b052",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "Tanzaku Town, an hour earlier. In a castle on the hill, the Third's old student Tsunade sits across a table from another one, and he's smiling.",
+          "text": "Tanzaku Town, an hour earlier. In a castle on the hill, Tsunade, the Third's old student, sits across a table from another one.",
           "direction": "[steady]",
           "emotion": "steady",
           "pause_class": "turn",
@@ -1584,21 +1561,22 @@
           "visuals": [
             {
               "subjects": [
+                "tsunade",
                 "orochimaru"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "ominous",
               "shot": "medium",
               "query": "Tsunade facing Orochimaru across a dim castle room",
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b054",
+          "id": "b053",
           "speaker": "OROCHIMARU",
           "register": "low",
           "text": "Your little brother. Your Dan. I can bring them both back to you. Breathing. Whole.",
@@ -1618,12 +1596,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b055",
+          "id": "b054",
           "speaker": "TSUNADE",
           "register": "low",
           "text": "And what would you want for that?",
@@ -1634,21 +1612,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b056",
+          "id": "b055",
           "speaker": "OROCHIMARU",
           "register": "whisper",
           "text": "Jiraiya is bringing you a boy with Shisui's eye. Take it out. Gently.",
@@ -1668,14 +1646,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b057",
+          "id": "b056",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Her hand closes on her necklace. She gave it to her brother on his twelfth birthday, and he died the next day. Then she gave it to Dan.",
@@ -1686,21 +1664,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b058",
+          "id": "b057",
           "speaker": "KABUTO",
           "register": "level",
           "text": "One week, Lady Tsunade. We will wait.",
@@ -1720,12 +1698,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b059",
+          "id": "b058",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Then a snake the size of a street rises through the floor, and Tanzaku Castle comes down in a roar of dust.",
@@ -1738,7 +1716,7 @@
               "subjects": [
                 "orochimaru"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "action",
               "shot": "wide",
               "query": "a giant snake bursting up through a castle, dust everywhere",
@@ -1754,10 +1732,10 @@
           ]
         },
         {
-          "id": "b060",
+          "id": "b059",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "An hour later Naruto walks through the town gate with a rubber ball in his fist, and stops dead. The castle is rubble.",
+          "text": "An hour later Naruto walks through the town gate, rubber ball in his fist, and stops dead. The castle is rubble.",
           "direction": "",
           "emotion": "",
           "pause_class": "turn",
@@ -1768,21 +1746,21 @@
                 "naruto",
                 "jiraiya"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "establishing",
               "shot": "wide",
               "query": "Jiraiya and Naruto walking into a busy town street",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "crowd_murmur"
           ]
         },
         {
-          "id": "b061",
+          "id": "b060",
           "speaker": "JIRAIYA",
           "register": "low",
           "text": "That's snake work. Orochimaru got here first.",
@@ -1802,12 +1780,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b062",
+          "id": "b061",
           "speaker": "NARUTO",
           "register": "drive",
           "text": "Three clones, eyes open! Go!",
@@ -1827,15 +1805,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b063",
+          "id": "b062",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "Three clones hit the rooftops, left eyes red. They reach the rubble in forty seconds, as two men walk out of the dust.",
+          "text": "Three clones hit the rooftops, left eyes red, and reach the rubble as two men walk out of the dust.",
           "direction": "[rising]",
           "emotion": "rising",
           "pause_class": "turn",
@@ -1856,14 +1834,14 @@
                 "naruto",
                 "jiraiya"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "establishing",
               "shot": "wide",
               "query": "Jiraiya and Naruto walking into a busy town street",
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [
             "red_glow"
           ],
@@ -1872,7 +1850,7 @@
           ]
         },
         {
-          "id": "b064",
+          "id": "b063",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "One is pale, with the smile from the Forest of Death. The other is Kabuto, the friendly genin from the exams.",
@@ -1902,12 +1880,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b065",
+          "id": "b064",
           "speaker": "KABUTO",
           "register": "low",
           "text": "Orochimaru-sama. We have company.",
@@ -1927,15 +1905,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b066",
+          "id": "b065",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "Blue chakra gathers at Kabuto's fingertips into a blade thinner than paper, and he walks it through a clone's leg without marking the skin.",
+          "text": "Blue chakra gathers at Kabuto's fingertips into a blade thinner than paper, and he walks it through a clone's leg without a mark.",
           "direction": "[sharp]",
           "emotion": "sharp",
           "pause_class": "turn",
@@ -1952,14 +1930,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b067",
+          "id": "b066",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "The clone pops. Across town Naruto's knee folds, and the chakra scalpel comes home with the pain.",
@@ -1979,12 +1957,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b068",
+          "id": "b067",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "AGH! Kabuto?! The card guy from the exams just cut my LEG!",
@@ -2004,12 +1982,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b069",
+          "id": "b068",
           "speaker": "OROCHIMARU",
           "register": "whisper",
           "text": "Hello again, little fox. Run along. I will see you in a week.",
@@ -2029,15 +2007,15 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b070",
+          "id": "b069",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "The last clones pop on their own, and Naruto stands in the street rubbing his knee, a cold knot in his stomach.",
+          "text": "The last clones pop on their own. Naruto rubs his knee, a cold knot in his stomach.",
           "direction": "[hushed]",
           "emotion": "hushed",
           "pause_class": "turn",
@@ -2048,19 +2026,19 @@
                 "naruto",
                 "jiraiya"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "establishing",
               "shot": "wide",
               "query": "Jiraiya and Naruto walking into a busy town street",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b071",
+          "id": "b070",
           "speaker": "NARUTO",
           "register": "level",
           "text": "The snake guy said a week. A week for WHAT?",
@@ -2080,12 +2058,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b072",
+          "id": "b071",
           "speaker": "JIRAIYA",
           "register": "level",
           "text": "Let's go ask her.",
@@ -2105,15 +2083,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b073",
+          "id": "b072",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "They find her in the third gambling hall, losing, a bottle at her elbow. Behind her, her assistant Shizune clutches a pig named Tonton.",
+          "text": "They find her in the third gambling hall, losing. Behind her, her assistant Shizune clutches a pig named Tonton.",
           "direction": "[fast]",
           "emotion": "fast",
           "pause_class": "turn",
@@ -2121,23 +2099,25 @@
           "visuals": [
             {
               "subjects": [
+                "tsunade",
+                "shizune",
                 "jiraiya"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "comedy",
               "shot": "medium",
-              "query": "Tsunade at a gambling table with a sake bottle, Jiraiya across from her",
+              "query": "Tsunade at a gambling table with a sake bottle, Shizune behind her holding Tonton",
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "crowd_murmur"
           ]
         },
         {
-          "id": "b074",
+          "id": "b073",
           "speaker": "TSUNADE",
           "register": "shout",
           "text": "Again! Double or nothing! I can FEEL it this time!",
@@ -2148,21 +2128,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "comedy",
               "shot": "medium",
               "query": "Tsunade drinking sake, cheeks flushed, scowling",
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b075",
+          "id": "b074",
           "speaker": "TSUNADE",
           "register": "level",
           "text": "Jiraiya. Lovely. One old teammate this morning, and now the other.",
@@ -2173,9 +2153,9 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
@@ -2183,21 +2163,23 @@
             },
             {
               "subjects": [
+                "tsunade",
+                "shizune",
                 "jiraiya"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "comedy",
               "shot": "medium",
-              "query": "Tsunade at a gambling table with a sake bottle, Jiraiya across from her",
+              "query": "Tsunade at a gambling table with a sake bottle, Shizune behind her holding Tonton",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b076",
+          "id": "b075",
           "speaker": "JIRAIYA",
           "register": "low",
           "text": "What did he want, Tsunade?",
@@ -2217,12 +2199,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b077",
+          "id": "b076",
           "speaker": "TSUNADE",
           "register": "level",
           "text": "To catch up. Old times.",
@@ -2233,21 +2215,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "comedy",
               "shot": "medium",
               "query": "Tsunade drinking sake, cheeks flushed, scowling",
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b078",
+          "id": "b077",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Her eyes slide to the boy at Jiraiya's elbow, and stay on his left eye a little too long.",
@@ -2258,9 +2240,9 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
@@ -2277,12 +2259,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b079",
+          "id": "b078",
           "speaker": "TSUNADE",
           "register": "low",
           "text": "So you're the one with Shisui's eye.",
@@ -2293,21 +2275,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b080",
+          "id": "b079",
           "speaker": "NARUTO",
           "register": "drive",
           "text": "You're coming home with us! My sensei and my best friend are stuck in a genjutsu, and only you can wake them!",
@@ -2327,12 +2309,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b081",
+          "id": "b080",
           "speaker": "TSUNADE",
           "register": "shout",
           "text": "Wake them up? So the Leaf can send them back out to die? NO!",
@@ -2343,9 +2325,34 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_push_in",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b081",
+          "speaker": "TSUNADE",
+          "register": "low",
+          "text": "My little brother wanted to be Hokage. So did the man I loved. I buried them both, kid.",
+          "direction": "[bitter]",
+          "emotion": "bitter",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "tsunade"
+              ],
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
@@ -2358,31 +2365,6 @@
         },
         {
           "id": "b082",
-          "speaker": "TSUNADE",
-          "register": "low",
-          "text": "My little brother wanted to be Hokage. So did the man I loved. I buried them both, kid.",
-          "direction": "[bitter]",
-          "emotion": "bitter",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "jiraiya"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_pull_out",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b083",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "These two aren't buried! They're lying in a hospital waiting for YOU!",
@@ -2402,12 +2384,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b084",
+          "id": "b083",
           "speaker": "TSUNADE",
           "register": "level",
           "text": "Outside, brat. I'll fight you with one finger.",
@@ -2418,24 +2400,25 @@
           "visuals": [
             {
               "subjects": [
+                "tsunade",
                 "naruto"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "action",
               "shot": "medium",
               "query": "Tsunade and Naruto facing off in the street",
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b085",
+          "id": "b084",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "Naruto charges, eye open. It shows him her chakra pulled from her whole body into one fingertip, held, and let go the instant the finger lands.",
+          "text": "Naruto charges, eye open. It shows him her whole body's chakra pulled into one fingertip, held, and let go the instant it lands.",
           "direction": "[fast]",
           "emotion": "fast",
           "pause_class": "turn",
@@ -2453,23 +2436,24 @@
             },
             {
               "subjects": [
+                "tsunade",
                 "naruto"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "action",
               "shot": "medium",
               "query": "Tsunade and Naruto facing off in the street",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [
             "red_glow"
           ],
           "sfx": []
         },
         {
-          "id": "b086",
+          "id": "b085",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "The flick lifts him off his feet and puts him through a fruit stall across the street.",
@@ -2480,9 +2464,10 @@
           "visuals": [
             {
               "subjects": [
+                "tsunade",
                 "naruto"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "action",
               "shot": "medium",
               "query": "Tsunade and Naruto facing off in the street",
@@ -2498,7 +2483,7 @@
           ]
         },
         {
-          "id": "b087",
+          "id": "b086",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Ow. Ow! One FINGER?!",
@@ -2518,12 +2503,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b088",
+          "id": "b087",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "It's the cleanest chakra control the eye has ever seen, and now it's his. His fist is still twelve years old.",
@@ -2544,21 +2529,22 @@
             },
             {
               "subjects": [
+                "tsunade",
                 "naruto"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "action",
               "shot": "medium",
               "query": "Tsunade and Naruto facing off in the street",
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b089",
+          "id": "b088",
           "speaker": "JIRAIYA",
           "register": "level",
           "text": "Careful, kid. She's my age. It's a jutsu.",
@@ -2578,12 +2564,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b090",
+          "id": "b089",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Your age?! So she's a GRANDMA! I'm still gonna be Hokage, Grandma Tsunade!",
@@ -2603,12 +2589,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b091",
+          "id": "b090",
           "speaker": "TSUNADE",
           "register": "shout",
           "text": "GRANDMA?!",
@@ -2619,21 +2605,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "comedy",
               "shot": "medium",
               "query": "Tsunade drinking sake, cheeks flushed, scowling",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b092",
+          "id": "b091",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Then she looks at him properly. A loud blond boy in squashed fruit, shouting about Hokage. Nawaki was twelve when he made that promise.",
@@ -2644,9 +2630,10 @@
           "visuals": [
             {
               "subjects": [
+                "tsunade",
                 "naruto"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "action",
               "shot": "medium",
               "query": "Tsunade and Naruto facing off in the street",
@@ -2654,9 +2641,34 @@
             },
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_push_in",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b092",
+          "speaker": "TSUNADE",
+          "register": "level",
+          "text": "Fine. A bet. Master that ball in a week, and this necklace is yours. Fail, and I take your frog wallet.",
+          "direction": "[dry]",
+          "emotion": "dry",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "tsunade"
+              ],
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
@@ -2669,31 +2681,6 @@
         },
         {
           "id": "b093",
-          "speaker": "TSUNADE",
-          "register": "level",
-          "text": "Fine. A bet. Master that ball of Jiraiya's in a week, and this necklace is yours. Fail, and I take your frog wallet.",
-          "direction": "[dry]",
-          "emotion": "dry",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "jiraiya"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_pull_out",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b094",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Deal! And when I win, you come home and wake them up!",
@@ -2713,12 +2700,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b095",
+          "id": "b094",
           "speaker": "TSUNADE",
           "register": "low",
           "text": "Sure, kid. When you win.",
@@ -2729,21 +2716,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b096",
+          "id": "b095",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "She says it the way grown-ups talk to children they're about to disappoint. The week she's given him is Orochimaru's week.",
@@ -2754,9 +2741,9 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
@@ -2773,12 +2760,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b097",
+          "id": "b096",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Step two, the rubber ball, falls on the second day. By the third, forty clones are bursting them in rows behind the inn.",
@@ -2791,21 +2778,21 @@
               "subjects": [
                 "naruto_clones"
               ],
-              "location": null,
+              "location": "inn",
               "mood": "action",
               "shot": "wide",
               "query": "Naruto clones training behind an inn, each gripping a rubber ball",
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b098",
+          "id": "b097",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Step TWO! Ha! Did you see that, Grandma?!",
@@ -2825,12 +2812,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b099",
+          "id": "b098",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Step three, Jiraiya shows him once. Hold all that spin in one shape. The ball wants to fly apart, and his hands can't hold it.",
@@ -2860,12 +2847,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b100",
+          "id": "b099",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Every night Shizune heals his hands, and the eye takes every medical jutsu she uses. Seventy-odd, and he can't close a paper cut with one.",
@@ -2876,21 +2863,22 @@
           "visuals": [
             {
               "subjects": [
+                "shizune",
                 "naruto"
               ],
-              "location": null,
+              "location": "inn",
               "mood": "emotional",
               "shot": "closeup",
-              "query": "green healing chakra glowing over Naruto's hands",
+              "query": "Shizune healing Naruto's hands with green chakra",
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b101",
+          "id": "b100",
           "speaker": "TSUNADE",
           "register": "whisper",
           "text": "He trains the way Nawaki did. Till his hands bleed.",
@@ -2901,21 +2889,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b102",
+          "id": "b101",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Twelve hundred and sixty jutsu, and the one he needs still blows apart in his hand every single time.",
@@ -2935,7 +2923,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "bell"
@@ -2945,7 +2933,7 @@
           }
         },
         {
-          "id": "b103",
+          "id": "b102",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Late on the sixth night, Tsunade stands over him asleep on the inn floor, the ball still in his bandaged fist.",
@@ -2956,21 +2944,22 @@
           "visuals": [
             {
               "subjects": [
+                "tsunade",
                 "naruto"
               ],
-              "location": null,
+              "location": "inn",
               "mood": "emotional",
-              "shot": "closeup",
-              "query": "Naruto's bandaged hand clenched around a ball",
+              "shot": "medium",
+              "query": "Tsunade kneeling over Naruto asleep on the floor",
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b104",
+          "id": "b103",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "She kneels. Her fingertips stop a hair above his left eye, and they're shaking.",
@@ -2981,23 +2970,24 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade",
+                "naruto"
               ],
-              "location": null,
+              "location": "inn",
               "mood": "emotional",
-              "shot": "closeup",
-              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
+              "shot": "medium",
+              "query": "Tsunade kneeling over Naruto asleep on the floor",
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b105",
+          "id": "b104",
           "speaker": "TSUNADE",
           "register": "whisper",
           "text": "Nawaki. Dan. For one eye.",
@@ -3008,21 +2998,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b106",
+          "id": "b105",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Then she pulls the blanket over his shoulders and walks out alone, toward the ruins on the hill.",
@@ -3033,16 +3023,16 @@
           "visuals": [
             {
               "subjects": [
-                "night_sky"
+                "tsunade"
               ],
-              "location": "night_sky",
-              "mood": "ominous",
+              "location": "tanzaku_town",
+              "mood": "emotional",
               "shot": "wide",
-              "query": "a full moon over the Leaf at night",
+              "query": "Tsunade walking alone down a dark street at night",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "wind"
@@ -3058,25 +3048,25 @@
       "music": "tension_pulse",
       "music_changes": [
         {
-          "beat": "b133",
+          "beat": "b132",
           "cue": "rising_heroic"
         },
         {
-          "beat": "b141",
+          "beat": "b140",
           "cue": "pastoral_melancholy"
         },
         {
-          "beat": "b149",
+          "beat": "b148",
           "cue": "ominous_grand"
         },
         {
-          "beat": "b154",
+          "beat": "b152",
           "cue": "iruka_warm"
         }
       ],
       "beats": [
         {
-          "id": "b107",
+          "id": "b106",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "You've watched that eye take twelve hundred jutsu without missing one. Today, keep your eyes on his hands.",
@@ -3106,14 +3096,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [
             "red_glow"
           ],
           "sfx": []
         },
         {
-          "id": "b108",
+          "id": "b107",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Shizune bursts into the inn at dawn, Tonton squealing under her arm. Tsunade's gone to the ruins alone.",
@@ -3125,7 +3115,8 @@
             {
               "subjects": [
                 "jiraiya",
-                "naruto"
+                "naruto",
+                "shizune"
               ],
               "location": null,
               "mood": "action",
@@ -3134,14 +3125,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b109",
+          "id": "b108",
           "speaker": "JIRAIYA",
           "register": "shout",
           "text": "Naruto! Up! NOW!",
@@ -3161,12 +3152,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b110",
+          "id": "b109",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "They reach the ruins as Tsunade's heel comes down where Orochimaru stood, and the ground splits for fifty yards.",
@@ -3177,6 +3168,7 @@
           "visuals": [
             {
               "subjects": [
+                "tsunade",
                 "orochimaru"
               ],
               "location": null,
@@ -3195,7 +3187,7 @@
           ]
         },
         {
-          "id": "b111",
+          "id": "b110",
           "speaker": "OROCHIMARU",
           "register": "low",
           "text": "So that is your answer. And yet you brought me the boy.",
@@ -3215,12 +3207,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b112",
+          "id": "b111",
           "speaker": "TSUNADE",
           "register": "shout",
           "text": "I didn't bring him! I came here to KILL you!",
@@ -3231,21 +3223,22 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade",
+                "orochimaru"
               ],
               "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
+              "mood": "action",
+              "shot": "action",
+              "query": "Tsunade sends Orochimaru flying with a heel drop",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b113",
+          "id": "b112",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Naruto sends twenty clones into the rocks around the ruins, eyes open, before anyone can stop him.",
@@ -3267,12 +3260,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b114",
+          "id": "b113",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Kabuto drags a kunai across his own palm and flicks the blood into Tsunade's face.",
@@ -3292,14 +3285,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b115",
+          "id": "b114",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "She freezes. The strongest woman in the Leaf stands in the rubble, shaking, staring at the blood on her hands.",
@@ -3310,23 +3303,23 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
               "location": null,
               "mood": "emotional",
               "shot": "closeup",
-              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
+              "query": "Tsunade frozen and trembling, blood spattered on her face",
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b116",
+          "id": "b115",
           "speaker": "KABUTO",
           "register": "level",
           "text": "Did no one tell you, Naruto? Lady Tsunade is afraid of blood. Ever since Dan.",
@@ -3346,12 +3339,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b117",
+          "id": "b116",
           "speaker": "JIRAIYA",
           "register": "drive",
           "text": "Kid, get her out of there! I've got the snake!",
@@ -3372,12 +3365,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b118",
+          "id": "b117",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Jiraiya and Orochimaru collide, two Sannin emptying their pockets at each other, and twenty red eyes in the rocks take every hand sign.",
@@ -3408,14 +3401,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b119",
+          "id": "b118",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "A swamp swallows a nest of snakes. A gale tears the swamp apart. A long sword slides out of Orochimaru's mouth.",
@@ -3445,14 +3438,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "sword_ring"
           ]
         },
         {
-          "id": "b120",
+          "id": "b119",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Ninety seconds later the twenty clones pop, and the whole fight comes home to Naruto, with twenty clones' worth of tired.",
@@ -3472,12 +3465,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b121",
+          "id": "b120",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "He steps in front of Tsunade anyway, with his eye open and his hands empty.",
@@ -3508,14 +3501,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [
             "red_glow"
           ],
           "sfx": []
         },
         {
-          "id": "b122",
+          "id": "b121",
           "speaker": "NARUTO",
           "register": "low",
           "text": "Get behind me, Grandma.",
@@ -3535,12 +3528,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b123",
+          "id": "b122",
           "speaker": "KABUTO",
           "register": "level",
           "text": "You saw my scalpel once, Naruto. I have used it for years.",
@@ -3560,12 +3553,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b124",
+          "id": "b123",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Kabuto's hands light up blue. The eye sees every cut half a second early, and Naruto's legs are too slow to use that half second.",
@@ -3596,7 +3589,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [
             "red_glow"
           ],
@@ -3605,7 +3598,7 @@
           ]
         },
         {
-          "id": "b125",
+          "id": "b124",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "The scalpel slides through his calf without a scratch on the skin, and the muscle underneath just stops.",
@@ -3626,12 +3619,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b126",
+          "id": "b125",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "That all you got?! I'm still STANDING!",
@@ -3651,15 +3644,15 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b127",
+          "id": "b126",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "He hits back with Tsunade's trick, chakra let go at the instant of impact, and Kabuto's ribs crack. Then Kabuto's hand glows green, and they knit.",
+          "text": "He hits back with Tsunade's trick, chakra let go on impact, and Kabuto's ribs crack. Then Kabuto's hand glows green, and they knit.",
           "direction": "[driving]",
           "emotion": "driving",
           "pause_class": "turn",
@@ -3686,7 +3679,7 @@
           ]
         },
         {
-          "id": "b128",
+          "id": "b127",
           "speaker": "KABUTO",
           "register": "level",
           "text": "Copied is not the same as learned. You know that, I think.",
@@ -3706,12 +3699,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b129",
+          "id": "b128",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Naruto goes down, gets up, goes down again. The third time he stays on his hands and knees, blood dripping off his chin.",
@@ -3731,12 +3724,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b130",
+          "id": "b129",
           "speaker": "TSUNADE",
           "register": "whisper",
           "text": "Stop. Stay down. Please, just stay down.",
@@ -3747,21 +3740,21 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
               "location": null,
               "mood": "emotional",
               "shot": "closeup",
-              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
+              "query": "Tsunade frozen and trembling, blood spattered on her face",
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b131",
+          "id": "b130",
           "speaker": "NARUTO",
           "register": "low",
           "text": "Can't. The bet's not over till tonight, Grandma.",
@@ -3781,12 +3774,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b132",
+          "id": "b131",
           "speaker": "KABUTO",
           "register": "level",
           "text": "Then let us finish. Orochimaru-sama wants the eye unharmed. Only the eye.",
@@ -3806,12 +3799,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b133",
+          "id": "b132",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Naruto shuts his left eye, and the red goes out. For eight months he's been watching. Now he only feels.",
@@ -3831,17 +3824,17 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b134",
+          "id": "b133",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "He holds out his right hand, and a clone appears beside him and closes both hands around his palm to hold the shape.",
+          "text": "He holds out his right hand, and a clone appears beside him and wraps both hands around his palm.",
           "direction": "[steady]",
           "emotion": "steady",
           "pause_class": "turn",
@@ -3858,12 +3851,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b135",
+          "id": "b134",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Chakra pours into his palm, and the clone's hands keep it in. It spins. It fights. Four hands won't let it go.",
@@ -3883,14 +3876,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "riser"
           ]
         },
         {
-          "id": "b136",
+          "id": "b135",
           "speaker": "CLONE",
           "register": "shout",
           "text": "HOLD it, boss! Don't let go!",
@@ -3910,12 +3903,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b137",
+          "id": "b136",
           "speaker": "KABUTO",
           "register": "low",
           "text": "That shape. That is the Fourth Hokage's jutsu.",
@@ -3935,12 +3928,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b138",
+          "id": "b137",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "RASENGAN!",
@@ -3970,7 +3963,7 @@
           ]
         },
         {
-          "id": "b139",
+          "id": "b138",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "It hits Kabuto square and spins him off his feet, around and around, into a boulder that splits in half behind him.",
@@ -3991,7 +3984,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [
             "dust"
           ],
@@ -4000,7 +3993,7 @@
           ]
         },
         {
-          "id": "b140",
+          "id": "b139",
           "speaker": "NARUTO",
           "register": "break",
           "text": "I did it. I DID it. Grandma, it worked, I—",
@@ -4020,12 +4013,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b141",
+          "id": "b140",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "He falls face-first into the dust. Kabuto's scalpel found his heart in the same instant the ball found Kabuto.",
@@ -4045,14 +4038,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b142",
+          "id": "b141",
           "speaker": "TSUNADE",
           "register": "break",
           "text": "No. No, no, no. Not this one. Not another one!",
@@ -4063,21 +4056,22 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade",
+                "naruto"
               ],
               "location": null,
               "mood": "emotional",
               "shot": "closeup",
-              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
+              "query": "Tsunade healing Naruto, green chakra under her palms",
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b143",
+          "id": "b142",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Tsunade crawls to him through the blood. Her hands shake so hard she can barely touch his chest, and she puts them there anyway, glowing green.",
@@ -4088,6 +4082,33 @@
           "visuals": [
             {
               "subjects": [
+                "tsunade",
+                "naruto"
+              ],
+              "location": null,
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Tsunade healing Naruto, green chakra under her palms",
+              "non_canon": false
+            }
+          ],
+          "camera": "pan_rl",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b143",
+          "speaker": "TSUNADE",
+          "register": "whisper",
+          "text": "Breathe, brat. Come on. Breathe.",
+          "direction": "[whispering]",
+          "emotion": "whispering",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "tsunade",
                 "naruto"
               ],
               "location": null,
@@ -4103,16 +4124,17 @@
         },
         {
           "id": "b144",
-          "speaker": "TSUNADE",
-          "register": "whisper",
-          "text": "Breathe, brat. Come on. Breathe.",
-          "direction": "[whispering]",
-          "emotion": "whispering",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
+          "speaker": "NARRATOR",
+          "register": "level",
+          "text": "Under her palms his heart stutters, catches, and starts beating again.",
+          "direction": "",
+          "emotion": "",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
           "visuals": [
             {
               "subjects": [
+                "tsunade",
                 "naruto"
               ],
               "location": null,
@@ -4124,37 +4146,12 @@
           ],
           "camera": "slow_push_in",
           "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b145",
-          "speaker": "NARRATOR",
-          "register": "level",
-          "text": "Under her palms his heart stutters, catches, and starts beating again.",
-          "direction": "",
-          "emotion": "",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Tsunade healing Naruto, green chakra under her palms",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_lr",
-          "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b146",
+          "id": "b145",
           "speaker": "NARUTO",
           "register": "whisper",
           "text": "Told you. One week.",
@@ -4174,12 +4171,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b147",
+          "id": "b146",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Tsunade takes off the necklace she gave her brother and then her Dan, and fastens it around his neck.",
@@ -4190,7 +4187,8 @@
           "visuals": [
             {
               "subjects": [
-                "naruto"
+                "naruto",
+                "necklace"
               ],
               "location": null,
               "mood": "emotional",
@@ -4200,6 +4198,33 @@
             },
             {
               "subjects": [
+                "tsunade",
+                "naruto"
+              ],
+              "location": null,
+              "mood": "emotional",
+              "shot": "medium",
+              "query": "Tsunade kisses Naruto's forehead",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_pull_out",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b147",
+          "speaker": "TSUNADE",
+          "register": "break",
+          "text": "You win. You stupid, stupid kid. You win.",
+          "direction": "[crying]",
+          "emotion": "crying",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "tsunade",
                 "naruto"
               ],
               "location": null,
@@ -4215,31 +4240,6 @@
         },
         {
           "id": "b148",
-          "speaker": "TSUNADE",
-          "register": "break",
-          "text": "You win. You stupid, stupid kid. You win.",
-          "direction": "[crying]",
-          "emotion": "crying",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "medium",
-              "query": "Tsunade kisses Naruto's forehead",
-              "non_canon": false
-            }
-          ],
-          "camera": "drift_up",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b149",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Orochimaru stops smiling. He bites his thumb, and Manda rises out of the ruins, a purple snake the size of a hill.",
@@ -4250,7 +4250,8 @@
           "visuals": [
             {
               "subjects": [
-                "orochimaru"
+                "manda",
+                "katsuyu"
               ],
               "location": null,
               "mood": "action",
@@ -4259,14 +4260,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "bass_drop"
           ]
         },
         {
-          "id": "b150",
+          "id": "b149",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Jiraiya answers with Gamabunta, pipe in his mouth. Tsunade slams her palm down beside him, and Katsuyu rises, a slug as big as the toad.",
@@ -4277,6 +4278,7 @@
           "visuals": [
             {
               "subjects": [
+                "gamabunta",
                 "jiraiya"
               ],
               "location": null,
@@ -4287,7 +4289,8 @@
             },
             {
               "subjects": [
-                "orochimaru"
+                "manda",
+                "katsuyu"
               ],
               "location": null,
               "mood": "action",
@@ -4305,47 +4308,10 @@
           ]
         },
         {
-          "id": "b151",
+          "id": "b150",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "Three Sannin, three giants, and a boy asleep between them with a green stone on his chest.",
-          "direction": "",
-          "emotion": "",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "jiraiya",
-                "kabuto",
-                "orochimaru"
-              ],
-              "location": null,
-              "mood": "action",
-              "shot": "wide",
-              "query": "the Sannin preparing to battle among castle ruins",
-              "non_canon": false
-            },
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Naruto wearing the First Hokage's necklace",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_lr",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b152",
-          "speaker": "NARRATOR",
-          "register": "level",
-          "text": "Orochimaru looks at his two old teammates side by side again, and sinks into the snake's mouth with Kabuto.",
+          "text": "Orochimaru looks at his two old teammates side by side, and sinks into the snake with Kabuto.",
           "direction": "[steady]",
           "emotion": "steady",
           "pause_class": "turn",
@@ -4363,7 +4329,8 @@
             },
             {
               "subjects": [
-                "orochimaru"
+                "manda",
+                "katsuyu"
               ],
               "location": null,
               "mood": "action",
@@ -4372,12 +4339,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b153",
+          "id": "b151",
           "speaker": "OROCHIMARU",
           "register": "low",
           "text": "Keep the eye warm for me, Tsunade. There is another one I want first.",
@@ -4397,15 +4364,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b154",
+          "id": "b152",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "Fourteen hundred jutsu, a hundred and forty from one morning of Sannin. The one that won the bet is the first since the scroll that he didn't copy.",
+          "text": "Fourteen hundred jutsu, a hundred and forty from one morning of Sannin. The one that won the bet is the first since the night of the scroll that he didn't copy.",
           "direction": "[warm]",
           "emotion": "warm",
           "pause_class": "turn",
@@ -4413,7 +4380,8 @@
           "visuals": [
             {
               "subjects": [
-                "naruto"
+                "naruto",
+                "necklace"
               ],
               "location": null,
               "mood": "emotional",
@@ -4432,7 +4400,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "bell"
@@ -4442,7 +4410,7 @@
           }
         },
         {
-          "id": "b155",
+          "id": "b153",
           "speaker": "TSUNADE",
           "register": "level",
           "text": "Shizune. Pack up. We're going home.",
@@ -4453,16 +4421,16 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
+              "location": "tanzaku_town",
               "mood": "emotional",
               "shot": "closeup",
               "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         }
@@ -4476,20 +4444,20 @@
       "music": "iruka_warm",
       "music_changes": [
         {
-          "beat": "b169",
+          "beat": "b167",
           "cue": "bell_test_taut"
         },
         {
-          "beat": "b188",
+          "beat": "b186",
           "cue": "dark_mystery"
         }
       ],
       "beats": [
         {
-          "id": "b156",
+          "id": "b154",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "Three days later Tsunade walks into the Leaf hospital with her sleeves rolled up, and the Third holds the door.",
+          "text": "Three days later Tsunade walks into the Leaf hospital, sleeves rolled up, and the Third holds the door.",
           "direction": "[steady]",
           "emotion": "steady",
           "pause_class": "turn",
@@ -4507,12 +4475,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b157",
+          "id": "b155",
           "speaker": "HIRUZEN",
           "register": "low",
           "text": "Welcome home, Tsunade. It has been too long.",
@@ -4532,12 +4500,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b158",
+          "id": "b156",
           "speaker": "TSUNADE",
           "register": "level",
           "text": "Don't get sentimental on me, old man. Where are they?",
@@ -4548,24 +4516,24 @@
           "visuals": [
             {
               "subjects": [
-                "jiraiya"
+                "tsunade"
               ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Tsunade's face, blonde pigtails, diamond mark on her forehead",
+              "location": "hospital",
+              "mood": "comedy",
+              "shot": "medium",
+              "query": "Tsunade with her sleeves rolled up, smirking",
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b159",
+          "id": "b157",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "She lays a hand on each forehead, Kakashi's and Sasuke's, and green light runs into both. It takes four minutes.",
+          "text": "She lays a hand on each forehead, and green light runs into both. Four minutes. Sasuke's broken wrist takes ten seconds more.",
           "direction": "[hushed]",
           "emotion": "hushed",
           "pause_class": "turn",
@@ -4592,12 +4560,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b160",
+          "id": "b158",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Kakashi wakes first. Leaning over his bed is an orange jacket with a green stone hanging around its neck.",
@@ -4618,7 +4586,8 @@
             },
             {
               "subjects": [
-                "naruto"
+                "naruto",
+                "necklace"
               ],
               "location": null,
               "mood": "emotional",
@@ -4627,12 +4596,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b161",
+          "id": "b159",
           "speaker": "KAKASHI",
           "register": "level",
           "text": "Maa. How long was I out? Did I miss anything?",
@@ -4652,12 +4621,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b162",
+          "id": "b160",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Did you MISS anything?! Sensei, I learned the Fourth Hokage's jutsu!",
@@ -4677,15 +4646,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b163",
+          "id": "b161",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "In the next bed Sasuke's eyes open, and that's the first thing he hears.",
+          "text": "In the next bed Sasuke wakes up, and that's the first thing he hears.",
           "direction": "[hushed]",
           "emotion": "hushed",
           "pause_class": "turn",
@@ -4702,17 +4671,17 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b164",
+          "id": "b162",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "The last thing he remembers is his brother's eyes and a red moon. He lost in one move, and while he lay in the dark, the dead last learned the Fourth Hokage's jutsu.",
+          "text": "The last thing he remembers is his brother's eyes and a red moon. He lost in one move. And while he slept, the dead last learned the Fourth Hokage's jutsu.",
           "direction": "[low]",
           "emotion": "low",
           "pause_class": "turn",
@@ -4729,12 +4698,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b165",
+          "id": "b163",
           "speaker": "SAKURA",
           "register": "break",
           "text": "Sasuke! You're awake! You're really, really awake!",
@@ -4754,6 +4723,56 @@
               "non_canon": false
             }
           ],
+          "camera": "pan_rl",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b164",
+          "speaker": "SASUKE",
+          "register": "low",
+          "text": "Show me. This jutsu of yours.",
+          "direction": "[cold]",
+          "emotion": "cold",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "sasuke"
+              ],
+              "location": null,
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Sasuke's face, dark eyes narrowed",
+              "non_canon": false
+            }
+          ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b165",
+          "speaker": "NARUTO",
+          "register": "level",
+          "text": "Now? You just woke up!",
+          "direction": "[confused]",
+          "emotion": "confused",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto"
+              ],
+              "location": null,
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Naruto's face, jaw set, sweating",
+              "non_canon": false
+            }
+          ],
           "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
@@ -4762,7 +4781,7 @@
           "id": "b166",
           "speaker": "SASUKE",
           "register": "low",
-          "text": "Show me. This jutsu of yours.",
+          "text": "The roof. Now.",
           "direction": "[cold]",
           "emotion": "cold",
           "pause_class": "banter",
@@ -4785,56 +4804,6 @@
         },
         {
           "id": "b167",
-          "speaker": "NARUTO",
-          "register": "level",
-          "text": "Now? You just woke up!",
-          "direction": "[confused]",
-          "emotion": "confused",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Naruto's face, jaw set, sweating",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_pull_out",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b168",
-          "speaker": "SASUKE",
-          "register": "low",
-          "text": "The roof. Now.",
-          "direction": "[cold]",
-          "emotion": "cold",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "sasuke"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Sasuke's face, dark eyes narrowed",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_rl",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b169",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "On the hospital roof, between the water tanks, Sasuke doesn't wait for anybody to say go.",
@@ -4855,14 +4824,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "wind"
           ]
         },
         {
-          "id": "b170",
+          "id": "b168",
           "speaker": "SASUKE",
           "register": "shout",
           "text": "Open your eye! Fight me with it!",
@@ -4882,12 +4851,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b171",
+          "id": "b169",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "You just woke UP! I'm not fighting you!",
@@ -4907,15 +4876,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b172",
+          "id": "b170",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "He comes anyway, two tomoe spinning, fists and feet and fire, and Naruto blocks all of it with his left eye shut.",
+          "text": "He comes anyway, two tomoe spinning, fists and fire, and Naruto blocks all of it with his left eye shut.",
           "direction": "[driving]",
           "emotion": "driving",
           "pause_class": "turn",
@@ -4943,7 +4912,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [
             "embers"
           ],
@@ -4952,7 +4921,7 @@
           ]
         },
         {
-          "id": "b173",
+          "id": "b171",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Then Sasuke's left hand fills with lightning, and the Chidori shrieks across the roof.",
@@ -4973,7 +4942,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [
             "impact_flash"
           ],
@@ -4982,7 +4951,7 @@
           ]
         },
         {
-          "id": "b174",
+          "id": "b172",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Naruto keeps his eye shut. He promised in the stadium, and the promise holds, with the Chidori aimed at his heart.",
@@ -5002,15 +4971,15 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b175",
+          "id": "b173",
           "speaker": "SASUKE",
           "register": "shout",
-          "text": "OPEN IT! Look at me with it!",
+          "text": "OPEN it! Look at me with it!",
           "direction": "[shouting, furious]",
           "emotion": "shouting, furious",
           "pause_class": "banter",
@@ -5032,7 +5001,7 @@
           "sfx": []
         },
         {
-          "id": "b176",
+          "id": "b174",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "No! That one's YOURS!",
@@ -5052,12 +5021,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b177",
+          "id": "b175",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Blue light roars up in Naruto's palm, and the two boys leap at each other, lightning against the spinning ball.",
@@ -5089,17 +5058,17 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b178",
+          "id": "b176",
           "speaker": "SAKURA",
           "register": "shout",
-          "text": "STOP IT! BOTH OF YOU!",
+          "text": "STOP! Both of you, STOP!",
           "direction": "[screaming]",
           "emotion": "screaming",
           "pause_class": "banter",
@@ -5116,12 +5085,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b179",
+          "id": "b177",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Kakashi is between them before either lands. He catches one wrist in each hand and throws both boys into the water tanks.",
@@ -5152,7 +5121,7 @@
           ]
         },
         {
-          "id": "b180",
+          "id": "b178",
           "speaker": "KAKASHI",
           "register": "low",
           "text": "Enough. Both of you.",
@@ -5174,12 +5143,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b181",
+          "id": "b179",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Water spills across the roof. Sasuke looks at his tank. The Chidori punched a neat round hole in the front.",
@@ -5199,12 +5168,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b182",
+          "id": "b180",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Then he looks at Naruto's. The front's only dented. The whole back is gone, torn open in a spiral as wide as a door.",
@@ -5224,12 +5193,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b183",
+          "id": "b181",
           "speaker": "SASUKE",
           "register": "whisper",
           "text": "He didn't even open his eye.",
@@ -5249,12 +5218,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b184",
+          "id": "b182",
           "speaker": "KAKASHI",
           "register": "low",
           "text": "Sasuke. I didn't teach you that jutsu so you could use it on him.",
@@ -5274,12 +5243,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b185",
+          "id": "b183",
           "speaker": "SASUKE",
           "register": "level",
           "text": "You taught me because I had the eyes for it. He's got the eye for everything.",
@@ -5299,12 +5268,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b186",
+          "id": "b184",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Sasuke drops off the edge of the roof and is gone before Sakura can say his name.",
@@ -5324,12 +5293,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b187",
+          "id": "b185",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Sasuke! I kept it SHUT! I kept it shut for you!",
@@ -5349,12 +5318,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b188",
+          "id": "b186",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "That night Sasuke sits alone on the roof beside the burst tank, the moon lying in the puddle at his feet.",
@@ -5384,17 +5353,17 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "wind"
           ]
         },
         {
-          "id": "b189",
+          "id": "b187",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "In the show, a cursed mark on his neck would be burning right now, calling him. Here there's no mark. Naruto took that bite, and the fox ate it.",
+          "text": "In the show, a cursed mark on his neck would be burning right now, calling him. Here there's no mark. The fox ate it.",
           "direction": "[low]",
           "emotion": "low",
           "pause_class": "turn",
@@ -5411,15 +5380,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b190",
+          "id": "b188",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "So Orochimaru comes himself. He steps out of the tank's shadow and sits down beside the last Uchiha as if they were old friends.",
+          "text": "So Orochimaru comes himself. He steps out of the tank's shadow and sits beside the last Uchiha as if they were old friends.",
           "direction": "[steady]",
           "emotion": "steady",
           "pause_class": "turn",
@@ -5437,12 +5406,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b191",
+          "id": "b189",
           "speaker": "OROCHIMARU",
           "register": "whisper",
           "text": "Do not call for help, Sasuke. I only came to talk.",
@@ -5462,12 +5431,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b192",
+          "id": "b190",
           "speaker": "SASUKE",
           "register": "whisper",
           "text": "You've got ten seconds. Then I call Kakashi.",
@@ -5487,12 +5456,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b193",
+          "id": "b191",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Orochimaru keeps his hands in his sleeves. No mark to pull, no way to make him. This time Sasuke has to ask.",
@@ -5512,12 +5481,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b194",
+          "id": "b192",
           "speaker": "OROCHIMARU",
           "register": "whisper",
           "text": "So ask me. What is it you want?",
@@ -5537,12 +5506,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b195",
+          "id": "b193",
           "speaker": "SASUKE",
           "register": "low",
           "text": "I want to be stronger than him.",
@@ -5562,12 +5531,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b196",
+          "id": "b194",
           "speaker": "OROCHIMARU",
           "register": "whisper",
           "text": "Which one?",
@@ -5587,12 +5556,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b197",
+          "id": "b195",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Sasuke doesn't answer, and his hand closes on the torn metal edge of the tank until blood runs down his wrist.",
@@ -5612,14 +5581,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b198",
+          "id": "b196",
           "speaker": "OROCHIMARU",
           "register": "whisper",
           "text": "He copies everything you show him. I can give you eyes he cannot copy.",
@@ -5650,7 +5619,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "bass_drop"
