@@ -83,6 +83,9 @@ videos, timbre and naturalness; that is what the blind page is for.
 With alex, today's 63–72 word scripts land on the cap; to stay near 30 s a script drops to about 55–60 words. Mason is
 the only voice that fits today's scripts as they are.
 
+(That estimate came from this test's reading passage. In the engine the cost turned out smaller, 63–69 words for
+29–32 s; see "What was built on that verdict" below, which is the figure to write to.)
+
 ## The licence note
 
 Both series would run on the Free plan. Search results on Fish's terms conflict (review sites quote "internal,
