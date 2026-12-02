@@ -247,9 +247,9 @@ S("b164", ("ns_0014", (.74, .36, 1.8), {"grade": M}))
 C['gap_exempt'] += ["b165..b166"]
 grid(g("real", "b165", [0, .47]), g("real", "b165..b166", [0.3937, 1.0]))
 pin("b165#0", "ns_0004", (.62, .43, 2.3), grade=M, camera="slow_push_in", cam_amp=0.6,
-    power=[SEAL("gold", 0.6, r=0.2, rings=3, spin=1.0, draw=1.4), EO("ns_0004", 2.6, 40, 0.5), SG(1.0, ramp=0.8, glow=0.5)])
+    power=[SEAL("gold", 0.6, r=0.2, rings=3, spin=1.0, draw=1.4, src_at=list(_EYE["ns_0004"])), EO("ns_0004", 2.6, 40, 0.5), SG(1.0, ramp=0.8, glow=0.5)])
 pin("b165#1", "ns_0029", (.628, .45, 2.2), grade=M, camera="slow_push_in", cam_amp=0.4,
-    power=[EO("ns_0029", 0.12, 46, 0.6), SEAL("gold", 0.2, r=0.24, rings=3, spin=1.5, draw=1.0, dur=2.9)])
+    power=[EO("ns_0029", 0.12, 46, 0.6), SEAL("gold", 0.15, r=0.2, rings=3, spin=1.6, draw=0.8, dur=2.2, src_at=list(_EYE["ns_0029"]))])
 S("b167", ("nr_2363", (.5, .45, 1.2), {"power": MEM(0.3)}), ("nr_2602", (.5, .5, 1.05), {"grade": M}))
 S("b168", ("ns_0031", (.55, .34, 2.4), {"grade": M}), ("nr_1378", (.62, .55, 1.7), {"grade": M}))
 S("b169", ("nr_0719", (.5, .45, 1.15), {"grade": M}))

@@ -152,8 +152,8 @@ order = [b['id'] for ch in json.load(open(P / 'script.json'))['chapters'] for b 
 OPEN_ALL = {"ns_0004", "ns_0003", "ns_0014", "ns_0024", "ns_0012", "ns_0028", "ns_0039", "ns_0023", "ns_0006", "ns_0007",
             "nr_0534", "nr_0349", "nr_0065", "nr_0060"}
 GRID_SETS = {   # grid beat -> frames its panels may come from (eye open: ns_ red; eye shut: blue)
-    "b034": {"ns_0012", "ns_0028", "ns_0003", "ns_0024", "ns_0014", "ns_0039"},
-    "b036": OPEN_ALL, "b096": OPEN_ALL, "b112": OPEN_ALL, "b119": OPEN_ALL,
+    "b034": {"ns_0012", "ns_0003", "ns_0024", "ns_0039"},
+    "b036": OPEN_ALL, "b096": OPEN_ALL, "b112": OPEN_ALL, "b119": OPEN_ALL - {"ns_0014"},
     "b040": {"ns_0012", "ns_0006", "ns_0003", "ns_0004", "ns_0007"},
     "b061": {"nr_1187", "nr_1409", "nr_0464", "nr_1535", "nr_1380", "nr_0073"},
     "b135": {"nr_1550", "nr_0073", "nr_1480", "nr_1187"},
