@@ -58,6 +58,14 @@ PASSAGE = [
 NUMBERISH = re.compile(r"\b(half|thousand|hundred|kilo|kilos|tonnes?|point|two|four|one|first)\b|\d", re.I)
 
 KOKORO_VOICES = ["am_adam", "am_michael", "am_fenrir", "am_onyx", "bm_george"]
+# Fish Audio's own designed voices (author "Fish Official", source voice_design: not clones of a real person), chosen
+# from its English male narrators on 2026-12-02. Rendered only with --fish: it is a paid API (pipeline/tts_fish.py).
+FISH_VOICES = {"adrian": "bf322df2096a46f18c579d0baa36f41d",    # deep, measured, serious, storytelling (its most used narrator)
+               "ethan": "536d3a5e000945adb7038665781a4aca",     # clear, calm, authoritative, documentary
+               "sawyer": "fa4c9eb3dccc4806b382b40d61c6b10a",    # natural American, narration and conversation
+               "mason": "02e950ce577d4f008a2dfb4782789a3a",     # young American, brisk, confident
+               "gareth": "e58a6b7e06f048d0b83836d55d226b90",    # Australian, deep, authoritative, storytelling
+               "richard": "fbc1029c018041d4b17f2c1e57222dff"}   # British, storytelling and narration
 
 
 def room_tone(n: int, sr: int, db: float = -58.0, seed: int = 7) -> np.ndarray:
@@ -103,6 +111,35 @@ def render_kokoro(voice: str, directed: bool, energy: float = 1.0) -> tuple[np.n
             x = np.frombuffer(r.stdout, dtype=np.float32).copy()
         chunks += [gap(ln["pre"], sr, f"g{i}a"), x, gap(ln["after"], sr, f"g{i}b")]
     return np.concatenate(chunks).astype(np.float32), sr
+
+
+FISH_PACE = {}   # label -> {"natural_s", "pace"}: what main() measured, for stats.json
+FISH_MAX_PACE = 1.25
+
+
+def render_fish(voice_id: str, model: str | None = None, pace: float = 1.0) -> tuple[np.ndarray, int]:
+    """The passage line by line, as production would send it: the directed plan's tempo and pauses, our voice chain.
+    `pace` multiplies every line's speed: Fish voices read slower than Kokoro, and a Reel has a length to hit."""
+    from pipeline import tts_fish
+    chunks = []; sr = tts_fish.SR
+    for i, ln in enumerate(directed_plan(PASSAGE)):
+        x, sr, _ = tts_fish.synth(ln["text"], voice_id, ln["speed"] * pace, model or tts_fish.DEFAULT_MODEL)
+        x = kokoro.process(kokoro.trim(x, sr), sr, "fish")
+        chunks += [gap(ln["pre"], sr, f"f{i}a"), x, gap(ln["after"], sr, f"f{i}b")]
+    return np.concatenate(chunks).astype(np.float32), sr
+
+
+def render_fish_paced(label: str, voice_id: str, target_s: float | None) -> tuple[np.ndarray, int]:
+    """Natural pace first (measured), then, if it runs long against the current narrator, once more at the pace that
+    matches it (capped at FISH_MAX_PACE: past that a voice sounds hurried). The paced clip is the one reviewed."""
+    x, sr = render_fish(voice_id); natural = len(x) / sr; pace = 1.0
+    if target_s:
+        pauses = sum(ln["pre"] + ln["after"] for ln in directed_plan(PASSAGE))
+        pace = round(min(FISH_MAX_PACE, max(1.0, (natural - pauses) / max(1.0, target_s - pauses))), 2)
+        if pace > 1.03: x, sr = render_fish(voice_id, pace=pace)
+        else: pace = 1.0
+    FISH_PACE[label] = {"natural_s": round(natural, 1), "pace": pace}
+    return x, sr
 
 
 def render_piper(directed: bool) -> tuple[np.ndarray, int] | None:
@@ -198,12 +235,28 @@ def stats(x: np.ndarray, sr: int) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--only"); ap.add_argument("--no-chatterbox", action="store_true"); ap.add_argument("--seed", type=int, default=2026)
-    a = ap.parse_args(argv); OUT.mkdir(parents=True, exist_ok=True)
-    cands = {"am_adam_current": lambda: render_kokoro("am_adam", directed=False, energy=1.0)}
-    for v in KOKORO_VOICES:
-        cands[f"{v}_directed"] = (lambda v=v: render_kokoro(v, directed=True))
-    cands["piper_libritts_directed"] = lambda: render_piper(True)
-    if not a.no_chatterbox: cands["chatterbox_directed"] = lambda: render_chatterbox(True)
+    ap.add_argument("--fish", action="store_true", help="Fish Audio narrators against the current one (paid API; writes out/voice_test_fish)")
+    a = ap.parse_args(argv)
+    global OUT
+    if a.fish:
+        from pipeline import tts_fish
+        OUT = ROOT / "out" / "voice_test_fish"
+        n = sum(len(t.encode()) for t, _ in PASSAGE)
+        print(f"[voice_test] Fish Audio: {len(FISH_VOICES)} voices x {n} bytes = about ${len(FISH_VOICES) * n * tts_fish.USD_PER_M_BYTES / 1e6:.3f} (cached lines are free); credit ${tts_fish.credit_usd():.2f}")
+        base = {}
+
+        def baseline():
+            base["r"] = render_kokoro("am_fenrir", directed=True); return base["r"]
+        cands = {"kokoro_am_fenrir_directed": baseline}
+        for name, vid in FISH_VOICES.items():
+            cands[f"fish_{name}"] = (lambda name=name, vid=vid: render_fish_paced(f"fish_{name}", vid, len(base["r"][0]) / base["r"][1] if base.get("r") else None))
+    else:
+        cands = {"am_adam_current": lambda: render_kokoro("am_adam", directed=False, energy=1.0)}
+        for v in KOKORO_VOICES:
+            cands[f"{v}_directed"] = (lambda v=v: render_kokoro(v, directed=True))
+        cands["piper_libritts_directed"] = lambda: render_piper(True)
+        if not a.no_chatterbox: cands["chatterbox_directed"] = lambda: render_chatterbox(True)
+    OUT.mkdir(parents=True, exist_ok=True)
     if a.only: cands = {k: f for k, f in cands.items() if a.only in k}
     results = {}
     for label, fn in cands.items():
@@ -216,18 +269,18 @@ def main(argv=None) -> int:
         x, sr = r
         kokoro.write_wav(OUT / f"{label}.wav", x, sr)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(OUT / f"{label}.wav"), "-ac", "1", "-b:a", "96k", str(OUT / f"{label}.mp3")], check=True)
-        results[label] = stats(x, sr); print(f"[voice_test] {label}: {results[label]}")
+        results[label] = {**stats(x, sr), **FISH_PACE.get(label, {})}; print(f"[voice_test] {label}: {results[label]}")
     (OUT / "stats.json").write_text(json.dumps(results, indent=1))
     labels = sorted(results); rnd = random.Random(a.seed); rnd.shuffle(labels)
     letters = [chr(65 + i) for i in range(len(labels))]; key = dict(zip(letters, labels))
     (OUT / "KEY.json").write_text(json.dumps(key, indent=1))
     for L, lab in key.items():
         (OUT / f"clip_{L}.mp3").write_bytes((OUT / f"{lab}.mp3").read_bytes())
-    page = ["<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Narrator blind test</title>",
+    page = ["<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Narrator Blind Test</title>",
             "<style>:root{--bg:#0e0f12;--fg:#f2efe8;--amber:#e8a33a;--card:#17191e}@media (prefers-color-scheme: light){:root:not([data-theme=dark]){--bg:#faf7f1;--fg:#1a1a1a;--card:#fff}}",
             "body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:auto}h1{font-size:22px}.c{background:var(--card);border-radius:12px;padding:14px;margin:12px 0}",
             "audio{width:100%}label{display:block;margin:6px 0}.amber{color:var(--amber)}button{background:var(--amber);border:0;border-radius:8px;padding:10px 14px;font-weight:700}textarea{width:100%;min-height:80px}</style></head><body>",
-            "<h1>Narrator blind test</h1><p>Same 56-second passage (Case Files 98 and 97), same mix chain, different narrators. Listen to each with your phone speaker, then with earphones. "
+            "<h1>Narrator blind test</h1><p>" + ("Seven narrators read the same passage (Case Files 98 and 97) through the same mix chain: six are Fish Audio voices, one is the narrator the channel uses now. " if a.fish else "Same 56-second passage (Case Files 98 and 97), same mix chain, different narrators. ") + "Listen to each with your phone speaker, then with earphones. "
             "For each clip: <b>could you tell in the first five seconds that it is synthetic?</b> and a 1–5 for <i>sounds like a person reading to me</i>. Don't look for the answer key; it is not on this page.</p>"]
     for L in letters:
         page.append(f"<div class='c'><h2>Clip <span class='amber'>{L}</span></h2><audio controls preload='none' src='clip_{L}.mp3'></audio>"

@@ -128,3 +128,13 @@ The endpoint, fields and error shapes were checked on 2026-10-12 against the off
 `POST /v1/text-to-speech/{voice_id}/with-timestamps`. Pricing figures come from third-party summaries and the help
 centre, not from a live account. No live API call was made from the development environment, which cannot reach
 `api.elevenlabs.io`; see the test suite for the mocked contract and run `pipeline.tts_compare` with a key to confirm.
+
+## Fish Audio (evaluated December 2026; not yet a build provider)
+
+`pipeline/tts_fish.py` is a client for Fish Audio's API (speech with per-word timings, the voice library, the credit
+balance). It is used by `python3 -m pipeline.voice_test --fish`, which renders the blind comparison in
+`out/voice_test_fish/`. It is a paid API (about one US cent a Reel); the key is read from `FISH_API_KEY` only, or
+attached by the cloud environment's proxy from a network secret saved for `api.fish.audio`, and is never printed,
+logged or committed. Findings, the six candidate narrators, cost and the licence caveat:
+`docs/VOICE_TEST_FISH_2026-12-02.md`. The `fish` provider for `pipeline.build` / `produce.py` is not wired in until a
+voice is chosen.
