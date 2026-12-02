@@ -101,10 +101,33 @@ narrator from here on.
 (`docs/TTS_PROVIDERS.md` has the details): alex on the free model, pace held inside 0.94–1.08, captions from Fish's
 word timings repaired against the audio, and a best-of-three hook chosen by masked hearability. In the engine, with
 its tighter pauses, the length cost is smaller than this test predicted: the same scripts run 6–12 % longer, not
-18 %. A 29–32 s Reel wants about 60 words.
+18 %. Measured on Case Files 107, 108 and 109 (72, 68 and 70 words in 33.1, 31.7 and 32.4 s) alex reads
+2.16 words a second with the engine's pauses, so a 29–32 s Reel wants about 65 words (63–69).
 
-Proof: Case File 109 rebuilt with `--tts fish` (a sample for the owner's ears; the posted version keeps its record).
-Case File 108's hook fails the hearability check in this voice and 107 runs 33.1 s, which is what the word budget and
-the per-voice hook check are for.
+Sample: Case File 109 rebuilt with `--tts fish` (for the owner's ears only; the posted version keeps its record and
+the sample is not a release). What the gate said about it:
+
+| Check | Result |
+|---|---|
+| Picture, sound and file (media) | pass |
+| Loudness | pass: −14.0 LUFS, true peak −2.0 dB |
+| Words heard back from the finished mix | pass: 4.2 % word errors |
+| Captions against the voice | on the word in the five frames checked |
+| Length | 32.4 s (the posted version is 30.3 s) |
+| `hook_line_done_by_2_6s` | **fail**: the hook ends at 2.75 s |
+| `headline_gotcha_by_9s` | **fail**: the turn starts at 9.76 s |
+| `person_turn_by_12s` | **fail**: the person beat starts at 13.86 s |
+
+The three failures are one cause: the script was written to the old narrator's pace, and alex reads it about 7 %
+slower, so every beat lands later. The voice is not the fault and the gates should not move. A script for alex needs:
+
+- about 65 words in total (63–69), against the 68–72 these three used;
+- a hook of 7 words or fewer, so it ends by 2.6 s (109's has 8 and ends at 2.75 s);
+- no more than 18 words before the gotcha line (109 has 21) and no more than 24 before the person beat (109 has 28).
+
+These limits are worked out from this one render's timings, not yet proven by a passing build.
+
+Case File 108's hook fails the hearability check in this voice and 107 runs 33.1 s. Both are the same lesson: the
+word budget and the hook check are per voice.
 
 The Naruto branch has its own client (`copycat/fish_audio.py`); if the branches are ever merged, one should go.

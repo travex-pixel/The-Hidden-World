@@ -154,9 +154,14 @@ What the provider does (`pipeline/narrate.py`, `pipeline/tts_fish.py`):
 - **Failures** stop the build with the reason (exit 5); there is no silent fallback to another voice.
 
 Script length for this voice: alex reads 6–12 % longer than the Kokoro narrator on the same script (Case Files 108,
-109, 107: 31.7, 32.4 and 33.1 s against 29.8, 30.3 and 29.5 s). **Write about 60 words (58–66) for a 29–32 s Reel**,
+109, 107: 31.7, 32.4 and 33.1 s against 29.8, 30.3 and 29.5 s). At 2.16 words a second with the engine's pauses (72, 68 and 70 words), **write about 65 words (63–69) for a 29–32 s Reel**,
 and check the hook with `series/true-crime/tools/hook_check.py` on a Fish plan: a hook that passed in one voice can
 fail in another (108's "A driver smuggled" comes out of the mix as "driver's muddled" in this voice).
+
+The timing gates do not move for this voice. Case File 109 on its old script fails three of them with alex (hook ends
+2.75 s against 2.6; gotcha starts 9.76 s against 9; person beat 13.86 s against 12), so a script for alex also wants
+a hook of 7 words or fewer, no more than 18 words before the gotcha line and no more than 24 before the person beat
+(worked out from that render's timings; not yet proven by a passing build).
 
 The key is read from `FISH_API_KEY` only, or attached by the cloud environment's proxy from a network secret saved for
 `api.fish.audio`; it is never printed, logged or committed.
