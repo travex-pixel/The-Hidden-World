@@ -2,6 +2,7 @@
 
     python -m copycat.registers check <project>          # contrast rules for a registers script (exit 1 on failure)
     FISH_API_KEY=proxy-injected python -m copycat.registers measure [--reps 2]   # per-register test lines, measured
+    FISH_API_KEY=proxy-injected python -m copycat.registers reel        # the owner's A/B reel (build/copycat/part2-voice/)
 
 A script opts in with top-level `"registers": true`; every beat then carries `"register"`, one of
 whisper / low / level / drive / shout / break (the NARRATOR uses low / level / drive only). Without the flag nothing
@@ -360,10 +361,13 @@ def main(argv=None) -> int:
     m = sub.add_parser("measure", help="synthesise and measure per-register test lines (Fish)")
     m.add_argument("--reps", type=int, default=2)
     m.add_argument("--roles", nargs="*")
+    sub.add_parser("reel", help="the owner's A/B reel: build/copycat/part2-voice/ab_reel.mp3 (Fish)")
     a = ap.parse_args(argv)
     if a.cmd == "check":
         return check_project(a.project)
     from copycat import register_lab
+    if a.cmd == "reel":
+        return register_lab.ab_reel()
     return register_lab.measure(a.reps, a.roles)
 
 
