@@ -358,7 +358,8 @@ the eye repainted.  Spec: `copycat/projects/naruto-sharingan-s1/sharingan_frames
   ring is lifted where the source pupil was dark, so the blades read at full frame. Size levels: r >= 20 px full design; 9-20 px one dark centre + four
   blades with wider gaps; 4.5-9 px dark centre + four stubby blades; < 4.5 px plain red iris (as tomoe). `spin` turns it like the tomoe.
   Same mask, eyelid clipping, softness / grain and highlights as tomoe. Vault entry: caption `[edit: Mangekyo Sharingan (Shisui's four-bladed pinwheel) ...]`
-  and `eye_pattern: "mangekyo_shisui"` (absent = tomoe). A Mangekyo version of an existing frame is a second entry:
+  and `eye_pattern: "mangekyo_shisui"` (absent = tomoe). An entry key `"unusable": "reason"` keeps the frame built but marks it never-use
+  (copied to the vault entry; left out of the catalogue). A Mangekyo version of an existing frame is a second entry:
   `add nr_1187 --like ns_0004 --pattern mangekyo_shisui --new` (copies src + eye measurements). Library: `copycat/projects/naruto-sharingan-p2-s1/eye_library.md`.
 * **Identity**: derived id `ns_NNNN` (never an `nr_` number, so harvests cannot collide); image `assets/cache/naruto/images/ns_NNNN.jpg` (git-ignored like all
   vault images: rebuild with `python -m copycat.sharingan_edit build`); vault entry = copy of the source's entry + `derived_from`, `edit: "sharingan_left"`,
@@ -373,7 +374,7 @@ the eye repainted.  Spec: `copycat/projects/naruto-sharingan-s1/sharingan_frames
   supersampled and clipped by the SAME mask (eyelids / lashes cover the pattern); (4) the painted layer gets the source's measured edge softness (gradient
   amplitude / peak slope) and grain, optional red bloom (`glow`).  Deterministic (noise seeded from src + eye).  r < 9 px: no tomoe (pupil + ring); r < 4.5 px: plain red iris, dark centre.
 * **CLI**: `add nr_XXXX --cx .. --cy .. --r .. [--ry --rot --tomoe --glow --spin --mask --pattern --like ns_XXXX --note --new]` (same src again = update; `--new` = second edit),
-  `build [ids] [--out DIR]`, `sheet [ids] [--name sheet --per 6]` -> `build/copycat/naruto-sharingan/eye_review/<name>_NN.jpg` (per row: before zoom / after zoom / 100 % nearest-neighbour
+  `build [ids] [--out DIR]`, `catalogue` (-> `eye_review/catalogue.jpg`: every usable entry, full frame + eye zoom, labelled with its pattern), `sheet [ids] [--name sheet --per 6]` -> `build/copycat/naruto-sharingan/eye_review/<name>_NN.jpg` (per row: before zoom / after zoom / 100 % nearest-neighbour
   crop / full frame before / after), `detect nr_XXXX [--out png]` (blue blob candidates), `snap ids` (experimental: fit centre / radius to the detected iris), `list`.
   Measure an eye by viewing a zoomed crop with a coordinate grid, always check the sheet at 100 % and full frame; drop a frame whose result is not convincing.
 

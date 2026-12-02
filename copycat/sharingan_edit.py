@@ -5,6 +5,7 @@
     python -m copycat.sharingan_edit build [ns_0001 ..] [--out DIR]     # derived image per spec entry + vault entry (idempotent)
     python -m copycat.sharingan_edit sheet [ns_0001 ..] [--name sheet]  # build/copycat/naruto-sharingan/eye_review/<name>_NN.jpg
     python -m copycat.sharingan_edit detect nr_0402 [--out PNG]         # blue-iris candidates with suggested --cx/--cy/--r/--ry
+    python -m copycat.sharingan_edit catalogue                          # eye_review/catalogue.jpg (usable entries, pattern labels)
     python -m copycat.sharingan_edit list
 
 The spec is ``copycat/projects/naruto-sharingan-s1/sharingan_frames.json`` (committed); derived images live in the git-ignored
