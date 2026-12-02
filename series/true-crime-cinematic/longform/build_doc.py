@@ -30,7 +30,7 @@ def run(cmd):
 
 
 def probe(p):
-    return float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration",
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                  "-of", "csv=p=0", str(p)], capture_output=True, text=True, check=True).stdout.strip())
 
 
