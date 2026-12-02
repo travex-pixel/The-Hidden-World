@@ -169,6 +169,13 @@ def hue_mask(rgb01, h0, h1, smin=120, vmin=120):
     return (hm & (s > smin) & (v > vmin)).astype(np.float32)
 
 
+def golden(rgb01, amt=0.12):
+    """Lemon-yellow hair toward gold (green channel down on yellow pixels only)."""
+    m = hue_mask(rgb01, 22, 36, smin=90, vmin=90)
+    m = blur(m, 1.0)[..., None]
+    return rgb01 * (1 - m * np.array([0.0, amt, amt * 0.5], np.float32))
+
+
 def disc(cx, cy, r, shape):
     Y, X = np.mgrid[0:shape[0], 0:shape[1]].astype(np.float32)
     return (np.hypot(X - cx, Y - cy) < r).astype(np.float32)
@@ -188,11 +195,9 @@ def text_block(img, lines, anchor, angle=-2, gap=-70, stroke=12, align="left", r
     spec = [[t, f, s, mw, gl, align] for t, f, s, mw, gl in lines]
     lay = T.text_layer(spec, (W / 2, H / 2), angle, gap, stroke)
     bb = lay.getchannel("A").point(lambda v: 255 if v > 90 else 0).getbbox()
-    if ref == "c":
-        dx, dy = anchor[0] - (bb[0] + bb[2]) / 2, anchor[1] - (bb[1] + bb[3]) / 2
-    else:
-        dx = anchor[0] - (bb[0] if ref[1] == "l" else bb[2])
-        dy = anchor[1] - (bb[1] if ref[0] == "t" else bb[3])
+    ref = "cc" if ref == "c" else ref
+    dx = anchor[0] - {"l": bb[0], "r": bb[2], "c": (bb[0] + bb[2]) / 2}[ref[1]]
+    dy = anchor[1] - {"t": bb[1], "b": bb[3], "c": (bb[1] + bb[3]) / 2}[ref[0]]
     full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     full.alpha_composite(lay, (int(dx), int(dy)))
     img.alpha_composite(full)
@@ -233,10 +238,11 @@ HEAD_2528 = [(510, 100), (585, 48), (600, 0), (1272, 0), (1300, 30), (1415, 80),
              (1288, 330), (1282, 470), (1240, 515), (1226, 560), (1200, 640), (1168, 650), (1166, 700), (1172, 800), (1260, 830),
              (1260, 900), (660, 900), (660, 830), (733, 800), (733, 650), (690, 668), (702, 600), (656, 592), (690, 540), (660, 520),
              (630, 452), (624, 330), (640, 300), (637, 210), (592, 200)]
+SKY_2528 = ((95, 112, 18, 255, 150, 255),)          # pale blue sky caught between the hair spikes
 
 
 def sage_mask(rgb01, eyes, r):
-    """Orange toad-eye pigment + amber irises around the given eye centres (source px)."""
+    """Orange toad-eye pigment + amber irises around the given eye centres (px of rgb01)."""
     m = hue_mask(rgb01, 0, 22, smin=110, vmin=110)
     near = np.zeros(m.shape, np.float32)
     for (x, y) in eyes:
@@ -249,8 +255,8 @@ _HEAD = {}
 
 def clone_head():
     if not _HEAD:
-        img, a = cut("nr_2528", HEAD_2528, 20, choke=1)
-        a = a * (1 - T.smooth((np.arange(a.shape[0], dtype=np.float32)[:, None] - 820) / 80))   # collar fades out
+        img, a = cut("nr_2528", HEAD_2528, 20, choke=1, kill=SKY_2528)
+        a = a * (1 - T.smooth((np.arange(a.shape[0], dtype=np.float32)[:, None] - 800) / 90))   # collar fades out
         ys, xs = np.where(a > 0.02)
         x0, x1, y0, y1 = xs.min(), xs.max() + 1, 0, ys.max() + 1
         img, a = img[y0:y1, x0:x1], a[y0:y1, x0:x1]
@@ -261,41 +267,47 @@ def clone_head():
 
 
 def clone_wall(seed=11):
-    """Rows of the same real Sage-Mode head, near-silhouette, toad eyes lit (the thousand clones gathering nature energy)."""
+    """Rows of the same real Sage-Mode head, near-silhouette (night blue), toad eyes lit: the thousand clones gathering nature
+    energy.  Far rows small and hazy, near rows big and dark."""
     hd = clone_head()
     img, a, gl = hd["img"], hd["a"], hd["glint"]
-    sil = T.gradient_map(img, [[6, 8, 20], [14, 20, 42], [30, 40, 72], [64, 74, 112]])
-    rgba = np.dstack([sil * a[..., None], a, gl]).astype(np.float32)
+    sil = T.gradient_map(img, [[3, 6, 14], [9, 18, 34], [22, 42, 64], [52, 84, 108]])
+    rgba = np.dstack([sil * a[..., None], a]).astype(np.float32)
     rng = np.random.default_rng(seed)
-    canvas = np.zeros((H, W, 3), np.float32) + rgbf((8, 8, 18))
-    canvas = glow_at(canvas, W * 0.62, H * 0.35, 760, (120, 60, 14), 0.9, ry=520)       # warm haze behind the crowd
+    X, Y = T.grid()
+    canvas = np.zeros((H, W, 3), np.float32) + rgbf((10, 16, 32))
+    canvas = canvas * (1 - 0.6 * T.smooth(Y[..., None] / 0.9))
+    canvas = glow_at(canvas, W * 0.72, H * 0.40, 480, (150, 70, 10), 0.5, ry=280)          # warm glow behind the hero
     glints = np.zeros((H, W), np.float32)
     ex_mid = (hd["eyes"][0][0] + hd["eyes"][1][0]) / 2
     ey_mid = (hd["eyes"][0][1] + hd["eyes"][1][1]) / 2
-    rows = 7
+    rows = 8
     for k in range(rows):
         t = k / (rows - 1)
-        s = 0.085 + 0.075 * t
-        eye_y = 40 + 640 * (t ** 1.08)
-        step = img.shape[1] * s * 0.78
+        s = 0.05 + 0.15 * t ** 1.6
+        eye_y = 28 + 690 * (t ** 1.25)
+        step = img.shape[1] * s * 0.74
         x = -rng.uniform(0, step) + (step / 2 if k % 2 else 0)
+        haze = 1 - t                                         # far rows lift toward the haze colour
         while x < W + step:
             sj = s * rng.uniform(0.94, 1.06)
             ew, eh = int(img.shape[1] * sj), int(img.shape[0] * sj)
-            sm = np.dstack([cv2.resize(rgba[..., :4], (ew, eh), interpolation=cv2.INTER_AREA),
-                            cv2.resize(rgba[..., 4], (ew, eh), interpolation=cv2.INTER_AREA)])
-            px, py = int(round(x - ex_mid * sj)), int(round(eye_y + rng.uniform(-6, 6) - ey_mid * sj))
+            sm = cv2.resize(rgba, (ew, eh), interpolation=cv2.INTER_AREA)
+            sg = cv2.resize(gl, (ew, eh), interpolation=cv2.INTER_AREA)
+            px, py = int(round(x - ex_mid * sj)), int(round(eye_y + rng.uniform(-5, 5) - ey_mid * sj))
             X0, Y0, X1, Y1 = max(px, 0), max(py, 0), min(px + ew, W), min(py + eh, H)
             if X1 > X0 and Y1 > Y0:
                 c = sm[Y0 - py:Y1 - py, X0 - px:X1 - px]
+                g = sg[Y0 - py:Y1 - py, X0 - px:X1 - px]
                 al = np.clip(c[..., 3], 0, 1)[..., None]
-                shade = (0.5 + 0.5 * t) * rng.uniform(0.82, 1.15)
-                canvas[Y0:Y1, X0:X1] = canvas[Y0:Y1, X0:X1] * (1 - al) + c[..., :3] / np.maximum(al, 1e-3) * shade * al
-                glints[Y0:Y1, X0:X1] = glints[Y0:Y1, X0:X1] * (1 - al[..., 0]) + c[..., 4] * (0.55 + 0.45 * t)
+                col = c[..., :3] / np.maximum(al, 1e-3) * rng.uniform(0.85, 1.15)
+                col = col * (1 - 0.45 * haze) + rgbf((40, 58, 86)) * 0.45 * haze
+                canvas[Y0:Y1, X0:X1] = canvas[Y0:Y1, X0:X1] * (1 - al) + col * al
+                glints[Y0:Y1, X0:X1] = glints[Y0:Y1, X0:X1] * (1 - al[..., 0]) + g * (0.45 + 0.55 * t)
             x += step * rng.uniform(0.92, 1.1)
-    canvas = screen(canvas, np.clip(glints, 0, 1)[..., None] * rgbf((255, 150, 40)) * 0.9)
-    canvas = screen(canvas, (blur(glints, 2.0) * 1.6)[..., None] * rgbf((255, 120, 20)))
-    canvas = screen(canvas, (blur(glints, 7.0) * 3.2)[..., None] * rgbf((255, 100, 10)) * 0.8)
+    canvas = screen(canvas, np.clip(glints * 1.2, 0, 1)[..., None] * rgbf((255, 170, 60)))
+    canvas = screen(canvas, (blur(glints, 1.8) * 1.4)[..., None] * rgbf((255, 120, 20)))
+    canvas = screen(canvas, (blur(glints, 6.0) * 2.6)[..., None] * rgbf((255, 90, 0)) * 0.7)
     return canvas
 
 
@@ -303,82 +315,122 @@ def thumb_a():
     USED["a"] = ["nr_2528 (hero + clone wall)", "scoreboard badge"]
     X, Y = T.grid()
     out = clone_wall()
-    pool = T.smooth(1 - X / 0.58)[..., None] * T.smooth((Y - 0.15) / 0.5)[..., None]          # dark pool behind the type
-    out = out * (1 - 0.72 * pool)
-    img, a = cut("nr_2528", POLY_2528, 24)
-    s = 0.74
+    pool = T.smooth(1 - X / 0.56)[..., None] * T.smooth((Y - 0.12) / 0.5)[..., None]          # dark pool behind the type
+    out = out * (1 - 0.75 * pool)
+    img, a = cut("nr_2528", POLY_2528, 24, kill=SKY_2528)
+    s = 0.72
     mid = ((EYES_2528[0][0] + EYES_2528[1][0]) / 2, EYES_2528[0][1])
-    dst = (900, 262)
+    dst = (910, 258)
     col, al = place(img, a, mid, dst, s)
-    col = T.grade((col * 255).astype(np.uint8), 1.08, 1.12)
+    col = golden(T.grade((col * 255).astype(np.uint8), 1.1, 1.08) * rgbf((255, 246, 228)), 0.14)   # warm it into the orange light
     eyes = [(dst[0] + (x - mid[0]) * s, dst[1] + (y - mid[1]) * s) for x, y in EYES_2528]
-    out = glow_at(out, dst[0], dst[1] + 60, 460, (255, 120, 20), 0.55, ry=380)
-    out = rays(out, (dst[0], dst[1] + 20), (255, 170, 60), 0.18, n=44, seed=5, r0=260)
-    out = T.drop_shadow(out, al, 0.7, (-12, 10), 20)
-    out = sticker(out, col, al, rim=(255, 240, 214), rim_w=5, glow=(255, 130, 20), glow_r=34, glow_gain=0.95)
-    # light: face falls off away from the eyes, toad eyes bloom
+    out = glow_at(out, dst[0], dst[1] + 60, 400, (255, 110, 10), 0.5, ry=340)
+    out = rays(out, (dst[0], dst[1] + 20), (255, 170, 60), 0.16, n=44, seed=5, r0=300)
+    out = T.drop_shadow(out, al, 0.75, (-12, 10), 20)
+    out = sticker(out, col, al, rim=(255, 238, 205), rim_w=5, glow=(255, 130, 20), glow_r=34, glow_gain=1.0)
+    # light: the face falls off toward the jacket and the edges, the toad eyes are the brightest colour in the frame
     a3 = al[..., None]
-    fall = radial((eyes[0][0] + eyes[1][0]) / 2, eyes[0][1] + 40, 330, 300)[..., None]
-    out = out * (1 - a3 * (1 - (0.62 + 0.38 * fall)))
+    Yp = Y * H
+    fall = (1 - 0.55 * T.smooth((Yp - (eyes[0][1] + 230)) / 260))[..., None]          # jacket sinks into the dark, head stays lit
+    out = out * (1 - a3 * (1 - fall))
     em = sage_mask(out, eyes, 46 * s * 1.6) * al
-    out = eye_glow(out, em, (255, 140, 20), bloom=0.55, core=0.25)
+    out = eye_glow(out, em, (255, 140, 20), bloom=0.7, core=0.3)
     out = vignette(out, 0.42)
     im = to_img(out)
     text_block(im, [("10,000", YELLOW, 300, 640, (255, 110, 10)), ("YEARS", WHITE, 230, 600, (255, 110, 10))], (30, 700),
                angle=-3, gap=-62, stroke=13, ref="bl")
-    gold_badge(im, (40, 28), 0.95)
+    gold_badge(im, (40, 26), 0.92)
     return im.convert("RGB")
 
 
 # ------------------------------------------------------------------------------------------------ B: Tsukuyomi
-# nr_2632: Naruto (12), bloodied, teeth gritted (Tsunade arc); polygon = head + collar, stopping under the hand on his headband
-POLY_2632 = [(440, 470), (470, 440), (520, 470), (560, 440), (600, 470), (620, 520), (650, 590), (700, 640), (760, 648), (810, 628),
-             (850, 600), (880, 560), (900, 600), (880, 700), (880, 760), (860, 800), (900, 860), (920, 940), (960, 1080), (280, 1080),
-             (380, 960), (400, 900), (430, 860), (470, 790), (460, 730), (420, 660), (410, 600), (430, 560)]
+# nr_2632: Naruto (12), bloodied, teeth gritted.  Polygon = face, left hair, collar; it stops at the edge of the (gloved) hand
+# that grips his headband in the source, and that edge falls off into shadow (SHADE_2632), so the hand is never shown.
+POLY_2632 = [(640, 140), (600, 190), (535, 165), (520, 240), (430, 245), (450, 300), (365, 340), (430, 372), (395, 450), (420, 520),
+             (405, 560), (445, 620), (470, 690), (455, 790), (440, 830), (400, 880), (330, 960), (300, 1080), (950, 1080), (930, 960),
+             (900, 880), (862, 840), (850, 760), (862, 700), (875, 640), (905, 575), (850, 600), (800, 628), (745, 648), (700, 640),
+             (668, 612), (650, 560), (645, 500), (640, 400)]
+SHADE_2632 = [(640, 120), (640, 400), (645, 500), (650, 560), (668, 612), (700, 640), (745, 648), (800, 628), (850, 600), (905, 575), (960, 560)]
+SHADOW_2632 = [(640, 140), (675, 138), (712, 235), (800, 150), (797, 250), (905, 212), (882, 310), (962, 300), (935, 380), (915, 460),
+               (905, 575), (850, 600), (800, 628), (745, 648), (700, 640), (668, 612), (650, 560), (645, 500), (640, 400)]
+GRASS_2632 = ((33, 90, 50, 255, 40, 255),)
 EYES_2632 = ((640, 672), (812, 656))
 IRIS_2409 = (958, 538, 212)
 
 
+def shade_line(shape, pts, feather):
+    """0 on the polyline, rising to 1 at `feather` px from it (source px)."""
+    m = np.full(shape, 255, np.uint8)
+    cv2.polylines(m, [np.array(pts, np.int32)], False, 0, 3)
+    d = cv2.distanceTransform(m, cv2.DIST_L2, 5)
+    return T.smooth(d / feather)
+
+
 def thumb_b():
-    USED["b"] = ["nr_2409 (Itachi's Mangekyo)", "nr_2402 (Tsukuyomi sky)", "nr_2632 (Naruto, 12, bloodied)"]
-    X, Y = T.grid()
-    sky = frame("nr_2402", (960, 420), (640, 360), 0.78)
-    sky = T.grade((sky * 255).astype(np.uint8), 1.15, 1.2) * 0.55
-    out = sky
-    # Itachi's eye
+    USED["b"] = ["nr_2409 (Itachi's Mangekyo)", "nr_2632 (Naruto, 12, bloodied)"]
+    Xp, Yp = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    # right: Itachi's eye.  Skin and sclera go to red-black, the iris is the one hot thing
     ix, iy, ir = IRIS_2409
-    s = 0.6
-    dst = (930, 250)
-    eye = frame("nr_2409", (ix, iy), dst, s)
-    l = lum(eye)
-    iris = disc(dst[0], dst[1], ir * s * 0.99, (H, W))
-    tint = np.dstack([l * 1.15, l * 0.18, l * 0.22])
-    eye = eye * (1 - 0.75) + tint * 0.75
-    eye = eye * (1 - iris[..., None]) + T.grade((frame("nr_2409", (ix, iy), dst, s) * 255).astype(np.uint8), 1.25, 1.9) * iris[..., None]
-    pm = T.smooth((X * W - 360) / 260) * T.smooth(1 - (Y * H - 330) / 260)
-    out = out * (1 - pm[..., None]) + eye * pm[..., None]
-    out = eye_glow(out, iris * (lum(out) < 0.9), (255, 30, 30), bloom=0.5, core=0.2)
-    # Naruto
-    img, a = cut("nr_2632", POLY_2632, 20)
-    ns = 1.15
+    s = 0.56
+    edst = (968, 236)
+    E = frame("nr_2409", (ix, iy), edst, s)
+    l = lum(E)
+    skin = T.gradient_map(E, [[0, 0, 0], [26, 2, 6], [70, 8, 14], [150, 30, 30]])
+    rr = np.hypot(Xp - edst[0], Yp - edst[1])
+    skin = skin * (0.35 + 0.65 * np.exp(-(rr / 430) ** 2))[..., None]
+    iris = np.clip(disc(edst[0], edst[1], ir * s * 0.985, (H, W)), 0, 1)
+    iris = blur(iris, 0.8)
+    ic = np.dstack([np.clip(l * 1.75, 0, 1), l * 0.10, l * 0.12])
+    R = skin * (1 - iris[..., None]) + ic * iris[..., None]
+    hot = iris * T.smooth((l - 0.25) / 0.2)
+    R = eye_glow(R, hot, (255, 20, 20), bloom=0.9, core=0.25)
+    # left: the Tsukuyomi moon (nr_2402), Naruto's head a silhouette against it, only his face lit
+    ns = 1.05
     nmid = ((EYES_2632[0][0] + EYES_2632[1][0]) / 2, (EYES_2632[0][1] + EYES_2632[1][1]) / 2)
-    ndst = (330, 420)
-    col, al = place(img, a, nmid, ndst, ns)
-    col = T.grade((col * 255).astype(np.uint8), 1.12, 1.15)
-    out = sticker(out, col, al, rim=(255, 90, 80), rim_w=3, glow=(230, 20, 20), glow_r=30, glow_gain=0.9)
-    out = vignette(out, 0.4)
+    ndst = (300, 292)
+    L = frame("nr_2402", (960, 490), (392, 118), 0.72)
+    L = T.grade((L * 255).astype(np.uint8), 1.1, 1.15) * rgbf((200, 150, 150)) * 0.62
+    L = L * (1 - 0.85 * T.smooth((Yp - 330) / 300))[..., None]                              # the world sinks to black below the moon
+    img, a = cut("nr_2632", POLY_2632, 18, kill=GRASS_2632, zone=50)
+    _, a_sh = cut("nr_2632", SHADOW_2632, 10, kill=GRASS_2632, zone=50)
+    _, full = place(img, np.maximum(a, a_sh), nmid, ndst, ns)
+    col, al = place(img, a * shade_line(a.shape, SHADE_2632, 16), nmid, ndst, ns)
+    col = T.grade((col * 255).astype(np.uint8), 1.12, 1.05) * rgbf((255, 232, 226))
+    L = T.over(L, np.broadcast_to(rgbf((9, 2, 4)), L.shape), full)                          # the head in shadow
+    top = np.clip(full - cv2.warpAffine(full, np.float32([[1, 0, 0], [0, 1, 7]]), (W, H)), 0, 1)
+    L = screen(L, (blur(top, 1.6) * 1.1)[..., None] * rgbf((255, 70, 50)) * 0.8)            # moon rim on the hair
+    face_light = 0.5 + 0.5 * radial(ndst[0] + 40, ndst[1] + 80, 330, 300)
+    sh = shade_line((H, W), [(ndst[0] + (x - nmid[0]) * ns, ndst[1] + (y - nmid[1]) * ns) for x, y in SHADE_2632], 60 * ns)
+    col = col * (face_light * (0.3 + 0.7 * sh))[..., None]
+    L = T.over(L, col, al)
+    # red light from the eye on the side of his face that looks at it
+    edge = np.clip(full - cv2.warpAffine(full, np.float32([[1, 0, -9], [0, 1, 0]]), (W, H)), 0, 1)
+    L = screen(L, (blur(edge, 2.5) * 1.3)[..., None] * rgbf((255, 40, 30)) * T.smooth((Yp - 250) / 80)[..., None])
+    # seam
+    sx = 660 + (585 - 660) * (Yp / H)
+    m = T.smooth((Xp - sx) / 3.0 * 0.5 + 0.5)
+    out = L * (1 - m[..., None]) + R * m[..., None]
+    band = np.exp(-(((Xp - sx) / 3.5) ** 6)).astype(np.float32)
+    out = screen(out, blur(band, 16)[..., None] * rgbf((255, 30, 30)) * 1.3)
+    # floor under the type on the right
+    fl = T.smooth((Yp - 400) / 170) * T.smooth((Xp - sx + 40) / 60)
+    out = out * (1 - 0.92 * fl[..., None])
+    out = vignette(out, 0.35)
+    out = out * (1 - band[..., None]) + band[..., None] * rgbf((255, 236, 228))
     im = to_img(out)
-    text_block(im, [("72 HOURS.", YELLOW, 190, 620, (170, 20, 20)), ("HE COUNTED.", WHITE, 120, 620, (170, 20, 20))], (1250, 700),
-               angle=-2, gap=-70, stroke=12, align="right", ref="br")
+    text_block(im, [("72 HOURS.", YELLOW, 180, 620, (170, 20, 20)), ("HE COUNTED.", WHITE, 124, 560, (170, 20, 20))], (944, 702),
+               angle=-2, gap=-70, stroke=12, align="center", ref="bc")
     return im.convert("RGB")
 
 
 # ------------------------------------------------------------------------------------------------ C: Pain
-POLY_2513 = [(470, 0), (1500, 0), (1400, 100), (1430, 250), (1350, 230), (1360, 330), (1300, 300), (1310, 400), (1322, 470),
-             (1300, 560), (1260, 600), (1230, 690), (1190, 770), (1210, 790), (1210, 900), (1300, 930), (1500, 1010), (1650, 1080),
-             (200, 1080), (300, 1030), (560, 950), (690, 900), (690, 860), (650, 760), (612, 800), (650, 700), (610, 690),
-             (660, 600), (640, 560), (600, 520), (585, 420), (600, 370), (620, 360), (615, 300), (515, 300), (580, 250),
-             (460, 275), (560, 190), (390, 212), (480, 120)]
+# nr_2513: Naruto in Sage Mode, Pain arc (ep 163, the same episode as nr_2512)
+POLY_2513 = [(640, 0), (1345, 0), (1390, 120), (1432, 258), (1395, 212), (1350, 165), (1365, 335), (1320, 290), (1300, 330), (1310, 400),
+             (1322, 470), (1300, 560), (1260, 600), (1230, 690), (1190, 770), (1210, 790), (1210, 900), (1300, 930), (1500, 1010),
+             (1650, 1080), (200, 1080), (300, 1030), (560, 950), (690, 900), (690, 860), (650, 760), (612, 800), (650, 700), (610, 690),
+             (660, 600), (640, 560), (600, 520), (585, 420), (600, 370), (620, 360), (615, 300), (600, 278), (515, 300), (590, 250),
+             (455, 272), (560, 205), (392, 212), (480, 140), (560, 60)]
+SKY_2513 = ((97, 114, 60, 160, 100, 190), (8, 23, 70, 145, 100, 186, (300, 0, 650, 340)), (8, 23, 70, 145, 100, 186, (1280, 0, 1520, 420)))
 EYES_2513 = ((800, 460), (1110, 460))
 EYES_2512 = ((512, 418), (868, 418))
 
@@ -386,36 +438,44 @@ EYES_2512 = ((512, 418), (868, 418))
 def thumb_c():
     USED["c"] = ["nr_2512 (Pain, Deva Path)", "nr_2496 (Rain village)", "nr_2513 (Naruto, Sage Mode)"]
     X, Y = T.grid()
+    Xp, Yp = X * W, Y * H
     rain = frame("nr_2496", (1300, 500), (900, 380), 0.75)
-    rain = T.gradient_map(rain, [[6, 4, 14], [24, 18, 44], [60, 48, 96], [130, 110, 170]]) * 0.8
+    rain = T.gradient_map(rain, [[4, 3, 10], [18, 14, 34], [44, 36, 74], [100, 86, 140]]) * 0.75
     out = rain
-    # Pain
+    # Pain: cold, dark, lit only around the eyes; the Rinnegan glows
     pmid = ((EYES_2512[0][0] + EYES_2512[1][0]) / 2, EYES_2512[0][1])
-    ps = 0.82
-    pdst = (900, 250)
+    ps = 0.84
+    pdst = (905, 250)
     pain = frame("nr_2512", pmid, pdst, ps)
-    pain = T.grade((pain * 255).astype(np.uint8), 1.12, 0.9)
-    pm = T.smooth((X * W - 330) / 240)
+    pain = T.grade((pain * 255).astype(np.uint8), 1.15, 0.72) * rgbf((214, 205, 255))
+    pain = pain * (0.3 + 0.7 * radial(pdst[0], pdst[1] + 20, 400, 230))[..., None]
+    pm = T.smooth((Xp - 360) / 260)
     out = out * (1 - pm[..., None]) + pain * pm[..., None]
     peyes = [(pdst[0] + (x - pmid[0]) * ps, pdst[1] + (y - pmid[1]) * ps) for x, y in EYES_2512]
     em = np.zeros((H, W), np.float32)
     for (x, y) in peyes:
-        em = np.maximum(em, disc(x, y, 44 * ps, (H, W)))
-    out = out * (1 - 0.35 * (1 - radial(pdst[0], pdst[1] + 20, 420, 300))[..., None])
-    out = eye_glow(out, em * hue_mask(out, 115, 160, smin=20, vmin=90), PURPLE, bloom=0.8, core=0.3)
+        em = np.maximum(em, disc(x, y, 46 * ps, (H, W)))
+    em = em * hue_mask(out, 112, 165, smin=18, vmin=60)
+    out = eye_glow(out, em, PURPLE, bloom=1.0, core=0.35)
     # Naruto
-    img, a = cut("nr_2513", POLY_2513, 22)
-    ns = 0.42
+    img, a = cut("nr_2513", POLY_2513, 22, kill=SKY_2513)
+    ns = 0.46
     nmid = ((EYES_2513[0][0] + EYES_2513[1][0]) / 2, EYES_2513[0][1])
-    ndst = (250, 470)
+    ndst = (250, 492)
     col, al = place(img, a, nmid, ndst, ns)
-    col = T.grade((col * 255).astype(np.uint8), 1.1, 1.15)
+    col = T.grade((col * 255).astype(np.uint8), 1.1, 1.12)
+    col = golden(col, 0.1) * (0.72 + 0.28 * radial(ndst[0], ndst[1] + 10, 240, 220))[..., None]
+    out = glow_at(out, ndst[0], ndst[1] + 40, 300, (255, 110, 10), 0.55, ry=300)
     out = T.drop_shadow(out, al, 0.8, (14, 10), 20)
     out = sticker(out, col, al, rim=(255, 236, 210), rim_w=4, glow=(255, 120, 20), glow_r=28, glow_gain=0.9)
+    edge = np.clip(al - cv2.warpAffine(al, np.float32([[1, 0, -7], [0, 1, 0]]), (W, H)), 0, 1)
+    out = screen(out, (blur(edge, 2.0) * 1.2)[..., None] * rgbf(PURPLE))
+    em = sage_mask(out, [(ndst[0] + (x - nmid[0]) * ns, ndst[1] + (y - nmid[1]) * ns) for x, y in EYES_2513], 40 * ns * 1.8) * al
+    out = eye_glow(out, em, (255, 140, 20), bloom=0.4, core=0.2)
     out = vignette(out, 0.4)
     im = to_img(out)
-    text_block(im, [("10,000 YEARS", YELLOW, 120, 560, (255, 110, 10)), ("NOT ENOUGH?", WHITE, 120, 560, (120, 40, 200))], (24, 16),
-               angle=-2, gap=-80, stroke=11, ref="tl")
+    text_block(im, [("10,000 YEARS", YELLOW, 130, 600, (255, 110, 10)), ("NOT ENOUGH?", WHITE, 130, 600, (120, 40, 200))], (24, 14),
+               angle=-2, gap=-84, stroke=11, ref="tl")
     return im.convert("RGB")
 
 
