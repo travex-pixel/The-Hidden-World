@@ -8,12 +8,12 @@ The gold "YEARS TRAINED 10,000" plate is drawn by the film's own odometer (copyc
 
     A  Naruto (15) in Sage Mode (nr_2528), huge, off-centre right, in front of a wall of his own Sage-Mode clones (the same
        frame repeated as near-silhouettes with lit toad eyes); the gold badge; "10,000 / YEARS".
-    B  Itachi's Mangekyo (nr_2409) over the Tsukuyomi sky (nr_2402), bloodied twelve-year-old Naruto gritting his teeth
-       (nr_2632) below it; "72 HOURS. / HE COUNTED."
+    B  Itachi's Mangekyo (nr_2409, iris the only hot colour) beside bloodied twelve-year-old Naruto gritting his teeth (nr_2632)
+       against the Tsukuyomi moon (nr_2402); the hand that grips his head in the source frame is kept but turned into the
+       red world's red/black; "72 HOURS. / HE COUNTED."
     C  Pain's Rinnegan (Deva Path close-up nr_2512, the Rain village nr_2496 behind) looming over Naruto in Sage Mode
        (nr_2513, same episode); "10,000 YEARS / NOT ENOUGH?"
 
-Scratch goes to build/copycat/part2/thumb/.
 """
 from __future__ import annotations
 
@@ -31,13 +31,9 @@ ROOT = T.ROOT
 W, H = T.W, T.H
 T.FRANCHISE = "naruto"
 OUT = ROOT / "releases/copycat/naruto-1000y-part2"
-SCRATCH = ROOT / "build/copycat/part2/thumb"
 
 YELLOW = (255, 214, 28)
 WHITE = (255, 255, 255)
-ORANGE = (255, 122, 26)
-SAGE = (255, 140, 20)
-RED = (235, 22, 30)
 PURPLE = (170, 120, 255)
 USED = {}
 
@@ -271,7 +267,7 @@ def clone_wall(seed=11):
     energy.  Far rows small and hazy, near rows big and dark."""
     hd = clone_head()
     img, a, gl = hd["img"], hd["a"], hd["glint"]
-    sil = T.gradient_map(img, [[3, 6, 14], [9, 18, 34], [22, 42, 64], [52, 84, 108]])
+    sil = T.gradient_map(img, [[2, 4, 10], [6, 12, 26], [16, 30, 50], [40, 62, 86]])
     rgba = np.dstack([sil * a[..., None], a]).astype(np.float32)
     rng = np.random.default_rng(seed)
     X, Y = T.grid()
@@ -301,7 +297,7 @@ def clone_wall(seed=11):
                 g = sg[Y0 - py:Y1 - py, X0 - px:X1 - px]
                 al = np.clip(c[..., 3], 0, 1)[..., None]
                 col = c[..., :3] / np.maximum(al, 1e-3) * rng.uniform(0.85, 1.15)
-                col = col * (1 - 0.45 * haze) + rgbf((40, 58, 86)) * 0.45 * haze
+                col = col * (1 - 0.35 * haze) + rgbf((34, 48, 74)) * 0.35 * haze
                 canvas[Y0:Y1, X0:X1] = canvas[Y0:Y1, X0:X1] * (1 - al) + col * al
                 glints[Y0:Y1, X0:X1] = glints[Y0:Y1, X0:X1] * (1 - al[..., 0]) + g * (0.45 + 0.55 * t)
             x += step * rng.uniform(0.92, 1.1)
@@ -331,10 +327,11 @@ def thumb_a():
     # light: the face falls off toward the jacket and the edges, the toad eyes are the brightest colour in the frame
     a3 = al[..., None]
     Yp = Y * H
-    fall = (1 - 0.55 * T.smooth((Yp - (eyes[0][1] + 230)) / 260))[..., None]          # jacket sinks into the dark, head stays lit
-    out = out * (1 - a3 * (1 - fall))
+    ex = (eyes[0][0] + eyes[1][0]) / 2
+    fall = (1 - 0.55 * T.smooth((Yp - (eyes[0][1] + 230)) / 260)) * (0.6 + 0.4 * radial(ex, eyes[0][1] + 20, 380, 230))
+    out = out * (1 - a3 * (1 - fall[..., None]))                                          # lit band across the eyes, the rest falls off
     em = sage_mask(out, eyes, 46 * s * 1.6) * al
-    out = eye_glow(out, em, (255, 140, 20), bloom=0.7, core=0.3)
+    out = eye_glow(out, em, (255, 140, 20), bloom=0.9, core=0.35)
     out = vignette(out, 0.42)
     im = to_img(out)
     text_block(im, [("10,000", YELLOW, 300, 640, (255, 110, 10)), ("YEARS", WHITE, 230, 600, (255, 110, 10))], (30, 700),
@@ -344,30 +341,23 @@ def thumb_a():
 
 
 # ------------------------------------------------------------------------------------------------ B: Tsukuyomi
-# nr_2632: Naruto (12), bloodied, teeth gritted.  Polygon = face, left hair, collar; it stops at the edge of the (gloved) hand
-# that grips his headband in the source, and that edge falls off into shadow (SHADE_2632), so the hand is never shown.
+# nr_2632: Naruto (12), bloodied, teeth gritted.  POLY = face, left hair, collar (up to the gloved hand gripping his headband in
+# the source); SHADOW = the rest of the head under the hand; ARM = the hand and forearm, drawn over him in Tsukuyomi colours.
 POLY_2632 = [(640, 140), (600, 190), (535, 165), (520, 240), (430, 245), (450, 300), (365, 340), (430, 372), (395, 450), (420, 520),
              (405, 560), (445, 620), (470, 690), (455, 790), (440, 830), (400, 880), (330, 960), (300, 1080), (950, 1080), (930, 960),
              (900, 880), (862, 840), (850, 760), (862, 700), (875, 640), (905, 575), (850, 600), (800, 628), (745, 648), (700, 640),
              (668, 612), (650, 560), (645, 500), (640, 400)]
-SHADE_2632 = [(640, 120), (640, 400), (645, 500), (650, 560), (668, 612), (700, 640), (745, 648), (800, 628), (850, 600), (905, 575), (960, 560)]
 SHADOW_2632 = [(640, 140), (675, 138), (712, 235), (800, 150), (797, 250), (905, 212), (882, 310), (962, 300), (935, 380), (915, 460),
                (905, 575), (850, 600), (800, 628), (745, 648), (700, 640), (668, 612), (650, 560), (645, 500), (640, 400)]
+ARM_2632 = [(615, 505), (640, 468), (700, 440), (750, 410), (850, 378), (900, 345), (960, 318), (1060, 278), (1110, 258), (1110, 550),
+            (1000, 555), (950, 560), (905, 573), (850, 598), (800, 626), (745, 646), (700, 638), (668, 610), (650, 560)]
 GRASS_2632 = ((33, 90, 50, 255, 40, 255),)
 EYES_2632 = ((640, 672), (812, 656))
 IRIS_2409 = (958, 538, 212)
 
 
-def shade_line(shape, pts, feather):
-    """0 on the polyline, rising to 1 at `feather` px from it (source px)."""
-    m = np.full(shape, 255, np.uint8)
-    cv2.polylines(m, [np.array(pts, np.int32)], False, 0, 3)
-    d = cv2.distanceTransform(m, cv2.DIST_L2, 5)
-    return T.smooth(d / feather)
-
-
 def thumb_b():
-    USED["b"] = ["nr_2409 (Itachi's Mangekyo)", "nr_2632 (Naruto, 12, bloodied)"]
+    USED["b"] = ["nr_2409 (Itachi's Mangekyo)", "nr_2632 (Naruto, 12, bloodied)", "nr_2402 (Tsukuyomi moon)"]
     Xp, Yp = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
     # right: Itachi's eye.  Skin and sclera go to red-black, the iris is the one hot thing
     ix, iy, ir = IRIS_2409
@@ -393,18 +383,21 @@ def thumb_b():
     L = L * (1 - 0.85 * T.smooth((Yp - 330) / 300))[..., None]                              # the world sinks to black below the moon
     img, a = cut("nr_2632", POLY_2632, 18, kill=GRASS_2632, zone=50)
     _, a_sh = cut("nr_2632", SHADOW_2632, 10, kill=GRASS_2632, zone=50)
-    _, full = place(img, np.maximum(a, a_sh), nmid, ndst, ns)
-    col, al = place(img, a * shade_line(a.shape, SHADE_2632, 16), nmid, ndst, ns)
-    col = T.grade((col * 255).astype(np.uint8), 1.12, 1.05) * rgbf((255, 232, 226))
-    L = T.over(L, np.broadcast_to(rgbf((9, 2, 4)), L.shape), full)                          # the head in shadow
-    top = np.clip(full - cv2.warpAffine(full, np.float32([[1, 0, 0], [0, 1, 7]]), (W, H)), 0, 1)
-    L = screen(L, (blur(top, 1.6) * 1.1)[..., None] * rgbf((255, 70, 50)) * 0.8)            # moon rim on the hair
-    face_light = 0.5 + 0.5 * radial(ndst[0] + 40, ndst[1] + 80, 330, 300)
-    sh = shade_line((H, W), [(ndst[0] + (x - nmid[0]) * ns, ndst[1] + (y - nmid[1]) * ns) for x, y in SHADE_2632], 60 * ns)
-    col = col * (face_light * (0.3 + 0.7 * sh))[..., None]
-    L = T.over(L, col, al)
+    arm_img, a_arm = cut("nr_2632", ARM_2632, 14, kill=GRASS_2632, zone=50, choke=0)
+    a_arm = cv2.dilate(a_arm, np.ones((5, 5), np.uint8))                                     # covers the face cut's top edge
+    col, full = place(img, np.maximum(a, a_sh), nmid, ndst, ns)
+    col = T.grade((col * 255).astype(np.uint8), 1.12, 1.05) * rgbf((255, 236, 230))
+    face_light = 0.55 + 0.45 * radial(ndst[0] + 30, ndst[1] + 60, 330, 320)
+    col = col * face_light[..., None]
+    L = T.over(L, col, full)
+    # the hand on his head belongs to the red world: Tsukuyomi negative colours (red / black), lit from the moon
+    acol, aal = place(arm_img, a_arm, nmid, ndst, ns)
+    acol = T.gradient_map(acol, [[0, 0, 0], [16, 1, 3], [70, 6, 12], [200, 60, 50]])
+    acol = acol * (0.6 + 0.4 * T.smooth(1 - Xp / 640))[..., None]
+    L = T.drop_shadow(L, aal, 0.6, (0, 8), 10)
+    L = T.over(L, acol, aal)
     # red light from the eye on the side of his face that looks at it
-    edge = np.clip(full - cv2.warpAffine(full, np.float32([[1, 0, -9], [0, 1, 0]]), (W, H)), 0, 1)
+    edge = np.clip(full - cv2.warpAffine(full, np.float32([[1, 0, -9], [0, 1, 0]]), (W, H)), 0, 1) * (1 - aal)
     L = screen(L, (blur(edge, 2.5) * 1.3)[..., None] * rgbf((255, 40, 30)) * T.smooth((Yp - 250) / 80)[..., None])
     # seam
     sx = 660 + (585 - 660) * (Yp / H)
@@ -449,6 +442,7 @@ def thumb_c():
     pain = frame("nr_2512", pmid, pdst, ps)
     pain = T.grade((pain * 255).astype(np.uint8), 1.15, 0.72) * rgbf((214, 205, 255))
     pain = pain * (0.3 + 0.7 * radial(pdst[0], pdst[1] + 20, 400, 230))[..., None]
+    pain = pain * (0.5 + 0.5 * T.smooth((Yp - 40) / 190))[..., None]                      # headband sinks: the eyes are the light
     pm = T.smooth((Xp - 360) / 260)
     out = out * (1 - pm[..., None]) + pain * pm[..., None]
     peyes = [(pdst[0] + (x - pmid[0]) * ps, pdst[1] + (y - pmid[1]) * ps) for x, y in EYES_2512]
@@ -459,9 +453,9 @@ def thumb_c():
     out = eye_glow(out, em, PURPLE, bloom=1.0, core=0.35)
     # Naruto
     img, a = cut("nr_2513", POLY_2513, 22, kill=SKY_2513)
-    ns = 0.46
+    ns = 0.5
     nmid = ((EYES_2513[0][0] + EYES_2513[1][0]) / 2, EYES_2513[0][1])
-    ndst = (250, 492)
+    ndst = (262, 506)
     col, al = place(img, a, nmid, ndst, ns)
     col = T.grade((col * 255).astype(np.uint8), 1.1, 1.12)
     col = golden(col, 0.1) * (0.72 + 0.28 * radial(ndst[0], ndst[1] + 10, 240, 220))[..., None]
@@ -474,8 +468,8 @@ def thumb_c():
     out = eye_glow(out, em, (255, 140, 20), bloom=0.4, core=0.2)
     out = vignette(out, 0.4)
     im = to_img(out)
-    text_block(im, [("10,000 YEARS", YELLOW, 130, 600, (255, 110, 10)), ("NOT ENOUGH?", WHITE, 130, 600, (120, 40, 200))], (24, 14),
-               angle=-2, gap=-84, stroke=11, ref="tl")
+    text_block(im, [("10,000 YEARS", YELLOW, 140, 625, (255, 110, 10)), ("NOT ENOUGH?", WHITE, 140, 625, (120, 40, 200))], (22, 12),
+               angle=-2, gap=-88, stroke=12, ref="tl")
     return im.convert("RGB")
 
 
@@ -505,7 +499,6 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = [k for k in argv if k in BUILDERS] or list(BUILDERS)
     OUT.mkdir(parents=True, exist_ok=True)
-    SCRATCH.mkdir(parents=True, exist_ok=True)
     for k in only:
         im = BUILDERS[k]()
         im.save(OUT / f"thumbnail_{k}.png", optimize=True)
