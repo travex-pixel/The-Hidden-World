@@ -350,7 +350,16 @@ The film reuses the whole engine.  Three additions: edited frames (18), a power 
 Naruto has ONE Sharingan in his LEFT eye (the eye on the viewer's right when he faces us).  No real frame shows it, so the picture is a REAL frame with
 the eye repainted.  Spec: `copycat/projects/naruto-sharingan-s1/sharingan_frames.json` (committed) = `{"frames": [{"src": "nr_0402", "id": "ns_0002",
 "eye": {"cx", "cy" (fractions of the source), "r" (iris radius, source px), "ry" (default 1.15 r), "rot" deg, "tomoe" 3, "glow" 0..1, "spin", "mask": "ellipse"|"blue",
-"hue": [lo, hi]}, "note"}]}`.
+"hue": [lo, hi], "pattern": "tomoe"|"mangekyo_shisui"}, "note"}]}`.
+* **`pattern`** (default `"tomoe"`; an entry without the key is tomoe and rebuilds byte-identically): `"mangekyo_shisui"` = Shisui's Mangekyo (Part 2
+  from the end of s3): black four-bladed pinwheel - pupil (0.10 r), red ring to 0.22 r, small black hub to 0.36 r, four blades that sweep clockwise
+  (+66 deg from hub to rim) and widen to the rim with thin red gaps (0.10 r at the hub to 0.74 r at the rim), dark rim (reaches 1.24 r so iris pixels
+  a slightly small ellipse leaves outside go dark, not bright red). Inside the rim the red ramp starts higher (`MK_FLOOR` 0.3; shading kept) and the inner
+  ring is lifted where the source pupil was dark, so the blades read at full frame. Size levels: r >= 20 px full design; 9-20 px one dark centre + four
+  blades with wider gaps; 4.5-9 px dark centre + four stubby blades; < 4.5 px plain red iris (as tomoe). `spin` turns it like the tomoe.
+  Same mask, eyelid clipping, softness / grain and highlights as tomoe. Vault entry: caption `[edit: Mangekyo Sharingan (Shisui's four-bladed pinwheel) ...]`
+  and `eye_pattern: "mangekyo_shisui"` (absent = tomoe). A Mangekyo version of an existing frame is a second entry:
+  `add nr_1187 --like ns_0004 --pattern mangekyo_shisui --new` (copies src + eye measurements). Library: `copycat/projects/naruto-sharingan-p2-s1/eye_library.md`.
 * **Identity**: derived id `ns_NNNN` (never an `nr_` number, so harvests cannot collide); image `assets/cache/naruto/images/ns_NNNN.jpg` (git-ignored like all
   vault images: rebuild with `python -m copycat.sharingan_edit build`); vault entry = copy of the source's entry + `derived_from`, `edit: "sharingan_left"`,
   `edit_note`, new `dhash`, subjects `+ naruto, naruto_sharingan` (the key is in `config/franchises/naruto.json`).  `build` re-reads `vault.json` right before an
@@ -363,8 +372,8 @@ the eye repainted.  Spec: `copycat/projects/naruto-sharingan-s1/sharingan_frames
   survive, highlights restored); (3) pupil (0.19 r), ring at 0.55 r, `tomoe` comma shapes on the ring every 360/n degrees (clockwise tails), dark outer edge, drawn 3-10x
   supersampled and clipped by the SAME mask (eyelids / lashes cover the pattern); (4) the painted layer gets the source's measured edge softness (gradient
   amplitude / peak slope) and grain, optional red bloom (`glow`).  Deterministic (noise seeded from src + eye).  r < 9 px: no tomoe (pupil + ring); r < 4.5 px: plain red iris, dark centre.
-* **CLI**: `add nr_XXXX --cx .. --cy .. --r .. [--ry --rot --tomoe --glow --spin --mask --note --new]` (same src again = update; `--new` = second edit),
-  `build [ids] [--out DIR]`, `sheet [ids]` -> `build/copycat/naruto-sharingan/eye_review/sheet_NN.jpg` (per row: before zoom / after zoom / 100 % nearest-neighbour
+* **CLI**: `add nr_XXXX --cx .. --cy .. --r .. [--ry --rot --tomoe --glow --spin --mask --pattern --like ns_XXXX --note --new]` (same src again = update; `--new` = second edit),
+  `build [ids] [--out DIR]`, `sheet [ids] [--name sheet --per 6]` -> `build/copycat/naruto-sharingan/eye_review/<name>_NN.jpg` (per row: before zoom / after zoom / 100 % nearest-neighbour
   crop / full frame before / after), `detect nr_XXXX [--out png]` (blue blob candidates), `snap ids` (experimental: fit centre / radius to the detected iris), `list`.
   Measure an eye by viewing a zoomed crop with a coordinate grid, always check the sheet at 100 % and full frame; drop a frame whose result is not convincing.
 

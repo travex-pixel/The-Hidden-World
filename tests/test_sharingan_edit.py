@@ -93,6 +93,93 @@ class EyeEdit(unittest.TestCase):
         self.assertEqual([x["id"] for x in out], ["nr_9999"])
 
 
+MK = dict(EYE, pattern="mangekyo_shisui")
+
+
+def ring_runs(img, rho, cx=120, cy=90, rx=22, ry=26, n=720):
+    """dark runs met walking once around the ellipse at normalised radius rho (dark = R < 75), and the share of red samples."""
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    px = img[(cy + rho * ry * np.sin(th)).astype(int), (cx + rho * rx * np.cos(th)).astype(int)].astype(int)
+    dark = px[:, 0] < 75
+    red = (px[:, 0] > 120) & (px[:, 0] > px[:, 1] + 60)
+    gap = n // 60                                                       # breaks under 6 deg (a highlight dot, an aliased pixel) are not gaps
+    closed = dark.copy()
+    for k in range(1, gap + 1):
+        closed |= np.roll(dark, k) & np.roll(dark, k - gap - 1)
+    return int((closed & ~np.roll(closed, 1)).sum()), float(red.mean())
+
+
+class MangekyoPattern(unittest.TestCase):
+    def setUp(self):
+        self.im = synth_eye()
+        self.out, _ = se.render_eye(self.im, MK, seed=7)
+
+    def test_deterministic(self):
+        again, _ = se.render_eye(self.im, MK, seed=7)
+        self.assertTrue(np.array_equal(self.out, again))
+
+    def test_default_is_tomoe_and_unchanged(self):
+        tomoe, _ = se.render_eye(self.im, EYE, seed=7)
+        explicit, _ = se.render_eye(self.im, dict(EYE, pattern="tomoe"), seed=7)
+        self.assertTrue(np.array_equal(tomoe, explicit), "pattern 'tomoe' is the default")
+        self.assertFalse(np.array_equal(tomoe, self.out))
+        self.assertEqual(se.pattern_name({}), "tomoe")
+        with self.assertRaises(ValueError):
+            se.pattern_name({"pattern": "rinnegan"})
+
+    def test_stays_inside_the_mask(self):
+        h, w = self.im.shape[:2]
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        d = np.sqrt(((xx + 0.5 - 120) / 22) ** 2 + ((yy + 0.5 - 90) / 26) ** 2)
+        changed = np.abs(self.out.astype(int) - self.im.astype(int)).sum(-1) > 12
+        self.assertEqual(int((changed & (d > 1.32)).sum()), 0, "nothing changes outside the (dilated) ellipse")
+        sclera = (self.im[..., 0] > 240) & (self.im[..., 2] > 245) & (d > 1.4)
+        lash = self.im[..., 0] == 20
+        self.assertTrue(np.array_equal(self.out[sclera | lash], self.im[sclera | lash]))
+        self.assertGreater(int(self.out[80, 129].min()), 200, "highlight kept")
+        lid = self.im.copy()
+        lid[np.mgrid[0:180, 0:240][0] < 82] = (240, 190, 160)              # an eyelid covers the top of the iris
+        out, _ = se.render_eye(lid, MK, seed=7)
+        self.assertTrue(np.array_equal(out[:78], lid[:78]))
+
+    def test_four_blades_red_ring_and_darker_than_tomoe(self):
+        blades, red_share = ring_runs(self.out, 0.72)
+        self.assertEqual(blades, 4, "four black blades cross the mid-iris")
+        self.assertGreater(red_share, 0.12, "with red gaps between them")
+        _, ring_red = ring_runs(self.out, 0.16)
+        self.assertGreater(ring_red, 0.6, "red ring around the pupil")
+        self.assertLess(int(self.out[90, 120, 0]), 75, "dark pupil")
+        tomoe, _ = se.render_eye(self.im, EYE, seed=7)
+        self.assertLess(ring_runs(self.out, 0.72)[1], ring_runs(tomoe, 0.72)[1], "the pinwheel is mostly black")
+        self.assertEqual(ring_runs(tomoe, 0.72)[0], 0)
+
+    def test_blades_sweep_clockwise(self):
+        # blade centre angle at mid and outer radius: the outer one is further clockwise (screen y down: larger atan2 angle)
+        def blade_angle(rho):
+            th = np.linspace(0, 2 * np.pi, 1440, endpoint=False)
+            px = self.out[(90 + rho * 26 * np.sin(th)).astype(int), (120 + rho * 22 * np.cos(th)).astype(int)].astype(int)
+            dark = (px[:, 0] < 75).astype(float)
+            # circular mean of the dark samples with 4-fold symmetry folded out
+            z = (dark * np.exp(4j * th)).sum()
+            return np.angle(z) / 4
+        d = (blade_angle(0.85) - blade_angle(0.5)) % (np.pi / 2)
+        self.assertTrue(0.05 < d < np.pi / 4, f"outer part of the blades lies clockwise of the inner part ({np.degrees(d):.0f} deg)")
+
+    def test_small_iris_still_four_blades(self):
+        im = synth_eye(w=160, h=120, cx=80, cy=60, rx=14, ry=16)
+        out, _ = se.render_eye(im, dict(cx=0.5, cy=0.5, r=14, ry=16, pattern="mangekyo_shisui"), seed=1)
+        self.assertEqual(ring_runs(out, 0.72, 80, 60, 14, 16)[0], 4)
+
+    def test_vault_entry_marks_the_pattern(self):
+        src = dict(id="nr_0001", caption="Naruto.", tags={"subjects": []})
+        a = se.vault_entry(dict(id="ns_9998", src="nr_0001", eye=MK), src, self.out)
+        self.assertEqual(a["eye_pattern"], "mangekyo_shisui")
+        self.assertIn("Mangekyo", a["caption"])
+        b = se.vault_entry(dict(id="ns_9997", src="nr_0001", eye=EYE), src, self.out)
+        self.assertNotIn("eye_pattern", b)
+        self.assertTrue(b["caption"].endswith("[edit: Sharingan in his left eye]"))
+
+
 class EyesPower(unittest.TestCase):
     W, H = 640, 360
 

@@ -1,8 +1,9 @@
 """Sharingan eye edit: paint Naruto's single Sharingan (LEFT eye = the eye on the viewer's right) into REAL frames.
 
-    python -m copycat.sharingan_edit add nr_0402 --cx 0.612 --cy 0.418 --r 23 [--ry 27] [--rot 0] [--tomoe 3] [--glow 0] [--note ".."]
+    python -m copycat.sharingan_edit add nr_0402 --cx 0.612 --cy 0.418 --r 23 [--ry 27] [--rot 0] [--tomoe 3] [--glow 0] [--pattern P] [--note ".."]
+    python -m copycat.sharingan_edit add nr_1187 --like ns_0004 --pattern mangekyo_shisui --new   # second edit, same eye, Mangekyo
     python -m copycat.sharingan_edit build [ns_0001 ..] [--out DIR]     # derived image per spec entry + vault entry (idempotent)
-    python -m copycat.sharingan_edit sheet [ns_0001 ..]                 # build/copycat/naruto-sharingan/eye_review/*.jpg
+    python -m copycat.sharingan_edit sheet [ns_0001 ..] [--name sheet]  # build/copycat/naruto-sharingan/eye_review/<name>_NN.jpg
     python -m copycat.sharingan_edit detect nr_0402 [--out PNG]         # blue-iris candidates with suggested --cx/--cy/--r/--ry
     python -m copycat.sharingan_edit list
 
@@ -16,6 +17,9 @@ The spec is ``copycat/projects/naruto-sharingan-s1/sharingan_frames.json`` (comm
    the SAME iris mask (an eyelid covering the iris covers the pattern too);
 4. match the source: edge softness measured around the eye is applied to the painted layer, grain of flat areas is added, optional red bloom.
 Deterministic (noise seeded from the entry).  Far shots (r < 9 px) skip the tomoe, r < 4.5 px is a plain red iris with a dark centre.
+Patterns (eye key ``pattern``): ``tomoe`` (default; entries without the key) or ``mangekyo_shisui`` = Shisui's Mangekyo: black four-bladed
+pinwheel (blades leave a small black hub around a red ring and dark pupil, sweep clockwise and widen to the rim, thin red gaps), dark rim,
+red ramp started higher (MK_FLOOR) so the gaps read; same mask, eyelid clipping, softness / grain matching and highlights.
 """
 from __future__ import annotations
 
@@ -39,6 +43,8 @@ EDIT_NAME = "sharingan_left"
 SUBJECT = "naruto_sharingan"
 ID_PREFIX = "ns_"
 QUALITY = 94
+PATTERNS = ("tomoe", "mangekyo_shisui")         # eye["pattern"]; tomoe is the default (entries without the key)
+MK_FLOOR = 0.3                                   # Mangekyo red ramp starts here (0..1 of the ramp): mostly black pattern needs brighter red gaps
 
 # red ramp (RGB) from the normalised original luminance t in 0..1: dark rim -> deep red -> bright red
 RAMP_T = np.array([0.0, 0.35, 0.7, 1.0])
@@ -200,16 +206,67 @@ def tomoe_poly(theta, ring, head, length_deg, n=28):
     return pts_out + pts_in[::-1]
 
 
-def paint_pattern(shape, cx, cy, rx, ry, rot, ox, oy, eye):
+def blade_poly(theta, rho0, rho1, gap0, gap1, sweep_deg, n=40, n_blades=4):
+    """one Mangekyo blade from radius rho0 (inside the hub) to rho1 (under the rim): it fills its 360/n_blades sector minus a red gap whose
+    width (iris-radius units) grows from gap0 to gap1, so the blade itself widens toward the rim; its centre line sweeps clockwise on
+    screen (image y points down: +angle = clockwise) by sweep_deg, easing in (straight out of the hub, curling toward the rim)."""
+    front, back = [], []
+    sw = math.radians(sweep_deg)
+    sector = math.pi / n_blades
+    for i in range(n + 1):
+        t = i / n
+        rho = rho0 + (rho1 - rho0) * t
+        half = max(sector - 0.5 * (gap0 + (gap1 - gap0) * t ** 1.2) / rho, 0.05)
+        c = theta + sw * t ** 1.5
+        front.append((rho * math.cos(c + half), rho * math.sin(c + half)))
+        back.append((rho * math.cos(c - half), rho * math.sin(c - half)))
+    return front + back[::-1]
+
+
+def pattern_name(eye):
+    p = str(eye.get("pattern") or "tomoe")
+    if p not in PATTERNS:
+        raise ValueError(f"unknown eye pattern {p!r} (one of {', '.join(PATTERNS)})")
+    return p
+
+
+def paint_mangekyo(r_eff, base, layer, annulus, dot):
+    """Shisui's Mangekyo (four-bladed pinwheel) as ink layers; same size levels as the tomoe pattern.
+    >= 20 px: pupil 10 %, red ring to 24 %, black hub to 40 %, four blades sweeping clockwise and widening to the rim, thin red gaps, rim;
+    9-20 px: one dark centre (no inner red ring), wider gaps so they survive the source blur; 4.5-9 px: dark centre + four stubby blades;
+    < 4.5 px: plain red iris with a dark centre (as the tomoe pattern)."""
+    far, tiny, small = r_eff < 4.5, r_eff < 9, r_eff < 20
+    if far:
+        return [annulus(0.80, 1.06) * 0.5, layer([_circle(0.32)])], None
+    rim = annulus(0.90 if not tiny else 0.84, 1.24) * (0.9 if not tiny else 0.7)     # reaches past the ellipse: iris pixels a slightly small
+                                                                                  # ellipse leaves outside stay dark, not a bright red sliver
+    ths = [base + math.pi / 2 * k for k in range(4)]
+    if tiny:
+        centre = layer([_circle(0.34)])
+        blades = layer([blade_poly(th, 0.2, 1.04, 0.30, 0.55, 40.0, 16) for th in ths]) * 0.8
+        return [rim, centre, blades], None
+    if small:
+        centre = layer([_circle(0.30 if r_eff < 14 else 0.34)])
+        blades = layer([blade_poly(th, 0.22, 1.05, 0.2, 0.84 if r_eff < 14 else 0.72, 56.0, 28) for th in ths])
+        return [rim, centre, blades], None
+    hub = annulus(0.22, 0.36)
+    pupil = layer([_circle(0.10)])
+    blades = layer([blade_poly(th, 0.30, 1.05, 0.10, 0.74, 66.0) for th in ths])
+    return [rim, pupil, hub, blades], annulus(0.09, 0.235)       # the inner red ring sits on the source's dark pupil: lift it
+
+
+def paint_pattern(shape, cx, cy, rx, ry, rot, ox, oy, eye, lift=False):
     """ink coverage (0..1, crop-sized) of rim, pupil, ring and tomoe; drawn supersampled.  Levels by iris size (geometric-mean radius):
     >= 20 px pupil 22 %, ring 6.5 % wide at 50 %, tomoe commas (head 17 %, short tail) on the ring, rim; 9-20 px pupil, hairline ring and three dots;
-    4.5-9 px pupil + faint ring; < 4.5 px plain red iris with a dark centre."""
+    4.5-9 px pupil + faint ring; < 4.5 px plain red iris with a dark centre.  `pattern: "mangekyo_shisui"` draws paint_mangekyo instead.
+    lift=True returns (ink, lift) where lift (or None) marks red areas painted over the source's dark pupil, to be brightened."""
     h, w = shape
     r_eff = math.sqrt(rx * ry)
     ss = int(np.clip(round(176 / (2 * max(rx, ry))), 3, 10))
     tomoe_n = int(eye.get("tomoe", 3))
     spin = math.radians(float(eye.get("spin", 0.0)))
     base = -math.pi / 2 + spin
+    pattern = pattern_name(eye)
 
     def layer(polys, holes=()):
         big = np.zeros((h * ss, w * ss), np.uint8)
@@ -225,6 +282,12 @@ def paint_pattern(shape, cx, cy, rx, ry, rot, ox, oy, eye):
     def dot(th, rad, head):
         return [(rad * math.cos(th) + head * math.cos(t), rad * math.sin(th) + head * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 36, endpoint=False)]
 
+    if pattern == "mangekyo_shisui":
+        layers, up = paint_mangekyo(r_eff, base, layer, annulus, dot)
+        ink = cv2.resize(np.maximum.reduce(layers), (w, h), interpolation=cv2.INTER_AREA)
+        if not lift:
+            return ink
+        return ink, (None if up is None else cv2.resize(up, (w, h), interpolation=cv2.INTER_AREA))
     far, tiny, small = r_eff < 4.5, r_eff < 9, r_eff < 20
     rim = annulus(0.80, 1.06) * 0.5 if far else annulus(0.92 if not tiny else 0.86, 1.06) * (0.85 if not tiny else 0.6)
     pupil = layer([_circle(0.32 if far else 0.26 if tiny else 0.24 if small else 0.22)])
@@ -241,7 +304,8 @@ def paint_pattern(shape, cx, cy, rx, ry, rot, ox, oy, eye):
             tom = layer([tomoe_poly(base + 2 * math.pi * k / tomoe_n, 0.50, 0.17, 38.0) for k in range(tomoe_n)]
                         + [dot(base + 2 * math.pi * k / tomoe_n, 0.50, 0.17) for k in range(tomoe_n)])
     ink = np.maximum.reduce([rim, pupil, ring, tom])
-    return cv2.resize(ink, (w, h), interpolation=cv2.INTER_AREA)
+    ink = cv2.resize(ink, (w, h), interpolation=cv2.INTER_AREA)
+    return (ink, None) if lift else ink
 
 
 def ramp(t):
@@ -277,12 +341,15 @@ def render_eye(rgb, eye, seed=0):
     tn = np.clip((Y - lo) / (hi - lo), 0, 1)
     ta = np.clip((Y - 0.08) / 0.62, 0, 1)
     t = np.clip(0.6 * tn + 0.4 * ta, 0, 1) ** 0.9
+    ink, up = paint_pattern(Y.shape, cx, cy, rx, ry, rot, x0, y0, eye, lift=True)
+    if up is not None:              # Mangekyo: brighter red inside the rim so the black pinwheel reads (shading kept; the iris outline beyond
+        fl = MK_FLOOR * (1 - _smooth(d, 0.84, 0.98))    # the painted rim keeps its own dark tone); its inner red ring sits on the dark pupil: lift it
+        t = np.maximum(t + fl * (1 - t), 0.7 * up)
     red = ramp(t)
     hl = cv2.GaussianBlur(hl, (0, 0), 0.7) if max(rx, ry) >= 8 else hl
     mr = (m * (1 - 0.9 * hl) * (1 - 0.85 * line))[..., None]
     out = f * (1 - mr) + red * mr
     # painted pattern: blur to the source softness, clipped by the iris mask
-    ink = paint_pattern(Y.shape, cx, cy, rx, ry, rot, x0, y0, eye)
     gray = cv2.cvtColor(rgb[max(0, int(cy - reach * 2.2)):int(cy + reach * 2.2) + 1, max(0, int(cx - reach * 2.2)):int(cx + reach * 2.2) + 1], cv2.COLOR_RGB2GRAY)
     sig_src = edge_sigma(gray, gray.shape[1] / 2, gray.shape[0] / 2, reach * 2.0) if min(gray.shape) > 8 else 0.8
     extra = math.sqrt(max(sig_src ** 2 - 0.45 ** 2, 0.0))
@@ -375,9 +442,15 @@ def vault_entry(entry, src_asset, out_img):
         a["dhash"] = imgutil.dhash(Image.fromarray(out_img))
     except Exception:
         pass
-    a["caption"] = (a.get("caption") or "").rstrip() + (" [edit: Sharingan in his left eye]" if a.get("caption") else "")
+    pats = sorted({pattern_name(q) for q in entry_eyes(entry)})
+    what = "Mangekyo Sharingan (Shisui's four-bladed pinwheel)" if pats == ["mangekyo_shisui"] else "Sharingan"
+    a["caption"] = (a.get("caption") or "").rstrip() + (f" [edit: {what} in his left eye]" if a.get("caption") else "")
+    if pats != ["tomoe"]:
+        a["eye_pattern"] = pats[0] if len(pats) == 1 else pats
     if entry.get("note"):
         a["edit_note"] = entry["note"]
+    if entry.get("unusable"):
+        a["unusable"] = entry["unusable"]
     return a
 
 
@@ -462,11 +535,12 @@ def review_row(entry, before, after, tile=300):
     for c in cells:
         row[:c.shape[0], x:x + c.shape[1]] = c
         x += c.shape[1] + (1 if c is not cells[-1] else 0)
-    _label(row, f"{entry['id']} <- {entry['src']}  r={e['r']}")
+    pat = "  MANGEKYO" if pattern_name(e) == "mangekyo_shisui" else ""
+    _label(row, f"{entry['id']} <- {entry['src']}  r={e['r']}{pat}")
     return row
 
 
-def sheet(ids=None, per=6):
+def sheet(ids=None, per=6, name="sheet"):
     spec = load_spec()
     REVIEW.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -484,11 +558,51 @@ def sheet(ids=None, per=6):
         for r in chunk:
             sh[y:y + r.shape[0], :r.shape[1]] = r
             y += r.shape[0] + 3
-        p = REVIEW / f"sheet_{i // per + 1:02d}.jpg"
+        p = REVIEW / f"{name}_{i // per + 1:02d}.jpg"
         Image.fromarray(sh).save(p, quality=84)
         outs.append(p)
     print("sheets ->", REVIEW, len(outs))
     return outs
+
+
+def catalogue(out=None, cols=4, fw=256, ez=128):
+    """one labelled tile per USABLE entry (no `unusable` key): full frame + eye zoom, label id / pattern / r; Mangekyo first.  Reads the
+    built images (run `build` first)."""
+    spec = load_spec()
+    es = [e for e in spec["frames"] if not e.get("unusable") and (IMG_DIR / f"{e['id']}.jpg").exists()]
+    es.sort(key=lambda e: (pattern_name(entry_eyes(e)[0]) != "mangekyo_shisui", e["id"]))
+    fh = fw * 9 // 16
+    tw, th = fw + ez + 2, max(fh, ez) + 18
+    tiles = []
+    for e in es:
+        im = np.asarray(Image.open(IMG_DIR / f"{e['id']}.jpg").convert("RGB"))
+        H, W = im.shape[:2]
+        q = max(entry_eyes(e), key=lambda x: x["r"])
+        t = np.full((th, tw, 3), 24, np.uint8)
+        s = min(fw / W, fh / H)
+        f = cv2.resize(im, (int(W * s), int(H * s)), interpolation=cv2.INTER_AREA)
+        t[18:18 + f.shape[0], :f.shape[1]] = f
+        half = int(max(q["r"], q.get("ry") or 0) * 2.2 + 6)
+        x0 = int(np.clip(q["cx"] * W - half, 0, max(W - 2 * half, 0)))
+        y0 = int(np.clip(q["cy"] * H - half, 0, max(H - 2 * half, 0)))
+        z = cv2.resize(im[y0:y0 + 2 * half, x0:x0 + 2 * half], (ez, ez), interpolation=cv2.INTER_AREA)
+        t[18:18 + ez, fw + 2:fw + 2 + ez] = z
+        mk = pattern_name(q) == "mangekyo_shisui"
+        lab = f"{e['id']}  {'MANGEKYO' if mk else 'tomoe'}  r{q['r']:g}  <- {e['src']}"
+        cv2.putText(t, lab, (4, 13), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (120, 200, 255) if mk else (255, 230, 120), 1, cv2.LINE_AA)
+        tiles.append(t)
+    if not tiles:
+        return None
+    rows = (len(tiles) + cols - 1) // cols
+    sh = np.zeros((rows * (th + 3), cols * (tw + 3), 3), np.uint8)
+    for k, t in enumerate(tiles):
+        r, c = divmod(k, cols)
+        sh[r * (th + 3):r * (th + 3) + th, c * (tw + 3):c * (tw + 3) + tw] = t
+    p = Path(out) if out else REVIEW / "catalogue.jpg"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(sh).save(p, quality=80)
+    print("catalogue ->", p, len(tiles), "frames")
+    return p
 
 
 # --------------------------------------------------------------------------------------------------------- detection helper
@@ -557,15 +671,31 @@ def cmd_add(a):
     vault = {x["id"] for x in json.loads(VAULT.read_text())["assets"]}
     if a.src not in vault:
         sys.exit(f"{a.src} is not in the vault")
-    eye = dict(cx=a.cx, cy=a.cy, r=a.r)
+    if a.like:
+        like = next((e for e in spec["frames"] if e["id"] == a.like), None)
+        if not like or like["src"] != a.src:
+            sys.exit(f"--like {a.like}: no spec entry with source {a.src}")
+        eye = json.loads(json.dumps(like["eye"]))
+        for k in ("cx", "cy", "r"):
+            if getattr(a, k) is not None:
+                eye[k] = getattr(a, k)
+    elif a.cx is None or a.cy is None or a.r is None:
+        sys.exit("--cx, --cy and --r are required (or --like ns_XXXX to copy an entry's eye)")
+    else:
+        eye = dict(cx=a.cx, cy=a.cy, r=a.r)
     for k in ("ry", "rot", "glow", "spin"):
         v = getattr(a, k)
         if v is not None:
             eye[k] = v
-    eye["tomoe"] = a.tomoe
-    eye.setdefault("tomoe", 3)
+    if a.tomoe is not None or not a.like:
+        eye["tomoe"] = 3 if a.tomoe is None else a.tomoe
     if a.mask:
         eye["mask"] = a.mask
+    if a.pattern:
+        if a.pattern == "tomoe":
+            eye.pop("pattern", None)
+        else:
+            eye["pattern"] = a.pattern
     eye.setdefault("glow", 0.0)
     old = next((e for e in spec["frames"] if e["src"] == a.src and not a.new), None)
     if old:
@@ -586,12 +716,14 @@ def main(argv=None):
     sp = ap.add_subparsers(dest="cmd", required=True)
     p = sp.add_parser("add")
     p.add_argument("src")
-    p.add_argument("--cx", type=float, required=True, help="eye centre x as a fraction of the source image")
-    p.add_argument("--cy", type=float, required=True)
-    p.add_argument("--r", type=float, required=True, help="iris radius in source pixels")
+    p.add_argument("--cx", type=float, help="eye centre x as a fraction of the source image (required unless --like)")
+    p.add_argument("--cy", type=float)
+    p.add_argument("--r", type=float, help="iris radius in source pixels")
     p.add_argument("--ry", type=float)
     p.add_argument("--rot", type=float)
-    p.add_argument("--tomoe", type=int, default=3)
+    p.add_argument("--tomoe", type=int)
+    p.add_argument("--pattern", choices=list(PATTERNS), help="eye pattern (default tomoe); mangekyo_shisui = Shisui's four-bladed pinwheel")
+    p.add_argument("--like", help="copy the eye measurements of this spec entry (same source); use with --new for a second pattern")
     p.add_argument("--glow", type=float)
     p.add_argument("--spin", type=float)
     p.add_argument("--mask", choices=["ellipse", "blue"], help="force the iris classification (default: blue, ellipse fallback when too little blue)")
@@ -604,7 +736,12 @@ def main(argv=None):
     p.set_defaults(fn=lambda a: build(set(a.ids) or None, a.out))
     p = sp.add_parser("sheet")
     p.add_argument("ids", nargs="*")
-    p.set_defaults(fn=lambda a: sheet(set(a.ids) or None))
+    p.add_argument("--name", default="sheet", help="file name prefix: <name>_NN.jpg (keeps other sheets)")
+    p.add_argument("--per", type=int, default=6, help="rows per sheet")
+    p.set_defaults(fn=lambda a: sheet(set(a.ids) or None, a.per, a.name))
+    p = sp.add_parser("catalogue", help="build/copycat/naruto-sharingan/eye_review/catalogue.jpg: every usable entry, labelled with its pattern")
+    p.add_argument("--out")
+    p.set_defaults(fn=lambda a: catalogue(a.out))
     p = sp.add_parser("detect")
     p.add_argument("src")
     p.add_argument("--out")
@@ -631,7 +768,8 @@ def main(argv=None):
         save_spec(spec)
     p.set_defaults(fn=_snap)
     p = sp.add_parser("list")
-    p.set_defaults(fn=lambda a: [print(e["id"], e["src"], len(entry_eyes(e)), "eye(s) r=%s" % entry_eyes(e)[0]["r"], e.get("note", "")) for e in load_spec()["frames"]])
+    p.set_defaults(fn=lambda a: [print(e["id"], e["src"], len(entry_eyes(e)), "eye(s) r=%s" % entry_eyes(e)[0]["r"], pattern_name(entry_eyes(e)[0]), e.get("note", ""))
+                                 for e in load_spec()["frames"]])
     a = ap.parse_args(argv)
     a.fn(a)
 
