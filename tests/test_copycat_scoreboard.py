@@ -235,7 +235,7 @@ class ProjectConfigs(unittest.TestCase):
             pid = f"naruto-1000y-s{s}"
             cfg = json.loads((ROOT / f"copycat/projects/{pid}/shot_overrides.json").read_text())["_config"]
             self.assertEqual(cfg["scoreboard"]["start_years"], v)
-            self.assertEqual(cfg["grid_faces"], "auto")
+            self.assertEqual(cfg["grid_faces"], "library")       # what these segments were cut with (the top-level key used to be ignored)
             self.assertEqual(cfg["fade_out_s"], 1.5 if s == 4 else 0.0)   # only the last segment fades out: the join feels like one film
             self.assertEqual(cfg["fade_in_s"], 0.4 if s == 1 else 0.0)
             script = json.loads((ROOT / f"copycat/projects/{pid}/script.json").read_text())

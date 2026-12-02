@@ -1,0 +1,75 @@
+{
+ "_config": {
+  "avg_shot_s": 5.6,
+  "split_bias": 1.35,
+  "max_shot": 11.0,
+  "merge_short_s": 5.0,
+  "merge_cross_s": 3.8,
+  "merge_max_s": 9.0,
+  "cold_avg": 5.0,
+  "lock_seconds": 20,
+  "era": "part1",
+  "crowd_penalty": 0.0,
+  "strict_reuse": true,
+  "lock_shots": 3,
+  "avoid_assets_from": [],
+  "grid_faces": "auto",
+  "avg_by_chapter": {
+   "cold_open": 5.0,
+   "ch1": 5.0,
+   "ch2": 5.0,
+   "ch3": 4.0,
+   "ch4": 5.2
+  },
+  "scoreboard": {
+   "start_years": "TODO",
+   "label": "JUTSU COPIED",
+   "moment_years": null,
+   "moment_text": "MANGEKYO",
+   "gold_from_start": true,
+   "align": "landing",
+   "align_moment": true
+  },
+  "fade_in_s": 0.0,
+  "fade_out_s": 1.5,
+  "wl": {
+   "reuse_cap": 5,
+   "min_gap_s": 20,
+   "speaker_fallback": {
+    "JIRAIYA": {
+     "who": [
+      "hiruzen"
+     ],
+     "scenes": [
+      "hokage_office",
+      "object"
+     ],
+     "min_frames": 3,
+     "allow_empty": true
+    }
+   },
+   "extra_who": [
+    "itachi",
+    "kisame",
+    "aoba",
+    "neji",
+    "hinata",
+    "gaara",
+    "orochimaru",
+    "anbu"
+   ],
+   "insert_bg": {},
+   "windows": {},
+   "chapters": {},
+   "grid_faces": "auto",
+   "speaker_who": {
+    "KISAME": [
+     "kisame"
+    ]
+   }
+  },
+  "grid_plan": [],
+  "extra_inserts": {},
+  "gap_exempt": []
+ }
+}

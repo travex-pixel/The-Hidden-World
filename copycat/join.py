@@ -12,7 +12,8 @@ For every project reads ``releases/copycat/<project>/master.mp4`` (+ ``captions.
     - joined duration == sum of the segment durations (+-0.10 s);
     - video and audio stream of the joined file agree (+-0.05 s) and, at each join, there is no audio gap / overlap above one AAC frame
       (+-35 ms) and no video frame-time gap above 1.5 frames (A/V in sync across the cut);
-    - no black frames within +-0.6 s of any join (the segments are rendered without fade-out / fade-in: ``edit.json`` ``fade``).
+    - no black frames within +-0.6 s of any join (the segments are rendered without fade-out / fade-in: ``edit.json`` ``fade``); black
+      inside a chapter card of a segment rendered with fade 0 on that side is the card fading in / out: reported as ``info``, not a failure.
 """
 from __future__ import annotations
 
@@ -133,18 +134,50 @@ def packets(path, stream, t0, t1):
 
 
 def black_in(path, t0, t1):
+    """blackdetect intervals [(start, end)] as strings, relative to max(t0, 0)."""
     r = run(["ffmpeg", "-nostats", "-ss", f"{max(t0, 0):.3f}", "-t", f"{t1 - max(t0, 0):.3f}", "-i", str(path), "-an", "-vf",
              "blackdetect=d=0.04:pix_th=0.08", "-f", "null", "-"])
     return re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", r.stderr)
 
 
-def verify(out_master, seg_durations, fps=30.0):
-    """-> dict(ok, checks=[{name, ok, value}], joins=[t...])"""
+def segment_card_spans(pid):
+    """([(start, end)] of the segment's chapter-card shots, edit.json `fade` ({} when absent))."""
+    for p in (ROOT / f"copycat/projects/{pid}/edit.json", ROOT / f"build/copycat/{pid}/edit.json"):
+        if p.exists():
+            d = json.loads(p.read_text())
+            return [(float(s["start"]), float(s["end"])) for s in d["shots"] if s.get("type") == "card"], d.get("fade") or {}
+    return [], {}
+
+
+def card_excuses(segments, edge=1.0):
+    """segments [(offset, duration, card spans, fade)] -> merged absolute [(t0, t1)] in which black frames belong to a chapter card
+    (a dark plate that fades in 0.3 s / out 0.35 s by design).  A card at a segment's start counts only when the segment was rendered
+    without a fade-in (edit.json fade.in == 0), one at its end only without a fade-out: an automatic segment fade is never excused."""
+    out = []
+    for off, dur, spans, fade in segments:
+        no_in = fade.get("in") is not None and float(fade["in"]) == 0.0
+        no_out = fade.get("out") is not None and float(fade["out"]) == 0.0
+        for a, b in spans:
+            if (a < edge and not no_in) or (b > dur - edge and not no_out):
+                continue
+            out.append((off + a, off + b))
+    merged = []
+    for a, b in sorted(out):
+        if merged and a <= merged[-1][1] + 0.07:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
+    return merged
+
+
+def verify(out_master, seg_durations, fps=30.0, card_spans=None):
+    """-> dict(ok, checks=[{name, ok, value[, info]}], joins=[t...]).  `card_spans`: absolute [(t0, t1)] of chapter cards (card_excuses):
+    black frames inside them are the card fading in / out, reported as info instead of a failure."""
     info = probe(out_master)
     checks = []
 
-    def chk(name, ok, val):
-        checks.append(dict(name=name, ok=bool(ok), value=val))
+    def chk(name, ok, val, note=None):
+        checks.append(dict(name=name, ok=bool(ok), value=val, **({"info": note} if note else {})))
     total = sum(seg_durations)
     chk("duration == sum of segments (+-0.10 s)", abs(info["duration"] - total) <= 0.10, f"{info['duration']:.3f} vs {total:.3f}")
     if info["adur"] is not None:
@@ -168,7 +201,15 @@ def verify(out_master, seg_durations, fps=30.0):
         if nxt is not None and a_nxt is not None:
             chk(f"join {k}: next segment's picture and sound start together (+-50 ms)", abs(nxt - a_nxt) <= 0.05, f"video {nxt:.3f}s audio {a_nxt:.3f}s")
         bl = black_in(out_master, J - 0.6, J + 0.6)
-        chk(f"join {k}: no black frames within +-0.6 s", not bl, bl[:3])
+        tol = 2.0 / fps                                  # blackdetect's end is one frame late; allow two
+        on_card = [b for b in bl if any(a0 - tol <= max(J - 0.6, 0) + float(b[0]) and max(J - 0.6, 0) + float(b[1]) <= a1 + tol
+                                        for a0, a1 in (card_spans or []))]
+        real = [b for b in bl if b not in on_card]
+        note = None
+        if on_card:
+            note = "chapter card fading in/out (not a failure): " + ", ".join(
+                f"{max(J - 0.6, 0) + float(a):.2f}-{max(J - 0.6, 0) + float(b):.2f} s" for a, b in on_card[:3])
+        chk(f"join {k}: no black frames within +-0.6 s", not real, real[:3], note)
     return dict(ok=all(c["ok"] for c in checks), checks=checks, joins=[round(j, 3) for j in joins], duration=info["duration"])
 
 
@@ -207,7 +248,8 @@ def join(out_dir, projects, intro_title="The Promise", do_verify=True, releases=
     (out / "chapters.txt").write_text(chapters_text([(o, segment_cards(p)) for p, o in zip(projects, offs)], intro_title))
     rep = dict(projects=projects, offsets=[round(o, 3) for o in offs], segment_durations=[round(d, 3) for d in durs], master=str(dest))
     if do_verify:
-        rep["verify"] = verify(dest, durs, ref["fps"])
+        cards = card_excuses([(o, d, *segment_card_spans(p)) for p, o, d in zip(projects, offs, durs)])
+        rep["verify"] = verify(dest, durs, ref["fps"], cards)
     (out / "join_report.json").write_text(json.dumps(rep, indent=1))
     return rep
 
@@ -225,7 +267,7 @@ def main(argv=None):
     ok = True
     if "verify" in rep:
         for c in rep["verify"]["checks"]:
-            print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}  {c['value']}")
+            print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}  {c['value']}" + (f"  (info: {c['info']})" if c.get("info") else ""))
         ok = rep["verify"]["ok"]
         print("JOIN:", "PASS" if ok else "FAIL")
     return 0 if ok else 1

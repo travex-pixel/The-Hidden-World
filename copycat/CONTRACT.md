@@ -381,3 +381,46 @@ the eye repainted.  Spec: `copycat/projects/naruto-sharingan-s1/sharingan_frames
   the plate shrinks (size and tracking) to fit; "YEARS TRAINED" is unchanged.  `python -m copycat.scoreboard test --stills-only --label "JUTSU COPIED" --moment-text "1,000 JUTSU" [--start N] --out DIR` (also writes a compact-mode still).
 * `copycat/projects/naruto-sharingan-s{1..4}/shot_overrides.json` hold only `_config` (tuning of `naruto-1000y-sN`, without grid_plan / windows / extra_inserts / chapters / pins; s1 fade_in 0.4, s4 fade_out 1.5)
   and `plan/` (`plan.py`, `uses.py`, `cfg_base.json`; project id taken from the folder).  `script.json`, `whitelist.json`, `edit.json` are written by the editors.
+
+
+---------------------------------------------------------------------------------------------------------------------
+# Part 2 films: "10,000 YEARS" (`naruto-1000y-p2-s1` .. `s4`) and "1,000 SHARINGAN" Part 2 (`naruto-sharingan-p2-s1` .. `s4`)
+
+Both continue a finished film: the badge starts at 1,000 in the gold style.  Everything below is opt-in: a project without the new keys
+renders exactly as before (Part 1's badge is pixel-identical, and mapper dry runs of all 13 finished projects reproduce their `edit.json`).
+
+## 21. Scoreboard: gold start, five digits, event moments; engine fixes
+* **`_config.scoreboard` keys** (`moment_years`, `moment_beat`, `gold_from_start` flow into `edit.json scoreboard`; `align_moment` acts in the mapper):
+
+  | key | default | meaning |
+  |---|---|---|
+  | `moment_years` | 1000 | the first counter event that reaches it from below is the moment; `null` = no number milestone |
+  | `moment_beat` | null | a beat id with a `counter`: THAT event is the moment whatever its value (a repeated value still plays it; not the badge's first appearance). Replaces the number rule |
+  | `moment_text` | `"<moment_years> YEARS"` (= "1,000 YEARS") | the tag that slides out under the plate |
+  | `gold_from_start` | `start_years >= moment_years` | gold from frame 0, with the residual after-moment glow (0.25) so the joins inside a film stay seamless |
+  | `align_moment` | false | with `align: "landing"` the moment's 1.5 s roll starts 1.5 s (not 0.9 s) before its click, so it lands on it (Part 1 landed 0.6 s late) |
+
+  A placeholder `start_years` (any non-number, e.g. `"TODO"`) or a `moment_beat` that is not a counter beat stops the mapper with a clear error.
+  In the moment every drum spins, also one that lands where it was.
+* **Five digits**: `plate_width(n)` = max(208, number width + 2 x 23): "10,000" is 246 design px (compact 0.70x).  In the corner the plate grows to
+  the right, in the moment pose it stays centred; it grows over 0.5 s with the new leading drum's fade-in (that drum starts last), so no empty slot
+  shows.  The label keeps its size.  Up to "9,999" the plate is 208 as always.  Corner rule unchanged (grid panels start at x = 70); `qa_verify`'s
+  badge zone (360 x 170) still covers it.
+* **Review**: `python -m copycat.scoreboard test --scenario 10000 --out build/copycat/part2/scoreboard_test` (15 JPEG stills + 13 s clip: gold 1,000,
+  tick to 1,016, 7,500 -> 8,600, 9,470 -> 10,000 moment, compact 10,000 / 8,600); `--scenario mangekyo --stills-only` (event moment, "MANGEKYO");
+  `--scenario part1` (default) is the old test.
+* **Configs**: 10,000 YEARS `{"start_years": 1000 | 1038 | 1500 | 7500, "label": "YEARS TRAINED", "moment_years": 10000, "moment_text": "10,000 YEARS",
+  "gold_from_start": true, "align": "landing", "align_moment": true}`.  1,000 SHARINGAN Part 2 `{"start_years": 1000 | "TODO", "label": "JUTSU COPIED",
+  "moment_years": null, "moment_text": "MANGEKYO", "gold_from_start": true, ...}` + s3 `"moment_beat": "TODO"` (the eye changes shape; see the
+  `README.md` in each folder).  Scaffolds follow section 20: tuning of the matching Part 1 segment; `wl` keeps reuse_cap / min_gap_s / speaker_fallback /
+  extra_who / insert_bg / speaker_who / mention, drops beats / avoid / frame_only (and `cut_n`), empty windows / chapters / grid_plan / extra_inserts /
+  gap_exempt; `grid_faces: "auto"`; `avg_by_chapter` keys are still Part 1's chapter ids (rename them to the new scripts' ids).
+* **Audio (not changed here)**: `sfx.ODO_BIG_YEARS = 1000` gives the big landing roll to the first counter >= 1,000 of every segment, so in Part 2
+  it lands on each segment's first tick and never on the 10,000 / MANGEKYO moment.  The audio build needs the project's moment before Part 2 is voiced.
+* **`grid_faces` at the top of `_config`** is now honoured (`wl.grid_faces` wins).  It used to be ignored, so the finished projects that carried a
+  top-level `"auto"` (1000y s1-s4, sharingan s1 / s3, whatif ep02-04) were cut with the `"library"` crops; their `shot_overrides.json` (and
+  `plan/cfg_base.json`) now say `"library"`, which keeps their mapper output identical (section 10's "Episodes 2-4 use auto" was never in effect).
+* **Dropped pins**: a shot override `asset_id` that breaks the reuse lock / cap prints `WARNING [mapper] pin b195#0 -> ns_0020 DROPPED: <reason>`
+  (the conflicting beat and distance, a near-duplicate frame, or the cap) and stays in `rep['warnings']` with the reason.
+* **Join**: black frames within +-0.6 s of a join that lie inside a chapter card (a card that opens a segment rendered with `fade.in` 0, or closes one
+  with `fade.out` 0) are the card fading in / out: reported as `info`, not a failure.  Any other black (old 12 / 30-frame fades included) still fails.

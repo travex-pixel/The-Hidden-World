@@ -129,6 +129,8 @@ def configure(fr_id: str, script: dict, cfg: dict, pid: str):
         P["merge_max_s"] = float(cfg.get("merge_max_s", 8.0))
         P["avg_by_chapter"] = cfg.get("avg_by_chapter", {})
         P["wl_cfg"] = cfg.get("wl")
+        if P["wl_cfg"] is not None and "grid_faces" in cfg and "grid_faces" not in P["wl_cfg"]:
+            P["wl_cfg"] = dict(P["wl_cfg"], grid_faces=cfg["grid_faces"])     # also accepted at the top of _config (wl.grid_faces wins)
         P["extra_inserts"] = cfg.get("extra_inserts") or {}
         P["max_shot"] = float(cfg.get("max_shot", MAX_SHOT))
         P["split_bias"] = float(cfg.get("split_bias", 1.0))
@@ -588,6 +590,25 @@ class Assigner:
                     return False
         others = len(self.uses.get(aid, ())) - (1 if i in self.uses.get(aid, ()) else 0)
         return others < self.cap.get(aid, REUSE_CAP)
+
+    def blocker(self, i, aid):
+        """Why `aid` cannot go to slot i (the rule feasible() trips on), for the dropped-pin warning; None when it can."""
+        ex = getattr(self, "exempt", ())
+        for j in sorted(self.uses.get(aid, ())):
+            if j == i or (i in ex and j in ex):
+                continue
+            dt = abs(self.slots[j]["start"] - self.slots[i]["start"])
+            if abs(j - i) < self.lock_shots or dt < P["lock_seconds"]:
+                return (f"already used on {self.slots[j].get('beat_id')} ({abs(j - i)} shots / {dt:.1f} s away; "
+                        f"lock {self.lock_shots} shots / {P['lock_seconds']:g} s)")
+        for b in self.near.get(aid, ()):
+            for j in self.uses.get(b, ()):
+                if j != i and abs(j - i) < NEAR_GAP and not (i in ex and j in ex):
+                    return f"near-duplicate {b} is used {abs(j - i)} shots away (needs {NEAR_GAP})"
+        others = len(self.uses.get(aid, ())) - (1 if i in self.uses.get(aid, ()) else 0)
+        if others >= self.cap.get(aid, REUSE_CAP):
+            return f"reuse cap {self.cap.get(aid, REUSE_CAP)} reached"
+        return None
 
     def value(self, i, aid):
         if not self.feasible(i, aid):
@@ -1178,10 +1199,23 @@ def scoreboard_block(script, timing, cfg):
             events.append(dict(t=round(t, 3), years=b["counter"]["years"], beat=b["id"]))
     if not events and not sbc:
         return None
-    blk = dict(start_years=sbc.get("start_years"), events=sorted(events, key=lambda e: e["t"]))
-    for k in ("label", "moment_text", "moment_years"):
+    sy = sbc.get("start_years")
+    if sy is not None and (isinstance(sy, bool) or not isinstance(sy, (int, float))):
+        raise ValueError(f"_config.scoreboard.start_years is a placeholder ({sy!r}): set it to the previous segment's last counter value")
+    mb = sbc.get("moment_beat")
+    if mb is not None and mb not in {e["beat"] for e in events}:
+        raise ValueError(f"_config.scoreboard.moment_beat {mb!r} is not a beat with a \"counter\" in script.json")
+    blk = dict(start_years=sy, events=sorted(events, key=lambda e: e["t"]))
+    for k in ("label", "moment_text", "moment_years", "moment_beat", "gold_from_start"):
         if k in sbc:
             blk[k] = sbc[k]
+    if sbc.get("align") == "landing" and sbc.get("align_moment"):     # the moment's longer roll lands on its click too
+        from .scoreboard import Timeline, TICK_ROLL, MOMENT_ROLL
+        m = Timeline(blk).moment
+        for e in blk["events"]:
+            if m is not None and e["beat"] == m["beat"]:
+                e["t"] = round(e["t"] - (MOMENT_ROLL - TICK_ROLL), 3)
+        blk["events"].sort(key=lambda e: e["t"])
     return blk
 
 
@@ -1255,7 +1289,10 @@ def run(pid, estimate=False, write=True):
             A.pinned[i] = aid
             A._set(i, aid)
         else:
-            warnings.append(f"override {slots[i]['beat_id']}#{slots[i]['cut_index']}: {aid} breaks the repetition lock/cap; ignored")
+            why = A.blocker(i, aid) or "repetition lock/cap"
+            key = f"{slots[i]['beat_id']}#{slots[i]['cut_index']}"
+            warnings.append(f"override {key}: {aid} breaks the repetition lock/cap; ignored ({why})")
+            print(f"WARNING [mapper] pin {key} -> {aid} DROPPED: {why}; the cut gets another frame")
     for i, sl in enumerate(slots):                        # a duo's frames count as uses (spacing / reuse caps) for every other cut
         if sl["type"] == "duo":
             for pn in sl["duo"].get("panels_in", []) or [sl["duo"].get(q) for q in ("a", "b", "c") if sl["duo"].get(q)]:

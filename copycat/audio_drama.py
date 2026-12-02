@@ -13,6 +13,7 @@ import numpy as np
 from scipy import ndimage
 
 from copycat import sfx as SFX, music as MUSIC, voicecast as VC, fish_audio as FA, audio_profile as AP, franchise as FR, delivery as DL
+from copycat import registers as RG
 from copycat.pronunciation import build_spoken, apply_anime_pronunciation_map
 from copycat.sfx import SR
 
@@ -71,6 +72,8 @@ def beat_pause_ms(bs: list[dict], i: int, prof: dict | None = None) -> int:
     if prof and prof.get("overlap_ms") and i + 1 < len(bs) and str(bs[i].get("pause_class") or "").lower() == "banter" \
             and (bs[i]["speaker"], bs[i + 1]["speaker"]) in prof["overlap_pairs"]:
         return -int(prof["overlap_ms"])
+    if prof and prof.get("registers"):          # registers scripts only: a breath around whispers, a quick cut into shouts
+        p = RG.pause_adjust(bs, i, p, prof["pause_min_ms"])
     return p
 
 
@@ -246,14 +249,61 @@ def _ff(args: list[str]) -> str:
     return p.stderr
 
 
-def loudnorm_two_pass(src: Path, dst: Path, offset_db: float = 0.0, tp: float = LOUD_TP) -> dict:
-    flt = f"loudnorm=I={LOUD_I + offset_db}:TP={tp - TP_MARGIN_DB}:LRA={LOUD_LRA}"
+def loudnorm_two_pass(src: Path, dst: Path, offset_db: float = 0.0, tp: float = LOUD_TP, lra: float = LOUD_LRA) -> dict:
+    flt = f"loudnorm=I={LOUD_I + offset_db}:TP={tp - TP_MARGIN_DB}:LRA={lra}"
     err = _ff(["-i", str(src), "-af", flt + ":print_format=json", "-f", "null", "-"])
     m = json.loads(err[err.rindex("{"):err.rindex("}") + 1])
     pass2 = (f"{flt}:measured_I={m['input_i']}:measured_LRA={m['input_lra']}:measured_TP={m['input_tp']}:"
              f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true:print_format=json,aresample={SR}")
     err2 = _ff(["-y", "-i", str(src), "-af", pass2, "-ar", str(SR), "-c:a", "pcm_s24le", str(dst)])
     return {"pass1": m, "pass2": json.loads(err2[err2.rindex("{"):err2.rindex("}") + 1])}
+
+
+def _integrated_lufs(path: Path) -> float:
+    err = _ff(["-i", str(path), "-af", "ebur128", "-f", "null", "-"])
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", err)[-1])
+
+
+def master_linear(mix: np.ndarray, out_dir: Path, tp: float, log) -> tuple[dict, dict]:
+    """Registers scripts: bring the premaster to the target with gain + a look-ahead peak limiter (ffmpeg alimiter), so
+    loudnorm's second pass runs LINEAR (a constant gain) instead of its dynamic mode, which rides 3-second loudness
+    and lifts quiet passages back up. -> (loudnorm record, verify record)."""
+    pre, lim, master = out_dir / "_premaster.wav", out_dir / "_limited.wav", out_dir / "master.wav"
+    write_wav(pre, mix, subtype="FLOAT")
+    gain = LOUD_I - _integrated_lufs(pre)
+    ceiling = tp - 0.85                    # sample-peak ceiling; inter-sample overs stay under the true-peak target
+    ln = ver = None
+    for attempt in range(4):
+        _ff(["-y", "-i", str(pre), "-af", f"volume={gain:.3f}dB,alimiter=limit={10 ** (ceiling / 20):.5f}:attack=5:release=80:level=disabled",
+             "-c:a", "pcm_f32le", str(lim)])
+        err = LOUD_I - _integrated_lufs(lim)
+        if abs(err) > 0.15 and attempt < 2:      # the limiter costs a little loudness: re-aim before the final pass
+            gain += err
+            continue
+        ln = loudnorm_two_pass(lim, master, 0.0, tp, lra=RG.LOUDNORM_LRA)
+        ver = verify(master)
+        log(f"  linear master attempt {attempt}: I={ver['integrated_lufs']} TP={ver['true_peak_dbtp']} LRA={ver['lra']} "
+            f"({ln['pass2'].get('normalization_type')})")
+        if abs(ver["integrated_lufs"] - LOUD_I) <= 0.3 and ver["true_peak_dbtp"] < tp and ln["pass2"].get("normalization_type") == "linear":
+            break
+        ceiling -= 0.4
+        gain += LOUD_I - ver["integrated_lufs"]
+    pre.unlink(missing_ok=True); lim.unlink(missing_ok=True)
+    return ln, ver
+
+
+def register_levels(master: Path, tl: dict, regs: dict[str, str]) -> dict:
+    """Mean speech-span RMS (dB, master) per register: how much of the written contrast survived the mix."""
+    import soundfile as sf
+    x, sr = sf.read(str(master), dtype="float32")
+    m = x.mean(axis=1) if x.ndim == 2 else x
+    acc: dict[str, list[float]] = {}
+    for b in tl["beats"]:
+        r = regs.get(b["id"])
+        seg = m[int(b["start"] * sr):int(b["end"] * sr)]
+        if r and len(seg) > sr // 10:
+            acc.setdefault(r, []).append(float(20 * np.log10(np.sqrt((seg.astype(np.float64) ** 2).mean()) + 1e-12)))
+    return {r: round(float(np.mean(v)), 1) for r, v in acc.items()}
 
 
 def verify(path: Path) -> dict:
@@ -314,8 +364,68 @@ def fish_line_48k(mp3: Path, post_fx: str, level_db: float, gain_db: float = 0.0
     return x, dry
 
 
+def _take_measure(mp3: Path, text: str) -> dict:
+    """Measurement of one take, cached beside the clip (keyed by its size and mtime) so a rebuild re-uses it."""
+    side = mp3.with_suffix(".meas.json")
+    st = mp3.stat()
+    sig = f"{st.st_size}:{int(st.st_mtime)}"
+    if side.exists():
+        d = json.loads(side.read_text())
+        if d.get("sig") == sig:
+            return d["m"]
+    m = RG.measure_clip(mp3, text)
+    side.write_text(json.dumps({"sig": sig, "m": m}))
+    return m
+
+
+def synth_fish_registers(chapters: list[dict], fcast: dict, client: "FA.FishClient", use_cache: bool, log, prof: dict) -> tuple[dict, dict]:
+    """Registers scripts (`"registers": true`): per-beat cue / pace / temperature / gain from copycat/registers.py, and
+    best of three takes for character whisper / shout / break lines. Narrator: temperature 0.7, no respelling, no post-FX."""
+    lines, meta = {}, {}
+    fb = prof.get("role_fallback")
+    best = set(RG.best_of_ids(chapters, lambda b, c: VC.fish_entry(fcast, b["speaker"], c["id"], fb)[0]))
+    nb, k = sum(len(c["beats"]) for c in chapters), 0
+    trim = {"edge_keep": prof["edge_keep_s"], "sil_long": prof["silence_long_ms"], "sil_to": prof["silence_to_ms"]}
+    for c in chapters:
+        for b in c["beats"]:
+            k += 1
+            role, ent = VC.fish_entry(fcast, b["speaker"], c["id"], fb)
+            text = str(b.get("text", "")).strip()
+            if not text:
+                lines[b["id"]] = (np.zeros(int(0.3 * SR), np.float32), int(0.3 * SR))
+                meta[b["id"]] = {"role": role, "voice_id": ent["_id"], "spokenText": "", "cache_file": None}
+                continue
+            pf = RG.perform(b, role, ent)
+            spoken = RG.spoken(pf, apply_anime_pronunciation_map(text, prof.get("pronunciation")))
+            label = f"{role}:{ent.get('title', ent['_id'])}"
+            syn = lambda tag: client.synth(tag, spoken, ent["_id"], pf["speed"], pf["temperature"], voice_label=label, use_cache=use_cache)
+            take, bo = 0, None
+            if b["id"] in best:
+                takes = [syn(RG.take_id(b["id"], t)) for t in range(RG.BEST_OF)]
+                ms = [_take_measure(p, text) for p in takes]
+                take, scores = RG.choose_take(pf["register"], ms)
+                mp3 = takes[take]
+                bo = {"register": pf["register"], "kept": take, "scores": scores,
+                      "takes": [{"file": p.name, **{x: m.get(x) for x in ("f0", "range_st", "loud_db", "voiced", "wpm", "act")}} for p, m in zip(takes, ms)]}
+            else:
+                mp3 = syn(b["id"])
+            post_fx = "" if RG.is_narrator(role) else ent.get("post_fx", "")
+            lines[b["id"]] = fish_line_48k(mp3, post_fx, pf["gain_db"], float(ent.get("gain_db", 0.0)), **trim)
+            meta[b["id"]] = {"role": role, "voice_id": ent["_id"], "spokenText": spoken,
+                             "cache_file": str(mp3.relative_to(ROOT)) if mp3.is_relative_to(ROOT) else str(mp3),
+                             "speed": pf["speed"], "temperature": pf["temperature"], "register": pf["register"], "cue": pf["cue"],
+                             "gain_db": pf["gain_db"], "take": take}
+            if bo:
+                meta[b["id"]]["best_of"] = bo
+            if k % 20 == 0:
+                log(f"  synthesised {k}/{nb}")
+    return lines, meta
+
+
 def synth_fish(chapters: list[dict], fcast: dict, client: "FA.FishClient", use_cache: bool, log, prof: dict | None = None) -> tuple[dict, dict]:
     """-> (lines {beat id: (audio, dry_samples)}, meta {beat id: {...export fields}})."""
+    if prof and prof.get("registers"):
+        return synth_fish_registers(chapters, fcast, client, use_cache, log, prof)
     lines, meta = {}, {}
     nb = sum(len(c["beats"]) for c in chapters)
     k = 0
@@ -359,6 +469,8 @@ def write_exports(project: str, tl: dict, meta: dict, script: dict, out_dir: Pat
                      "captionText": b["text"], "spokenText": m.get("spokenText", ""), "direction": src[b["id"]].get("direction"),
                      "pause_ms": b["pause_ms"], "cache_file": m.get("cache_file"), "duration_ms": dur,
                      "start": b["start"], "end": b["end"]})
+        if "register" in m:          # registers scripts only
+            rows[-1].update({x: m[x] for x in ("register", "cue", "speed", "temperature", "gain_db", "take")})
     proj = ROOT / "copycat" / "projects" / project
     (proj / "episode1_beats.json").write_text(json.dumps({"project": project, "engine": engine, "model": model, "beats": rows}, indent=1, ensure_ascii=False))
     tj = json.loads((out_dir / "timing.json").read_text())
@@ -375,6 +487,10 @@ def write_exports(project: str, tl: dict, meta: dict, script: dict, out_dir: Pat
            "api_calls": stats.get("api_calls", 0), "cache_hits": stats.get("cache_hits", 0), "retries": stats.get("retries", 0),
            "http_429": stats.get("http_429", 0), "utf8_bytes_sent": stats.get("utf8_bytes_sent", 0), "flagged_clips": stats.get("flagged", []),
            "fallbacks": stats.get("fallbacks", []), "script_revision": script.get("revision")}
+    if any("register" in m for m in meta.values()):      # registers scripts only
+        regs = [m["register"] for m in meta.values() if "register" in m]
+        rep["registers"] = {r: regs.count(r) for r in RG.REGISTERS}
+        rep["best_of_three"] = [{"beat": bid, "role": m["role"], **m["best_of"]} for bid, m in meta.items() if m.get("best_of")]
     (out_dir / "voice_report.json").write_text(json.dumps(rep, indent=1))
     return rep
 
@@ -389,6 +505,9 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     fid = script.get("franchise") or FR.id_for_project(project)
     prof = AP.profile_for(fid)
     cast = VC.load_cast(cast_file or VC.cast_path(project))
+    regs_on = RG.enabled(script)          # Part 2 voice registers: only scripts with top-level "registers": true
+    if regs_on:
+        prof = RG.profile(prof)
     chapters = script["chapters"]
     if only_chapter:
         chapters = [c for c in chapters if c["id"] == only_chapter]
@@ -445,7 +564,8 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     # 3. buses
     pans = {sp: float(VC.fish_entry(fcast, sp, None, prof["role_fallback"])[1].get("pan", 0.0)) for sp in speakers} if engine == "fish" else None
     dlg = render_dialogue(tl, lines, cast, total, pans)
-    dlg = bus_compress(dlg)
+    dlg = bus_compress(dlg) if not regs_on else bus_compress(dlg, *RG.DIALOGUE_COMP)
+    reg_of = {b["id"]: b.get("register") for c in chapters for b in c["beats"]} if regs_on else {}
     N = len(dlg)
     speech_mask = np.zeros(N, bool)
     for a, b in speech_intervals(tl):
@@ -459,6 +579,8 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
         mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
     ev = SFX.plan_events(tl["beats"], [c["start"] for c in tl["cards"]], prof["stamp_offset_s"])
     dips = [(e["landing"] - 0.5, e["landing"] + 2.4, 8.0) for e in ev if e["name"] == "odometer_roll" and e.get("big")]
+    if regs_on:                       # music steps further back under whispers and low lines
+        dips += RG.duck_dips(tl["beats"], reg_of)
     curve = duck_curve(tl, total, below_db=prof["music_below_speech_db"], hold_tail=prof["join_safe"], dips=dips)
     gain = 10 ** (np.interp(np.arange(N) / SR, np.arange(len(curve)) / 100.0, curve) / 20.0)
     mus = (mus * gain[:, None]).astype(np.float32)
@@ -477,13 +599,17 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
 
     # 4. sum, compress, limit, loudnorm
     mix = dlg + mus + sfx_bus
-    mix = bus_compress(mix, thr_db=-20.0, ratio=1.6)
-    mix = true_peak_limit(mix, -3.0)
-    pre = out_dir / "_premaster.wav"
-    write_wav(pre, mix)
     master = out_dir / "master.wav"
     offset, ln, ver = 0.0, None, None
-    for attempt in range(3):
+    if regs_on:
+        mix = bus_compress(mix, *RG.MIX_COMP)
+        ln, ver = master_linear(mix, out_dir, prof["loud_tp"], log)
+    else:
+        mix = bus_compress(mix, thr_db=-20.0, ratio=1.6)
+        mix = true_peak_limit(mix, -3.0)
+        pre = out_dir / "_premaster.wav"
+        write_wav(pre, mix)
+    for attempt in range(0 if regs_on else 3):
         ln = loudnorm_two_pass(pre, master, offset, prof["loud_tp"])
         ver = verify(master)
         err = ver["integrated_lufs"] - LOUD_I
@@ -493,7 +619,8 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
         offset -= err
         if ver["true_peak_dbtp"] >= prof["loud_tp"]:
             mix = true_peak_limit(mix, -4.5); write_wav(pre, mix)
-    pre.unlink(missing_ok=True)
+    if not regs_on:
+        pre.unlink(missing_ok=True)
     for name, x in (("dialogue", dlg), ("music", mus), ("sfx", sfx_bus)):
         write_wav(out_dir / f"{name}.wav", x)
 
@@ -518,13 +645,16 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     mu_db = stem_rms_db(mus, speech_mask)
     loud = {**ver, "target_lufs": LOUD_I, "target_tp": prof["loud_tp"], "franchise": fid, "words_per_minute": round(sum(len(b["text"].split()) for b in tl["beats"]) / (total / 60), 1),
             "pass_integrated": abs(ver["integrated_lufs"] - LOUD_I) <= 0.5, "pass_true_peak": ver["true_peak_dbtp"] < prof["loud_tp"],
-            "pass_lra": ver["lra"] <= LOUD_LRA, "pass_silence": ver["silences_gt_2s_at_-45dB"] == 0, "engine": engine,
+            "pass_lra": ver["lra"] <= prof["loud_lra"], "pass_silence": ver["silences_gt_2s_at_-45dB"] == 0, "engine": engine,
             "duration_s": total, "beats": len(tl["beats"]), "cards": len(tl["cards"]),
             "longest_dialogue_gap_s": max(gaps) if gaps else 0.0, "average_pause_s": round(float(np.mean(pauses)), 3) if pauses else 0.0,
             "music_below_speech_db_during_speech": round(float(mu_db - sp_db), 1),
             "sfx_peak_vs_speech_peak_db": round(float(20 * np.log10(np.abs(sfx_bus).max() / max(speech_peak, 1e-9))), 1),
             "synth_seconds": round(synth_s, 1), "music_render_seconds": round(music_s, 1), "total_seconds": round(time.time() - t_all, 1),
             "synth_seconds_per_audio_minute": round(synth_s / (total / 60), 1), "loudnorm": ln["pass2"]}
+    if regs_on:
+        loud["registers"] = True
+        loud["register_speech_rms_db"] = register_levels(master, tl, reg_of)
     (out_dir / "loudness.json").write_text(json.dumps(loud, indent=1))
     return loud
 

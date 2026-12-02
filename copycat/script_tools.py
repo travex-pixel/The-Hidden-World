@@ -253,6 +253,12 @@ def main(argv):
         errs.append("revision marker missing")
     if st["nonc"] / st["cuts"] > 0.2:
         errs.append("non_canon > 20%")
+    if s.get("registers") is True:      # Part 2 voice registers (copycat/registers.py)
+        try:
+            from . import registers as _rg
+        except ImportError:
+            import registers as _rg
+        errs += [f"registers: {e}" for e in _rg.check(s)[0]]
     for e in errs:
         print("VIOLATION:", e)
     print("OK" if not errs else f"{len(errs)} violation(s)")

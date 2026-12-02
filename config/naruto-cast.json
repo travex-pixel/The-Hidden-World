@@ -561,6 +561,9 @@
      ]
     },
     "language_note": "Spanish model: keep speed at 1.0 (1.06+ makes the pitch jump up)"
+   },
+   "registers": {
+    "max_pace": 1.0
    }
   },
   "MIZUKI": {
@@ -931,6 +934,9 @@
      ]
     },
     "language_note": "Portuguese model: English cues are ignored or absorbed; write energy with punctuation"
+   },
+   "registers": {
+    "max_pace": 1.0
    }
   },
   "KAKASHI": {
@@ -1663,6 +1669,11 @@
      ]
     },
     "language_note": "Portuguese model: no growl/echo chain (owner heard it raw and liked it); optional cavern variant is reel-only"
+   },
+   "registers": {
+    "whisper": {
+     "gain_db": -3.0
+    }
    }
   },
   "NARRATOR": {
@@ -4021,7 +4032,328 @@
      "usage": 11519,
      "likes": 51
     }
-   ]
+   ],
+   "registers": {
+    "whisper": {
+     "gain_db": -3.0
+    }
+   }
+  },
+  "TSUNADE": {
+   "_id": "d1ce019f4c1a41669700705a5d17a365",
+   "title": "Tsunade",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-02): English model titled Tsunade, highest usage (6013) of the English Tsunade models; two English 'tsunade'/'Lady tsunade' models whose description says male voice were rejected. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "d1ce019f4c1a41669700705a5d17a365",
+     "title": "Tsunade",
+     "languages": [
+      "en"
+     ],
+     "usage": 6013,
+     "likes": 48
+    },
+    {
+     "_id": "c8b31a80a9c9423b9bb4fc790f9c0039",
+     "title": "Tsunade",
+     "languages": [
+      "en"
+     ],
+     "usage": 2650,
+     "likes": 14
+    },
+    {
+     "_id": "d907ca34de35424dace40e5f4f60628c",
+     "title": "Tsunade",
+     "languages": [
+      "en"
+     ],
+     "usage": 1357,
+     "likes": 3
+    }
+   ],
+   "measured": {
+    "f0_hz": 204.0,
+    "wpm": 206.1,
+    "line_register": "drive"
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "FUKASAKU": {
+   "_id": "e46bac392f054e0ab955e55782f9e464",
+   "title": "Fukasaku",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-02): the only English Fukasaku model (14 uses; a Spanish one has 82). Few uses: confirm by ear on the A/B reel. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "e46bac392f054e0ab955e55782f9e464",
+     "title": "Fukasaku",
+     "languages": [
+      "en"
+     ],
+     "usage": 14,
+     "likes": 0
+    },
+    {
+     "_id": "5d4de0becf884389bacc9d97e38aa69a",
+     "title": "Fukasaku",
+     "languages": [
+      "es"
+     ],
+     "usage": 82,
+     "likes": 1
+    }
+   ],
+   "measured": {
+    "f0_hz": 112.7,
+    "wpm": 183.6,
+    "line_register": "low"
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "DEIDARA": {
+   "_id": "1046ac36afc741fdaeaf5b5e83fd9b98",
+   "title": "Deidara",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-02): English model titled Deidara, highest usage (1881) of the English Deidara models. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "1046ac36afc741fdaeaf5b5e83fd9b98",
+     "title": "Deidara",
+     "languages": [
+      "en"
+     ],
+     "usage": 1881,
+     "likes": 8
+    },
+    {
+     "_id": "bf547e5d8682417f9581692d6a814795",
+     "title": "Deidara",
+     "languages": [
+      "en"
+     ],
+     "usage": 917,
+     "likes": 0
+    },
+    {
+     "_id": "31aa83bdc86b4b66ba28c10c80e84eb2",
+     "title": "Deidara",
+     "languages": [
+      "en"
+     ],
+     "usage": 852,
+     "likes": 1
+    }
+   ],
+   "measured": {
+    "f0_hz": 291.3,
+    "wpm": 142.5,
+    "line_register": "shout"
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "SASORI": {
+   "_id": "a5bbd43e5c964b13a0004bdbe20cae00",
+   "title": "Sasori",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-02): English model titled Sasori ('Sasori from Naruto and the Akatsuki'), highest usage (2806) of the English Sasori models. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "a5bbd43e5c964b13a0004bdbe20cae00",
+     "title": "Sasori",
+     "languages": [
+      "en"
+     ],
+     "usage": 2806,
+     "likes": 17
+    },
+    {
+     "_id": "28e07d9f7e08480e974739f33b0e33f5",
+     "title": "Sasori",
+     "languages": [
+      "en"
+     ],
+     "usage": 114,
+     "likes": 4
+    },
+    {
+     "_id": "0bbd0e139feb4b919b1192858d368be5",
+     "title": "Sasori",
+     "languages": [
+      "es"
+     ],
+     "usage": 3264,
+     "likes": 31
+    }
+   ],
+   "measured": {
+    "f0_hz": 121.0,
+    "wpm": 187.5,
+    "line_register": "low"
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "PAIN": {
+   "_id": "0460d5c78cc94270b08e4d6e2e341488",
+   "title": "Pain from Naruto (Troy Baker) v1",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-02): English model 'Pain from Naruto (Troy Baker) v1' (Pain's English dub actor), 11168 uses. Higher-usage English models titled just 'PAIN'/'Pain' (25226, 12033) name no character and were not taken (pain is a common word). Measured slow and very deep (84 wpm, 66 Hz) on a low line: by design, confirm by ear. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "0460d5c78cc94270b08e4d6e2e341488",
+     "title": "Pain from Naruto (Troy Baker) v1",
+     "languages": [
+      "en"
+     ],
+     "usage": 11168,
+     "likes": 28
+    },
+    {
+     "_id": "7af0ec8b0d7d42a6afcd0b6747aeaf75",
+     "title": "naruto pain",
+     "languages": [
+      "en"
+     ],
+     "usage": 2315,
+     "likes": 3
+    },
+    {
+     "_id": "34da1f23c3154d6e8d5a0a25851279ed",
+     "title": "Pain Nagato",
+     "languages": [
+      "en"
+     ],
+     "usage": 1531,
+     "likes": 6
+    }
+   ],
+   "measured": {
+    "f0_hz": 66.0,
+    "wpm": 84.4,
+    "line_register": "low"
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "SHIKAMARU": {
+   "_id": "c1880262b39c45808d0aa9ba16c731f6",
+   "title": "Shikamaru",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-02): English model titled Shikamaru ('Shikamaru of the leaf village'), highest usage (7014) of the English Shikamaru models. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "c1880262b39c45808d0aa9ba16c731f6",
+     "title": "Shikamaru",
+     "languages": [
+      "en"
+     ],
+     "usage": 7014,
+     "likes": 26
+    },
+    {
+     "_id": "732ceebbd26548c8839a02ffe500ec2f",
+     "title": "Shikamaru",
+     "languages": [
+      "en"
+     ],
+     "usage": 3574,
+     "likes": 15
+    },
+    {
+     "_id": "c19559e584134bdaa7348dad20d63d62",
+     "title": "Shikamaru",
+     "languages": [
+      "en"
+     ],
+     "usage": 1714,
+     "likes": 12
+    }
+   ],
+   "measured": {
+    "f0_hz": 129.8,
+    "wpm": 173.7,
+    "line_register": "level"
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "SHIZUNE": {
+   "_id": "a7605cb5aba9409b92cb76a8d16f5501",
+   "title": "Shizune",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-02): no English Shizune model exists on fish.audio; the only Shizune model is Spanish (459 uses). It speaks the English line intelligibly (speech-recognition check), as IRUKA's Spanish model does. Confirm by ear. Pinned so a cast_director/audition refresh does not overwrite it.",
+   "candidates": [
+    {
+     "_id": "a7605cb5aba9409b92cb76a8d16f5501",
+     "title": "Shizune",
+     "languages": [
+      "es"
+     ],
+     "usage": 459,
+     "likes": 7
+    }
+   ],
+   "measured": {
+    "f0_hz": 389.3,
+    "wpm": 150.3,
+    "line_register": "break"
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist; speakers fell back to DEFAULT"
   }
  },
  "warnings": [],
@@ -4051,5 +4383,5 @@
   "credit_after": 1.0
  },
  "_energy": "Energy lock 2026-11-29: speed/temperature/post_fx/delivery on the pinned roles come from build/copycat/naruto-auditions/energy/ (see energy_index.md, copycat/delivery.py, projects/naruto-whatif-ep01/DELIVERY_NOTES.md). Voice ids and pins untouched.",
- "name_match_note": "2026-12-01: ITACHI owner pick; DANZO ZABUZA HAKU OROCHIMARU KABUTO NEJI GAARA LEE KISAME JIRAIYA picked by character-name search (variant name_match, each with top candidates and _previous). TAZUNA INARI GATO IBIKI ANKO kept: no English model for that character."
+ "name_match_note": "2026-12-01: ITACHI owner pick; DANZO ZABUZA HAKU OROCHIMARU KABUTO NEJI GAARA LEE KISAME JIRAIYA picked by character-name search (variant name_match, each with top candidates and _previous). TAZUNA INARI GATO IBIKI ANKO kept: no English model for that character. 2026-12-02 (Part 2): TSUNADE FUKASAKU DEIDARA SASORI PAIN SHIKAMARU SHIZUNE added the same way (English model of that character first, then usage; other characters/voices with the same name rejected); SHIZUNE has no English model (Spanish one used)."
 }

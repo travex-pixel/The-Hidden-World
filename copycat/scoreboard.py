@@ -9,7 +9,9 @@ edit.json block::
 
     "scoreboard": {"start_years": 13 | null,          # segments 2-4: showing the previous segment's last value from frame 0
                    "events": [{"t": 41.2, "years": 0, "beat": "b006"}, ...],
-                   "moment_years": 1000, "label": "YEARS TRAINED", "moment_text": "1,000 YEARS"}
+                   "moment_years": 1000, "label": "YEARS TRAINED", "moment_text": "1,000 YEARS",
+                   # optional (CONTRACT section 21): "moment_beat": "b123" (the moment is that counter beat, whatever its value;
+                   # "moment_years": null = no number milestone), "gold_from_start": true (gold from frame 0; default: start >= moment_years)}
 
 Look: a dark rounded plate with a thin orange keyline in the top-left safe area (10 % of the frame height), a small caps label
 (Bebas Neue) over mechanical odometer drums (Anton) - one drum per digit, each in its own dark tile with drum shading and
@@ -19,9 +21,13 @@ Events
 * ``first``  (the first event when there is no ``start_years``): slide in from the left with a small overshoot.
 * ``tick``   digits roll from the old to the new value over 0.9 s (per-digit stagger, fast spin, ease-out, a little mechanical
   settle), the plate pops 1.0 -> 1.18 -> 1.0, a warm glow pulses, sparks fly; for ~1.6 s the badge stays 6 % enlarged, then settles.
-* ``moment`` (the first event that reaches ``moment_years`` = 1000): the drums roll 999 -> 1,000 (1.5 s) while the badge swings out to
-  the top centre at 1.6x; at the landing the plate flashes gold, two ring shockwaves leave it, the whole frame takes a 6-frame
-  white flash, gold sparks burst, and "1,000 YEARS" slides out under the plate; after 2 s it returns to the corner - gold from then on.
+* ``moment`` (the first event that reaches ``moment_years`` = 1000, or the ``moment_beat`` event): the drums roll 999 -> 1,000 (1.5 s,
+  every drum spins) while the badge swings out to the top centre at 1.6x; at the landing the plate flashes gold, two ring shockwaves
+  leave it, the whole frame takes a 6-frame white flash, gold sparks burst, and "1,000 YEARS" slides out under the plate; after 2 s it
+  returns to the corner - gold from then on.
+
+A five-digit value ("10,000") widens the plate to the right (``plate_width``: the drums keep the 4-digit side margin, the label keeps
+its size); the width eases with the drum layout while the new digit rolls in.  Up to "9,999" the plate is always ``PW`` wide.
 
 Corner rule (``badge_mode``): a ``clone_grid`` shot whose panels reach the badge (or any mosaic) and every paper ``insert`` shot
 put the badge in COMPACT mode (0.70x, docked closer to the corner); stills and cards keep it at full size.  The mode blends over
@@ -32,6 +38,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+from types import SimpleNamespace
 
 import cv2
 import numpy as np
@@ -51,6 +58,9 @@ CAP_PT = 57                        # Anton size of the digits (cap height 0.88 e
 TILE_W, TILE_H, TILE_Y, TILE_GAP = 35, 62, 38, 3
 PITCH = 68                         # drum cell pitch (> TILE_H: neighbours never show at rest)
 COMMA_W = 13
+NUM_PAD = 23                       # side margin of the number inside the plate ("1,000" in PW); wider numbers widen the plate
+LAYOUT_S = 0.35                    # drum layout easing when the digit count changes (plate width unchanged)
+GROW_S, GROW_LEAD = 0.50, 0.15     # plate widening ("9,470" -> "10,000"): eases with the new leading drum's fade-in
 GLOW_PAD = 80
 S_HI = 1.7                         # hi-res canvas scale (the badge is rendered once at 1.7x and resized)
 ORANGE = (255, 122, 26)
@@ -67,6 +77,7 @@ HOLD_AMT, HOLD_END, HOLD_FALL = 0.06, 1.6, 0.6
 SLIDE_S = 0.62
 MOMENT_HOLD_S, MOMENT_RETURN_S = 2.0, 0.85
 MOMENT_SCALE = 1.6
+GOLD_GLOW = 0.25                   # residual glow of a gold badge (after its moment, or gold from the start)
 FLASH_FRAMES, FLASH_PEAK = 6, 0.30
 COMPACT_BLEND_FRAMES = 9
 HALF = 10                          # symbol index of the "1/2" cell on the units drum
@@ -118,6 +129,30 @@ def layout_x(n):
     return out, total
 
 
+def n_digits(v):
+    """Number of drums a value shows (0.5 = one 1/2 drum)."""
+    if v is None or abs(v - 0.5) < 1e-9:
+        return 1
+    return len(str(int(round(v))))
+
+
+def plate_width(n):
+    """Plate width (design px) for an n-digit number: PW up to "9,999"; "10,000" and up widen the plate so the drums keep NUM_PAD."""
+    return max(PW, layout_x(n)[1] + 2 * NUM_PAD)
+
+
+def layout_k(e, tau):
+    """0 -> 1 progress of the drum layout (and plate width) during event e, tau s after it.  A digit-count change that keeps the
+    plate width slides the drums over LAYOUT_S (as always); one that widens the plate waits for the new leading drum, which starts
+    last (per-drum stagger), and grows with its fade-in, so the plate never shows an empty slot."""
+    n_old, n_new = n_digits(e["old"]), n_digits(e["years"])
+    if plate_width(n_old) == plate_width(n_new):
+        return sstep(tau / LAYOUT_S)
+    stag = STAGGER * (1.6 if e["kind"] == "moment" else 1.0)
+    t0 = max(0.0, stag * (max(n_old, n_new) - 1) - GROW_LEAD)
+    return sstep((tau - t0) / GROW_S)
+
+
 # --------------------------------------------------------------------------- timeline
 class Timeline:
     """Counter events -> the badge state at any time.  Pure maths, no drawing."""
@@ -125,24 +160,29 @@ class Timeline:
     def __init__(self, spec):
         spec = spec or {}
         self.start = spec.get("start_years")
-        self.moment_years = spec.get("moment_years", 1000)
+        self.moment_years = spec.get("moment_years", 1000)       # None: no number milestone
+        self.moment_beat = spec.get("moment_beat")               # the moment is this counter beat (an event), whatever its value
         self.label = spec.get("label", "YEARS TRAINED")
-        self.moment_text = spec.get("moment_text", "1,000 YEARS")
+        self.moment_text = spec.get("moment_text", f"{fmt_years(self.moment_years)} YEARS" if self.moment_years is not None else "")
         raw = sorted(({"t": float(e["t"]), "years": float(e["years"]), "beat": e.get("beat")} for e in spec.get("events") or []),
                      key=lambda e: e["t"])
-        cur, self.events, moment_done = self.start, [], bool(self.start is not None and self.start >= self.moment_years)
+        by_number = self.moment_beat is None and self.moment_years is not None
+        reached = bool(by_number and self.start is not None and self.start >= self.moment_years)
+        cur, self.events, moment_done = self.start, [], reached
         for e in raw:
-            if cur is not None and abs(e["years"] - cur) < 1e-9:
-                continue                                        # a repeated value is not a tick
+            beat_moment = (self.moment_beat is not None and not moment_done and cur is not None and e["beat"] == self.moment_beat)
+            if cur is not None and abs(e["years"] - cur) < 1e-9 and not beat_moment:
+                continue                                        # a repeated value is not a tick (an event moment still plays)
             kind = "first" if cur is None else "tick"
-            if cur is not None and not moment_done and e["years"] >= self.moment_years > cur:
+            if beat_moment or (by_number and cur is not None and not moment_done and e["years"] >= self.moment_years > cur):
                 kind, moment_done = "moment", True
             self.events.append(dict(e, old=cur, kind=kind, idx=len(self.events),
                                     roll=0.0 if kind == "first" else (MOMENT_ROLL if kind == "moment" else TICK_ROLL)))
             cur = e["years"]
         self.moment = next((e for e in self.events if e["kind"] == "moment"), None)
         self.first_t = self.events[0]["t"] if self.events and self.start is None else None
-        self.gold_from_start = bool(self.start is not None and self.start >= self.moment_years)
+        gfs = spec.get("gold_from_start")                       # explicit: Part 2 films start where Part 1 ended (gold)
+        self.gold_from_start = reached if gfs is None else bool(gfs)
 
     @property
     def active(self):
@@ -178,7 +218,7 @@ class Timeline:
         if self.moment is not None:
             L = self.landing()
             if t >= L:
-                st["gold"] = sstep((t - L) / 0.28)
+                st["gold"] = max(st["gold"], sstep((t - L) / 0.28))
                 st["since_landing"] = t - L
             if e["kind"] == "moment" or t >= self.moment["t"]:
                 tm = t - self.moment["t"]
@@ -232,41 +272,57 @@ def _lerp(a, b, k):
     return tuple(a[i] + (b[i] - a[i]) * k for i in range(len(a)))
 
 
+def _plate_parts(K, px, w):
+    """The width-dependent sprites of a plate w design px wide (hi-res px): canvas, plate mask, shadow, fill, keylines, glow, sheen."""
+    o = SimpleNamespace()
+    o.cw, o.ch = px(w + 2 * MARGIN), px(PH + 2 * MARGIN)
+    o.ox = o.oy = px(MARGIN)
+    pw, ph = px(w), px(PH)
+    o.pw, o.ph = pw, ph
+    r = px(PLATE_R)
+    plate_mask = np.asarray(_rr(pw, ph, r), np.float32) / 255
+    o.plate_mask = plate_mask
+    # shadow (baked, premultiplied black)
+    sh = Image.new("L", (o.cw, o.ch), 0)
+    sh.paste(Image.fromarray((plate_mask * 255).astype(np.uint8)), (o.ox, o.oy + px(5)))
+    o.shadow = np.asarray(sh.filter(ImageFilter.GaussianBlur(px(11))), np.float32) / 255 * 0.78
+    # plate fill: vertical gradient, faint top sheen
+    yy = np.linspace(0, 1, ph, dtype=np.float32)[:, None]
+    base = np.stack([14 + 8 * (1 - yy), 13 + 7 * (1 - yy), 18 + 10 * (1 - yy)], -1) * np.ones((1, pw, 1), np.float32)
+    base[:px(2.0)] += 18
+    o.fill_rgb = base
+    o.fill_a = plate_mask * 0.86
+    # keyline ring masks (outer line + faint inner line)
+    kl = Image.new("L", (pw * 2, ph * 2), 0)
+    d = ImageDraw.Draw(kl)
+    w2 = max(2, int(round(2.0 * K)))
+    d.rounded_rectangle([0, 0, pw * 2 - 1, ph * 2 - 1], radius=r * 2, outline=255, width=w2 * 2 // 1)
+    o.keyline = np.asarray(kl.resize((pw, ph), Image.LANCZOS), np.float32) / 255
+    inner = Image.new("L", (pw * 2, ph * 2), 0)
+    g = px(5) * 2
+    ImageDraw.Draw(inner).rounded_rectangle([g, g, pw * 2 - 1 - g, ph * 2 - 1 - g], radius=max(2, r * 2 - g), outline=255, width=2)
+    o.inner = np.asarray(inner.resize((pw, ph), Image.LANCZOS), np.float32) / 255
+    # glow mask (frame level, 1x design px scaled with the badge)
+    g = px(GLOW_PAD)
+    gm = Image.new("L", (pw + 2 * g, ph + 2 * g), 0)
+    gm.paste(Image.fromarray((plate_mask * 255).astype(np.uint8)), (g, g))
+    o.glow = np.asarray(gm.filter(ImageFilter.GaussianBlur(px(26))), np.float32) / 255
+    o.glow_pad = g
+    # sweep sheen: diagonal soft band
+    o.sheen_coord = np.arange(pw, dtype=np.float32)[None, :] - np.arange(ph, dtype=np.float32)[:, None] * 0.55
+    return o
+
+
 class _Sprites:
-    """Everything static, rendered once per output size at S_HI x the 1080p design px."""
+    """Everything static, rendered once per output size at S_HI x the 1080p design px (a wider plate for 5+ digits on demand)."""
 
     def __init__(self, H, label):
         self.K = S_HI * H / 1080.0
         K = self.K
         px = lambda v: int(round(v * K))
         self.px = px
-        self.cw, self.ch = px(PW + 2 * MARGIN), px(PH + 2 * MARGIN)
-        self.ox = self.oy = px(MARGIN)
-        pw, ph = px(PW), px(PH)
-        self.pw, self.ph = pw, ph
-        r = px(PLATE_R)
-        plate_mask = np.asarray(_rr(pw, ph, r), np.float32) / 255
-        self.plate_mask = plate_mask
-        # shadow (baked, premultiplied black)
-        sh = Image.new("L", (self.cw, self.ch), 0)
-        sh.paste(Image.fromarray((plate_mask * 255).astype(np.uint8)), (self.ox, self.oy + px(5)))
-        self.shadow = np.asarray(sh.filter(ImageFilter.GaussianBlur(px(11))), np.float32) / 255 * 0.78
-        # plate fill: vertical gradient, faint top sheen
-        yy = np.linspace(0, 1, ph, dtype=np.float32)[:, None]
-        base = np.stack([14 + 8 * (1 - yy), 13 + 7 * (1 - yy), 18 + 10 * (1 - yy)], -1) * np.ones((1, pw, 1), np.float32)
-        base[:px(2.0)] += 18
-        self.fill_rgb = base
-        self.fill_a = plate_mask * 0.86
-        # keyline ring masks (outer line + faint inner line)
-        kl = Image.new("L", (pw * 2, ph * 2), 0)
-        d = ImageDraw.Draw(kl)
-        w2 = max(2, int(round(2.0 * K)))
-        d.rounded_rectangle([0, 0, pw * 2 - 1, ph * 2 - 1], radius=r * 2, outline=255, width=w2 * 2 // 1)
-        self.keyline = np.asarray(kl.resize((pw, ph), Image.LANCZOS), np.float32) / 255
-        inner = Image.new("L", (pw * 2, ph * 2), 0)
-        g = px(5) * 2
-        ImageDraw.Draw(inner).rounded_rectangle([g, g, pw * 2 - 1 - g, ph * 2 - 1 - g], radius=max(2, r * 2 - g), outline=255, width=2)
-        self.inner = np.asarray(inner.resize((pw, ph), Image.LANCZOS), np.float32) / 255
+        self.__dict__.update(vars(_plate_parts(K, px, PW)))       # the PW plate lives on the sprites themselves
+        self._plates = {}
         # label masks (normal / moment text are made lazily)
         self._lab = {}
         self.label = label
@@ -293,20 +349,24 @@ class _Sprites:
         cm = Image.new("L", (px(COMMA_W), self.th), 0)
         ImageDraw.Draw(cm).text((px(COMMA_W) / 2, base + px(1)), ",", font=font("anton", CAP_PT * K * 0.66), fill=255, anchor="ms")
         self.comma = np.asarray(cm, np.float32) / 255
-        # glow mask (frame level, 1x design px scaled with the badge)
-        g = px(GLOW_PAD)
-        gm = Image.new("L", (pw + 2 * g, ph + 2 * g), 0)
-        gm.paste(Image.fromarray((plate_mask * 255).astype(np.uint8)), (g, g))
-        self.glow = np.asarray(gm.filter(ImageFilter.GaussianBlur(px(26))), np.float32) / 255
-        self.glow_pad = g
-        # sweep sheen: diagonal soft band
-        xs = np.arange(pw, dtype=np.float32)[None, :] - np.arange(ph, dtype=np.float32)[:, None] * 0.55
-        self.sheen_coord = xs
 
-    def label_mask(self, text, pt=LABEL_PT, track=LABEL_TRACK):
-        key = (text, pt, track)
+    def plate(self, w):
+        """Plate sprites for a plate w design px wide: the sprites themselves at PW, else built once per hi-res px width."""
+        if w == PW:
+            return self
+        key = self.px(w)
+        if key not in self._plates:
+            if len(self._plates) > 24:
+                self._plates.clear()
+            self._plates[key] = _plate_parts(self.K, self.px, key / self.K)
+        return self._plates[key]
+
+    def label_mask(self, text, pt=LABEL_PT, track=LABEL_TRACK, width=None):
+        """Label mask, sized to fit the PW plate (it never grows with a wider plate) and centred in `width` hi-res px (default PW)."""
+        key = (text, pt, track) if width is None else (text, pt, track, width)
         if key not in self._lab:
             K = self.K
+            mw = self.pw if width is None else width
             f = font("bebas", pt * K)
             tw = sum(f.getlength(c) for c in text) + track * K * (len(text) - 1)
             if tw > self.pw * 0.86:                       # a longer label shrinks (size and tracking) to fit the plate; "YEARS TRAINED" never does
@@ -314,9 +374,9 @@ class _Sprites:
                 pt, track = pt * k, track * k
                 f = font("bebas", pt * K)
                 tw = sum(f.getlength(c) for c in text) + track * K * (len(text) - 1)
-            m = Image.new("L", (self.pw, int(round(pt * 1.1 * K))), 0)
+            m = Image.new("L", (mw, int(round(pt * 1.1 * K))), 0)
             d = ImageDraw.Draw(m)
-            x = (self.pw - tw) / 2
+            x = (mw - tw) / 2
             for c in text:
                 d.text((x, 0), c, font=f, fill=255)
                 x += f.getlength(c) + track * K
@@ -376,7 +436,7 @@ class ScoreboardPainter:
         dur = max(roll - stag * (n - 1), 0.25)
         lay_o, w_o = layout_x(n_old)
         lay_n, w_n = layout_x(n_new)
-        lk = sstep(tau / 0.35)
+        lk = layout_k(e, tau)
         lay = {}
         for key in set(lay_o) | set(lay_n):
             lay[key] = lay_o[key] + (lay_n[key] - lay_o[key]) * lk if key in lay_o and key in lay_n else lay_n.get(key, lay_o.get(key))
@@ -390,7 +450,7 @@ class ScoreboardPainter:
             d = (b - a0) % L
             if k == 0:
                 T = d + L * (3 if moment else 2)                 # the units drum always spins; the others only when they change
-            elif d == 0 and not fresh:
+            elif d == 0 and not fresh and not moment:            # (in the moment every drum spins, even one that lands where it was)
                 T = 0
             else:
                 T = d + L * (2 if moment else 1)
@@ -409,18 +469,19 @@ class ScoreboardPainter:
     # ---- badge canvas -------------------------------------------------------------------------------------------
     def _canvas(self, st, t, fx):
         S = self.spr
-        cv_rgb = np.zeros((S.ch, S.cw, 3), np.float32)
-        cv_a = np.zeros((S.ch, S.cw), np.float32)
+        P = S.plate(fx.get("pw", PW))                    # plate sprites (S itself at PW)
+        cv_rgb = np.zeros((P.ch, P.cw, 3), np.float32)
+        cv_a = np.zeros((P.ch, P.cw), np.float32)
         gold, glow = fx["gold"], fx["glow"]
         # shadow
-        cv_a[:] = S.shadow
+        cv_a[:] = P.shadow
         # plate
-        _paste(cv_rgb, cv_a, S.fill_a, S.fill_rgb, S.ox, S.oy)
+        _paste(cv_rgb, cv_a, P.fill_a, P.fill_rgb, P.ox, P.oy)
         # tiles + digits
         cols, lay, nw, comma_a = self._columns(st, t)
         K = S.K
-        cx = S.ox + S.pw / 2
-        ty = S.oy + S.px(TILE_Y)
+        cx = P.ox + P.pw / 2
+        ty = P.oy + S.px(TILE_Y)
         dig_top = np.array(_lerp(CREAM[0], GOLD_DIG[0], gold), np.float32)
         dig_bot = np.array(_lerp(CREAM[1], GOLD_DIG[1], gold), np.float32)
         warm = np.array((255, 176, 86), np.float32)
@@ -445,29 +506,42 @@ class ScoreboardPainter:
         if comma_a > 0.01 and ("c",) in lay:
             _paste(cv_rgb, cv_a, S.comma, tuple(dig_bot), int(round(cx + lay[("c",)] * K - S.px(COMMA_W) / 2)), ty, comma_a)
         # label (moment: crossfades nothing - the banner carries the text)
-        lab = S.label_mask(self.tl.label)
+        lab = S.label_mask(self.tl.label, width=None if P is S else P.pw)
         lcol = _lerp(LABEL_RGB, LABEL_GOLD, gold)
-        _paste(cv_rgb, cv_a, lab, tuple(lcol), S.ox, S.oy + S.px(LABEL_Y - 3), 0.96)
+        _paste(cv_rgb, cv_a, lab, tuple(lcol), P.ox, P.oy + S.px(LABEL_Y - 3), 0.96)
         # keylines
         kcol = _lerp(ORANGE, GOLD, gold)
         kcol = _lerp(kcol, (255, 236, 190), 0.55 * fx["flashplate"])
-        _paste(cv_rgb, cv_a, S.keyline, tuple(kcol), S.ox, S.oy, min(1.0, 0.92 + 0.08 * glow))
-        _paste(cv_rgb, cv_a, S.inner, tuple(kcol), S.ox, S.oy, 0.16 + 0.18 * glow + 0.3 * fx["flashplate"])
+        _paste(cv_rgb, cv_a, P.keyline, tuple(kcol), P.ox, P.oy, min(1.0, 0.92 + 0.08 * glow))
+        _paste(cv_rgb, cv_a, P.inner, tuple(kcol), P.ox, P.oy, 0.16 + 0.18 * glow + 0.3 * fx["flashplate"])
         # sheen sweep over the plate (tick: soft, moment: strong)
         if fx["sheen"] is not None and fx["sheen_a"] > 0:
-            c = fx["sheen"] * (S.pw + S.ph * 0.55 + 90 * K) - 45 * K
-            band = np.exp(-((S.sheen_coord - c) / (22 * K)) ** 2) * S.plate_mask * fx["sheen_a"]
-            _paste(cv_rgb, cv_a, band, (255, 244, 220), S.ox, S.oy)
+            c = fx["sheen"] * (P.pw + P.ph * 0.55 + 90 * K) - 45 * K
+            band = np.exp(-((P.sheen_coord - c) / (22 * K)) ** 2) * P.plate_mask * fx["sheen_a"]
+            _paste(cv_rgb, cv_a, band, (255, 244, 220), P.ox, P.oy)
         # plate flash (moment landing): fill the plate with warm white
         if fx["flashplate"] > 0:
-            _paste(cv_rgb, cv_a, S.plate_mask, (255, 226, 150), S.ox, S.oy, 0.55 * fx["flashplate"])
+            _paste(cv_rgb, cv_a, P.plate_mask, (255, 226, 150), P.ox, P.oy, 0.55 * fx["flashplate"])
         return cv_rgb, cv_a
 
     # ---- effects state ------------------------------------------------------------------------------------------
+    @staticmethod
+    def _plate_w(st):
+        """Plate width (design px) in this state: PW up to 4 digits; while a tick changes the digit count it eases with the drum layout."""
+        e, tau = st["event"], st["tau"]
+        w_new = plate_width(n_digits(st["value"]))
+        if e is None or tau is None or e["kind"] == "first" or e["old"] is None:
+            return w_new
+        w_old = plate_width(n_digits(e["old"]))
+        if w_old == w_new:
+            return w_new
+        return w_old + (w_new - w_old) * layout_k(e, tau)
+
     def _pose(self, st, t, compact):
-        """-> dict(scale, x, y (plate top-left, output px), alpha, glow, gold, flashplate, sheen, sheen_a)."""
+        """-> dict(scale, x, y (plate top-left, output px), pw (plate width, design px), alpha, glow, gold, flashplate, sheen, sheen_a)."""
         r, W, H = self.r, self.W, self.H
         e, tau = st["event"], st["tau"]
+        pw = self._plate_w(st)
         s_c = 1.0 + (COMPACT[0] - 1.0) * compact
         x_c = (CORNER[0] + (COMPACT[1][0] - CORNER[0]) * compact) * r
         y_c = (CORNER[1] + (COMPACT[1][1] - CORNER[1]) * compact) * r
@@ -480,7 +554,7 @@ class ScoreboardPainter:
         if tau is not None and e is not None:
             if e["kind"] == "first":
                 sl = st["slide"]
-                x_off = -(PW + 70) * r * (1 - ease_out_back(sl, 1.0)) if sl < 1 else 0.0
+                x_off = -(pw + 70) * r * (1 - ease_out_back(sl, 1.0)) if sl < 1 else 0.0
                 alpha = sstep(sl / 0.35)
                 glow = max(0.0, 1 - tau / 1.1) * 0.7 * sstep(tau / 0.3)
                 if 0.25 < tau < 1.0:
@@ -504,19 +578,21 @@ class ScoreboardPainter:
             sl_ = st["since_landing"]
             if sl_ is not None:
                 flashplate = max(0.0, 1 - sl_ / 0.45)
-                glow = max(glow, 0.9 * max(0.0, 1 - sl_ / 3.0) + 0.25)
+                glow = max(glow, 0.9 * max(0.0, 1 - sl_ / 3.0) + GOLD_GLOW)
                 if sl_ < 0.9:
                     sheen, sheen_a = sl_ / 0.9, 0.85
+        if self.tl.gold_from_start:                      # already gold: it carries the after-moment glow from frame 0 (Part 1's last look)
+            glow = max(glow, GOLD_GLOW)
         h = st["hold"]
         x, y = x_c, y_c
         if h > 0:
             hs = MOMENT_SCALE
-            hx = W / 2 - PW * hs * r / 2
+            hx = W / 2 - pw * hs * r / 2
             hy = 0.145 * H
             scale = scale * (1 - h) + hs * h
             x = x_c * (1 - h) + hx * h
             y = y_c * (1 - h) + hy * h
-        return dict(scale=scale, x=x + x_off, y=y, alpha=alpha, glow=max(glow, 0.0), glow_b=glow_b, gold=gold,
+        return dict(scale=scale, x=x + x_off, y=y, pw=pw, alpha=alpha, glow=max(glow, 0.0), glow_b=glow_b, gold=gold,
                     flashplate=flashplate, sheen=sheen, sheen_a=sheen_a, hold=h)
 
     # ---- frame level effects ------------------------------------------------------------------------------------
@@ -533,10 +609,11 @@ class ScoreboardPainter:
         S = self.spr
         if amount <= 0.004:
             return
+        P = S.plate(pose.get("pw", PW))
         f = pose["scale"] * self.r / S.K
-        g = cv2.resize(S.glow, None, fx=f, fy=f, interpolation=cv2.INTER_LINEAR)
+        g = cv2.resize(P.glow, None, fx=f, fy=f, interpolation=cv2.INTER_LINEAR)
         layer = (g[..., None] * np.asarray(color, np.float32) * amount).clip(0, 255).astype(np.uint8)
-        pad = S.glow_pad * f
+        pad = P.glow_pad * f
         self._add(frame, layer, int(round(pose["x"] - pad)), int(round(pose["y"] - pad)))
 
     def _sparks(self, frame, st, pose, t):
@@ -550,7 +627,8 @@ class ScoreboardPainter:
         elif moment:
             sources = [(tau, e["idx"], 20, (255, 190, 90), 0.9)]
         r = self.r
-        cx = pose["x"] + PW * pose["scale"] * r / 2
+        pw = pose["pw"]
+        cx = pose["x"] + pw * pose["scale"] * r / 2
         cy = pose["y"] + (TILE_Y + TILE_H / 2) * pose["scale"] * r
         R = int(560 * r)
         x0, y0 = int(cx) - R, int(cy) - R
@@ -567,7 +645,7 @@ class ScoreboardPainter:
                 life = rg.uniform(0.45, 1.0)
                 if tt > life:
                     continue
-                ox = rg.uniform(-0.45, 0.45) * PW * pose["scale"] * r
+                ox = rg.uniform(-0.45, 0.45) * pw * pose["scale"] * r
                 oy = rg.uniform(-0.2, 0.2) * TILE_H * pose["scale"] * r
                 vx, vy = math.cos(ang) * sp, math.sin(ang) * sp
                 g = 820 * r
@@ -590,7 +668,7 @@ class ScoreboardPainter:
         if sl is None or sl > 1.3:
             return
         r = self.r
-        cx = int(pose["x"] + PW * pose["scale"] * r / 2)
+        cx = int(pose["x"] + pose["pw"] * pose["scale"] * r / 2)
         cy = int(pose["y"] + PH * pose["scale"] * r / 2)
         R = int(self.W * 0.62)
         layer = np.zeros((2 * R, 2 * R, 3), np.uint8)
@@ -640,7 +718,7 @@ class ScoreboardPainter:
             x += f.getlength(c) + track
         arr = np.asarray(im, np.float32)
         arr[..., 3] *= a
-        cx = pose["x"] + PW * pose["scale"] * r / 2
+        cx = pose["x"] + pose["pw"] * pose["scale"] * r / 2
         y = pose["y"] + PH * pose["scale"] * r + 16 * r - (1 - k_in) * 30 * r
         x0, y0 = int(cx - bw / 2), int(y)
         X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + bw, self.W), min(y0 + bh, self.H)
@@ -659,7 +737,7 @@ class ScoreboardPainter:
             return None
         p = self._pose(st, t, compact)
         s = p["scale"] * self.r
-        return (p["x"], p["y"], p["x"] + PW * s, p["y"] + PH * s)
+        return (p["x"], p["y"], p["x"] + p["pw"] * s, p["y"] + PH * s)
 
     def draw(self, frame, t, compact=0.0):
         """Draw onto an RGB uint8 frame in place; t = absolute time of the frame in the segment (s)."""
@@ -680,10 +758,10 @@ class ScoreboardPainter:
         warm = _lerp(ORANGE, GOLD, st["gold"])
         self._glow(frame, pose, warm, pose["glow_b"] * 0.55 + pose["glow"] * 0.62)
         if st["hold"] > 0.05:
-            self._glow(frame, dict(pose, scale=pose["scale"] * 1.35, x=pose["x"] - PW * pose["scale"] * self.r * 0.175,
+            self._glow(frame, dict(pose, scale=pose["scale"] * 1.35, x=pose["x"] - pose["pw"] * pose["scale"] * self.r * 0.175,
                                    y=pose["y"] - PH * pose["scale"] * self.r * 0.175), GOLD, 0.35 * min(1.0, st["hold"]))
         cv_rgb, cv_a = self._canvas(st, t, dict(gold=st["gold"], glow=max(pose["glow"], 0.0), flashplate=pose["flashplate"],
-                                                sheen=pose["sheen"], sheen_a=pose["sheen_a"]))
+                                                sheen=pose["sheen"], sheen_a=pose["sheen_a"], pw=pose["pw"]))
         S = self.spr
         f = pose["scale"] * self.r / S.K
         prem = np.dstack([cv_rgb * cv_a[..., None], cv_a])
@@ -715,7 +793,7 @@ def signature(spec, t0, t1):
     tl = Timeline(spec)
     ev = [(round(e["t"], 3), e["years"], e["kind"]) for e in tl.events if e["t"] <= t1 + 0.1]
     return (tl.start, tl.label, tl.moment_text, tl.moment_years, tuple(ev[-3:]), len(ev),
-            round(tl.moment["t"], 3) if tl.moment and tl.moment["t"] <= t1 + 0.1 else None)
+            round(tl.moment["t"], 3) if tl.moment and tl.moment["t"] <= t1 + 0.1 else None, tl.moment_beat, tl.gold_from_start)
 
 
 def timeline_from_spec(spec):
@@ -727,54 +805,73 @@ TEST_EVENTS = [(0.25, 0), (1.35, 1), (2.55, 13), (3.7, 835), (4.8, 900), (5.9, 9
 TEST_STILLS = [("00_before", 0.1), ("01_slide_mid", 0.55), ("02_zero", 1.2), ("03_tick_0_1_pop", 1.5), ("04_tick_0_1_mid", 1.75),
                ("05_tick_1_13_roll", 2.75), ("06_tick_835_900_roll", 4.95), ("07_999_hold", 6.4), ("08_moment_roll", 7.2),
                ("09_landing", 8.08), ("10_landing_ring", 8.3), ("11_hold_banner", 9.2), ("12_return", 10.3), ("13_gold_corner", 11.8)]
+# --scenario: spec keys, counter events (t, value), stills (name, t, compact), clip length, still format, clip crf
+SCENARIOS = {
+    "part1": dict(spec={}, events=TEST_EVENTS, stills=TEST_STILLS + [("14_compact", 5.0, 1.0)], dur=12.0, ext="png", crf=16),
+    # 10,000 YEARS (Part 2): gold 1,000 from frame 0, four- and five-digit ticks, the 10,000 moment (a new drum appears)
+    "10000": dict(spec=dict(start_years=1000, gold_from_start=True, moment_years=10000, moment_text="10,000 YEARS", label="YEARS TRAINED"),
+                  events=[(0.8, 1016), (2.4, 7500), (3.9, 8600), (5.3, 9470), (6.6, 10000)],
+                  stills=[("00_start_gold_1000", 0.4), ("01_tick_1016_roll", 1.15), ("02_1016", 2.0), ("03_tick_7500_8600_roll", 4.25),
+                          ("04_8600", 5.0), ("05_9470", 6.3), ("06_moment_new_drum", 7.1), ("07_moment_roll", 7.6), ("08_landing", 8.13),
+                          ("09_landing_ring", 8.35), ("10_hold_banner", 9.2), ("11_return", 10.6), ("12_10000_corner", 12.0),
+                          ("13_compact_10000", 12.0, 1.0), ("14_compact_8600", 5.0, 1.0)], dur=13.0, ext="jpg", crf=20),
+    # 1,000 SHARINGAN Part 2: the moment is an EVENT on a chosen counter beat (b2 here), not a number milestone
+    "mangekyo": dict(spec=dict(start_years=1000, gold_from_start=True, moment_years=None, moment_beat="b2", moment_text="MANGEKYO",
+                               label="JUTSU COPIED"),
+                     events=[(0.8, 1240), (2.4, 1480), (4.0, 1512)],
+                     stills=[("00_start_gold_1000", 0.4), ("01_moment_roll", 4.9), ("02_hold_banner", 6.4)], dur=9.0, ext="jpg", crf=20),
+}
 
 
-def _test_scene(path_a, path_b, W, H, fps):
+def _test_scene(path_a, path_b, W, H, fps, dur=12.0):
     from .compositor import make_scene, make_vignette
     vig = make_vignette(W, H)
-    shots = [dict(id="t1", type="still", start=0.0, end=6.0, camera="slow_push_in", focus=[0.5, 0.45], layout="fill", _abs_path=path_a),
-             dict(id="t2", type="still", start=6.0, end=12.0, camera="slow_pull_out", focus=[0.5, 0.45], layout="fill", _abs_path=path_b)]
+    h = round(dur / 2, 3)
+    shots = [dict(id="t1", type="still", start=0.0, end=h, camera="slow_push_in", focus=[0.5, 0.45], layout="fill", _abs_path=path_a),
+             dict(id="t2", type="still", start=h, end=dur, camera="slow_pull_out", focus=[0.5, 0.45], layout="fill", _abs_path=path_b)]
     return [(s, make_scene(s, W, H, fps, vig)) for s in shots]
 
 
-def run_test(out, W=1920, H=1080, fps=30, frames=None, label=None, moment_text=None, start=None):
+def run_test(out, W=1920, H=1080, fps=30, frames=None, label=None, moment_text=None, start=None, scenario="part1"):
     import subprocess
+    sc_ = SCENARIOS[scenario]
     root = Path(__file__).resolve().parent.parent
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     a = str(root / "assets/cache/naruto/images/nr_0792.jpg")
     b = str(root / "assets/cache/naruto/images/nr_0950.jpg")
-    scenes = _test_scene(a, b, W, H, fps)
-    spec = dict(events=[dict(t=t, years=y, beat=f"b{i}") for i, (t, y) in enumerate(TEST_EVENTS)])
+    dur = sc_["dur"]
+    scenes = _test_scene(a, b, W, H, fps, dur)
+    spec = dict(sc_["spec"], events=[dict(t=t, years=y, beat=f"b{i}") for i, (t, y) in enumerate(sc_["events"])])
     for k_, v_ in (("label", label), ("moment_text", moment_text), ("start_years", start)):
         if v_ is not None:
             spec[k_] = v_
     pt = ScoreboardPainter(W, H, spec)
-    total = int(12 * fps)
+    total = int(round(dur * fps))
 
-    def frame_at(f):
+    def frame_at(f, compact=0.0):
         t = f / fps
-        s, sc = scenes[0] if t < 6 else scenes[1]
+        s, sc = scenes[0] if t < scenes[1][0]["start"] else scenes[1]
         n = int(round((s["end"] - s["start"]) * fps))
         fr = sc.frame(f - int(round(s["start"] * fps)), n)
-        return pt.draw(np.ascontiguousarray(fr), t)
-    for name, t in TEST_STILLS:
+        return pt.draw(np.ascontiguousarray(fr), t, compact)
+    for still in sc_["stills"]:
+        name, t, compact = (still + (0.0,))[:3]
         f = min(int(round(t * fps)), total - 1)
-        Image.fromarray(frame_at(f)).save(out / f"still_{name}.png")
-    f = int(round(5.0 * fps))                                       # compact mode (paper insert / clone grid shots)
-    s_, sc_ = scenes[0]
-    fr = sc_.frame(f, int(round((s_["end"] - s_["start"]) * fps)))
-    Image.fromarray(pt.draw(np.ascontiguousarray(fr), 5.0, 1.0)).save(out / "still_14_compact.png")
+        im = Image.fromarray(frame_at(f, compact))
+        im.save(out / f"still_{name}.{sc_['ext']}", **({"quality": 92} if sc_["ext"] == "jpg" else {}))
     if frames:
+        print(f"[scoreboard] {len(sc_['stills'])} stills ({scenario}) -> {out}")
         return
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
-           "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out / "scoreboard_test.mp4")]
+           "-c:v", "libx264", "-crf", str(sc_["crf"]), "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+           str(out / "scoreboard_test.mp4")]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(total):
         p.stdin.write(frame_at(f).tobytes())
     p.stdin.close()
     p.wait()
-    print(f"[scoreboard] test clip + {len(TEST_STILLS)} stills -> {out}")
+    print(f"[scoreboard] test clip + {len(sc_['stills'])} stills ({scenario}) -> {out}")
 
 
 def main(argv=None):
@@ -782,12 +879,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="copycat.scoreboard")
     ap.add_argument("cmd", choices=["test"])
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "build/copycat/scoreboard_test"))
+    ap.add_argument("--scenario", choices=sorted(SCENARIOS), default="part1",
+                    help="part1 = the 0 -> 1,000 film; 10000 = 10,000 YEARS (Part 2); mangekyo = 1,000 SHARINGAN Part 2 (event moment)")
     ap.add_argument("--stills-only", action="store_true")
     ap.add_argument("--label")
     ap.add_argument("--moment-text")
     ap.add_argument("--start", type=float)
     a = ap.parse_args(argv)
-    run_test(a.out, frames=a.stills_only, label=a.label, moment_text=a.moment_text, start=a.start)
+    run_test(a.out, frames=a.stills_only, label=a.label, moment_text=a.moment_text, start=a.start, scenario=a.scenario)
     return 0
 
 
