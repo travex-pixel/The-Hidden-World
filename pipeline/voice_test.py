@@ -58,14 +58,18 @@ PASSAGE = [
 NUMBERISH = re.compile(r"\b(half|thousand|hundred|kilo|kilos|tonnes?|point|two|four|one|first)\b|\d", re.I)
 
 KOKORO_VOICES = ["am_adam", "am_michael", "am_fenrir", "am_onyx", "bm_george"]
-# Fish Audio's own designed voices (author "Fish Official", source voice_design: not clones of a real person), chosen
-# from its English male narrators on 2026-12-02. Rendered only with --fish: it is a paid API (pipeline/tts_fish.py).
-FISH_VOICES = {"adrian": "bf322df2096a46f18c579d0baa36f41d",    # deep, measured, serious, storytelling (its most used narrator)
-               "ethan": "536d3a5e000945adb7038665781a4aca",     # clear, calm, authoritative, documentary
-               "sawyer": "fa4c9eb3dccc4806b382b40d61c6b10a",    # natural American, narration and conversation
-               "mason": "02e950ce577d4f008a2dfb4782789a3a",     # young American, brisk, confident
-               "gareth": "e58a6b7e06f048d0b83836d55d226b90",    # Australian, deep, authoritative, storytelling
-               "richard": "fbc1029c018041d4b17f2c1e57222dff"}   # British, storytelling and narration
+# Fish Audio narrators, rendered only with --fish (pipeline/tts_fish.py). "alex" is the narrator the owner picked for the
+# channel's Naruto series in its Voice Casting Booth (config/naruto-cast.json on that branch); it is a community voice.
+# The rest are Fish's own designed voices (author "Fish Official", source voice_design: not clones of a real person),
+# chosen from its English male narrators on 2026-12-02. Each entry: (voice id, bracket cue or "").
+FISH_VOICES = {"alex_as_in_naruto": ("1d52151a55eb4878a997bd06e816b5f6", "excited"),   # the Naruto narrator with its default cue
+               "alex_plain": ("1d52151a55eb4878a997bd06e816b5f6", ""),                # the same voice, no cue
+               "mason": ("02e950ce577d4f008a2dfb4782789a3a", ""),      # young American, brisk, confident
+               "sawyer": ("fa4c9eb3dccc4806b382b40d61c6b10a", ""),     # natural American, narration and conversation
+               "adrian": ("bf322df2096a46f18c579d0baa36f41d", ""),     # deep, measured, serious, storytelling (Fish's most used narrator)
+               "richard": ("fbc1029c018041d4b17f2c1e57222dff", "")}    # British, storytelling and narration
+# also rendered once on the paid model and set aside (flattest and slowest by measurement): ethan 536d3a5e000945adb7038665781a4aca,
+# gareth e58a6b7e06f048d0b83836d55d226b90 (Australian)
 
 
 def room_tone(n: int, sr: int, db: float = -58.0, seed: int = 7) -> np.ndarray:
@@ -114,29 +118,29 @@ def render_kokoro(voice: str, directed: bool, energy: float = 1.0) -> tuple[np.n
 
 
 FISH_PACE = {}   # label -> {"natural_s", "pace"}: what main() measured, for stats.json
-FISH_MAX_PACE = 1.25
+FISH_MAX_PACE = 1.08   # the Naruto series measured that prosody speed 1.12 flattens these voices' pitch
 
 
-def render_fish(voice_id: str, model: str | None = None, pace: float = 1.0) -> tuple[np.ndarray, int]:
+def render_fish(voice_id: str, model: str | None = None, pace: float = 1.0, cue: str = "") -> tuple[np.ndarray, int]:
     """The passage line by line, as production would send it: the directed plan's tempo and pauses, our voice chain.
     `pace` multiplies every line's speed: Fish voices read slower than Kokoro, and a Reel has a length to hit."""
     from pipeline import tts_fish
     chunks = []; sr = tts_fish.SR
     for i, ln in enumerate(directed_plan(PASSAGE)):
-        x, sr, _ = tts_fish.synth(ln["text"], voice_id, ln["speed"] * pace, model or tts_fish.DEFAULT_MODEL)
+        x, sr, _ = tts_fish.synth(ln["text"], voice_id, ln["speed"] * pace, model, cue)
         x = kokoro.process(kokoro.trim(x, sr), sr, "fish")
         chunks += [gap(ln["pre"], sr, f"f{i}a"), x, gap(ln["after"], sr, f"f{i}b")]
     return np.concatenate(chunks).astype(np.float32), sr
 
 
-def render_fish_paced(label: str, voice_id: str, target_s: float | None) -> tuple[np.ndarray, int]:
+def render_fish_paced(label: str, voice_id: str, target_s: float | None, cue: str = "") -> tuple[np.ndarray, int]:
     """Natural pace first (measured), then, if it runs long against the current narrator, once more at the pace that
-    matches it (capped at FISH_MAX_PACE: past that a voice sounds hurried). The paced clip is the one reviewed."""
-    x, sr = render_fish(voice_id); natural = len(x) / sr; pace = 1.0
+    matches it (capped at FISH_MAX_PACE: past that the pitch flattens). The paced clip is the one reviewed."""
+    x, sr = render_fish(voice_id, cue=cue); natural = len(x) / sr; pace = 1.0
     if target_s:
         pauses = sum(ln["pre"] + ln["after"] for ln in directed_plan(PASSAGE))
         pace = round(min(FISH_MAX_PACE, max(1.0, (natural - pauses) / max(1.0, target_s - pauses))), 2)
-        if pace > 1.03: x, sr = render_fish(voice_id, pace=pace)
+        if pace > 1.03: x, sr = render_fish(voice_id, pace=pace, cue=cue)
         else: pace = 1.0
     FISH_PACE[label] = {"natural_s": round(natural, 1), "pace": pace}
     return x, sr
@@ -242,14 +246,14 @@ def main(argv=None) -> int:
         from pipeline import tts_fish
         OUT = ROOT / "out" / "voice_test_fish"
         n = sum(len(t.encode()) for t, _ in PASSAGE)
-        print(f"[voice_test] Fish Audio: {len(FISH_VOICES)} voices x {n} bytes = about ${len(FISH_VOICES) * n * tts_fish.USD_PER_M_BYTES / 1e6:.3f} (cached lines are free); credit ${tts_fish.credit_usd():.2f}")
+        print(f"[voice_test] Fish Audio on {tts_fish.DEFAULT_MODEL}: {len(FISH_VOICES)} voices x {n} bytes, up to two passes = at most ${2 * len(FISH_VOICES) * tts_fish.cost_usd('x' * n):.3f} (cached lines are free); credit ${tts_fish.credit_usd():.2f}")
         base = {}
 
         def baseline():
             base["r"] = render_kokoro("am_fenrir", directed=True); return base["r"]
         cands = {"kokoro_am_fenrir_directed": baseline}
-        for name, vid in FISH_VOICES.items():
-            cands[f"fish_{name}"] = (lambda name=name, vid=vid: render_fish_paced(f"fish_{name}", vid, len(base["r"][0]) / base["r"][1] if base.get("r") else None))
+        for name, (vid, cue) in FISH_VOICES.items():
+            cands[f"fish_{name}"] = (lambda name=name, vid=vid, cue=cue: render_fish_paced(f"fish_{name}", vid, len(base["r"][0]) / base["r"][1] if base.get("r") else None, cue))
     else:
         cands = {"am_adam_current": lambda: render_kokoro("am_adam", directed=False, energy=1.0)}
         for v in KOKORO_VOICES:
@@ -269,7 +273,15 @@ def main(argv=None) -> int:
         x, sr = r
         kokoro.write_wav(OUT / f"{label}.wav", x, sr)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(OUT / f"{label}.wav"), "-ac", "1", "-b:a", "96k", str(OUT / f"{label}.mp3")], check=True)
-        results[label] = {**stats(x, sr), **FISH_PACE.get(label, {})}; print(f"[voice_test] {label}: {results[label]}")
+        results[label] = {**stats(x, sr), **FISH_PACE.get(label, {})}
+        try:   # the small recogniser's word error rate on the clip: an intelligibility number that needs no listening
+            sys.path.insert(0, str(ROOT / "series/true-crime/tools")); import asr
+            md = ROOT / "series/true-crime/tools/asr_model"
+            if (md / "tiny.en-encoder.onnx").exists():
+                results[label]["asr_wer"] = round(asr.wer(" ".join(t for t, _ in PASSAGE), asr.transcribe_file(OUT / f"{label}.wav", md)), 3)
+        except Exception:  # noqa: BLE001
+            pass
+        print(f"[voice_test] {label}: {results[label]}")
     (OUT / "stats.json").write_text(json.dumps(results, indent=1))
     labels = sorted(results); rnd = random.Random(a.seed); rnd.shuffle(labels)
     letters = [chr(65 + i) for i in range(len(labels))]; key = dict(zip(letters, labels))
@@ -280,7 +292,7 @@ def main(argv=None) -> int:
             "<style>:root{--bg:#0e0f12;--fg:#f2efe8;--amber:#e8a33a;--card:#17191e}@media (prefers-color-scheme: light){:root:not([data-theme=dark]){--bg:#faf7f1;--fg:#1a1a1a;--card:#fff}}",
             "body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:auto}h1{font-size:22px}.c{background:var(--card);border-radius:12px;padding:14px;margin:12px 0}",
             "audio{width:100%}label{display:block;margin:6px 0}.amber{color:var(--amber)}button{background:var(--amber);border:0;border-radius:8px;padding:10px 14px;font-weight:700}textarea{width:100%;min-height:80px}</style></head><body>",
-            "<h1>Narrator blind test</h1><p>" + ("Seven narrators read the same passage (Case Files 98 and 97) through the same mix chain: six are Fish Audio voices, one is the narrator the channel uses now. " if a.fish else "Same 56-second passage (Case Files 98 and 97), same mix chain, different narrators. ") + "Listen to each with your phone speaker, then with earphones. "
+            "<h1>Narrator blind test</h1><p>" + ("Seven clips of the same passage (Case Files 98 and 97) through the same mix chain: six are Fish Audio reads, including the narrator from the Naruto series, and one is the narrator this channel uses now. " if a.fish else "Same 56-second passage (Case Files 98 and 97), same mix chain, different narrators. ") + "Listen to each with your phone speaker, then with earphones. "
             "For each clip: <b>could you tell in the first five seconds that it is synthetic?</b> and a 1–5 for <i>sounds like a person reading to me</i>. Don't look for the answer key; it is not on this page.</p>"]
     for L in letters:
         page.append(f"<div class='c'><h2>Clip <span class='amber'>{L}</span></h2><audio controls preload='none' src='clip_{L}.mp3'></audio>"

@@ -1,99 +1,101 @@
 # Fish Audio as the narrator: what was checked, the options, the cost (2 December 2026)
 
-The owner's note: Fish Audio "worked really well for my other vids"; can the channel use it, and which narrators?
-Short answer: yes, it plugs in cleanly, it costs about one US cent a Reel, and six candidate narrators are rendered
-on the blind-test page. Two things need the owner: the ears (which voice), and the licence (the account behind the
-key is on the Free plan).
+The owner's note: Fish Audio "worked really well for my other vids", the Naruto series in this repository; can the
+true-crime channel use it, and which narrators? Short answer: yes, on the same free model the Naruto series runs on,
+at no API charge, with word timings for the captions. Seven clips are on the blind-test page, including the Naruto
+narrator. Two things need the owner: the ears (which voice), and a choice between slightly longer Reels and slightly
+shorter scripts, because every Fish voice reads slower than the current narrator.
+
+## What the Naruto series already settled (branch `ccr-3c48c771-jp052b`, read, not merged)
+
+| item | there |
+|---|---|
+| Client | `copycat/fish_audio.py`: `POST /v1/tts`, MP3, content-addressed cache |
+| Model | `s2.1-pro-free` (falls back to it on a 402 from a paid model) |
+| Narrator | **"alex"**, voice id `1d52151a55eb4878a997bd06e816b5f6`, picked by the owner in the Voice Casting Booth (29 Nov 2026), speed 1.0, temperature 0.7, no post-effects |
+| Sampling | temperature 0.7, top_p 0.7, repetition_penalty 1.2, normalize on, language en |
+| Pace | prosody speed 0.94–1.08 only: **1.12 flattens the pitch** (measured in Part 1) |
+| Cues | one short bracket cue ahead of the line (`[excited]` is the narrator's default); measured as never spoken; effect on pitch about +1 semitone, close to noise |
+| Writing | 8–16 words a sentence, staccato fragments, one stressed word; long sentences flatten to a drone |
+
+This evaluation adopts all of it: `pipeline/tts_fish.py` defaults to the free model, the same sampling and the same
+pace limits. The first pass of this test (paid model, clips sped up to 1.25×) broke the pace rule and was discarded.
 
 ## What was checked against the live service
 
 A key for `api.fish.audio` is saved on the cloud environment as a network secret (the proxy attaches it; it never
-enters this repo, a log or this process). With it:
+enters this repo, a log or this process).
 
 | question | finding |
 |---|---|
-| Does the API work from here? | Yes. `POST /v1/tts` and `POST /v1/tts/with-timestamp` both answer on models `s2.1-pro` and `s2-pro`. |
-| Word timings for captions? | Yes: `/v1/tts/with-timestamp` returns `alignment: [{"text", "start", "end"}]` per word, in seconds. Captions can be word-anchored as they are now, with no aligner. |
-| Output quality for the mix | 44.1 kHz 16-bit mono WAV on request (Kokoro gives 24 kHz). |
-| Pace control | `prosody.speed` 0.5–2.0 per request, so the engine's per-line tempo carries over. |
-| Emotion control | The S2 family takes square-bracket cues in the text (`[excited]`, `[whisper]`), per Fish's docs as reported by search; not tested here, and not needed for the test below. |
+| Word timings for captions? | Yes, on the free model too: `POST /v1/tts/with-timestamp` returns `alignment: [{"text", "start", "end"}]` per word. Captions stay word-anchored with no aligner. A bracket cue comes back as a zero-length token and is dropped. |
+| Output for the mix | 44.1 kHz 16-bit mono WAV on request (Kokoro gives 24 kHz). |
+| Cost | `s2.1-pro-free`: the API credit did not move across about 300 lines. Paid models (`s2.1-pro`, `s2-pro`): listed at US$15 per million bytes, about one cent a Reel; the discarded first pass cost $0.15 of the account's $1.00. |
+| Speed of rendering | The free model is slow: about two minutes per 20-line clip (one Reel is about 11 lines, so about a minute). |
 | Repeatable renders? | No seed: the same line can come back read slightly differently. Clips are cached by content hash, so a render repeats only while its cache is kept. Kokoro is deterministic; this is a real trade. |
-| The account | Free plan, US$1.00 of API credit, no top-up yet. |
+| The account | Free plan, no top-up. |
 
-Not checked: Fish's own documentation and terms pages (`docs.fish.audio`, `fish.audio`) are not reachable from this
-environment's network, so pricing and licence statements below come from search results, not the pages themselves.
+Not checked: Fish's own documentation and terms pages are not reachable from this environment's network, so the
+licence note below comes from search results, not the pages themselves.
 
 ## Narrator options
 
-Fish's public library is mostly clones of real people and characters (game announcers, YouTubers, public figures).
-None of those are candidates: the channel does not copy another creator's or a real person's voice. The candidates are
-Fish's own **designed** voices (author "Fish Official", `source: voice_design`), English, male:
-
-| voice | Fish's description | id |
+| voice | what it is | id |
 |---|---|---|
-| Mason | young American, brisk, confident, clear | `02e950ce577d4f008a2dfb4782789a3a` |
-| Sawyer | natural American, narration and conversation | `fa4c9eb3dccc4806b382b40d61c6b10a` |
-| Adrian | deep, slow, measured, serious, storytelling (Fish's most used narrator) | `bf322df2096a46f18c579d0baa36f41d` |
-| Ethan | clear, calm, authoritative, documentary | `536d3a5e000945adb7038665781a4aca` |
-| Richard | British, storytelling and narration | `fbc1029c018041d4b17f2c1e57222dff` |
-| Gareth | Australian, deep, authoritative, storytelling | `e58a6b7e06f048d0b83836d55d226b90` |
+| **alex** | the Naruto narrator; a community voice (calm, clear, storytelling), origin of its reference audio unknown | `1d52151a55eb4878a997bd06e816b5f6` |
+| Mason | Fish's own designed voice: young American, brisk, confident | `02e950ce577d4f008a2dfb4782789a3a` |
+| Sawyer | designed: natural American, narration and conversation | `fa4c9eb3dccc4806b382b40d61c6b10a` |
+| Adrian | designed: deep, slow, serious storyteller (Fish's most used narrator) | `bf322df2096a46f18c579d0baa36f41d` |
+| Richard | designed: British storyteller | `fbc1029c018041d4b17f2c1e57222dff` |
 
-Others on file if none of these lands: Caleb and Waylon (warm American storytellers), Horror Narrator (gravelly),
-George (older American narrator), James (young British).
+Set aside after the first pass (flattest and slowest by measurement): Ethan (documentary) and Gareth (Australian).
+Not candidates: the library's clones of real people and of other shows' characters. The Naruto series uses character
+voices because it is a Naruto series; a true-crime narrator has no such reason.
 
 ## The test
 
-`python3 -m pipeline.voice_test --fish` renders the same passage as the October test (Case Files 98 and 97, twenty
-lines) line by line, as production would send it, with the directed plan's tempo and pauses and the production voice
-chain, next to the current narrator (Kokoro `am_fenrir`, directed). Clips are blinded A–G in
-`out/voice_test_fish/review.html`; the key is in `KEY.json`, which the page does not load.
+`python3 -m pipeline.voice_test --fish` renders the October passage (Case Files 98 and 97, twenty lines) line by
+line, as production would send it, with the directed plan's tempo and pauses and the production voice chain, next to
+the current narrator (Kokoro `am_fenrir`, directed). alex appears twice: with the `[excited]` cue he carries in the
+Naruto series, and plain. Clips are blinded A–G in `out/voice_test_fish/review.html`; the key is in `KEY.json`.
 
-**Fish voices read slower.** At natural pace the passage runs 64–80 s against 57.5 s for the current narrator, which
-would turn a 30-second Reel into 34–42 s. The clips on the page are therefore sped up to match the current length,
-capped at 1.25× (past that a voice sounds hurried). Mason needs 1.15×; the rest hit the cap and three still run long.
+Each Fish clip is paced toward the current narrator's length, capped at 1.08×. All hit the cap.
 
 Measured, not listened (`out/voice_test_fish/stats.json`). Pitch spread is the 10th-to-90th-percentile range of the
 voice's fundamental; WER is the small speech recogniser's word error rate on the clip (lower is clearer).
 
-| narrator | pitch spread (semitones) | rate variation | natural length | pace used | length on the page | recogniser WER |
-|---|---|---|---|---|---|---|
-| Fish Richard | 13.0 | 0.24 | 77.6 s | 1.25× | 65.4 s | 0.07 |
-| Kokoro `am_fenrir` (current) | 12.3 | 0.19 | 57.5 s | – | 57.5 s | 0.17 |
-| Fish Mason | 9.6 | 0.19 | 64.1 s | 1.15× | 58.1 s | 0.06 |
-| Fish Sawyer | 9.6 | 0.21 | 70.7 s | 1.25× | 58.8 s | 0.11 |
-| Fish Adrian | 7.5 | 0.27 | 79.6 s | 1.25× | 67.2 s | 0.08 |
-| Fish Ethan | 6.2 | 0.21 | 69.5 s | 1.25× | 58.7 s | 0.08 |
-| Fish Gareth | 5.5 | 0.23 | 75.4 s | 1.25× | 63.8 s | 0.08 |
+| narrator | pitch spread (semitones) | length at 1.08× | against current | a 30-s Reel becomes | recogniser WER |
+|---|---|---|---|---|---|
+| Fish Richard | 13.1 | 72.9 s | +27 % | about 38 s | 0.10 |
+| Kokoro `am_fenrir` (current) | 12.3 | 57.5 s | – | 30 s | 0.17 |
+| Fish Sawyer | 10.6 | 65.0 s | +13 % | about 34 s | 0.08 |
+| Fish Mason | 9.9 | 60.7 s | +6 % | about 32 s | 0.08 |
+| Fish alex, `[excited]` (as in Naruto) | 8.6 | 68.4 s | +19 % | about 35.5 s | 0.09 |
+| Fish alex, plain | 7.7 | 68.1 s | +18 % | about 35.5 s | 0.06 |
+| Fish Adrian | 7.4 | 74.5 s | +29 % | about 39 s | 0.08 |
 
-Reading: every Fish voice is clearer to the recogniser than the current narrator (0.06–0.11 against 0.17; the
-current voice drops "duvets" and "pallets", which are not in its lexicon). On pitch range, the proxy that separated
-the voices in October, only Richard beats the current narrator; Mason and Sawyer sit in the conversational band;
-Adrian, Ethan and Gareth are deep and flat by this measure, which is what "measured" narrators are. The numbers do not
-measure what the owner heard in the other videos: timbre and naturalness. That is what the blind page is for.
+Reading: every Fish clip is clearer to the recogniser than the current narrator (the current voice drops "duvets"
+and "pallets", which are not in its lexicon). On pitch range only Richard beats the current narrator; the cue adds
+about a semitone to alex, as the Naruto notes predicted. The numbers do not measure what the owner heard in the Naruto
+videos, timbre and naturalness; that is what the blind page is for.
 
-**Measured pick: Mason** (the least speed-up, the clearest, a young American voice for an audience that is men
-18–34, US first). **Richard** if a British read suits the UK cases, at the cost of a longer Reel or a tighter script.
+**The length is the real cost.** The engine caps a Reel at 35.5 s and the best completion has come from 28–30 s cuts.
+With alex, today's 63–72 word scripts land on the cap; to stay near 30 s a script drops to about 55–60 words. Mason is
+the only voice that fits today's scripts as they are.
 
-## Cost
+## The licence note
 
-Billed per UTF-8 byte of text sent; the listed price is US$15 per million bytes for the S2 family. A Reel is about
-700 bytes, so **about one cent a Reel**, about 30 cents a month at one a day. This test: 2 runs × 6 voices × 813 bytes
-plus a few probe lines moved the balance from $1.00 to $0.87. Edits re-send only changed lines.
-
-## The licence question (the owner's call before a Fish-voiced Reel is posted)
-
-The account is on the **Free** plan. Search results on Fish's terms conflict: review sites quote the terms as
-limiting unpaid users to "internal, personal and non-commercial" use, while the plan page is reported to list
-commercial use on the free card. The official pages could not be read from here. A monetised or brand channel should
-not rest on that: read fish.audio's terms, or move to a paid plan (reported at about US$11 a month for Plus, with
-commercial rights) or confirm that topped-up API credit carries them. Instagram's AI label applies either way.
+Both series would run on the Free plan. Search results on Fish's terms conflict (review sites quote "internal,
+personal and non-commercial" for unpaid users; the plan page is reported to list commercial use on the free card), and
+the official pages could not be read from here. It is the same position the Naruto series is already in; worth one
+read of fish.audio's terms by the owner. Instagram's AI label applies either way.
 
 ## What is built, and what is not
 
-Built: `pipeline/tts_fish.py` (client: speech with word timings, voice list, credit balance, content-hash cache,
-clear errors; key from `FISH_API_KEY` or the environment's proxy only), the `--fish` mode of
-`pipeline/voice_test.py`, and `tests/test_tts_fish.py`.
+Built: `pipeline/tts_fish.py` (speech with word timings, cue, voice list, credit balance, content-hash cache, clear
+errors; key from `FISH_API_KEY` or the environment's proxy only), the `--fish` mode of `pipeline/voice_test.py` and
+`tests/test_tts_fish.py`. The Naruto branch has its own client (`copycat/fish_audio.py`); if the branches are ever
+merged, one of the two should go.
 
-Not built until a voice is chosen: the `fish` provider in `pipeline/narrate.py` (captions from Fish's word timings, a
-per-voice pace, `--tts fish` on `produce.py`), about an hour's work, and a decision on script length: either keep the
-1.15–1.25× pace or cut scripts by about 10 % so the voice can breathe.
+Not built until a voice is chosen: the `fish` provider in `pipeline/narrate.py` (captions from Fish's word timings,
+`--tts fish` on `produce.py`), about an hour's work, and the word-count change in the script brief.

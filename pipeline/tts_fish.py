@@ -8,7 +8,7 @@ UTF-8 byte of text sent. The key never appears in this repo, a log, a manifest o
 
 API (checked against the live service on 2026-12-02 with one short line per endpoint):
   POST https://api.fish.audio/v1/tts/with-timestamp
-  headers: Authorization: Bearer <key>, content-type: application/json, model: s2.1-pro | s2-pro
+  headers: Authorization: Bearer <key>, content-type: application/json, model: s2.1-pro-free | s2.1-pro | s2-pro
   body:    {"text", "reference_id": <voice id>, "format": "wav" | "mp3" | "pcm" | "opus", "sample_rate",
             "prosody": {"speed": 0.5-2.0, "volume"}, ...}
   200:     {"audio_base64": <str>, "text": <str>, "alignment": [{"text": <word>, "start": <s>, "end": <s>}, ...]}
@@ -26,9 +26,13 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 API_BASE = "https://api.fish.audio"
 KEY_ENV = "FISH_API_KEY"
-DEFAULT_MODEL = "s2.1-pro"
+FREE_MODEL = "s2.1-pro-free"   # the model the channel's Naruto series runs on (copycat/fish_audio.py on its branch): no API charge
+DEFAULT_MODEL = os.environ.get("FISH_MODEL", "").strip() or FREE_MODEL
 SR = 44100
-USD_PER_M_BYTES = 15.0   # the listed pay-as-you-go price for the S2 family and S1; check docs.fish.audio before budgeting
+USD_PER_M_BYTES = 15.0   # the listed pay-as-you-go price for the paid S2 models; check docs.fish.audio before budgeting
+# The sampling settings the Naruto series settled on for its narrator (owner-approved pronunciation at temperature 0.7).
+SAMPLING = {"temperature": 0.7, "top_p": 0.7, "repetition_penalty": 1.2, "normalize": True, "language": "en", "latency": "normal"}
+PACE_MIN, PACE_MAX = 0.94, 1.08   # measured there: prosody speed 1.12 flattens the pitch of these voices
 CACHE = ROOT / ".cache" / "narration"
 
 
@@ -75,7 +79,8 @@ def credit_usd() -> float:
     return float(_call("/wallet/self/api-credit").get("credit", 0.0))
 
 
-def cost_usd(text: str) -> float:
+def cost_usd(text: str, model: str | None = None) -> float:
+    if (model or DEFAULT_MODEL).endswith("-free"): return 0.0
     return len(text.encode("utf-8")) * USD_PER_M_BYTES / 1e6
 
 
@@ -87,18 +92,24 @@ def voices(author_id: str | None = None, language: str = "en", page_size: int = 
     return out
 
 
-def synth(text: str, voice_id: str, speed: float = 1.0, model: str = DEFAULT_MODEL) -> tuple[np.ndarray, int, list[dict]]:
-    """One line of speech: (mono float32 samples, sample rate, [{"text", "start", "end"}] per word). Cached by content."""
+def synth(text: str, voice_id: str, speed: float = 1.0, model: str | None = None, cue: str = "") -> tuple[np.ndarray, int, list[dict]]:
+    """One line of speech: (mono float32 samples, sample rate, [{"text", "start", "end"}] per word). Cached by content.
+    `cue` is one short bracket direction ("excited", "softly"): sent ahead of the text, never part of the captions."""
+    model = model or DEFAULT_MODEL
     speed = round(max(0.5, min(2.0, speed)), 3)
-    h = hashlib.sha1(f"fish|{model}|{voice_id}|{speed}|{SR}|{text}".encode()).hexdigest()[:16]
+    sent = f"[{cue}] {text}" if cue else text
+    h = hashlib.sha1(f"fish|{model}|{voice_id}|{speed}|{SR}|{json.dumps(SAMPLING, sort_keys=True)}|{sent}".encode()).hexdigest()[:16]
     wav, wj = CACHE / f"fish_{h}.wav", CACHE / f"fish_{h}.words.json"
     if not (wav.exists() and wj.exists()):
-        r = _call("/v1/tts/with-timestamp", {"text": text, "reference_id": voice_id, "format": "wav", "sample_rate": SR,
-                                             "prosody": {"speed": speed}}, model=model)
+        r = _call("/v1/tts/with-timestamp", {"text": sent, "reference_id": voice_id, "format": "wav", "sample_rate": SR,
+                                             "prosody": {"speed": speed, "volume": 0}, **SAMPLING}, model=model)
         CACHE.mkdir(parents=True, exist_ok=True)
         wav.write_bytes(base64.b64decode(r["audio_base64"])); wj.write_text(json.dumps(r.get("alignment") or []))
     with wave.open(io.BytesIO(wav.read_bytes())) as w:
         sr, ch, n = w.getframerate(), w.getnchannels(), w.getnframes()
         x = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768.0
     if ch > 1: x = x.reshape(-1, ch).mean(axis=1)
-    return x, sr, json.loads(wj.read_text())
+    words = json.loads(wj.read_text()); cw = cue.lower().split()
+    if cw and [w["text"].lower() for w in words[:len(cw)]] == cw:   # the cue comes back as zero-length tokens: not speech, not captions
+        words = words[len(cw):]
+    return x, sr, words

@@ -132,9 +132,10 @@ centre, not from a live account. No live API call was made from the development 
 ## Fish Audio (evaluated December 2026; not yet a build provider)
 
 `pipeline/tts_fish.py` is a client for Fish Audio's API (speech with per-word timings, the voice library, the credit
-balance). It is used by `python3 -m pipeline.voice_test --fish`, which renders the blind comparison in
-`out/voice_test_fish/`. It is a paid API (about one US cent a Reel); the key is read from `FISH_API_KEY` only, or
-attached by the cloud environment's proxy from a network secret saved for `api.fish.audio`, and is never printed,
-logged or committed. Findings, the six candidate narrators, cost and the licence caveat:
-`docs/VOICE_TEST_FISH_2026-12-02.md`. The `fish` provider for `pipeline.build` / `produce.py` is not wired in until a
-voice is chosen.
+balance). It defaults to `s2.1-pro-free`, the model the channel's Naruto series runs on, which carries no API charge;
+`FISH_MODEL=s2.1-pro` selects the paid model (about one US cent a Reel). It is used by
+`python3 -m pipeline.voice_test --fish`, which renders the blind comparison in `out/voice_test_fish/`. The key is read
+from `FISH_API_KEY` only, or attached by the cloud environment's proxy from a network secret saved for
+`api.fish.audio`, and is never printed, logged or committed. Findings, the narrator options, the pace limit (1.08)
+and the licence note: `docs/VOICE_TEST_FISH_2026-12-02.md`. The `fish` provider for `pipeline.build` / `produce.py`
+is not wired in until a voice is chosen.

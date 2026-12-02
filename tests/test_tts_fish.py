@@ -6,8 +6,12 @@ from pipeline import tts_fish
 
 class FishClient(unittest.TestCase):
     def test_cost_is_per_utf8_byte(self):
-        self.assertAlmostEqual(tts_fish.cost_usd("a" * 1000), 0.015)
-        self.assertGreater(tts_fish.cost_usd("€" * 10), tts_fish.cost_usd("e" * 10))   # bytes, not characters
+        self.assertAlmostEqual(tts_fish.cost_usd("a" * 1000, "s2.1-pro"), 0.015)
+        self.assertGreater(tts_fish.cost_usd("€" * 10, "s2.1-pro"), tts_fish.cost_usd("e" * 10, "s2.1-pro"))   # bytes, not characters
+        self.assertEqual(tts_fish.cost_usd("a" * 1000, tts_fish.FREE_MODEL), 0.0)
+
+    def test_pace_limits_are_the_measured_ones(self):
+        self.assertEqual((tts_fish.PACE_MIN, tts_fish.PACE_MAX), (0.94, 1.08))
 
     def test_key_comes_from_the_environment_only(self):
         with mock.patch.dict(os.environ, {tts_fish.KEY_ENV: "k-test"}):
@@ -27,14 +31,15 @@ class FishClient(unittest.TestCase):
         import numpy as np
         with tempfile.TemporaryDirectory() as d, mock.patch.object(tts_fish, "CACHE", Path(d)), \
                 mock.patch.object(tts_fish, "_call", side_effect=AssertionError("network used")):
-            h = hashlib.sha1(f"fish|{tts_fish.DEFAULT_MODEL}|v1|1.0|{tts_fish.SR}|Hello.".encode()).hexdigest()[:16]
+            sent = "[excited] Hello."
+            h = hashlib.sha1(f"fish|{tts_fish.DEFAULT_MODEL}|v1|1.0|{tts_fish.SR}|{json.dumps(tts_fish.SAMPLING, sort_keys=True)}|{sent}".encode()).hexdigest()[:16]
             buf = io.BytesIO()
             with wave.open(buf, "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(tts_fish.SR); w.writeframes((np.zeros(441, np.int16)).tobytes())
             (Path(d) / f"fish_{h}.wav").write_bytes(buf.getvalue())
-            (Path(d) / f"fish_{h}.words.json").write_text(json.dumps([{"text": "Hello", "start": 0.0, "end": 0.01}]))
-            x, sr, words = tts_fish.synth("Hello.", "v1")
-            self.assertEqual((len(x), sr, words[0]["text"]), (441, tts_fish.SR, "Hello"))
+            (Path(d) / f"fish_{h}.words.json").write_text(json.dumps([{"text": "excited", "start": 0.0, "end": 0.0}, {"text": "Hello", "start": 0.0, "end": 0.01}]))
+            x, sr, words = tts_fish.synth("Hello.", "v1", cue="excited")
+            self.assertEqual((len(x), sr, [w["text"] for w in words]), (441, tts_fish.SR, ["Hello"]))   # the cue never reaches the captions
 
 
 if __name__ == "__main__":
