@@ -416,7 +416,7 @@ renders exactly as before (Part 1's badge is pixel-identical, and mapper dry run
   extra_who / insert_bg / speaker_who / mention, drops beats / avoid / frame_only (and `cut_n`), empty windows / chapters / grid_plan / extra_inserts /
   gap_exempt; `grid_faces: "auto"`; `avg_by_chapter` keys are still Part 1's chapter ids (rename them to the new scripts' ids).
 * **Audio (not changed here)**: `sfx.ODO_BIG_YEARS = 1000` gives the big landing roll to the first counter >= 1,000 of every segment, so in Part 2
-  it lands on each segment's first tick and never on the 10,000 / MANGEKYO moment.  The audio build needs the project's moment before Part 2 is voiced.
+  it lands on each segment's first tick and never on the 10,000 / MANGEKYO moment.  The audio build needs the project's moment before Part 2 is voiced.  (Done: section 22, "Odometer moment".)
 * **`grid_faces` at the top of `_config`** is now honoured (`wl.grid_faces` wins).  It used to be ignored, so the finished projects that carried a
   top-level `"auto"` (1000y s1-s4, sharingan s1 / s3, whatif ep02-04) were cut with the `"library"` crops; their `shot_overrides.json` (and
   `plan/cfg_base.json`) now say `"library"`, which keeps their mapper output identical (section 10's "Episodes 2-4 use auto" was never in effect).
@@ -424,3 +424,56 @@ renders exactly as before (Part 1's badge is pixel-identical, and mapper dry run
   (the conflicting beat and distance, a near-duplicate frame, or the cap) and stays in `rep['warnings']` with the reason.
 * **Join**: black frames within +-0.6 s of a join that lie inside a chapter card (a card that opens a segment rendered with `fade.in` 0, or closes one
   with `fade.out` 0) are the card fading in / out: reported as `info`, not a failure.  Any other black (old 12 / 30-frame fades included) still fails.
+
+## 22. Voice registers (Part 2 delivery, `copycat/registers.py`) + odometer moment from the scoreboard config
+Owner's note on Part 1: "Needs more voice tone variation."  **Opt-in**: a script with top-level `"registers": true`; every beat then has
+`"register"` in `whisper / low / level / drive / shout / break` (NARRATOR: `low / level / drive`).  Without the flag nothing changes: same Fish
+requests and cache keys, pauses, mix and master (tests; a finished segment rebuilt with the old and the new code gives identical files).
+
+* **Mapping** (`registers.TABLE`, `registers.NARRATOR`; pace = Fish prosody speed, gain = dB after each clip is level-normalised):
+
+  | register | cue (characters) | pace | temp | gain dB | narrator cue / pace / gain (temp always 0.7) |
+  |---|---|---|---|---|---|
+  | whisper | `in a hushed whisper` | 0.94 | 0.80 | -4.0 | (folded to low) |
+  | low | `softly` | 0.95 | 0.75 | -2.0 | `softly` / 0.94 / -2.5 |
+  | level | none | 1.00 | 0.80 | 0 | none / 1.00 / 0 (= his approved Part 1 request) |
+  | drive | `excited` | 1.08 | 0.90 | +1.5 | none / 1.08 / +1.5 |
+  | shout | `shouting` | 1.05 | 1.00 | +4.0 | (folded to drive) |
+  | break | `crying` | 0.95 | 1.00 | +1.0 | (folded to drive) |
+
+  Characters keep the writer's `direction` when it is a deliberate non-speech cue (laughing / sigh / gasping) or a verified cue
+  (`registers.VERIFIED_CUES`) that fits the register; otherwise the register cue.  The narrator always gets the register cue (tested for names),
+  never respelling, never post-FX.  Pace is clamped to 0.94-1.08, character temperature to 0.7-1.0, gain to +/-4 dB.
+* **Role overrides** in `config/naruto-cast.json` (`registers` block: `max_pace`, or per-register `cue/pace/temperature/gain_db`):
+  HIRUZEN and IRUKA `max_pace` 1.0 (speed > 1.0 hurts those models, DELIVERY_NOTES), KURAMA and ITACHI whisper -3 dB (deep voices).
+  Voice ids and settings of the pinned picks are unchanged.
+* **Pauses** (`registers.PAUSES`): +180 ms before and +220 ms after a whisper, -90 ms before a shout; never above 1.2 s, counter pauses untouched.
+* **Best of three**: character `whisper / shout / break` beats (first 60 per segment, `BEST_OF_CAP`) are synthesised three times with identical
+  settings (Fish ignores a `seed` field: same seed, different audio, measured), take k cached as `<beat>~t<k>` (take 0 = the plain beat id).  Each take
+  is measured (`registers.measure_clip`, cached beside the clip as `.meas.json`) and `choose_take` keeps the best fit: whisper = quieter, more
+  breath, lower and narrower pitch; shout = louder, higher, wider; break = wider and less steady pitch.  Takes that look broken (clipping, a
+  1.2 s+ internal gap, length 35 % off the siblings) are never kept.  A rebuild makes no Fish calls.  `voice_report.json` gains `registers`
+  (counts) and `best_of_three` (per beat: takes, scores, kept); `episode1_beats.json` rows gain register / cue / speed / temperature / gain_db / take.
+  Cost: up to 120 extra calls per segment (about 6,000 characters); the free model `s2.1-pro-free` charged no credit (balance unchanged).
+* **Mix** (registers scripts only): dialogue bus compressor -14 dB / 1.35:1 (was -18 / 1.8), mix bus -17 / 1.3 (was -20 / 1.6); music ducks a
+  further 6 dB under whisper lines and 3 dB under low lines; the master is gain + `alimiter` (sample-peak ceiling TP - 0.85) then loudnorm, which
+  therefore runs **linear** (Part 1 masters ran loudnorm's dynamic mode, input LRA 3.3).  Targets unchanged: -14 LUFS, TP < -1.5 dBTP; the LRA QA
+  cap is 11 LU (loudnorm's own LRA target is 20 so it may stay linear).  `loudness.json` gains `register_speech_rms_db` (master level per register).
+  Measured on a real Part 2 chapter (32 beats): whisper-to-shout speech level in the master 2.7 dB with the Part 1 chain, 6.6 dB with registers; LRA
+  3.2 -> 5.2; music under speech -18.0 -> -20.0 dB.
+* **Checker**: `python -m copycat.registers check <project>` (exit 1 on a violation; `script_tools` runs it too for registers scripts): every beat
+  has a register; narrator only low/level/drive; never three consecutive beats in one register; per chapter >= 20 % whisper/low and >= 14 %
+  shout/break and a run of 3+ whisper/low/level beats; per segment >= 6 whisper and >= 6 break, <= 8 non-speech cues (laugh / sigh / gasp in
+  `direction`/`direction2`); `direction` must not contradict the register (no shout/yell/excited on whisper/low, no whisper/soft/quiet on
+  drive/shout, neither extreme on level).
+* **Measure / reel**: `FISH_API_KEY=... python -m copycat.registers measure` (same line per role in every register ->
+  `build/copycat/part2-voice/register_measurements.json`; cue and pace studies in `cue_study.json`, `pace_study.json`) and `... registers reel`
+  (`build/copycat/part2-voice/ab_reel.mp3` + `ab_reel_index.txt`: twelve lines before/after, then the new voices; the owner's ear decides).
+* **New roles** (name match on fish.audio, English model of that character first, then usage; speed 1.0, temperature 0.7, no post-FX; top-3 in
+  `candidates`): TSUNADE, FUKASAKU, DEIDARA, SASORI, PAIN, SHIKAMARU, SHIZUNE (Spanish model: no English Shizune exists).
+* **Odometer moment**: when a project's `_config.scoreboard` has `moment_years` or `moment_beat` (section 21), `audio_drama.odometer_config` /
+  `sfx.odometer_moment` pick the moment with the scoreboard's rule (moment_beat wins; else the first counter that reaches moment_years from
+  below; null / start already above = none).  Only that beat gets the big roll, the music dip and the 1.5 s counter pause; ordinary ticks keep the
+  tick; a repeated value (no tick on the picture) gets no roll unless it is the moment beat.  Without those keys (all Part 1 projects) the old rule
+  (first counter >= 1,000 of the segment) runs unchanged.  A `moment_beat` that is not a counter beat, or a placeholder `start_years`, stops the
+  build with a clear error.

@@ -153,9 +153,9 @@ def measure(reps: int = 2, roles: list[str] | None = None, name_reps: int | None
 # ----------------------------------------------------------------------------- the owner's A/B reel
 
 AB_LINES = [   # (speaker, register, direction, text): written to the Part 2 contract (brief.md "Voice registers")
-    ("NARRATOR", "low", "[hushed]", "Itachi lifts one hand. Kakashi's Sharingan is open, and it is not enough. Only Shisui's eye could have seen it coming."),
-    ("NARRATOR", "level", "", "The Hokage sends for Tsunade, and Jiraiya takes the boy out on the road. Every night, a new jutsu."),
-    ("NARRATOR", "drive", "[fast, building]", "Four thousand clones. Four thousand Rasengan. Kurama feels every one of them land, and Naruto is already moving!"),
+    ("NARRATOR", "low", "[hushed]", "Itachi lifts one hand. Kakashi's Sharingan is open. Only Shisui's eye saw it coming."),
+    ("NARRATOR", "level", "", "The Hokage sends for Tsunade. Jiraiya takes the boy, and a new jutsu every night."),
+    ("NARRATOR", "drive", "[fast, building]", "Four thousand Rasengan! Kurama feels every one land, and Naruto is already moving!"),
     ("NARUTO", "whisper", "[whispering]", "Kurama... you awake? Good. Don't let me fall asleep."),
     ("NARUTO", "shout", "[shouting]", "Get AWAY from him! You want the fox? Come and TAKE it!"),
     ("NARUTO", "break", "[crying]", "He's okay. He's— he's okay. I didn't— I didn't lose him."),
@@ -214,14 +214,14 @@ def ab_reel() -> int:
     report = []
     for b in beats:
         bid = b["id"]
-        add(slate("Before."), "slate: Before."); pause(0.35)
+        add(slate("Before."), "slate: Before."); pause(0.25)
         add(before[bid][0], f"{b['speaker']} [{b['register']}] BEFORE  spoken: {mb[bid]['spokenText']}  (speed {mb[bid]['speed']}, temp {mb[bid]['temperature']})")
-        pause(0.8)
-        add(slate("After."), "slate: After."); pause(0.35)
+        pause(0.6)
+        add(slate("After."), "slate: After."); pause(0.25)
         m = ma[bid]
         bo = f", best of 3: kept take {m['take']}" if m.get("best_of") else ""
         add(after[bid][0], f"{b['speaker']} [{b['register']}] AFTER   spoken: {m['spokenText']}  (speed {m['speed']}, temp {m['temperature']}, {m['gain_db']:+.1f} dB{bo})")
-        pause(1.4)
+        pause(1.1)
         mB = RG.measure_clip(ROOT / mb[bid]["cache_file"], b["text"])
         mA = RG.measure_clip(ROOT / m["cache_file"], b["text"])
         report.append({"beat": bid, "speaker": b["speaker"], "register": b["register"], "before": mB, "after": mA,
@@ -230,10 +230,10 @@ def ab_reel() -> int:
     add(slate("New voices."), "slate: New voices."); pause(0.9)
     for b in newv:
         role = b["speaker"]
-        add(before[slates[f"{role.title()}."]["id"]][0], f"slate: {role.title()}."); pause(0.45)
+        add(before[slates[f"{role.title()}."]["id"]][0], f"slate: {role.title()}."); pause(0.35)
         m = ma[b["id"]]
         add(after[b["id"]][0], f"{role} ({fcast[role]['title']}, {fcast[role]['_id'][:8]}) [{b['register']}]: {b['text']}")
-        pause(1.3)
+        pause(1.0)
     x = np.concatenate(parts)
     x = AU.normalize_to(np.stack([x, x], axis=1), sr, -16.0)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -243,7 +243,8 @@ def ab_reel() -> int:
     fmt = lambda s: f"{int(s // 60)}:{s % 60:04.1f}"
     lines = [f"Part 2 voice A/B reel ({fmt(dur)}, normalised to -16 LUFS). Each line twice: BEFORE = Part 1 delivery (registers off: the",
              "writer's cue, temperature 0.7, speed 1.0 +/-0.03, +/-2.5 dB), AFTER = the register delivery (copycat/registers.py). Levels are",
-             "as a segment build places them (a whisper sits lower, a shout higher), with no music. Then the new voices: name, one line.",
+             "as a segment build places them (a whisper sits lower, a shout higher), with no music. The narrator's 'level' pair is the",
+             "same request twice (level = his approved Part 1 settings), so it sounds the same on purpose. Then the new voices: name, one line.",
              "Your ears decide: is AFTER better? Voices to confirm by ear are in the second section.", ""]
     lines += [f"{fmt(s):>7s}  ({d:4.1f} s)  {lab}" for s, d, lab in idx]
     (OUT / "ab_reel_index.txt").write_text("\n".join(lines) + "\n")
