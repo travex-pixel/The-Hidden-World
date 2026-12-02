@@ -56,7 +56,6 @@ T = """
 0772|castle_ruins|day|tsunade,naruto|gentle|medium|1|Tsunade kisses Naruto's forehead, gold light
 0831|bar_interior|interior|tsunade,jiraiya,naruto,shizune|neutral|wide|1|overhead: the bar table, Tonton at the bench
 0195|bar_interior|interior|tsunade,jiraiya|neutral|medium|1|Tsunade drugs Jiraiya's sake
-0167|road_day|day|jiraiya,naruto,shizune|determined|medium|0|Jiraiya leaps through the trees (crop on Jiraiya)
 0708|road_day|day|jiraiya,naruto|shock|medium|0|Jiraiya grabs a yelling Naruto (comic)
 0900|gate|day|jiraiya,naruto|neutral|wide|1|Jiraiya and Naruto walk out through the Leaf gate
 2545|village_day|dusk|jiraiya,naruto|neutral|medium|1|Jiraiya arms crossed (crop Jiraiya only)|focus=0.72,0.3
@@ -143,11 +142,12 @@ T = """
 2436|summons|day|katsuyu,manda|shout|wide|0|Katsuyu splits, Manda
 2437|summons|day|katsuyu,manda|shout|wide|0|Katsuyu's acid hits Manda
 2438|summons|day|katsuyu,manda,gamabunta|shout|wide|0|toad and slug against the snake
-1251|neutral_portrait|day|orochimaru|calm|closeup|1|Orochimaru calm, yellow eyes
+0897|neutral_portrait|day|orochimaru|smug|closeup|1|Orochimaru (classic) revealed under the Kazekage hat, the Third at left (crop Orochimaru only)|face=orochimaru:0.68,0.42
+1433|neutral_portrait|day|orochimaru|smug|closeup|1|Orochimaru (classic) close, high black collar, sky
+0179|neutral_portrait|day|orochimaru,anko|neutral|closeup|1|Orochimaru (classic) stern, white robe; young Anko at right (crop Orochimaru only)|face=orochimaru:0.3,0.33
 1392|neutral_portrait|interior|orochimaru|smug|closeup|1|Orochimaru smiling portrait
 0391|neutral_portrait|day|orochimaru|smug|closeup|1|Orochimaru true face
 1469|village_night|night|orochimaru|smug|closeup|1|Orochimaru, tongue out, dark
-1512|neutral_portrait|day|orochimaru|neutral|medium|1|Orochimaru on the grass
 1737|neutral_portrait|night|orochimaru|smug|medium|1|Orochimaru, tongue, hands raised, dark
 1771|neutral_portrait|interior|orochimaru|calm|closeup|1|Orochimaru in white
 2319|castle_ruins|day|orochimaru|angry|medium|1|Orochimaru lunges, the Kusanagi out of his mouth|fight
