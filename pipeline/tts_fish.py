@@ -92,13 +92,14 @@ def voices(author_id: str | None = None, language: str = "en", page_size: int = 
     return out
 
 
-def synth(text: str, voice_id: str, speed: float = 1.0, model: str | None = None, cue: str = "") -> tuple[np.ndarray, int, list[dict]]:
+def synth(text: str, voice_id: str, speed: float = 1.0, model: str | None = None, cue: str = "", take: int = 0) -> tuple[np.ndarray, int, list[dict]]:
     """One line of speech: (mono float32 samples, sample rate, [{"text", "start", "end"}] per word). Cached by content.
-    `cue` is one short bracket direction ("excited", "softly"): sent ahead of the text, never part of the captions."""
+    `cue` is one short bracket direction ("excited", "softly"): sent ahead of the text, never part of the captions.
+    `take` > 0 asks for another read of the same line (the service is not seeded, so each take differs a little)."""
     model = model or DEFAULT_MODEL
     speed = round(max(0.5, min(2.0, speed)), 3)
     sent = f"[{cue}] {text}" if cue else text
-    h = hashlib.sha1(f"fish|{model}|{voice_id}|{speed}|{SR}|{json.dumps(SAMPLING, sort_keys=True)}|{sent}".encode()).hexdigest()[:16]
+    h = hashlib.sha1(f"fish|{model}|{voice_id}|{speed}|{SR}|{json.dumps(SAMPLING, sort_keys=True)}|{sent}{f'|take{take}' if take else ''}".encode()).hexdigest()[:16]
     wav, wj = CACHE / f"fish_{h}.wav", CACHE / f"fish_{h}.words.json"
     if not (wav.exists() and wj.exists()):
         r = _call("/v1/tts/with-timestamp", {"text": sent, "reference_id": voice_id, "format": "wav", "sample_rate": SR,

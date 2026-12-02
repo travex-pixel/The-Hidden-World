@@ -90,12 +90,21 @@ personal and non-commercial" for unpaid users; the plan page is reported to list
 the official pages could not be read from here. It is the same position the Naruto series is already in; worth one
 read of fish.audio's terms by the owner. Instagram's AI label applies either way.
 
-## What is built, and what is not
+## The owner's blind verdict (2 December 2026)
 
-Built: `pipeline/tts_fish.py` (speech with word timings, cue, voice list, credit balance, content-hash cache, clear
-errors; key from `FISH_API_KEY` or the environment's proxy only), the `--fish` mode of `pipeline/voice_test.py` and
-`tests/test_tts_fish.py`. The Naruto branch has its own client (`copycat/fish_audio.py`); if the branches are ever
-merged, one of the two should go.
+**Clip B: alex with the `[excited]` cue**, the Naruto narrator exactly as that series uses him. It is the Case Files
+narrator from here on.
 
-Not built until a voice is chosen: the `fish` provider in `pipeline/narrate.py` (captions from Fish's word timings,
-`--tts fish` on `produce.py`), about an hour's work, and the word-count change in the script brief.
+## What was built on that verdict
+
+`--tts fish` on `pipeline.build` and `produce.py`, and `"provider": "fish"` in a slate's narrator profile
+(`docs/TTS_PROVIDERS.md` has the details): alex on the free model, pace held inside 0.94–1.08, captions from Fish's
+word timings repaired against the audio, and a best-of-three hook chosen by masked hearability. In the engine, with
+its tighter pauses, the length cost is smaller than this test predicted: the same scripts run 6–12 % longer, not
+18 %. A 29–32 s Reel wants about 60 words.
+
+Proof: Case File 109 rebuilt with `--tts fish` (a sample for the owner's ears; the posted version keeps its record).
+Case File 108's hook fails the hearability check in this voice and 107 runs 33.1 s, which is what the word budget and
+the per-voice hook check are for.
+
+The Naruto branch has its own client (`copycat/fish_audio.py`); if the branches are ever merged, one should go.

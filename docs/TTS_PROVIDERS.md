@@ -129,13 +129,34 @@ The endpoint, fields and error shapes were checked on 2026-10-12 against the off
 centre, not from a live account. No live API call was made from the development environment, which cannot reach
 `api.elevenlabs.io`; see the test suite for the mocked contract and run `pipeline.tts_compare` with a key to confirm.
 
-## Fish Audio (evaluated December 2026; not yet a build provider)
+## Fish Audio (the Case Files narrator from December 2026)
 
-`pipeline/tts_fish.py` is a client for Fish Audio's API (speech with per-word timings, the voice library, the credit
-balance). It defaults to `s2.1-pro-free`, the model the channel's Naruto series runs on, which carries no API charge;
-`FISH_MODEL=s2.1-pro` selects the paid model (about one US cent a Reel). It is used by
-`python3 -m pipeline.voice_test --fish`, which renders the blind comparison in `out/voice_test_fish/`. The key is read
-from `FISH_API_KEY` only, or attached by the cloud environment's proxy from a network secret saved for
-`api.fish.audio`, and is never printed, logged or committed. Findings, the narrator options, the pace limit (1.08)
-and the licence note: `docs/VOICE_TEST_FISH_2026-12-02.md`. The `fish` provider for `pipeline.build` / `produce.py`
-is not wired in until a voice is chosen.
+The owner picked the Fish voice **"alex"** blind (clip B of `docs/VOICE_TEST_FISH_2026-12-02.md`): the narrator of the
+channel's Naruto series, with that series' settings. It is a build provider:
+
+| How | Example |
+|---|---|
+| One build | `python3 series/true-crime-cinematic/produce.py 109 --tts fish` or `python3 -m pipeline.build <id> --tts fish` |
+| Episode profile (new slates) | `ep["narrator_profile"] = {"provider": "fish", "energy": 0.6, "directed": True}` |
+| Another Fish voice | profile `fish_voice_id` (or `FISH_VOICE_ID`), `fish_cue` (default `excited`; `""` for none), `fish_pace` (default 1.08) |
+| The paid model | `FISH_MODEL=s2.1-pro` (about one US cent a Reel); the default `s2.1-pro-free` carries no API charge |
+
+What the provider does (`pipeline/narrate.py`, `pipeline/tts_fish.py`):
+- **Pace** stays inside 0.94–1.08: the line's tone preset, numbers slowed and the per-line variation ride on the base
+  pace and are clamped (1.12 flattens this voice's pitch, measured on the Naruto series). `energy` tightens the pauses
+  and adds a presence lift; it does not speed the voice.
+- **Captions** use Fish's per-word timings, repaired against the audio: its word ends are true, its starts are not
+  always (the first word can start 0.6 s late after a cue; neighbours can collapse onto one instant). A line whose
+  timings cannot be trusted is estimated from the audio, as every Kokoro line is, and is marked so in the timeline.
+- **The hook** is read three times and the take that the offline recogniser still hears under a masker is kept, and
+  remembered, because the opening music can turn one take of the same words into a mishearing.
+- **Repeatability:** Fish is not seeded. A render repeats exactly only while `.cache/narration/fish_*` is kept.
+- **Failures** stop the build with the reason (exit 5); there is no silent fallback to another voice.
+
+Script length for this voice: alex reads 6–12 % longer than the Kokoro narrator on the same script (Case Files 108,
+109, 107: 31.7, 32.4 and 33.1 s against 29.8, 30.3 and 29.5 s). **Write about 60 words (58–66) for a 29–32 s Reel**,
+and check the hook with `series/true-crime/tools/hook_check.py` on a Fish plan: a hook that passed in one voice can
+fail in another (108's "A driver smuggled" comes out of the mix as "driver's muddled" in this voice).
+
+The key is read from `FISH_API_KEY` only, or attached by the cloud environment's proxy from a network secret saved for
+`api.fish.audio`; it is never printed, logged or committed.

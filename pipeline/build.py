@@ -116,7 +116,7 @@ def main(argv=None) -> int:
     ap.add_argument("--visual", choices=["art", "svg"], default=None, help="art = illustrated panels (episode default); svg = code-drawn scenes")
     ap.add_argument("--plan-only", action="store_true", help="stop after writing plan.json (for quick stills with pipeline/stills.mjs)")
     ap.add_argument("--reuse-video", action="store_true", help="skip frame rendering and reuse out/<id>/video_silent.mp4 (audio-only iteration)")
-    ap.add_argument("--tts", choices=["piper", "elevenlabs", "recorded", "kokoro"], default=None,
+    ap.add_argument("--tts", choices=["piper", "elevenlabs", "recorded", "kokoro", "fish"], default=None,
                     help="narration provider for this build; overrides every voice profile (default: the profile, i.e. Piper)")
     args = ap.parse_args(argv)
     if args.tts:
@@ -140,8 +140,9 @@ def main(argv=None) -> int:
     # 1. narration (cached)
     from pipeline.narrate import provider_of
     from pipeline.tts_elevenlabs import TTSProviderError
+    from pipeline.tts_fish import TTSProviderError as FishProviderError
     provider = provider_of(ep.get("narrator_profile"))
-    log(f"narration: synthesising with {'ElevenLabs (API, cached per line)' if provider == 'elevenlabs' else 'Piper (cached per line)'}")
+    log(f"narration: synthesising with {({'elevenlabs': 'ElevenLabs (API, cached per line)', 'fish': 'Fish Audio (API, cached per line)', 'kokoro': 'Kokoro (cached per line)', 'recorded': 'the recorded voice'}).get(provider, 'Piper (cached per line)')}")
     length_scale = round(1.0 / float(ep.get("narration_speed", 1.0)), 3)
     try:
         narr = narrate_episode(ep, length_scale)
@@ -152,8 +153,8 @@ def main(argv=None) -> int:
             log(f"adjusting narration speed x{length_scale:.3f} toward target {args.target_duration}s")
             narr = narrate_episode(ep, length_scale)
             tl = build_timeline(ep, narr, args.target_duration); total = tl[-1]["end"]
-    except TTSProviderError as e:
-        # the user asked for ElevenLabs: say exactly why it failed and stop; never quietly build with Piper instead
+    except (TTSProviderError, FishProviderError) as e:
+        # the user asked for a paid/remote voice: say exactly why it failed and stop; never quietly build with another voice instead
         log(f"ERROR narration provider '{provider}' failed ({e.kind}): {e}")
         log("       nothing was rendered. Fix the cause and re-run, or build with --tts piper (free, offline).")
         return 5

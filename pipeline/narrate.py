@@ -1,4 +1,4 @@
-"""Per-scene narration with Piper TTS (default, offline) or the optional ElevenLabs provider, cached by content hash.
+"""Per-scene narration with Piper TTS (default, offline), Kokoro, Fish Audio or the optional ElevenLabs provider, cached by content hash.
 
 Provider selection (pipeline/tts_elevenlabs.py is only imported when ElevenLabs is chosen):
   - a voice profile may say `"provider": "elevenlabs"` with `voice_id`, `model_id` and `voice_settings`;
@@ -7,7 +7,7 @@ Provider selection (pipeline/tts_elevenlabs.py is only imported when ElevenLabs 
     with the provider, voice id, model id, settings and text in the hash, so the two can never collide.
 """
 from __future__ import annotations
-import hashlib, json, os, re, subprocess, wave
+import hashlib, json, os, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "narration"
 SR = 22050
 PROVIDER_ENV = "HW_TTS_PROVIDER"
-PROVIDERS = ("piper", "elevenlabs", "recorded", "kokoro")   # recorded = the owner's own voice (pipeline/voice_import.py); kokoro = Kokoro-82M (pipeline/kokoro.py)
+PROVIDERS = ("piper", "elevenlabs", "recorded", "kokoro", "fish")   # recorded = the owner's own voice (pipeline/voice_import.py); kokoro = Kokoro-82M (pipeline/kokoro.py)
 
 
 def provider_of(v: dict | None) -> str:
@@ -370,6 +370,19 @@ def narrate_dialogue(scene: dict, narrator_voice: dict | None = None) -> dict:
             gap = int(ln.get("pause_after", d["after"]) * sr)
             parts.append(np.zeros(gap, np.float32)); t += gap / sr
             continue
+        if prov == "fish":   # Fish Audio (pipeline/tts_fish.py): one line per call, word timings come back with the audio
+            x, sr_, d, words, exact = _narrate_fish(spoken, v, ln); sr = sr or sr_
+            if sr_ != sr:
+                x = np.interp(np.linspace(0, len(x) - 1, int(len(x) * sr / sr_)), np.arange(len(x)), x)
+            pre = int(ln.get("pause_before", d["pre"]) * sr)
+            if pre:
+                parts.append(np.zeros(pre, np.float32)); t += pre / sr
+            lines.append({"who": ln["who"], "text": ln["text"], "start": round(t, 3), "end": round(t + len(x) / sr, 3), "env": lip_envelope(x, sr),
+                          "words": words, "tone": d["tone"]} | ({} if exact else {"timing": "estimated_from_audio"}))
+            parts.append(x.astype(np.float32)); t += len(x) / sr
+            gap = int(ln.get("pause_after", d["after"]) * sr)
+            parts.append(np.zeros(gap, np.float32)); t += gap / sr
+            continue
         align = bool(v.get("word_timing")) or prov == "elevenlabs"   # ElevenLabs timings come free with the audio
         p = narrate_scene(v.get("model", ""), spoken, v.get("length_scale", 1.0) * ln.get("speed", 1.0), v.get("speaker"),
                           align=align, profile=v, speed_mult=ln.get("speed", 1.0))
@@ -405,7 +418,7 @@ def narrate_dialogue(scene: dict, narrator_voice: dict | None = None) -> dict:
         parts.append(np.zeros(gap, np.float32)); t += gap / sr
     clip = np.concatenate(parts[:-1]) if len(parts) > 1 else parts[0]
     prov = provider_of(narrator_voice)   # the resolved provider (and its voice/model) must separate the joined-clip keys too
-    prov_key = [prov] + ([sorted(elevenlabs_config(narrator_voice).items())] if prov == "elevenlabs" else []) + ([hashlib.sha1(_recorded_manifest()["raw"]).hexdigest()] if prov == "recorded" else [])
+    prov_key = [prov] + ([sorted(elevenlabs_config(narrator_voice).items())] if prov == "elevenlabs" else []) + ([hashlib.sha1(_recorded_manifest()["raw"]).hexdigest()] if prov == "recorded" else []) + ([sorted(fish_config(narrator_voice).items())] if prov == "fish" else [])
     key = hashlib.sha1(repr([(l["who"], l["text"], l.get("tone", "")) for l in scene["lines"]] + ([sorted(narrator_voice.items())] if narrator_voice else []) + [ln.get("pause_after", 0.3) for ln in scene["lines"]] + [ln.get("pause_before", 0) for ln in scene["lines"]] + [ln.get("speed", 1.0) for ln in scene["lines"]] + [ln.get("fx", "") for ln in scene["lines"]] + prov_key).encode()).hexdigest()[:16]
     out = CACHE / f"dlg_{key}.wav"
     with wave.open(str(out), "wb") as w:
@@ -459,6 +472,136 @@ def _narrate_kokoro(spoken: str, v: dict, ln: dict) -> tuple[np.ndarray, int, di
                            input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
         x = np.frombuffer(r.stdout, dtype=np.float32).copy()
     return x, sr, d
+
+
+# Fish Audio. The narrator is "alex", the voice the owner chose for the Naruto series and again, blind, for Case Files
+# (clip B, docs/VOICE_TEST_FISH_2026-12-02.md), with that series' settings: the free model, one "excited" cue ahead of
+# every line, and a pace inside 0.94-1.08 (1.12 flattens the voice's pitch, measured there).
+FISH_ALEX = "1d52151a55eb4878a997bd06e816b5f6"
+
+
+def fish_config(v: dict | None) -> dict:
+    """Voice, cue, pace and model for a Fish build; the environment fills gaps so `--tts fish` works on any episode."""
+    from pipeline import tts_fish
+    v = v or {}
+    return {"voice_id": v.get("fish_voice_id") or os.environ.get("FISH_VOICE_ID", "").strip() or FISH_ALEX,
+            "cue": v["fish_cue"] if "fish_cue" in v else "excited", "pace": float(v.get("fish_pace", tts_fish.PACE_MAX)),
+            "model": v.get("fish_model") or tts_fish.DEFAULT_MODEL}
+
+
+def fish_pace(tone_speed: float, base: float) -> float:
+    """The line's tempo (tone preset, numbers slowed, per-line variation) on top of the voice's base pace, held inside
+    the range where the voice keeps its pitch movement."""
+    from pipeline.tts_fish import PACE_MIN, PACE_MAX
+    return round(max(PACE_MIN, min(PACE_MAX, tone_speed * base)), 3)
+
+
+def map_words_fish(display: str, spoken: str, align: list[dict], table: dict | None = None) -> tuple[list[dict], bool]:
+    """Fish returns one {"text", "start", "end"} per spoken word. A caption word that is one spoken token maps one to
+    one; when the service expanded something we could not predict (a number read as several words), exact is False and
+    the caller estimates from the audio instead, as the Kokoro path always does."""
+    from pipeline.tts_elevenlabs import tokens
+    apos = lambda w: re.sub(r"(?<=\w)['’](?=\w)", "", w)   # Fish keeps "boat's" as one token
+    counts = [max(1, len(tokens(apos(pronounce(speak_years(w), table) if spoken != display else w)))) for w in display.split()]
+    spans = [(round(float(a["start"]), 3), round(float(a["end"]), 3)) for a in align]
+    return map_counts(display, counts, spans)
+
+
+def repair_fish_alignment(align: list[dict], onset: float, dur: float) -> tuple[list[dict], float]:
+    """Fish's word END times track the audio; its starts do not always (measured 2026-12-02: with a cue the first word
+    starts up to 0.6 s late, and neighbouring words sometimes collapse onto one instant). So: keep the ends, start each
+    word where the previous one ended, start the first at the clip's voice onset, and spread words that share an end
+    over their span by length. Returns (words, collapsed fraction): a high fraction means the alignment was not usable."""
+    if not align:
+        return [], 1.0
+    ends, m = [], 0.0
+    for w in align:
+        m = max(m, min(dur, float(w["end"]))); ends.append(m)
+    out, i, prev, collapsed = [], 0, min(onset, ends[0]), 0
+    while i < len(align):
+        j = i
+        while j + 1 < len(align) and ends[j + 1] - ends[i] < 0.02:
+            j += 1
+        run = align[i:j + 1]; a, b = prev, max(prev, ends[j])
+        if len(run) > 1: collapsed += len(run)
+        wts = [len(re.sub(r"[^A-Za-z0-9]", "", w["text"])) + 1.5 for w in run]; tot = sum(wts); t = a
+        for w, wt in zip(run, wts):
+            d = (b - a) * wt / tot; out.append({"text": w["text"], "start": round(t, 3), "end": round(t + d, 3)}); t += d
+        prev = b; i = j + 1
+    return out, collapsed / len(align)
+
+
+FISH_TAKES = 3
+
+
+def fish_masker(n: int, seed: int) -> np.ndarray:
+    """A score-shaped masker (most energy low, some presence), deterministic: stands in for the music a hook sits under."""
+    r = np.random.default_rng(seed).standard_normal(n).astype(np.float32)
+    return np.convolve(r, np.ones(64, np.float32) / 64, mode="same") * 3 + np.convolve(r, np.ones(8, np.float32) / 8, mode="same")
+
+
+def fish_best_take(spoken: str, cfg: dict, pace: float, hear=None) -> int:
+    """Which of FISH_TAKES reads of this line survives masking best. Every take is heard perfectly dry; what separates
+    them is the opening music (Case File 108: take 0 came out of the mix as "driver's muddled", take 1 did not). Each
+    take is scored by the small offline recogniser under a masker at 0 and -3 dB signal-to-noise, two seeds each, and
+    the lowest total word error rate wins. The choice is stored beside the clips so a rebuild keeps the same take
+    without new requests. Without the recogniser model (series/true-crime/tools/asr_model) this is take 0."""
+    from pipeline import kokoro, tts_fish
+    key = hashlib.sha1(f"v2|{sorted(cfg.items())}|{pace}|{spoken}".encode()).hexdigest()[:16]
+    rec = tts_fish.CACHE / f"fish_take_{key}.json"
+    if rec.exists():
+        return int(json.loads(rec.read_text())["take"])
+    if hear is None:
+        md = ROOT / "series/true-crime/tools/asr_model"
+        if not (md / "tiny.en-encoder.onnx").exists():
+            return 0
+        sys.path.insert(0, str(ROOT / "series/true-crime/tools")); import asr, tempfile
+
+        def hear(x, sr):
+            with tempfile.NamedTemporaryFile(suffix=".wav") as f:
+                with wave.open(f.name, "wb") as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+                h = asr.transcribe_file(Path(f.name), md)
+            return 0.0 if "".join(asr.norm(spoken)) == "".join(asr.norm(h)) else asr.wer(spoken, h)
+    rms = lambda z: float(np.sqrt(np.mean(z ** 2)) + 1e-9)
+    scores = []
+    for t in range(FISH_TAKES):
+        x, sr, _ = tts_fish.synth(spoken, cfg["voice_id"], pace, cfg["model"], cfg["cue"], t)
+        x = kokoro.process(kokoro.trim(x, sr), sr, "fish"); tot = 0.0
+        for snr in (0, -3):
+            for seed in (1, 2):
+                m = fish_masker(len(x), seed); tot += float(hear(x + m * rms(x) / rms(m) * 10 ** (-snr / 20), sr))
+        scores.append(round(tot, 3))
+    best = int(np.argmin(scores))
+    tts_fish.CACHE.mkdir(parents=True, exist_ok=True); rec.write_text(json.dumps({"take": best, "masked_wer_total": scores, "text": spoken}))
+    return best
+
+
+def _narrate_fish(spoken: str, v: dict, ln: dict) -> tuple[np.ndarray, int, dict, list[dict], bool]:
+    from pipeline import kokoro, tts_fish
+    cfg = fish_config(v)
+    d = kokoro_delivery(ln.get("tone") or v.get("default_tone", "confident"), float(v.get("energy", 0.0)), directed=True,
+                        text=spoken, key=str(ln.get("id") or ln.get("start") or ""))
+    tone_speed = d["speed"] / (1 + 0.12 * max(0.0, min(1.0, float(v.get("energy", 0.0)))))   # energy tightens the pauses; the pace limit governs tempo
+    pace = fish_pace(tone_speed * float(ln.get("speed", 1.0)), cfg["pace"])
+    take = fish_best_take(spoken, cfg, pace) if d["tone"] == "hook" else 0   # a misheard hook is a lost Reel: keep the clearest of three reads
+    x, sr, align = tts_fish.synth(spoken, cfg["voice_id"], pace, cfg["model"], cfg["cue"], take)
+    idx = np.where(np.abs(x) > 0.006)[0]   # trim like kokoro.trim, keeping the offset so the word times stay true
+    a = max(0, idx[0] - int(0.05 * sr)) if len(idx) else 0
+    b = min(len(x), idx[-1] + int(0.10 * sr)) if len(idx) else len(x)
+    x = kokoro.process(x[a:b], sr, "fish"); off = a / sr; dur = len(x) / sr
+    e = max(0.0, min(1.0, float(v.get("energy", 0.0))))
+    if e > 0:   # the same presence lift the Kokoro read gets (no pitch change here): consonants that survive the score
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af",
+                            f"equalizer=f=3200:t=q:w=1.0:g={2.5 * e:.2f}", "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+        y = np.frombuffer(r.stdout, dtype=np.float32)
+        if len(y) == len(x): x = y.copy()
+    align = [{"text": w["text"], "start": min(dur, max(0.0, w["start"] - off)), "end": min(dur, max(0.0, w["end"] - off))} for w in align]
+    align, collapsed = repair_fish_alignment(align, (idx[0] / sr - off) if len(idx) else 0.0, dur)
+    words, exact = map_words_fish(ln["text"], spoken, align, v.get("pronounce"))
+    if not exact or collapsed > 0.34:   # counts disagree or too much of the line collapsed: estimate from the audio, as Kokoro does
+        words, exact = estimate_words(x, sr, ln["text"]), False
+    return x, sr, d, words, exact
 
 
 def narrate_episode(ep: dict, length_scale: float = 1.0) -> list[dict]:
