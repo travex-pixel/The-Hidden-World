@@ -55,8 +55,8 @@ The narrator never mentions the counter or the screen. Say numbers as story.
 6. **The Sharingan is the eye that chains tailed beasts.** Madara did it. A masked man with a Sharingan did it to the
    Nine-Tails twelve years ago. Naruto feels that he could. He never does. That refusal is the spine of the fox story.
 7. He is still twelve. He wins by seeing first, by other people's techniques used cleverly, by numbers and by nerve. He
-   cannot out-muscle a jonin. No Mangekyo in this film (it is the last tease), no Susanoo, no Rasengan (it has no hand
-   seals to copy), no Sage Mode.
+   cannot out-muscle a jonin. In Part 2 the Mangekyo wakes only at the end of segment 3 (rules 8–9 below); no Susanoo;
+   the Rasengan is earned, not copied (rule 10); no Sage Mode.
 
 
 ### New rules for Part 2 (on top of the Part 1 rules above)
