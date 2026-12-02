@@ -2,12 +2,7 @@
  "project": "naruto-sharingan-p2-s3",
  "video": {
   "black": [],
-  "freezes": [
-   {
-    "start": 742.5,
-    "dur": 0.7
-   }
-  ]
+  "freezes": []
  },
  "provenance": {
   "off_domain_assets": 0,
@@ -21,7 +16,7 @@
    "designed_insert": 0.0,
    "clone_grid": 0.0163
   },
-  "unique_assets": 173,
+  "unique_assets": 174,
   "anti_repetition_violations": 0,
   "anti_repetition_detail": [],
   "max_shot_s": 10.16,
@@ -272,7 +267,7 @@
    "s174": 603.1,
    "s175": 470.2,
    "s176": 534.0,
-   "s177": 344.6,
+   "s177": 353.8,
    "s178": 356.0,
    "s179": 294.1,
    "s180": 544.1,
@@ -283,7 +278,7 @@
    "s185": 383.6,
    "s186": 557.9,
    "s187": 470.2,
-   "s188": 390.7,
+   "s188": 385.6,
    "s189": 325.1,
    "s190": 431.2,
    "s191": 579.9,
@@ -308,8 +303,8 @@
    "s211": 361.5,
    "s212": 384.5,
    "s213": 339.6,
-   "s214": 1328.0,
-   "s215": 506.4,
+   "s214": 1414.7,
+   "s215": 459.8,
    "s216": 954.7,
    "s217": 322.5,
    "s218": 624.3,
@@ -372,8 +367,8 @@
     "kind": "moment"
    }
   ],
-  "threshold": 3.14,
-  "baseline": 0.628
+  "threshold": 3.16,
+  "baseline": 0.633
  },
  "edges": {
   "first_luma": 1.1,
@@ -652,8 +647,8 @@
   },
   {
    "name": "no frozen video >= 0.7 s",
-   "ok": false,
-   "value": 1,
+   "ok": true,
+   "value": 0,
    "hard": true
   },
   {
@@ -691,5 +686,5 @@
    "hard": false
   }
  ],
- "pass": false
+ "pass": true
 }
