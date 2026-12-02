@@ -123,10 +123,10 @@ def outro_card(cfg):
 
 def thumb_card(img_uri):
     return page(f'<div style="position:absolute;inset:0;background:#0a0e15"></div>'
-                f'<img src="{img_uri}" style="position:absolute;right:0;top:-150px;width:640px;filter:saturate(1.15) contrast(1.05)">'
-                f'<div style="position:absolute;inset:0;background:linear-gradient(90deg,#0a0e15 44%,rgba(10,14,21,0) 72%)"></div>'
-                f'<div class="serif" style="position:absolute;left:56px;top:150px;font-size:150px;line-height:.98">HOW THEY<br><span class="amber">HID IT</span></div>'
-                f'<div class="sans" style="position:absolute;left:60px;top:500px;font-weight:800;font-size:56px;background:{AMBER};color:#0a0e15;padding:6px 26px;border-radius:8px">16 REAL CASES</div>',
+                f'<img src="{img_uri}" style="position:absolute;right:0;top:-215px;width:760px;filter:saturate(1.15) contrast(1.05)">'
+                f'<div style="position:absolute;inset:0;background:linear-gradient(90deg,#0a0e15 41%,rgba(10,14,21,0) 58%)"></div>'
+                f'<div class="serif" style="position:absolute;left:52px;top:170px;font-size:112px;line-height:1">HOW THEY<br><span class="amber">HID IT</span></div>'
+                f'<div class="sans" style="position:absolute;left:56px;top:450px;font-weight:800;font-size:48px;background:{AMBER};color:#0a0e15;padding:6px 26px;border-radius:8px">16 REAL CASES</div>',
                 1280, 720)
 
 
@@ -211,7 +211,7 @@ def main():
             (cards / f"panel{k:02d}.html").write_text(panel(c, k, total, a))
     hero = by_n[order[0][1]["n"]]["mp4"]
     if Path(hero).exists():
-        run(["ffmpeg", "-v", "error", "-y", "-ss", "1.6", "-i", hero, "-frames:v", "1", cards / "hero.jpg"])
+        run(["ffmpeg", "-v", "error", "-y", "-ss", "3.2", "-i", hero, "-frames:v", "1", cards / "hero.jpg"])
         (cards / "thumb.html").write_text(thumb_card((cards / "hero.jpg").as_uri()))
     run(["node", HERE / "cards.mjs", cards])
     if cards_only:
