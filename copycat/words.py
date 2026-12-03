@@ -7,17 +7,18 @@ Writes ``build/copycat/<project>/audio/words.json``: for every beat of ``timing.
 
 How a beat is timed (``method`` per beat):
 
-* ``asr``: the beat's own clip, exactly as the audio engine placed it (the ``*_48k_*.npz`` beside the Fish MP3 named
-  in ``copycat/projects/<id>/episode1_beats.json``, picked by its ``dry`` length == beat end - start), is transcribed
-  offline by NVIDIA Parakeet-TDT 0.6B v2 (int8, sherpa-onnx; token timestamps on an 80 ms grid).  The transcript is
-  aligned to the caption text letter by letter (difflib), so respellings, split / merged words and numbers still
-  anchor; caption words with no matched letter are placed between their anchored neighbours by syllable weight.
-* ``estimate``: no clip or no aligner (model missing, ASR text too far from the caption): syllable-weighted split of
-  [start, end] with pauses after punctuation.  Pure function of the text and the beat times (deterministic).
+* ``align``: the beat's own clip, exactly as the audio engine placed it (the ``*_48k_*.npz`` beside the Fish MP3 named
+  in ``copycat/projects/<id>/episode1_beats.json``, picked by its ``dry`` length == beat end - start), is force-aligned
+  to the caption text: NeMo Conformer-CTC medium (int8 ONNX, 40 ms frames, onnxruntime), Viterbi over the caption's BPE
+  pieces (numbers spelled out).  CTC fires late, so word starts are moved CTC_DELAY earlier (fitted on hand-labelled
+  onsets); a word after a pause snaps to where the level rises out of the gap.
+* ``estimate``: no clip, no aligner, or audio that does not fit the text (forced path scores far below free decoding):
+  syllable-weighted split of [start, end] with pauses after punctuation.  Pure function of the text and beat times.
 
-The aligner lives outside git: ``build/asr/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/`` (GitHub release
-``k2-fsa/sherpa-onnx`` ``asr-models``) and ``build/asr/pylib`` (``pip install --target build/asr/pylib sherpa-onnx``);
-override with ``COPYCAT_ASR_DIR``.  Cached per beat (key = text, times, clip, aligner version): a rerun is instant.
+The aligner lives outside git: ``build/asr/sherpa-onnx-nemo-ctc-en-conformer-medium/`` (``model.int8.onnx`` +
+``tokens.txt`` from the GitHub release ``k2-fsa/sherpa-onnx`` ``asr-models``) and ``build/asr/pylib``
+(``pip install --target build/asr/pylib kaldi-native-fbank``); override with ``COPYCAT_ASR_DIR``.  Without them every
+beat is estimated.  Cached per beat (key = text, times, clip, version): a rerun takes about a second.
 """
 from __future__ import annotations
 
@@ -32,11 +33,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SR = 48000
-VERSION = "w4"
-MODEL = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
-ASR_LEAD = 0.0          # measured bias of Parakeet token times vs hand-checked onsets is absorbed by the onset snap below
+VERSION = "f1"
+MODEL = "sherpa-onnx-nemo-ctc-en-conformer-medium"
+FRAME = 0.04            # CTC frame (10 ms features, 4x subsampling)
+CTC_DELAY = 0.11        # CTC emits a word's first piece ~110 ms after its acoustic onset (median over 14 hand-labelled words)
 MIN_WORD = 0.08
-MIN_MATCH = 0.55        # letters of the caption that must be found in the transcript, else the beat falls back to the estimate
+MIN_CONF = -1.2         # forced-path log-prob per frame below free decoding: under this the audio is not the caption text
 
 
 # --------------------------------------------------------------------------- text helpers
@@ -365,41 +367,37 @@ def build(pid: str, estimate_only: bool = False, force: bool = False, log=print)
         except Exception:
             old = {}
     rows = beat_rows(pid)
-    beats, n_asr, n_est, n_cached = [], 0, 0, 0
-    rec = None
+    beats, n_al, n_est, n_cached = [], 0, 0, 0
     for b in timing["beats"]:
         clip = None if estimate_only else find_clip(b, rows.get(b["id"]))
         key = beat_key(b, clip)
         o = old.get(b["id"])
-        if o and o.get("key") == key and (o["method"] == "asr" or "match" in o or clip is None or estimate_only or recognizer() is None):
+        if o and o.get("key") == key and (o["method"] == "align" or "conf" in o or clip is None or estimate_only or aligner() is None):
             beats.append(o)
             n_cached += 1
-            n_asr += o["method"] == "asr"
-            n_est += o["method"] != "asr"
+            n_al += o["method"] == "align"
+            n_est += o["method"] != "align"
             continue
-        words, method, ratio = None, "estimate", None
-        if clip is not None:
-            rec = recognizer()
-            if rec is not None:
-                x = load_clip(clip)
-                words, ratio = align_words(b["text"], transcribe(rec, x), b["start"], b["end"], x)
-                if words:
-                    method = "asr"
+        words, method, conf = None, "estimate", None
+        if clip is not None and aligner() is not None:
+            words, conf = align_words(b["text"], aligner(), load_clip(clip), b["start"], b["end"])
+            if words:
+                method = "align"
         if not words:
             words = estimate_words(b["text"], b["start"], b["end"])
         row = {"id": b["id"], "speaker": b["speaker"], "start": b["start"], "end": b["end"], "method": method, "key": key, "words": words}
-        if ratio is not None:
-            row["match"] = round(ratio, 3)
+        if conf is not None:
+            row["conf"] = round(conf, 3)
         beats.append(row)
-        n_asr += method == "asr"
-        n_est += method != "asr"
+        n_al += method == "align"
+        n_est += method != "align"
         if (len(beats) % 25) == 0:
             log(f"[words] {pid}: {len(beats)}/{len(timing['beats'])}")
     res = {"project": pid, "version": VERSION, "aligner": MODEL, "duration": timing["duration"],
-           "methods": {"asr": n_asr, "estimate": n_est}, "beats": beats}
+           "methods": {"align": n_al, "estimate": n_est}, "beats": beats}
     op.parent.mkdir(parents=True, exist_ok=True)
     op.write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
-    log(f"[words] {pid}: {len(beats)} beats, asr {n_asr}, estimate {n_est} ({n_cached} cached) -> {op.relative_to(ROOT)}")
+    log(f"[words] {pid}: {len(beats)} beats, aligned {n_al}, estimated {n_est} ({n_cached} cached) -> {op.relative_to(ROOT)}")
     return res
 
 

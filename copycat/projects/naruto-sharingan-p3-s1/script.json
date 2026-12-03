@@ -1085,10 +1085,10 @@
         {
           "id": "b034",
           "speaker": "TSUNADE",
-          "register": "level",
-          "text": "It's yours. Which means somebody in this village still wants to take it.",
-          "direction": "[gruff]",
-          "emotion": "gruff",
+          "register": "low",
+          "text": "Seven years in fox chakra and Uzumaki blood. This eye has grown roots in you, kid. And somebody in this village still wants it.",
+          "direction": "[serious]",
+          "emotion": "serious",
           "pause_class": "banter",
           "pause_after_ms": 190,
           "visuals": [
@@ -1097,23 +1097,24 @@
                 "tsunade"
               ],
               "location": "hospital",
-              "mood": "emotional",
-              "shot": "medium",
-              "query": "Tsunade with her arms folded, stern",
+              "mood": "ominous",
+              "shot": "closeup",
+              "query": "Tsunade's face, serious, frowning",
               "non_canon": false
             }
           ],
           "camera": "drift_up",
           "vfx": [],
-          "sfx": []
+          "sfx": [],
+          "spike": "reveal"
         },
         {
           "id": "b035",
           "speaker": "NARRATOR",
-          "register": "low",
+          "register": "level",
           "text": "In his office, the Third fills his pipe and rereads an old report.",
-          "direction": "[low, ominous]",
-          "emotion": "low, ominous",
+          "direction": "[ominous]",
+          "emotion": "ominous",
           "pause_class": "turn",
           "pause_after_ms": 300,
           "visuals": [
@@ -2213,26 +2214,26 @@
         },
         {
           "id": "b072",
-          "speaker": "NARRATOR",
-          "register": "low",
-          "text": "Every death leaves Danzo somewhere better. Beside a clone. Behind a tree. Two steps from the real Naruto.",
-          "direction": "[low, ominous]",
-          "emotion": "low, ominous",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
+          "speaker": "CLONE",
+          "register": "shout",
+          "text": "Got him! Wait. Where'd he GO?!",
+          "direction": "[shouting]",
+          "emotion": "shouting",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
           "visuals": [
             {
               "subjects": [
-                "danzo"
+                "naruto_clones"
               ],
               "location": "uchiha_district",
-              "mood": "ominous",
-              "shot": "medium",
-              "query": "Danzo appearing silently in shadow",
+              "mood": "action",
+              "shot": "closeup",
+              "query": "a Naruto clone looking around wildly",
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "impact_punch_zoom",
           "vfx": [],
           "sfx": []
         },
@@ -2267,7 +2268,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [
             "wind_streaks"
           ],
@@ -2298,7 +2299,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -2333,7 +2334,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [
             "impact_flash"
           ],
@@ -2360,7 +2361,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -2386,7 +2387,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
@@ -2412,7 +2413,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -2437,7 +2438,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "riser"
@@ -2473,7 +2474,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
@@ -2498,7 +2499,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -2564,7 +2565,7 @@
               "non_canon": true
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [
             "red_glow"
           ],
@@ -2592,7 +2593,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -2617,7 +2618,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -2652,7 +2653,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [
             "impact_flash"
           ],
@@ -2706,7 +2707,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -2731,7 +2732,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [
             "impact_flash"
           ],
@@ -2771,7 +2772,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [
             "red_glow"
           ],
@@ -2805,7 +2806,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -2840,7 +2841,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "bass_drop"
@@ -2868,7 +2869,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -2919,7 +2920,7 @@
               "non_canon": true
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
@@ -2944,7 +2945,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [],
           "spike": "reveal",
@@ -2973,7 +2974,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -2998,7 +2999,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "wind"
@@ -3037,7 +3038,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -3062,7 +3063,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
@@ -3087,20 +3088,30 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
           "id": "b102",
           "speaker": "NARRATOR",
-          "register": "level",
-          "text": "She lifts it out on a cushion of green chakra and seals it in a glass jar from her medic's pouch.",
-          "direction": "",
-          "emotion": "",
+          "register": "low",
+          "text": "Sakura kneels by the tree and peels back the old bandage. Shisui's right eye is under it, alive. She lifts it out with green chakra and seals it in a glass jar.",
+          "direction": "[softly]",
+          "emotion": "softly",
           "pause_class": "turn",
           "pause_after_ms": 300,
           "visuals": [
+            {
+              "subjects": [
+                "sakura"
+              ],
+              "location": "uchiha_district",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "teenage Sakura kneeling, careful hands glowing green",
+              "non_canon": false
+            },
             {
               "subjects": [
                 "sakura"
@@ -3112,7 +3123,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -3137,7 +3148,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
@@ -3172,7 +3183,7 @@
               "non_canon": true
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -3197,7 +3208,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "turn"
@@ -3224,7 +3235,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -3249,7 +3260,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -3274,7 +3285,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
@@ -3300,7 +3311,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -3326,7 +3337,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "heartbeat"
@@ -3373,7 +3384,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -3398,7 +3409,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -3424,7 +3435,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
@@ -3449,7 +3460,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -3499,7 +3510,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
@@ -3526,7 +3537,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -3551,7 +3562,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "music_hit": "drop"
@@ -3588,7 +3599,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [
             "red_glow"
           ],
@@ -3608,31 +3619,6 @@
         },
         {
           "id": "b120",
-          "speaker": "JIRAIYA",
-          "register": "level",
-          "text": "A thousand lives. Cats only get nine, kid.",
-          "direction": "[dry]",
-          "emotion": "dry",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "jiraiya"
-              ],
-              "location": "hospital",
-              "mood": "comedy",
-              "shot": "closeup",
-              "query": "Jiraiya rubbing his chin, eyebrows raised",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_pull_out",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b121",
           "speaker": "NARUTO",
           "register": "break",
           "text": "A thousand LIVES. I've got a thousand lives!",
@@ -3652,7 +3638,32 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b121",
+          "speaker": "JIRAIYA",
+          "register": "level",
+          "text": "Cats only get nine, kid. Don't let it go to your head.",
+          "direction": "[dry]",
+          "emotion": "dry",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "jiraiya"
+              ],
+              "location": "hospital",
+              "mood": "comedy",
+              "shot": "closeup",
+              "query": "Jiraiya rubbing his chin, eyebrows raised",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
@@ -3677,7 +3688,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
@@ -3703,7 +3714,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -3738,7 +3749,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
@@ -3764,7 +3775,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -3789,7 +3800,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
@@ -3815,7 +3826,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -3840,7 +3851,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -3865,7 +3876,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
@@ -3890,7 +3901,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -3916,7 +3927,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
@@ -3941,7 +3952,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -3966,7 +3977,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -4033,7 +4044,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
@@ -4058,7 +4069,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "whoosh"
@@ -4096,7 +4107,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
@@ -4122,7 +4133,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -4147,7 +4158,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -4172,7 +4183,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
@@ -4197,7 +4208,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -4222,7 +4233,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
@@ -4258,7 +4269,7 @@
               "non_canon": true
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -4283,7 +4294,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -4291,7 +4302,7 @@
           "id": "b145",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "Nine hundred and ninety-nine. One death spent, on nobody but himself, just to know it works.",
+          "text": "Nine hundred and ninety-nine. One death spent on himself, so the rest can go to somebody else.",
           "direction": "[building]",
           "emotion": "building",
           "pause_class": "turn",
@@ -4308,7 +4319,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "riser"
@@ -4339,7 +4350,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "heartbeat"
@@ -4366,7 +4377,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
@@ -4391,7 +4402,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -4416,7 +4427,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
@@ -4442,7 +4453,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
@@ -4450,7 +4461,7 @@
           "id": "b151",
           "speaker": "SAKURA",
           "register": "shout",
-          "text": "You died on purpose! Tsunade told you to come home with both eyes!",
+          "text": "You died on purpose! Lady Tsunade told you to come home with both eyes!",
           "direction": "[angry]",
           "emotion": "angry",
           "pause_class": "banter",
@@ -4467,7 +4478,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
@@ -4492,7 +4503,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
@@ -4517,7 +4528,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
@@ -4542,7 +4553,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
@@ -4567,7 +4578,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
@@ -4603,7 +4614,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
@@ -4629,40 +4640,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
           "id": "b158",
           "speaker": "NARUTO",
-          "register": "level",
-          "text": "Then I guess I'll start being careful.",
-          "direction": "",
-          "emotion": "",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": "rooftop",
-              "mood": "comedy",
-              "shot": "closeup",
-              "query": "fifteen-year-old Naruto in his orange and black jacket grinning crookedly",
-              "non_canon": false
-            }
-          ],
-          "camera": "drift_up",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b159",
-          "speaker": "NARUTO",
           "register": "low",
-          "text": "Besides, a thousand's a lot. I'll never get anywhere near the last one.",
+          "text": "They won't. A thousand's a lot. I'll never get anywhere near the last one.",
           "direction": "[quiet]",
           "emotion": "quiet",
           "pause_class": "banter",
@@ -4679,17 +4665,17 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b160",
+          "id": "b159",
           "speaker": "SAKURA",
-          "register": "low",
+          "register": "whisper",
           "text": "Liar.",
-          "direction": "[softly]",
-          "emotion": "softly",
+          "direction": "[whispering]",
+          "emotion": "whispering",
           "pause_class": "banter",
           "pause_after_ms": 190,
           "visuals": [
@@ -4704,12 +4690,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b161",
+          "id": "b160",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Ha. Yeah. Probably.",
@@ -4729,12 +4715,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b162",
+          "id": "b161",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "She sits with him until the village lights go out one by one, and neither of them says Sasuke's name.",
@@ -4755,12 +4741,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b163",
+          "id": "b162",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Dawn. Training ground three. Naruto stands in the middle of the field and gives two hundred clones one order.",
@@ -4790,12 +4776,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b164",
+          "id": "b163",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Kill me when I'm not looking! A real fight won't wait for me to be ready!",
@@ -4820,7 +4806,7 @@
           "sfx": []
         },
         {
-          "id": "b165",
+          "id": "b164",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Izanagi has to fire in the instant before the death. Too slow, and there's no dream to wake up from. It has to become a reflex.",
@@ -4840,12 +4826,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b166",
+          "id": "b165",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Sunrise, a kunai from behind a tree. Nine hundred and ninety-eight. At eight, a falling log. Nine hundred and ninety-seven.",
@@ -4875,7 +4861,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [
             "speed_lines"
           ],
@@ -4883,7 +4869,7 @@
           "spike": "fight"
         },
         {
-          "id": "b167",
+          "id": "b166",
           "speaker": "CLONE",
           "register": "break",
           "text": "Ha! Got you AGAIN, boss! That's two!",
@@ -4903,12 +4889,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b168",
+          "id": "b167",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Stop COUNTING and kill me properly!",
@@ -4928,12 +4914,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b169",
+          "id": "b168",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Jiraiya sits on a stump at the edge of the field. Every time his student dies, he scratches one line into the bark with a kunai.",
@@ -4953,12 +4939,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b170",
+          "id": "b169",
           "speaker": "KURAMA",
           "register": "whisper",
           "text": "I feel the light go every time, boy. Do not waste it.",
@@ -4979,12 +4965,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b171",
+          "id": "b170",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Each time, Sakura runs out of the trees. Each time, he's already standing three steps back, a little paler.",
@@ -5004,12 +4990,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b172",
+          "id": "b171",
           "speaker": "SAKURA",
           "register": "break",
           "text": "Stop it. Please. Every time, I think it's real.",
@@ -5029,12 +5015,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b173",
+          "id": "b172",
           "speaker": "NARUTO",
           "register": "low",
           "text": "It's real every time, Sakura. That's why I'm practising.",
@@ -5054,12 +5040,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b174",
+          "id": "b173",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "At ten, three clones burst out of the river at once. Nine hundred and ninety-six, ninety-five, ninety-four.",
@@ -5098,10 +5084,10 @@
           ]
         },
         {
-          "id": "b175",
+          "id": "b174",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "By noon he's turning before the blow lands. At lunch Sakura hands him a rice ball and won't look at him.",
+          "text": "By noon he's turning before the blow lands. At lunch a clone turns itself into Sakura, hands him a rice ball, and stabs him with the other hand.",
           "direction": "[rising]",
           "emotion": "rising",
           "pause_class": "turn",
@@ -5118,12 +5104,62 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b175",
+          "speaker": "SAKURA",
+          "register": "shout",
+          "text": "That's NOT funny!",
+          "direction": "[angry]",
+          "emotion": "angry",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "sakura"
+              ],
+              "location": "training_ground",
+              "mood": "comedy",
+              "shot": "closeup",
+              "query": "teenage Sakura furious, fist raised",
+              "non_canon": false
+            }
+          ],
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
           "id": "b176",
+          "speaker": "CLONE",
+          "register": "level",
+          "text": "It was a LITTLE funny.",
+          "direction": "[grinning]",
+          "emotion": "grinning",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto_clones"
+              ],
+              "location": "training_ground",
+              "mood": "comedy",
+              "shot": "closeup",
+              "query": "a Naruto clone grinning sheepishly",
+              "non_canon": false
+            }
+          ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b177",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "The last one comes at sunset. A clone drops out of the tree above him while he's tying his sandal, and he never sees it.",
@@ -5148,7 +5184,7 @@
           "sfx": []
         },
         {
-          "id": "b177",
+          "id": "b178",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "The kunai goes in. The eye fires anyway. He's three steps back before he knows he died.",
@@ -5188,7 +5224,7 @@
           "spike": "turn"
         },
         {
-          "id": "b178",
+          "id": "b179",
           "speaker": "NARUTO",
           "register": "break",
           "text": "It fired. It FIRED. I didn't even see you!",
@@ -5213,7 +5249,7 @@
           "sfx": []
         },
         {
-          "id": "b179",
+          "id": "b180",
           "speaker": "CLONE",
           "register": "level",
           "text": "That was the idea, boss.",
@@ -5238,10 +5274,10 @@
           "sfx": []
         },
         {
-          "id": "b180",
+          "id": "b181",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "Nine hundred and ninety. His eye is a little darker. Ten deaths in one day.",
+          "text": "Nine hundred and ninety. Ten lines in Jiraiya's stump. His eye is a little darker, and he's fast enough now to die for somebody else.",
           "direction": "[low, slow]",
           "emotion": "low, slow",
           "pause_class": "reveal",
@@ -5280,7 +5316,7 @@
           }
         },
         {
-          "id": "b181",
+          "id": "b182",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Kakashi has watched from the same tree since dawn. He drops down beside Naruto in the long grass and doesn't open his book.",
@@ -5305,7 +5341,7 @@
           "sfx": []
         },
         {
-          "id": "b182",
+          "id": "b183",
           "speaker": "KAKASHI",
           "register": "low",
           "text": "Danzo spent ten in one night, and they killed him.",
@@ -5330,7 +5366,7 @@
           "sfx": []
         },
         {
-          "id": "b183",
+          "id": "b184",
           "speaker": "NARUTO",
           "register": "level",
           "text": "He spent them on himself.",
@@ -5355,7 +5391,7 @@
           "sfx": []
         },
         {
-          "id": "b184",
+          "id": "b185",
           "speaker": "KAKASHI",
           "register": "low",
           "text": "A friend gave me this eye, and died doing it. One death, Naruto. I'm still carrying it.",
@@ -5380,7 +5416,7 @@
           "sfx": []
         },
         {
-          "id": "b185",
+          "id": "b186",
           "speaker": "KAKASHI",
           "register": "low",
           "text": "And today I watched you die ten times.",
@@ -5405,7 +5441,7 @@
           "sfx": []
         },
         {
-          "id": "b186",
+          "id": "b187",
           "speaker": "KAKASHI",
           "register": "whisper",
           "text": "You know what that costs?",
@@ -5430,7 +5466,7 @@
           "sfx": []
         },
         {
-          "id": "b187",
+          "id": "b188",
           "speaker": "NARUTO",
           "register": "level",
           "text": "Everything. One thousandth at a time.",
@@ -5456,7 +5492,7 @@
           "spike": "quote"
         },
         {
-          "id": "b188",
+          "id": "b189",
           "speaker": "KAKASHI",
           "register": "low",
           "text": "Then spend them on people who are worth it.",
@@ -5481,7 +5517,7 @@
           "sfx": []
         },
         {
-          "id": "b189",
+          "id": "b190",
           "speaker": "NARUTO",
           "register": "level",
           "text": "Everybody's worth it, sensei. That's the problem.",
@@ -5507,7 +5543,32 @@
           "spike": "quote"
         },
         {
-          "id": "b190",
+          "id": "b191",
+          "speaker": "KAKASHI",
+          "register": "break",
+          "text": "Ha. You sound like a friend of mine.",
+          "direction": "[laughing]",
+          "emotion": "laughing",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "kakashi"
+              ],
+              "location": "training_ground",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Kakashi's eye creased in a sad smile at sunset",
+              "non_canon": false
+            }
+          ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b192",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Footsteps on the path, too fast for an old man. The Third comes down the hill himself, a message crushed in his hand.",
@@ -5537,14 +5598,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "page_flutter"
           ]
         },
         {
-          "id": "b191",
+          "id": "b193",
           "speaker": "HIRUZEN",
           "register": "low",
           "text": "Two Akatsuki killed Chiriku at the Fire Temple. Asuma took his team after them this morning.",
@@ -5564,13 +5625,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
         },
         {
-          "id": "b192",
+          "id": "b194",
           "speaker": "NARUTO",
           "register": "whisper",
           "text": "Asuma-sensei went after Akatsuki?",
@@ -5590,12 +5651,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b193",
+          "id": "b195",
           "speaker": "KAKASHI",
           "register": "level",
           "text": "Shikamaru's with him. Izumo and Kotetsu too.",
@@ -5615,12 +5676,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b194",
+          "id": "b196",
           "speaker": "HIRUZEN",
           "register": "break",
           "text": "The report says those two cannot be killed. And my son. My son is with them.",
@@ -5650,13 +5711,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "loop_open": "asuma"
         },
         {
-          "id": "b195",
+          "id": "b197",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Two men who can't be killed, and Asuma Sarutobi standing in front of them. In the show, he never comes home from that road.",
@@ -5687,14 +5748,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "bass_drop"
           ]
         },
         {
-          "id": "b196",
+          "id": "b198",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Which way, old man?! WHICH WAY?!",
@@ -5719,7 +5780,7 @@
           "sfx": []
         },
         {
-          "id": "b197",
+          "id": "b199",
           "speaker": "HIRUZEN",
           "register": "level",
           "text": "North, past the Fire Temple road.",
@@ -5739,12 +5800,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b198",
+          "id": "b200",
           "speaker": "KAKASHI",
           "register": "level",
           "text": "Sakura, get your kit. We leave now.",
@@ -5764,12 +5825,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b199",
+          "id": "b201",
           "speaker": "SAKURA",
           "register": "shout",
           "text": "Already got it. Let's GO!",
@@ -5789,12 +5850,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b200",
+          "id": "b202",
           "speaker": "HIRUZEN",
           "register": "whisper",
           "text": "Naruto. Bring him home.",
@@ -5814,12 +5875,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b201",
+          "id": "b203",
           "speaker": "KURAMA",
           "register": "low",
           "text": "Two who cannot die. Good. Let us see who runs out first.",
@@ -5840,12 +5901,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b202",
+          "id": "b204",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Three ninja hit the trees at a run, north, toward two men who can't die.",
@@ -5877,7 +5938,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [
             "speed_lines"
           ],
@@ -5886,7 +5947,7 @@
           ]
         },
         {
-          "id": "b203",
+          "id": "b205",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Nine hundred and ninety deaths left in one eye. How many will it take to bring the Third's son home alive?",
@@ -5907,7 +5968,7 @@
               "non_canon": true
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "riser"

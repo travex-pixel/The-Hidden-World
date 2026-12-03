@@ -100,7 +100,7 @@
           "id": "b001",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "Nine hundred and ninety left, and Naruto's already running. Asuma's team found the two Akatsuki an hour ago. Then the messages stopped.",
+          "text": "Nine hundred and ninety left, and Naruto's already running north. Asuma's team found the two Akatsuki an hour ago. Then the messages stopped.",
           "direction": "[fast]",
           "emotion": "fast",
           "pause_class": "turn",
@@ -142,7 +142,7 @@
           "id": "b002",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "In the show, Asuma Sarutobi dies in these woods today. One of those two men kills him without ever laying a hand on him.",
+          "text": "One of those two men can kill Asuma without ever laying a hand on him. He only needs one drop of his blood.",
           "direction": "[low]",
           "emotion": "low",
           "pause_class": "reveal",
@@ -468,8 +468,7 @@
             {
               "subjects": [
                 "asuma",
-                "shikamaru",
-                "choji"
+                "shikamaru"
               ],
               "location": "forest",
               "mood": "action",
@@ -1384,7 +1383,7 @@
           "id": "b045",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "Kakashi and Sakura hit the clearing at a sprint, just in time to watch Naruto fall over, lie still, and sit back up.",
+          "text": "Kakashi and Sakura, a minute behind him the whole way, hit the clearing just in time to watch Naruto fall over, lie still, and sit back up.",
           "direction": "",
           "emotion": "",
           "pause_class": "turn",
@@ -3301,7 +3300,7 @@
           "id": "b115",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "His back splits open, and three masked monsters pull loose on black threads.",
+          "text": "His back splits open again. A third mask pulls loose, crackling with lightning, beside the fire and the wind.",
           "direction": "[building]",
           "emotion": "building",
           "pause_class": "turn",
@@ -3326,7 +3325,7 @@
           "id": "b116",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "One of fire, one of wind, one of lightning, and all three turn on Asuma's team.",
+          "text": "All three masks turn on Asuma's team at once, and every one of them is aiming to kill.",
           "direction": "",
           "emotion": "",
           "pause_class": "turn",
@@ -3335,7 +3334,7 @@
             {
               "subjects": [
                 "asuma",
-                "choji"
+                "shikamaru"
               ],
               "location": "forest",
               "mood": "action",
@@ -3357,7 +3356,7 @@
           "id": "b117",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "Fire for Ino. Wind for Choji. Lightning for Asuma. Naruto's eye reads all three, and he swaps into every one.",
+          "text": "Fire for Kotetsu. Wind for Izumo. Lightning for Asuma. Naruto's eye reads all three, and he swaps into every one.",
           "direction": "[fast]",
           "emotion": "fast",
           "pause_class": "turn",
@@ -3365,12 +3364,13 @@
           "visuals": [
             {
               "subjects": [
-                "choji"
+                "asuma",
+                "shikamaru"
               ],
               "location": "forest",
               "mood": "action",
               "shot": "medium",
-              "query": "Choji bracing against a blast",
+              "query": "Leaf ninja bracing against a fire blast",
               "non_canon": false
             },
             {
@@ -3395,7 +3395,7 @@
           "id": "b118",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "Substitution, again and again. He's in the fire where Ino stood, then the wind where Choji stood, then the lightning, dying in each and getting up from each.",
+          "text": "Substitution, again and again. He's in the fire where Kotetsu stood, then the wind where Izumo stood, then the lightning, dying in each and getting up from each.",
           "direction": "",
           "emotion": "",
           "pause_class": "turn",
@@ -3676,7 +3676,7 @@
           "id": "b128",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "Lightning screams in Kakashi's hand. He crosses the clearing in one step, and the Lightning Blade goes through Kakuzu's last heart.",
+          "text": "Lightning screams in Kakashi's hand. He crosses the clearing in one step, and the Lightning Blade goes through the last mask and the heart inside it.",
           "direction": "[fast]",
           "emotion": "fast",
           "pause_class": "turn",
@@ -3833,7 +3833,7 @@
           "id": "b134",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "The shadow takes Hidan again. Shikamaru walks him backward, one step at a time, to the edge of a pit Choji smashed into the ground.",
+          "text": "The shadow takes Hidan again. Shikamaru walks him backward, one step at a time, to the edge of a pit Sakura punched into the ground.",
           "direction": "",
           "emotion": "",
           "pause_class": "turn",
@@ -3851,12 +3851,12 @@
             },
             {
               "subjects": [
-                "choji"
+                "sakura"
               ],
               "location": "forest",
               "mood": "action",
               "shot": "wide",
-              "query": "a deep crater in the forest floor",
+              "query": "Sakura punching a deep crater into the forest floor, Shippuden",
               "non_canon": false
             }
           ],
@@ -4442,40 +4442,83 @@
         },
         {
           "id": "b157",
-          "speaker": "NARRATOR",
-          "register": "level",
-          "text": "They walk home in the evening light. Three days to the north, under the ground, someone else is about to die for real.",
-          "direction": "",
-          "emotion": "",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
+          "speaker": "NARUTO",
+          "register": "low",
+          "text": "Sensei. Kakuzu found the real me in ten seconds. Itachi's eyes are a lot better than his.",
+          "direction": "[serious]",
+          "emotion": "serious",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
           "visuals": [
             {
               "subjects": [
-                "team7"
+                "naruto"
               ],
-              "location": "sunrise",
+              "location": "forest",
               "mood": "emotional",
-              "shot": "wide",
-              "query": "a group of Leaf ninja walking through the forest at dusk",
-              "non_canon": false
-            },
-            {
-              "subjects": [
-                "orochimaru_hideout"
-              ],
-              "location": "orochimaru_hideout",
-              "mood": "ominous",
-              "shot": "establishing",
-              "query": "a dark stone corridor lit by candles",
+              "shot": "medium",
+              "query": "Naruto walking home through the forest at dusk, quiet, Shippuden",
               "non_canon": false
             }
           ],
           "camera": "pan_rl",
           "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b158",
+          "speaker": "KAKASHI",
+          "register": "low",
+          "text": "So what are you going to do about it?",
+          "direction": "[serious]",
+          "emotion": "serious",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "kakashi"
+              ],
+              "location": "forest",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Kakashi glancing sideways at Naruto, dusk",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_push_in",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b159",
+          "speaker": "NARUTO",
+          "register": "whisper",
+          "text": "Practice dying.",
+          "direction": "[whispering]",
+          "emotion": "whispering",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto",
+                "naruto_sharingan"
+              ],
+              "location": "forest",
+              "mood": "ominous",
+              "shot": "extreme_closeup",
+              "query": "SHARINGAN-EDIT Naruto's dulled red left eye in the dusk light",
+              "non_canon": false
+            }
+          ],
+          "camera": "pan_lr",
+          "vfx": [],
           "sfx": [
-            "wind"
-          ]
+            "heartbeat"
+          ],
+          "spike": "quote",
+          "music_hit": "drop"
         }
       ]
     },
@@ -4484,25 +4527,380 @@
       "numeral": "VIII",
       "title": "SASUKE KILLS OROCHIMARU",
       "card_seconds": 3.2,
-      "music": "temple_dread",
+      "music": "koto_grief",
       "music_changes": [
         {
-          "beat": "b184",
-          "cue": "koto_grief"
+          "beat": "b173",
+          "cue": "temple_dread"
         },
         {
-          "beat": "b196",
+          "beat": "b199",
           "cue": "shakuhachi_mist"
         }
       ],
       "beats": [
         {
-          "id": "b158",
+          "id": "b160",
+          "speaker": "NARRATOR",
+          "register": "level",
+          "text": "The night they get home, Naruto finds Kakashi alone at the training ground, beside one wooden post.",
+          "direction": "",
+          "emotion": "",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "kakashi"
+              ],
+              "location": "training_ground",
+              "mood": "ominous",
+              "shot": "wide",
+              "query": "Kakashi standing beside a training post at night",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_pull_out",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b161",
+          "speaker": "NARUTO",
+          "register": "low",
+          "text": "Sasuke left to kill his brother. When he finds him, I'm going to be standing in the middle.",
+          "direction": "[serious]",
+          "emotion": "serious",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto"
+              ],
+              "location": "training_ground",
+              "mood": "emotional",
+              "shot": "medium",
+              "query": "Naruto facing Kakashi in the dark field, Shippuden",
+              "non_canon": false
+            }
+          ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b162",
+          "speaker": "NARUTO",
+          "register": "level",
+          "text": "Itachi sees which one of me is real. So no clones. I've gotta swap in myself, faster than a Sharingan can follow.",
+          "direction": "[serious]",
+          "emotion": "serious",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto"
+              ],
+              "location": "training_ground",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Naruto, serious, moonlight on his face",
+              "non_canon": false
+            }
+          ],
+          "camera": "pan_rl",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b163",
+          "speaker": "NARUTO",
+          "register": "drive",
+          "text": "You've got one, sensei. Swing your Lightning Blade at that post. I'll be in front of it.",
+          "direction": "[fast]",
+          "emotion": "fast",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto"
+              ],
+              "location": "training_ground",
+              "mood": "action",
+              "shot": "closeup",
+              "query": "Naruto pointing at the post, determined",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_push_in",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b164",
+          "speaker": "KAKASHI",
+          "register": "low",
+          "text": "The last person who jumped in front of my Lightning Blade was a girl named Rin. She didn't get up.",
+          "direction": "[serious]",
+          "emotion": "serious",
+          "pause_class": "reveal",
+          "pause_after_ms": 650,
+          "visuals": [
+            {
+              "subjects": [
+                "kakashi"
+              ],
+              "location": "training_ground",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Kakashi looking down, his visible eye dark",
+              "non_canon": false
+            },
+            {
+              "subjects": [
+                "rin"
+              ],
+              "location": null,
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "young Rin smiling, a memory",
+              "non_canon": false
+            }
+          ],
+          "camera": "pan_lr",
+          "vfx": [],
+          "sfx": [],
+          "spike": "reveal"
+        },
+        {
+          "id": "b165",
+          "speaker": "NARUTO",
+          "register": "whisper",
+          "text": "I do, sensei. I get up every time.",
+          "direction": "[softly]",
+          "emotion": "softly",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto"
+              ],
+              "location": "training_ground",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Naruto speaking softly, steady eyes",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_pull_out",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b166",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "In a room lit by one candle, Orochimaru coughs blood into his sleeve. This body is failing. He needs the next one.",
+          "text": "Kakashi looks at him for a long time. Then he lifts his headband, and the lightning wakes up in his hand.",
+          "direction": "",
+          "emotion": "",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "kakashi",
+                "lightning_blade"
+              ],
+              "location": "training_ground",
+              "mood": "ominous",
+              "shot": "medium",
+              "query": "Kakashi's Lightning Blade crackling in the dark",
+              "non_canon": false
+            }
+          ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": [
+            "riser"
+          ]
+        },
+        {
+          "id": "b167",
+          "speaker": "NARRATOR",
+          "register": "drive",
+          "text": "He charges the post. Naruto swaps into the path of the blade and dies on it. He blinks.",
+          "direction": "[fast]",
+          "emotion": "fast",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "kakashi",
+                "naruto"
+              ],
+              "location": "training_ground",
+              "mood": "action",
+              "shot": "action",
+              "query": "SCENE: Kakashi's Lightning Blade striking Naruto in front of a training post at night",
+              "non_canon": false
+            }
+          ],
+          "camera": "impact_punch_zoom",
+          "vfx": [
+            "impact_flash"
+          ],
+          "sfx": [
+            "sword_ring"
+          ],
+          "spike": "fight",
+          "music_hit": "slam"
+        },
+        {
+          "id": "b168",
+          "speaker": "NARUTO",
+          "register": "whisper",
+          "text": "Again, sensei. Don't look away.",
+          "direction": "[whispering]",
+          "emotion": "whispering",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto"
+              ],
+              "location": "training_ground",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Naruto on one knee in the dark, breathing hard",
+              "non_canon": false
+            }
+          ],
+          "camera": "pan_rl",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b169",
+          "speaker": "NARRATOR",
+          "register": "drive",
+          "text": "Forty times between midnight and dawn. Kakashi never once looks away, because Naruto asked him not to.",
+          "direction": "",
+          "emotion": "",
+          "pause_class": "turn",
+          "pause_after_ms": 300,
+          "visuals": [
+            {
+              "subjects": [
+                "kakashi"
+              ],
+              "location": "training_ground",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Kakashi's face lit by lightning, unblinking",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_push_in",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b170",
+          "speaker": "KAKASHI",
+          "register": "break",
+          "text": "That's forty. I'm not doing forty-one.",
+          "direction": "[sad]",
+          "emotion": "sad",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "kakashi"
+              ],
+              "location": "sunrise",
+              "mood": "emotional",
+              "shot": "closeup",
+              "query": "Kakashi lowering his hand at dawn, shaking",
+              "non_canon": false
+            }
+          ],
+          "camera": "pan_lr",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b171",
+          "speaker": "NARUTO",
+          "register": "level",
+          "text": "You don't have to. The last ten, your eye didn't see me move.",
+          "direction": "[serious]",
+          "emotion": "serious",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto"
+              ],
+              "location": "sunrise",
+              "mood": "emotional",
+              "shot": "medium",
+              "query": "Naruto standing at dawn, scorched jacket, calm",
+              "non_canon": false
+            }
+          ],
+          "camera": "slow_pull_out",
+          "vfx": [],
+          "sfx": [],
+          "spike": "quote"
+        },
+        {
+          "id": "b172",
+          "speaker": "NARRATOR",
+          "register": "low",
+          "text": "Seven hundred and sixty. Kakashi's Sharingan couldn't follow the last ten. Maybe Itachi's can't either.",
           "direction": "[low]",
           "emotion": "low",
+          "pause_class": "reveal",
+          "pause_after_ms": 650,
+          "visuals": [
+            {
+              "subjects": [
+                "naruto",
+                "naruto_sharingan"
+              ],
+              "location": "sunrise",
+              "mood": "emotional",
+              "shot": "extreme_closeup",
+              "query": "DIM-EDIT Naruto's left eye at dawn, its red weaker still",
+              "non_canon": false
+            }
+          ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": [
+            "bell",
+            "heartbeat"
+          ],
+          "counter": {
+            "years": 760
+          },
+          "spike": "tick"
+        },
+        {
+          "id": "b173",
+          "speaker": "NARRATOR",
+          "register": "level",
+          "text": "That same night, three days to the north, Orochimaru coughs blood into his sleeve by the light of one candle. This body is failing. He needs the next one.",
+          "direction": "",
+          "emotion": "",
           "pause_class": "turn",
           "pause_after_ms": 300,
           "visuals": [
@@ -4517,14 +4915,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b159",
+          "id": "b174",
           "speaker": "OROCHIMARU",
           "register": "whisper",
           "text": "Sasuke-kun. Three years I have waited. Your body is ready. Give it to me.",
@@ -4544,12 +4942,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b160",
+          "id": "b175",
           "speaker": "SASUKE",
           "register": "low",
           "text": "Tch. You waited too long.",
@@ -4569,12 +4967,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b161",
+          "id": "b176",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Orochimaru's body splits open, and a giant white snake made of a thousand smaller snakes pours out of it toward Sasuke.",
@@ -4605,10 +5003,10 @@
           "music_hit": "slam"
         },
         {
-          "id": "b162",
+          "id": "b177",
           "speaker": "NARRATOR",
           "register": "drive",
-          "text": "It's a body transfer. Orochimaru goes into Sasuke's mind to take it from the inside, the way he's taken body after body for decades.",
+          "text": "Body transfer. Orochimaru pours into Sasuke's mind to take it from the inside, the way he's stolen body after body for decades.",
           "direction": "[building]",
           "emotion": "building",
           "pause_class": "turn",
@@ -4626,12 +5024,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b163",
+          "id": "b178",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Inside, in the dark of his own head, Sasuke opens his Sharingan. Every snake stops moving.",
@@ -4651,14 +5049,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [
             "red_glow"
           ],
           "sfx": []
         },
         {
-          "id": "b164",
+          "id": "b179",
           "speaker": "SASUKE",
           "register": "shout",
           "text": "This body is MINE. Everything you were belongs to me now.",
@@ -4678,12 +5076,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b165",
+          "id": "b180",
           "speaker": "OROCHIMARU",
           "register": "break",
           "text": "Those eyes. I wanted those eyes more than life.",
@@ -4703,12 +5101,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b166",
+          "id": "b181",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Orochimaru, the Sannin who wanted to live forever, dies inside the boy he came to steal. Sasuke swallows him whole.",
@@ -4729,7 +5127,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [
             "red_glow"
           ],
@@ -4740,7 +5138,7 @@
           "spike": "reveal"
         },
         {
-          "id": "b167",
+          "id": "b182",
           "speaker": "SASUKE",
           "register": "low",
           "text": "Three years in a snake's hole. I'm done waiting.",
@@ -4760,12 +5158,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b168",
+          "id": "b183",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "By morning he has a team. Suigetsu, a swordsman who melts into water.",
@@ -4785,14 +5183,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "wind"
           ]
         },
         {
-          "id": "b169",
+          "id": "b184",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Karin, who can feel chakra a mile off. Jugo, a giant who can't hold his rage.",
@@ -4812,12 +5210,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b170",
+          "id": "b185",
           "speaker": "SASUKE",
           "register": "shout",
           "text": "We hunt one man. Itachi Uchiha. Nothing else matters!",
@@ -4837,14 +5235,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [],
           "spike": "quote",
           "loop_open": "brothers"
         },
         {
-          "id": "b171",
+          "id": "b186",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Far to the east, on a ledge above a river, a man in a red-clouded cloak opens his eyes.",
@@ -4864,14 +5262,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "wind"
           ]
         },
         {
-          "id": "b172",
+          "id": "b187",
           "speaker": "KISAME",
           "register": "level",
           "text": "Your little brother just ate Orochimaru. He's coming for you next. Happy?",
@@ -4891,12 +5289,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b173",
+          "id": "b188",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "Orochimaru is gone. Then Sasuke is coming. It is almost time.",
@@ -4916,14 +5314,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [
             "red_glow"
           ],
           "sfx": []
         },
         {
-          "id": "b174",
+          "id": "b189",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "The news reaches the Leaf two days later. Tsunade reads the scroll twice, then sends for Naruto.",
@@ -4943,14 +5341,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "page_flutter"
           ]
         },
         {
-          "id": "b175",
+          "id": "b190",
           "speaker": "TSUNADE",
           "register": "level",
           "text": "Orochimaru's dead. Sasuke killed him. And now he's going after his brother.",
@@ -4970,13 +5368,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
         },
         {
-          "id": "b176",
+          "id": "b191",
           "speaker": "NARUTO",
           "register": "drive",
           "text": "Then I'm going after Sasuke. Today.",
@@ -4996,15 +5394,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b177",
+          "id": "b192",
           "speaker": "TSUNADE",
           "register": "shout",
-          "text": "You're not going ANYWHERE!",
+          "text": "You're not going ANYWHERE! You spent FORTY lives on PRACTICE?!",
           "direction": "[shouting]",
           "emotion": "shouting",
           "pause_class": "banter",
@@ -5028,10 +5426,10 @@
           ]
         },
         {
-          "id": "b178",
+          "id": "b193",
           "speaker": "TSUNADE",
           "register": "low",
-          "text": "Eight hundred left. Itachi can see which of you is real. Every blow you take for Sasuke in that fight is a real one.",
+          "text": "Itachi can see which of you is real. Every blow you take for Sasuke in that fight is a real one.",
           "direction": "[serious]",
           "emotion": "serious",
           "pause_class": "banter",
@@ -5048,16 +5446,16 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "loop_open": "choice"
         },
         {
-          "id": "b179",
+          "id": "b194",
           "speaker": "TSUNADE",
           "register": "level",
-          "text": "Stay home, and you're still at eight hundred when you're old and grey.",
+          "text": "Stay home, and you'll still have seven hundred and sixty when you're old and grey.",
           "direction": "[serious]",
           "emotion": "serious",
           "pause_class": "banter",
@@ -5074,15 +5472,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b180",
+          "id": "b195",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "Eight hundred lives on one side of the desk. On the other side, two brothers walking toward each other to kill.",
+          "text": "Seven hundred and sixty lives on one side of the desk. On the other side, two brothers walking toward each other to kill.",
           "direction": "[low]",
           "emotion": "low",
           "pause_class": "turn",
@@ -5110,12 +5508,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b181",
+          "id": "b196",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "I didn't get a thousand lives to keep them in a drawer, Granny!",
@@ -5135,7 +5533,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [],
           "spike": "turn",
@@ -5143,7 +5541,7 @@
           "music_hit": "slam"
         },
         {
-          "id": "b182",
+          "id": "b197",
           "speaker": "NARUTO",
           "register": "low",
           "text": "Sasuke's my best friend. Itachi gave me this eye. I'm not letting either of them die.",
@@ -5164,12 +5562,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b183",
+          "id": "b198",
           "speaker": "TSUNADE",
           "register": "break",
           "text": "You stubborn little. Fine. FINE. Go get yourself killed. Again.",
@@ -5189,344 +5587,15 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b184",
-          "speaker": "NARRATOR",
-          "register": "level",
-          "text": "That night Naruto finds Kakashi alone at the training ground, beside one wooden post.",
-          "direction": "",
-          "emotion": "",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "kakashi"
-              ],
-              "location": "training_ground",
-              "mood": "ominous",
-              "shot": "wide",
-              "query": "Kakashi standing beside a training post at night",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_rl",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b185",
-          "speaker": "NARUTO",
-          "register": "level",
-          "text": "Itachi sees which one of me is real. So no clones. I've gotta swap in myself, faster than a Sharingan can follow.",
-          "direction": "[serious]",
-          "emotion": "serious",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": "training_ground",
-              "mood": "emotional",
-              "shot": "medium",
-              "query": "Naruto facing Kakashi in the dark field",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_push_in",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b186",
-          "speaker": "NARUTO",
-          "register": "drive",
-          "text": "You've got one, sensei. Swing your Lightning Blade at that post. I'll be in front of it.",
-          "direction": "[fast]",
-          "emotion": "fast",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": "training_ground",
-              "mood": "action",
-              "shot": "closeup",
-              "query": "Naruto pointing at the post, determined",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_lr",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b187",
-          "speaker": "KAKASHI",
-          "register": "low",
-          "text": "The last person who jumped in front of my Lightning Blade was a girl named Rin. She didn't get up.",
-          "direction": "[serious]",
-          "emotion": "serious",
-          "pause_class": "reveal",
-          "pause_after_ms": 650,
-          "visuals": [
-            {
-              "subjects": [
-                "kakashi"
-              ],
-              "location": "training_ground",
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Kakashi looking down, his visible eye dark",
-              "non_canon": false
-            },
-            {
-              "subjects": [
-                "rin"
-              ],
-              "location": null,
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "young Rin smiling, a memory",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_pull_out",
-          "vfx": [],
-          "sfx": [],
-          "spike": "reveal"
-        },
-        {
-          "id": "b188",
-          "speaker": "NARUTO",
-          "register": "whisper",
-          "text": "I do, sensei. I get up every time.",
-          "direction": "[softly]",
-          "emotion": "softly",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": "training_ground",
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Naruto speaking softly, steady eyes",
-              "non_canon": false
-            }
-          ],
-          "camera": "drift_up",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b189",
-          "speaker": "NARRATOR",
-          "register": "low",
-          "text": "Kakashi looks at him for a long time. Then he lifts his headband, and the lightning wakes up in his hand.",
-          "direction": "",
-          "emotion": "",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "kakashi",
-                "lightning_blade"
-              ],
-              "location": "training_ground",
-              "mood": "ominous",
-              "shot": "medium",
-              "query": "Kakashi's Lightning Blade crackling in the dark",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_rl",
-          "vfx": [],
-          "sfx": [
-            "riser"
-          ]
-        },
-        {
-          "id": "b190",
-          "speaker": "NARRATOR",
-          "register": "drive",
-          "text": "He charges the post. Naruto swaps into the path of the blade and dies on it. He blinks.",
-          "direction": "[fast]",
-          "emotion": "fast",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "kakashi",
-                "naruto"
-              ],
-              "location": "training_ground",
-              "mood": "action",
-              "shot": "action",
-              "query": "SCENE: Kakashi's Lightning Blade striking Naruto in front of a training post at night",
-              "non_canon": false
-            }
-          ],
-          "camera": "impact_punch_zoom",
-          "vfx": [
-            "impact_flash"
-          ],
-          "sfx": [
-            "sword_ring"
-          ],
-          "spike": "fight"
-        },
-        {
-          "id": "b191",
-          "speaker": "NARUTO",
-          "register": "whisper",
-          "text": "Again, sensei. Don't look away.",
-          "direction": "[whispering]",
-          "emotion": "whispering",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": "training_ground",
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Naruto on one knee in the dark, breathing hard",
-              "non_canon": false
-            }
-          ],
-          "camera": "slow_push_in",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b192",
-          "speaker": "NARRATOR",
-          "register": "drive",
-          "text": "Forty times between midnight and dawn. Kakashi never once looks away, because Naruto asked him not to.",
-          "direction": "",
-          "emotion": "",
-          "pause_class": "turn",
-          "pause_after_ms": 300,
-          "visuals": [
-            {
-              "subjects": [
-                "kakashi"
-              ],
-              "location": "training_ground",
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Kakashi's face lit by lightning, unblinking",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_lr",
-          "vfx": [],
-          "sfx": []
-        },
-        {
-          "id": "b193",
-          "speaker": "KAKASHI",
-          "register": "break",
-          "text": "That's forty. I'm not doing forty-one.",
-          "direction": "[sad]",
-          "emotion": "sad",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "kakashi"
-              ],
-              "location": "sunrise",
-              "mood": "emotional",
-              "shot": "closeup",
-              "query": "Kakashi lowering his hand at dawn, shaking",
-              "non_canon": false
-            }
-          ],
           "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b194",
-          "speaker": "NARUTO",
-          "register": "level",
-          "text": "You don't have to. The last ten, your eye didn't see me move.",
-          "direction": "[serious]",
-          "emotion": "serious",
-          "pause_class": "banter",
-          "pause_after_ms": 190,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto"
-              ],
-              "location": "sunrise",
-              "mood": "emotional",
-              "shot": "medium",
-              "query": "Naruto standing at dawn, scorched jacket, calm",
-              "non_canon": false
-            }
-          ],
-          "camera": "drift_up",
-          "vfx": [],
-          "sfx": [],
-          "spike": "quote"
-        },
-        {
-          "id": "b195",
-          "speaker": "NARRATOR",
-          "register": "low",
-          "text": "Seven hundred and sixty. Kakashi's Sharingan couldn't follow the last ten. Maybe Itachi's can't either.",
-          "direction": "[low]",
-          "emotion": "low",
-          "pause_class": "reveal",
-          "pause_after_ms": 650,
-          "visuals": [
-            {
-              "subjects": [
-                "naruto",
-                "naruto_sharingan"
-              ],
-              "location": "sunrise",
-              "mood": "emotional",
-              "shot": "extreme_closeup",
-              "query": "DIM-EDIT Naruto's left eye at dawn, its red weaker still",
-              "non_canon": false
-            }
-          ],
-          "camera": "pan_rl",
-          "vfx": [],
-          "sfx": [
-            "bell",
-            "heartbeat"
-          ],
-          "counter": {
-            "years": 760
-          },
-          "spike": "tick"
-        },
-        {
-          "id": "b196",
+          "id": "b199",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "At sunrise Naruto climbs the hill to the old man's house. Asuma opens the door, alive, with his father standing behind him.",
+          "text": "One more stop before he goes. Naruto climbs the hill to the old man's house, and Asuma opens the door, alive, with his father behind him.",
           "direction": "[steady]",
           "emotion": "steady",
           "pause_class": "turn",
@@ -5544,15 +5613,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b197",
+          "id": "b200",
           "speaker": "HIRUZEN",
           "register": "break",
-          "text": "My son came home yesterday. He told me what it cost you.",
+          "text": "You brought him home, Naruto. He told me what it cost you.",
           "direction": "[crying]",
           "emotion": "crying",
           "pause_class": "banter",
@@ -5569,13 +5638,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [],
           "loop_close": "third"
         },
         {
-          "id": "b198",
+          "id": "b201",
           "speaker": "HIRUZEN",
           "register": "whisper",
           "text": "A hundred and ninety deaths. For my boy.",
@@ -5595,12 +5664,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b199",
+          "id": "b202",
           "speaker": "NARUTO",
           "register": "level",
           "text": "Danzo told me to ask you, right before he died. Why the Uchiha died. I need to know before I get between them.",
@@ -5620,12 +5689,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b200",
+          "id": "b203",
           "speaker": "HIRUZEN",
           "register": "level",
           "text": "Danzo. Even dying, he could not leave it buried.",
@@ -5645,15 +5714,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b201",
+          "id": "b204",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "The Third sets down his pipe. For the first time in seven years, he looks every one of his years.",
+          "text": "The Third sets down his pipe, and all at once the old man looks every one of his years.",
           "direction": "[low]",
           "emotion": "low",
           "pause_class": "turn",
@@ -5670,13 +5739,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "music_hit": "drop"
         },
         {
-          "id": "b202",
+          "id": "b205",
           "speaker": "HIRUZEN",
           "register": "low",
           "text": "Sit down, Naruto. It is time you knew why the Uchiha died.",
@@ -5706,7 +5775,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "bass_drop"

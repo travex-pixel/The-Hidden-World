@@ -397,13 +397,21 @@ DRUMS = {   # f0, tension pitch drop (fraction, time const), modes (ratio, decay
 }
 
 
+def drum_pitch(cue: str, kind: str) -> float:
+    """Taiko are tuned: the head's fundamental goes to the cue's tonic or fifth nearest the drum's natural pitch."""
+    nat = DRUMS[kind][0] * 1.1            # lean upward: a low drum still has to read on a phone speaker
+    t = PC[CUES[cue]["tonic"]]
+    cands = [m for m in range(12, 84) if (m - t) % 12 in (0, 7)]
+    return hz(min(cands, key=lambda m: abs(math.log(hz(m) / nat))))
+
+
 @lru_cache(maxsize=512)
-def _drum(kind: str, vlayer: int, var: int) -> np.ndarray:
-    f0, drop, tdrop, modes, slp, stick, ln = DRUMS[kind]
+def _drum(kind: str, vlayer: int, var: int, f0: float) -> np.ndarray:
+    _f, drop, tdrop, modes, slp, stick, ln = DRUMS[kind]
     rng = np.random.default_rng([vlayer, var, len(kind), 77])
     vel = (vlayer + 1) / 6.0
     n = int(ln * SR); t = _t(n)
-    f0 = f0 * (1 + rng.uniform(-0.025, 0.025))
+    f0 = f0 * (1 + rng.uniform(-0.006, 0.006))
     y = np.zeros(n)
     for i, (r, dec, a) in enumerate(modes):
         f = f0 * r * (1 + drop * vel * np.exp(-t / tdrop))
@@ -420,9 +428,9 @@ def _drum(kind: str, vlayer: int, var: int) -> np.ndarray:
     return (y / np.max(np.abs(y))).astype(np.float32)
 
 
-def drum(kind: str, vel: float, rng) -> np.ndarray:
+def drum(kind: str, vel: float, rng, f0: float | None = None) -> np.ndarray:
     vl = int(np.clip(round(vel * 6 - 1), 0, 5))
-    return _drum(kind, vl, int(rng.integers(6))) * vel
+    return _drum(kind, vl, int(rng.integers(6)), round(f0 or DRUMS[kind][0], 2)) * vel
 
 
 @lru_cache(maxsize=64)
@@ -895,18 +903,13 @@ def _plan_festival_triumph(dur, rng):
 PLANS = {"shakuhachi_mist": _plan_shakuhachi_mist, "koto_grief": _plan_koto_grief, "shamisen_chase": _plan_shamisen_chase,
          "taiko_war": _plan_taiko_war, "temple_dread": _plan_temple_dread, "festival_triumph": _plan_festival_triumph}
 
-# part -> (instrument family, gain dB, pan, reverb send dB or None)
-MIX = {
-    "shakuhachi_mist": {"drone": (-3, 0, None), "sho": (-14, 0, -6), "wind": (-17, 0, -12), "shaku": (-1, 0.08, -5), "koto": (-6, -0.3, -8), "rin": (-12, 0.3, -6)},
-    "koto_grief": {"strings": (-5, 0, -7), "cello": (-6, 0.1, -10), "koto": (-6, -0.25, -10), "koto_mel": (-2.5, 0.15, -8), "rin": (-14, 0.35, -5)},
-    "shamisen_chase": {"sham": (-3, -0.1, -14), "sham2": (-9, 0.35, -12), "shime": (-11, 0.3, -14), "nagado": (-4, -0.05, -12), "odaiko": (-3, 0, -12),
-                       "kara": (-15, -0.35, -14), "hyoshigi": (-16, 0.2, -9), "fue": (-7, 0.15, -8), "strings": (-12, 0, -12)},
-    "taiko_war": {"nagado1": (-4, -0.35, -11), "nagado2": (-6, 0.4, -11), "nagado3": (-8, 0.05, -10), "odaiko": (-1, 0, -11), "shime": (-14, -0.55, -14),
-                  "kara": (-17, 0.55, -12), "low_str": (-9, 0, -14), "brass": (-6, 0, -9), "choir": (-11, 0, -6), "fue": (-6, 0.1, -7)},
-    "temple_dread": {"drone": (-2, 0, None), "cluster": (-16, 0, -9), "bell": (-6, -0.15, -4), "moku": (-17, 0.3, -6), "chant": (-17, -0.2, -2),
-                     "shaku": (-5, 0.1, -4), "heart": (-9, 0, -12), "odaiko": (-6, 0, -8), "sho": (-17, 0, -5)},
-    "festival_triumph": {"nagado": (-4, -0.25, -12), "nagado2": (-8, 0.4, -12), "odaiko": (-3, 0, -12), "shime": (-13, 0.4, -14), "kane": (-21, -0.45, -12),
-                         "sham": (-8, -0.3, -14), "fue": (-5, 0.1, -9), "shaku": (-3, 0.1, -8), "brass": (-8, 0, -10), "strings": (-11, 0, -10), "choir": (-13, 0, -7)},
+MIX = {   # part -> (gain dB, pan, reverb send dB relative to the part, None = dry); gains balanced by measured active level
+    "shakuhachi_mist": {"drone": (1.0, 0, None), "sho": (-0.2, 0, -6), "wind": (9.2, 0, -12), "shaku": (-1.0, 0.08, -5), "koto": (10.5, -0.3, -8), "rin": (-12, 0.3, -6)},
+    "koto_grief": {"strings": (-15.9, 0, -7), "cello": (-20.9, 0.1, -10), "koto": (-7.1, -0.25, -10), "koto_mel": (-2.5, 0.15, -8), "rin": (-19.3, 0.35, -5)},
+    "shamisen_chase": {"sham": (-3.0, -0.1, -14), "sham2": (-4.4, 0.35, -12), "shime": (-16.4, 0.3, -14), "nagado": (-16.4, -0.05, -12), "odaiko": (-7.4, 0, -12), "kara": (-8.9, -0.35, -14), "hyoshigi": (-10.7, 0.2, -9), "fue": (-21.5, 0.15, -8), "strings": (-18.8, 0, -12)},
+    "taiko_war": {"nagado1": (-4.0, -0.35, -11), "nagado2": (-6.9, 0.4, -11), "nagado3": (-8.9, 0.05, -10), "odaiko": (1.4, 0, -11), "shime": (-7.2, -0.55, -14), "kara": (-1.7, 0.55, -12), "low_str": (-4.5, 0, -14), "brass": (-4.4, 0, -9), "choir": (-8.5, 0, -6), "fue": (-15.8, 0.1, -7)},
+    "temple_dread": {"drone": (-2.9, 0, None), "cluster": (-6.6, 0, -9), "bell": (0.7, -0.15, -4), "moku": (1.1, 0.3, -6), "chant": (-6.9, -0.2, -2), "shaku": (-5.0, 0.1, -4), "heart": (-4.4, 0, -12), "odaiko": (2.2, 0, -8), "sho": (-6.6, 0, -5)},
+    "festival_triumph": {"nagado": (0.8, -0.25, -12), "nagado2": (1.8, 0.4, -12), "odaiko": (10.1, 0, -12), "shime": (-0.4, 0.4, -14), "kane": (-1.7, -0.45, -12), "sham": (9.2, -0.3, -14), "fue": (-5.0, 0.1, -9), "shaku": (-2.9, 0.1, -8), "brass": (2.9, 0, -10), "strings": (0.1, 0, -10), "choir": (3.7, 0, -7)},
 }
 
 
@@ -992,7 +995,7 @@ def _render_part(cue: str, part: str, evs: list[dict], n: int, rng) -> np.ndarra
         kind = {"heart": "nagado"}.get(p, p)
         mono = np.zeros(n)
         for e in evs:
-            x = drum(kind, e["vel"], rng)
+            x = drum(kind, e["vel"], rng, drum_pitch(cue, kind))
             if p == "heart":
                 x = _filt(x, "lp", 500)
             _place(mono, x, e["t"])

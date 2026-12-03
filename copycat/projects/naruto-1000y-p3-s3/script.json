@@ -41,7 +41,9 @@
   "loops_carried": [
     "madara",
     "hundred_k",
-    "genin"
+    "genin",
+    "itachi",
+    "backlash"
   ],
   "cast": {
     "NARRATOR": {
@@ -159,8 +161,7 @@
           "sfx": [
             "bass_drop"
           ],
-          "spike": "reveal",
-          "loop_open": "itachi"
+          "spike": "reveal"
         },
         {
           "id": "b003",
@@ -1299,7 +1300,7 @@
           "id": "b043",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "That clone has tailed Itachi since Nagato gave up his name. It found him alone in a cave, coughing blood into his sleeve.",
+          "text": "That clone has tailed Itachi for weeks. It found him alone in a cave, coughing blood into his sleeve.",
           "direction": "[softly]",
           "emotion": "softly",
           "pause_class": "turn",
@@ -1462,7 +1463,7 @@
           "id": "b049",
           "speaker": "NARRATOR",
           "register": "level",
-          "text": "The Third takes a brush from his sleeve, turns Danzo's order over, and writes eleven lines on the back.",
+          "text": "The Third takes out a brush and writes eleven lines on the back of Danzo's order.",
           "direction": "",
           "emotion": "conversational",
           "pause_class": "turn",
@@ -1828,7 +1829,7 @@
           "id": "b061",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "In all his years, the fox has been taken from again and again. Mito took. Kushina took. The whole village took. Nobody ever asked.",
+          "text": "Mito took from him. Kushina took. The whole village took. In all his years, nobody ever asked.",
           "direction": "[softly]",
           "emotion": "softly",
           "pause_class": "turn",
@@ -2100,7 +2101,7 @@
           "id": "b070",
           "speaker": "KURAMA",
           "register": "low",
-          "text": "Again. Tomorrow. Do not waste a single one.",
+          "text": "Again. Tomorrow.",
           "direction": "[serious]",
           "emotion": "serious",
           "pause_class": "banter",
@@ -2119,7 +2120,8 @@
           "pause_after_ms": 190,
           "camera": "pan_rl",
           "vfx": [],
-          "sfx": []
+          "sfx": [],
+          "loop_close": "backlash"
         },
         {
           "id": "b071",
@@ -3033,7 +3035,7 @@
         {
           "id": "b103",
           "speaker": "MASKED_MAN",
-          "register": "low",
+          "register": "level",
           "text": "Itachi dies soon. And his little brother comes to me.",
           "direction": "[serious]",
           "emotion": "serious",
@@ -5739,7 +5741,7 @@
         {
           "id": "b201",
           "speaker": "NARRATOR",
-          "register": "low",
+          "register": "level",
           "text": "Far to the north, in the rain, the man in the orange mask is still sitting on his cliff above the empty hideout.",
           "direction": "[serious]",
           "emotion": "serious",
@@ -5825,7 +5827,7 @@
             "bass_drop"
           ],
           "spike": "turn",
-          "loop_open": "new_plan",
+          "loop_open": "plan",
           "music_hit": "drop"
         }
       ]

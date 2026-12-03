@@ -650,6 +650,14 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
                              "note": b["stamp"].get("note", "")} for b in tl["beats"] if b.get("stamp")]
     counters = [{"beat": e["beat"], "time": round(e["landing"], 3), "years": int(e["years"]) if float(e["years"]).is_integer() else e["years"],
                  "roll_start": round(e["start"], 3)} for e in ev if e["name"] == "odometer_roll"]
+    if script.get("beast"):     # Part 3 (CONTRACT 23): every counter event says what the picture does on it: tick | flip | moment
+        cmap = {b["id"]: b.get("counter") or {} for b in tl["beats"]}
+        big = {e["beat"] for e in ev if e["name"] == "odometer_roll" and e.get("big")}
+        for c in counters:
+            fl = cmap.get(c["beat"], {}).get("flip")
+            c["kind"] = "flip" if fl else ("moment" if c["beat"] in big else "tick")
+            if fl:
+                c["flip"] = dict(fl)
     if counters or any(b.get("counter") for b in tl["beats"]):
         timing["counters"] = counters
     (out_dir / "timing.json").write_text(json.dumps(timing, indent=1, ensure_ascii=False))

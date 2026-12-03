@@ -111,7 +111,8 @@ def configure(fr_id: str, script: dict, cfg: dict, pid: str):
              avg_shot_s=None, avoid={}, avoid_penalty=3.0, young_fallback=True, era_agnostic=set(), aliases={},
              time_by_chapter={}, time_by_beat={}, merge_short_s=0.0, crowd_penalty=0.0, trust_mode=False,
              wl=None, wl_cfg=None, extra_inserts={}, cold_avg=0.0, merge_cross_s=0.0, merge_max_s=8.0, avg_by_chapter={}, max_shot=MAX_SHOT, split_bias=1.0, cold_max_shot=MAX_SHOT_COLD,
-             grid_plan=[], gap_exempt=[], strict_reuse=False, lock_shots=None, holds={}, cut_n={})
+             grid_plan=[], gap_exempt=[], strict_reuse=False, lock_shots=None, holds={}, cut_n={}, near_dup_crops=False)
+    P["near_dup_crops"] = bool(cfg.get("near_dup_crops", bool(script.get("beast"))))    # Part 3: same picture at two sizes (neardup.py)
     if fr_id == "naruto":
         P.update(scarce={"kushina", "minato", "tobirama", "kurama", "danzo", "enma", "rin", "obito", "young_kakashi", "orochimaru", "jiraiya", "ibiki", "anko"},
                  young={"young_kakashi": "kakashi"}, atmos=set(), atmos2=set(), nonchar=NARUTO_NONCHAR, speaker_subjects=NARUTO_SPEAKERS,
@@ -562,6 +563,11 @@ class Assigner:
         hs = {a["id"]: int(a["dhash"], 16) for a in assets if a.get("dhash")}
         self.near = {aid: [b for b, hb in hs.items() if b != aid and bin(h ^ hb).count("1") <= NEAR_DUP]
                      for aid, h in hs.items()}
+        if P.get("near_dup_crops"):                     # the same picture at another size / crop (dHash misses those)
+            from . import neardup
+            for aid, same in neardup.pairs(assets).items():
+                if same:
+                    self.near[aid] = sorted(set(self.near.get(aid, [])) | same)
         self.assign = {i: None for i in self.cuts}
         self.pinned = pinned
         self.uses = {}                      # asset -> set of slot idx
