@@ -2,12 +2,7 @@
  "project": "naruto-1000y-p3-s4",
  "video": {
   "black": [],
-  "freezes": [
-   {
-    "start": 1062.6,
-    "dur": null
-   }
-  ]
+  "freezes": []
  },
  "provenance": {
   "off_domain_assets": 0,
@@ -347,7 +342,7 @@
    "s247": 354.4,
    "s248": 331.8,
    "s249": 190.4,
-   "s250": 304.7
+   "s250": 300.1
   }
  },
  "scoreboard": {
@@ -398,7 +393,7 @@
  },
  "edges": {
   "first_luma": 1.3,
-  "last_luma": 56.6,
+  "last_luma": 55.1,
   "fade_in_s": 0.0,
   "fade_out_s": 0.0
  },
@@ -673,8 +668,8 @@
   },
   {
    "name": "no frozen video >= 0.7 s",
-   "ok": false,
-   "value": 1,
+   "ok": true,
+   "value": 0,
    "hard": true
   },
   {
@@ -694,7 +689,7 @@
   {
    "name": "last frame is not a fade-to-black (join)",
    "ok": true,
-   "value": 56.6,
+   "value": 55.1,
    "hard": false
   },
   {
@@ -710,5 +705,5 @@
    "hard": false
   }
  ],
- "pass": false
+ "pass": true
 }
