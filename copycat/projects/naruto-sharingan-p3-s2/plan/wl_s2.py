@@ -34,6 +34,7 @@ nr_2789|neutral_portrait|day|naruto|sad_cry|closeup|crying, pale
 nr_3034|neutral_portrait|day|naruto|sad_cry|closeup|weeping, tears
 nr_2860|neutral_portrait|day|naruto|grin|closeup|laughing, eyes shut, bandaged face
 nr_2870|forest|night|naruto|tired_sick|closeup|Naruto lying limp, eyes open (crop LEFT: the face only)
+nr_2682|forest|day|naruto|tired_sick|medium|Naruto lying on his back in grass, eyes open, blue eyes (source of ns_0210/ns_0355)
 nr_3035|forest|day|naruto,kakuzu|tired_sick|medium|Naruto pinned under grey thread tendrils
 nr_2726|forest|day|naruto,kakuzu|shout|wide|Naruto flies at Kakuzu, speed lines
 nr_2999|forest|day|naruto,naruto_clones|shout|medium|a crowd of teen clones, gritted teeth

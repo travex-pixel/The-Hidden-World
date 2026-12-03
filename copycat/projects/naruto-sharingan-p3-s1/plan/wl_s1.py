@@ -27,7 +27,6 @@ ns_0311|neutral_portrait|day|naruto|grin|closeup|ns_0202 dimmed 0.95, nearly whi
 # ---- Naruto at fifteen (Shippuden, orange-black jacket), eyes blue or shut
 nr_2342|neutral_portrait|night|naruto|shock|closeup|shocked, grey on black
 nr_2463|neutral_portrait|night|naruto|angry|closeup|gritted teeth, tears, dark grey
-nr_2529|neutral_portrait|night|naruto|determined|closeup|serious, grey-toned, dark
 nr_2534|neutral_portrait|day|naruto|determined|closeup|serious, rock wall
 nr_2681|neutral_portrait|day|naruto|gentle|closeup|calm, rock
 nr_1749|neutral_portrait|day|naruto|grin|closeup|warm smile, blue sky
@@ -42,7 +41,6 @@ nr_2860|hospital|day|naruto|grin|closeup|laughing with tears, bandaged face
 nr_2533|neutral_portrait|day|naruto|gentle|closeup|eyes shut, calm (crop right: the toad at left)
 nr_2682|training_ground|day|naruto|gentle|medium|lying on his back in grass, a leaf
 nr_2558|training_ground|dusk|naruto,naruto_clones|shout|medium|Rasengan with his clone, battle
-nr_2684|training_ground|day|naruto,naruto_clones|shout|medium|clone and Naruto with a Rasengan
 nr_2683|training_ground|day|naruto,naruto_clones|determined|medium|two Narutos clasping hands (the seal)
 nr_2726|forest|day|naruto|shout|wide|flying in with speed lines
 nr_2727|forest|day|naruto_clones|determined|wide|four clones in a dead forest
@@ -70,11 +68,10 @@ nr_3016|forest|day|jiraiya,naruto|grin|medium|Jiraiya writing in his notebook on
 da_0001|uchiha_district|day|danzo|angry|medium|EDIT: Danzo's bare right arm with TEN open Sharingan
 nr_2358|uchiha_district|day|danzo|angry|closeup|Danzo behind his raised arm: four big Sharingan
 nr_2359|uchiha_district|day|danzo|angry|medium|Danzo's bare arm, the First's face in his shoulder (source of da_0001)
-nr_2650|neutral_portrait|night|danzo|angry|closeup|Danzo close, bandaged, dark
+nr_2650|neutral_portrait|day|danzo|angry|closeup|Danzo close, bandaged, dark
 nr_2654|object|day|danzo|neutral|closeup|Danzo's right eye: Shisui's Sharingan under the bandage
 nr_2680|neutral_portrait|night|danzo|neutral|closeup|Danzo bandaged, grey-blue moonlight
 nr_2887|uchiha_district|day|danzo|angry|medium|Danzo grips the gold seal-lock braces on his arm
-nr_2890|uchiha_district|day|danzo|angry|wide|a vacuum sphere tears across rubble (crop left: Sasuke at right)
 nr_2894|uchiha_district|day|danzo|shock|closeup|Danzo's face, purple light streaking past
 nr_2896|uchiha_district|day|danzo|neutral|wide|Danzo strolls as a blast passes through where he was (Izanagi)
 nr_2897|uchiha_district|day|danzo|angry|closeup|Danzo bites a kunai, wind blades from the eyed arm
@@ -82,10 +79,8 @@ nr_2898|uchiha_district|day|danzo|shock|medium|wood bursts from Danzo's arm, a t
 nr_2899|uchiha_district|day|danzo|angry|wide|Danzo, robe open, eyed arm, vacuum great sphere
 nr_2900|uchiha_district|day|danzo|angry|wide|vacuum waves rake a purple shape, cliffs (crop to the waves)
 nr_2901|uchiha_district|day|danzo|angry|closeup|Danzo's eyed arm forms a seal by his face
-nr_3005|uchiha_district|day|danzo|neutral|wide|wood stakes tear up from the ground (crop to the stakes; Danzo full figure)
 nr_3088|neutral_portrait|night|danzo|neutral|closeup|Danzo with a sword hilt over his shoulder, dark
-nr_2362|root_base|night|danzo|neutral|medium|Danzo standing, blue night (crop left: Kinoe at right)
-nr_2652|village_day|dusk|danzo|neutral|medium|Danzo at dusk (crop to Danzo)
+nr_2362|root_base|day|danzo|neutral|medium|Danzo standing, blue night (crop left: Kinoe at right)
 nr_2651|root_base|night|danzo|neutral|wide|Danzo in a dark hall
 nr_0316|hokage_office|night|hiruzen,danzo|angry|medium|the Third and Danzo, blue sky
 nr_2815|root_base|night||neutral|wide|an empty dark hall (Danzo's empty house)
@@ -174,7 +169,6 @@ nr_1899|village_night|night||neutral|wide|full moon over the trees
 nr_0053|village_night|night||neutral|wide|the Hokage faces in the dark
 nr_1627|uchiha_district|night||neutral|wide|an Uchiha street at night (crop the top: bodies below)
 nr_0494|uchiha_district|interior||neutral|medium|the Uchiha shrine room, the fan crest, two flames
-nr_1955|uchiha_district|night|itachi|neutral|wide|the Uchiha police building under the moon (crop top: a figure below)
 nr_0505|village_night|day||shock|wide|a roof bursting apart, debris
 nr_0506|village_night|day||shock|wide|a floor smashed in, debris
 sc_0201|village_night|night||neutral|wide|BUILT: the Wood Release sea of trees through the streets at night (nr_0740 graded, dust)
@@ -215,5 +209,13 @@ for line in T.strip().splitlines():
     a = V[k]
     out[k] = {"scene": scene, "time": time, "who": [w for w in who.split(",") if w], "expression": ex, "scale": scale,
               "ok_as_night": time in ("night", "interior") or scale == "closeup", "note": note, "w": a["width"], "h": a["height"]}
+# frames kept out of the clone grids (and auto picks): tears, eyes shut, a leaf, a bandaged face -> only where they are pinned
+ONLY = {"nr_2789": ["b097"], "nr_3034": ["b101"], "ns_0210": ["b179"], "nr_2533": ["b019", "b074", "b122", "b169..b170"],
+        "nr_2860": ["b120..b121", "b141", "b165..b166"], "nr_2463": ["b070"], "nr_2794": ["b039", "b157", "b171"]}
+for k in out:                       # Sharingan edits never go into the clone grids: grid panels are mirrored at random (the eye would swap sides)
+    if k.startswith("ns_") and k not in ONLY:
+        ONLY[k] = ["b001"]
+for k, v in ONLY.items():
+    out[k]["only"] = v
 json.dump(out, open(P / "whitelist.json", "w"), indent=1)
 print(len(out) - 1, "frames")
