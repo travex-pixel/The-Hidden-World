@@ -47,6 +47,7 @@ def case(n, src):
     for s in e.get("sources") or []:
         name = (s.get("publisher") or s.get("name") or s.get("title") or "") if isinstance(s, dict) else str(s)
         name = re.sub(r"\s*\(.*$", "", name).strip()
+        name = re.sub(r"\s+(release|appeal|statement)$", "", name, flags=re.I).replace("NCA", "National Crime Agency")
         if name and name not in pubs:
             pubs.append(name)
     return {"n": n, "id": e["id"], "title": e["title"], "sources": pubs[:5],
@@ -277,8 +278,8 @@ def main():
 
     lst = out / "concat.txt"; lst.write_text("".join(f"file '{s}'\n" for s in segs))
     final = out / f"{cfg['id']}.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-         "-movflags", "+faststart", final])
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "copy", "-af", "alimiter=limit=0.75:attack=3:release=60:level=0",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
     got = probe(final); loud = lufs(final)
     desc = ["# " + cfg["title"].title() + " (YouTube upload sheet)", "", f"File: `{final.relative_to(ROOT)}` · {ts(got)} · {loud:.1f} LUFS", "",
             "## Chapters (paste into the description)", "", "```"] + [f"{ts(c)} {n}" for c, n in chapters] + ["```", "", "## Reported by (paste under the chapters)", "", "```"]

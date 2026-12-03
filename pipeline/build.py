@@ -113,6 +113,7 @@ def main(argv=None) -> int:
     ap.add_argument("--quality", choices=QUALITY, default="final")
     ap.add_argument("--target-duration", type=float, default=None, help="optional; narration speed is nudged toward it")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--episode-file", default=None, help="read the episode data from this file instead of episodes/<id>/episode.json (long-form cuts)")
     ap.add_argument("--any-length", action="store_true", help="skip the Reel target-length check (long-form cuts only; a Reel for posting must pass it)")
     ap.add_argument("--end-card", choices=["full", "question"], default="full",
                     help="question = keep the end card only down to its question (drops the send/follow/next-file lines; for long-form cuts)")
@@ -128,7 +129,11 @@ def main(argv=None) -> int:
             os.environ["HW_VOICE_DIR"] = str(ROOT / "episodes" / args.episode / "voice")
 
     try:
-        ep = load_episode(args.episode)
+        if args.episode_file:   # long-form cuts: episode data re-timed to today's narration, kept outside episodes/
+            from pipeline.schema import validate
+            ep = json.loads(Path(args.episode_file).read_text()); validate(ep, ROOT / "episodes" / args.episode)
+        else:
+            ep = load_episode(args.episode)
     except EpisodeError as e:
         log(f"ERROR {e}"); return 2
     if args.end_card == "question" and (ep.get("end_title") or {}).get("lines"):
