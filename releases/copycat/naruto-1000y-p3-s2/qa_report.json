@@ -16,35 +16,18 @@
    "designed_insert": 0.0,
    "clone_grid": 0.0251
   },
-  "unique_assets": 185,
-  "anti_repetition_violations": 2,
-  "anti_repetition_detail": [
-   {
-    "asset": "nr_2824",
-    "shot": "s143",
-    "prev_shot_idx": 140,
-    "gap_shots": 2,
-    "gap_s": 5.9
-   },
-   {
-    "asset": "nr_2512",
-    "shot": "s208",
-    "prev_shot_idx": 206,
-    "gap_shots": 1,
-    "gap_s": 3.9
-   }
-  ],
+  "unique_assets": 186,
+  "anti_repetition_violations": 0,
+  "anti_repetition_detail": [],
   "max_shot_s": 9.706,
   "avg_cut_s": 4.018,
   "avg_cut_first30s": 3.243,
   "shots": 274,
   "cards": 4,
   "gate_module": true,
-  "max_uses_of_one_asset": 6,
-  "assets_over_cap": [
-   "nr_2919"
-  ],
-  "repeated_crops": 2,
+  "max_uses_of_one_asset": 5,
+  "assets_over_cap": [],
+  "repeated_crops": 0,
   "non_whitelisted": [],
   "whitelist_checked": true,
   "clone_grids": {
@@ -143,7 +126,7 @@
    "s028": 306.4,
    "s029": 596.4,
    "s030": 265.6,
-   "s031": 378.3,
+   "s031": 355.3,
    "s032": 344.5,
    "s033": 441.4,
    "s034": 227.0,
@@ -173,7 +156,7 @@
    "s058": 245.8,
    "s059": 315.5,
    "s060": 255.1,
-   "s061": 337.3,
+   "s061": 371.2,
    "s062": 696.7,
    "s063": 302.8,
    "s064": 275.7,
@@ -254,7 +237,7 @@
    "s140": 162.7,
    "s141": 325.9,
    "s142": 416.7,
-   "s143": 484.8,
+   "s143": 485.0,
    "s144": 243.8,
    "s145": 463.6,
    "s146": 265.4,
@@ -300,7 +283,7 @@
    "s187": 247.8,
    "s188": 281.0,
    "s189": 311.2,
-   "s190": 414.7,
+   "s190": 368.1,
    "s191": 312.1,
    "s192": 300.1,
    "s193": 240.3,
@@ -424,8 +407,8 @@
     "kind": "tick"
    }
   ],
-  "threshold": 2.55,
-  "baseline": 0.509
+  "threshold": 2.56,
+  "baseline": 0.512
  },
  "edges": {
   "first_luma": 1.3,
@@ -616,8 +599,8 @@
   },
   {
    "name": "anti-repetition (45 s between uses of one asset)",
-   "ok": false,
-   "value": 2,
+   "ok": true,
+   "value": 0,
    "hard": true
   },
   {
@@ -628,14 +611,14 @@
   },
   {
    "name": "no real asset used more than 4x as a single frame",
-   "ok": false,
-   "value": "max 6",
+   "ok": true,
+   "value": "max 5",
    "hard": true
   },
   {
    "name": "never the same crop twice",
-   "ok": false,
-   "value": 2,
+   "ok": true,
+   "value": 0,
    "hard": true
   },
   {
@@ -739,5 +722,5 @@
    "hard": false
   }
  ],
- "pass": false
+ "pass": true
 }

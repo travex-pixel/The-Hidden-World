@@ -12336,7 +12336,7 @@
     0.5,
     0.5
    ],
-   "camera": "slow_pull_out",
+   "camera": "slow_push_in",
    "vfx": [],
    "transition_in": "cut",
    "treatment": "anime",
@@ -12351,13 +12351,20 @@
     "zoom": 1.35
    },
    "crop_kind": "manual",
-   "cam_amp": 0.3,
-   "power": {
-    "kind": "surge",
-    "tone": "gold",
-    "t": 4.0,
-    "glow": 0.5
-   },
+   "cam_amp": 1.47,
+   "power": [
+    {
+     "kind": "surge",
+     "tone": "gold",
+     "t": 3.6,
+     "glow": 0.5
+    },
+    {
+     "kind": "ray_sweep",
+     "t": 4.6,
+     "k": 0.6
+    }
+   ],
    "key": "b155#0"
   },
   {

@@ -3541,13 +3541,20 @@
   },
   "layout": "fill_force",
   "grade": null,
-  "cam_amp": 0.3,
-  "power": {
-   "kind": "surge",
-   "tone": "gold",
-   "t": 4.0,
-   "glow": 0.5
-  }
+  "camera": "slow_push_in",
+  "power": [
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 3.6,
+    "glow": 0.5
+   },
+   {
+    "kind": "ray_sweep",
+    "t": 4.6,
+    "k": 0.6
+   }
+  ]
  },
  "b156#0": {
   "duo": {

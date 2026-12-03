@@ -188,7 +188,7 @@ for a, L_ in WLJ.items():
     if not who or not who <= {"naruto", "naruto_clones"}:
         continue
     rng = set(pinned_beats.get(a, ())) | {gb for gb, st in GRID_SETS.items() if a in st}
-    FO[a] = sorted(rng, key=order.index) or ["b196"]
+    FO[a] = sorted(rng, key=order.index) or ["b002"]   # park unused Naruto frames on a fully pinned beat
 W_['frame_only'] = FO
 
 for run in C['grid_plan']:

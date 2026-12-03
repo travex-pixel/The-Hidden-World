@@ -1,0 +1,337 @@
+{
+ "_note": "naruto-sharingan-p3-s4: scene-builder shots (copycat/scene.py), ids sc_0261-sc_0279. Every scene is an edit of real frames (real frame + real weather layers).",
+ "scenes": [
+  {
+   "id": "sc_0261",
+   "name": "masked_man_cliff_rain",
+   "note": "Far away, a lone figure on a cliff in the rain at night (real nr_1899: the figure on the rock before the moon; rain, mist and a dark rain grade)",
+   "subjects": [
+    "masked_man"
+   ],
+   "mood": [
+    "ominous"
+   ],
+   "time": "night",
+   "location": "establishing",
+   "shotType": "wide",
+   "bg": {
+    "asset": "nr_1899",
+    "crop": [
+     0.43,
+     0.5,
+     0.93,
+     1.0
+    ],
+    "z": 6,
+    "blur": 0.0,
+    "focus": [
+     0.35,
+     0.55
+    ],
+    "grade": {
+     "exp": -0.35,
+     "sat": 0.7
+    }
+   },
+   "layers": [],
+   "atmosphere": {
+    "rain": {
+     "z": 2.0,
+     "k": 0.85,
+     "density": 1.1,
+     "angle": 10,
+     "speed": 1.0
+    },
+    "mist": {
+     "z": 3.0,
+     "k": 0.3,
+     "y0": 0.7,
+     "y1": 1.0,
+     "drift": 0.01,
+     "color": [
+      0.4,
+      0.45,
+      0.5
+     ]
+    }
+   },
+   "grade": {
+    "preset": "rain",
+    "k": 0.7
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.5
+   }
+  },
+  {
+   "id": "sc_0262",
+   "name": "forest_in_the_rain",
+   "note": "The forest road home in the rain (real nr_2095, the dark forest canopy, with rain and low mist)",
+   "subjects": [],
+   "mood": [
+    "sad"
+   ],
+   "time": "day",
+   "location": "forest",
+   "shotType": "wide",
+   "bg": {
+    "asset": "nr_2095",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "z": 6,
+    "blur": 0.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "grade": {
+     "exp": -0.05,
+     "sat": 0.75
+    }
+   },
+   "layers": [],
+   "atmosphere": {
+    "rain": {
+     "z": 2.0,
+     "k": 0.85,
+     "density": 1.1,
+     "angle": 6,
+     "speed": 1.0
+    },
+    "mist": {
+     "z": 3.0,
+     "k": 0.35,
+     "y0": 0.55,
+     "y1": 1.0,
+     "drift": 0.012,
+     "color": [
+      0.55,
+      0.6,
+      0.6
+     ]
+    }
+   },
+   "grade": {
+    "preset": "rain",
+    "k": 0.65
+   },
+   "camera": {
+    "move": "pan_lr",
+    "amp": 0.7
+   }
+  },
+  {
+   "id": "sc_0263",
+   "name": "sasuke_in_the_rain",
+   "note": "Sasuke (16) in the rain, head bowed (real nr_2787 with rain in front and a rain grade)",
+   "subjects": [
+    "sasuke"
+   ],
+   "mood": [
+    "sad"
+   ],
+   "time": "day",
+   "location": "forest",
+   "shotType": "closeup",
+   "bg": {
+    "asset": "nr_2787",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "z": 6,
+    "blur": 0.0,
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "grade": {
+     "exp": -0.05,
+     "sat": 0.85
+    }
+   },
+   "layers": [],
+   "atmosphere": {
+    "rain": {
+     "z": 1.5,
+     "k": 0.7,
+     "density": 0.9,
+     "angle": 8,
+     "speed": 1.0
+    }
+   },
+   "grade": {
+    "preset": "rain",
+    "k": 0.55
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.5
+   }
+  },
+  {
+   "id": "sc_0264",
+   "name": "kakashi_in_the_rain",
+   "note": "Kakashi in the rain, serious (real nr_2918 with rain in front and a rain grade)",
+   "subjects": [
+    "kakashi"
+   ],
+   "mood": [
+    "sad"
+   ],
+   "time": "day",
+   "location": "forest",
+   "shotType": "closeup",
+   "bg": {
+    "asset": "nr_2918",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "z": 6,
+    "blur": 0.0,
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "grade": {
+     "exp": 0.1,
+     "sat": 0.9
+    }
+   },
+   "layers": [],
+   "atmosphere": {
+    "rain": {
+     "z": 1.5,
+     "k": 0.75,
+     "density": 0.9,
+     "angle": 8,
+     "speed": 1.0
+    }
+   },
+   "grade": {
+    "preset": "rain",
+    "k": 0.5
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.5
+   }
+  },
+  {
+   "id": "sc_0265",
+   "name": "leaf_gate_rain",
+   "note": "The Leaf's main gate in the rain (real nr_2639 with rain, mist and a rain grade)",
+   "subjects": [],
+   "mood": [
+    "sad"
+   ],
+   "time": "day",
+   "location": "gate",
+   "shotType": "wide",
+   "bg": {
+    "asset": "nr_2639",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "z": 6,
+    "blur": 0.0,
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "grade": {
+     "exp": -0.3,
+     "sat": 0.6
+    }
+   },
+   "layers": [],
+   "atmosphere": {
+    "rain": {
+     "z": 2.0,
+     "k": 0.8,
+     "density": 1.0,
+     "angle": 6,
+     "speed": 1.0
+    },
+    "mist": {
+     "z": 3.0,
+     "k": 0.3,
+     "y0": 0.65,
+     "y1": 1.0,
+     "drift": 0.01,
+     "color": [
+      0.55,
+      0.6,
+      0.62
+     ]
+    }
+   },
+   "grade": {
+    "preset": "rain",
+    "k": 0.8
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.6
+   }
+  },
+  {
+   "id": "sc_0266",
+   "name": "hospital_ward_night",
+   "note": "The hospital ward at night: real nr_2677 (a ward with two beds) under a night grade with a cool moonlight wash from the window",
+   "subjects": [],
+   "mood": [
+    "quiet"
+   ],
+   "time": "night",
+   "location": "hospital",
+   "shotType": "wide",
+   "bg": {
+    "asset": "nr_2677",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "z": 6,
+    "blur": 0.0,
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "grade": {
+     "exp": -0.2,
+     "sat": 0.7
+    }
+   },
+   "layers": [],
+   "atmosphere": {
+    "dust": {
+     "count": 40
+    }
+   },
+   "grade": {
+    "preset": "night",
+    "k": 0.9
+   },
+   "camera": {
+    "move": "pan_lr",
+    "amp": 0.5
+   }
+  }
+ ]
+}
