@@ -1624,6 +1624,9 @@ class SceneShot:
     def frame(self, i, n):
         p = i / max(n - 1, 1)
         fr = self.scene.render_u8(p, t=i / self.fps)
+        if self.shot.get("treatment", "anime") == "anime":             # the house grade every still gets (compositor.anime_grade)
+            from .compositor import anime_grade
+            fr = anime_grade(fr)
         if self.grade:
             fr = self.grade(fr)
         fr = np.ascontiguousarray(fr)

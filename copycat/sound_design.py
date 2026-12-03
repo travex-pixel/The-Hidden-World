@@ -50,7 +50,10 @@ def enabled(script: dict) -> bool:
 
 def _hall(x: np.ndarray, rt: float, wet: float) -> np.ndarray:
     x = D.to_stereo(x).astype(np.float64)
-    return x + J.reverb(np.concatenate([x, np.zeros((int(rt * SR), 2))]), rt)[: len(x)] * wet
+    y = x + J.reverb(np.concatenate([x, np.zeros((int(rt * SR), 2))]), rt)[: len(x)] * wet
+    k = int(0.6 * SR)                                     # the buffer ends inside the tail: fade it, never a click
+    y[-k:] *= (np.cos(np.linspace(0, np.pi / 2, k)) ** 2)[:, None]
+    return y
 
 
 def _norm(x):

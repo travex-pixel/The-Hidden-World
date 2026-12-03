@@ -1438,6 +1438,8 @@ def run(pid, estimate=False, write=True):
         edit["scoreboard"] = sbk
     if "fade_in_s" in cfg or "fade_out_s" in cfg:                  # long-form segments join without a dip to black
         edit["fade"] = {"in": float(cfg.get("fade_in_s", 0.4)), "out": float(cfg.get("fade_out_s", 0.0))}
+    if cfg.get("captions") == "kinetic":                            # opt-in word-by-word captions (captions_kinetic.py)
+        edit["caption_style"] = "kinetic"
     if write:
         (proj / "edit.json").write_text(json.dumps(edit, indent=1))
     if any(s_.get("type") == "duo" for s_ in final):               # duo panels against the lock / cap, the same rule as qa_verify

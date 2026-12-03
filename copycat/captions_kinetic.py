@@ -41,7 +41,7 @@ GLOW = (12, 0.36)                    # wide soft dark halo (blur, opacity): text
 ONE_LINE_W = 0.74                    # a page goes on one line when it fits this share of the width (most pages)
 TWO_LINE_SCALE = 0.80                # longer pages: two balanced lines at this size, so the block stays in the band
 BAND_TOP = 780                       # 1080p px: nothing above (end-scene rectangles end at 777, CONTRACT section 26)
-BOTTOM = 0.890                       # baseline-ish bottom of the last line (share of H); stays above the bottom 6 %
+BOTTOM = 0.880                       # baseline-ish bottom of the last line (share of H); stays above the bottom 6 %
 SAFE_BOTTOM = 0.94                   # nothing drawn below this (YouTube progress bar)
 LABEL_FONT, LABEL_SIZE, LABEL_TRACK = "bebas", 54, 4.0
 WHITE = (255, 255, 255)
@@ -292,10 +292,25 @@ class KineticPainter:
 
     # -- layout (1.0 scale): word centres per page
     def layout(self, cap: dict) -> dict:
+        """Word centres at rest (cached per page text + speaker).  A page too long for one line goes on two balanced lines
+        at TWO_LINE_SCALE, smaller still if the block (label and pops included) would rise above the band."""
         kin = cap["kin"]
         key = (tuple(w["w"] for w in kin["words"]), cap["speaker"])
         if key in self._lay:
             return self._lay[key]
+        res = self._layout(cap, 1.0)
+        if len(res["lines"]) > 1:
+            for ps in (TWO_LINE_SCALE, 0.74, 0.68, 0.62):
+                res = self._layout(cap, ps)
+                if self._extent(cap, res)[1] >= BAND_TOP * self.r:
+                    break
+        if len(self._lay) > 256:
+            self._lay.clear()
+        self._lay[key] = res
+        return res
+
+    def _layout(self, cap: dict, two_line_scale: float) -> dict:
+        kin = cap["kin"]
         W, H, r = self.W, self.H, self.r
         f = font(FONT, SIZE * r)
         texts = [(w["w"].upper() if UPPER else w["w"]) for w in kin["words"]]
@@ -306,7 +321,7 @@ class KineticPainter:
         if total <= ONE_LINE_W * W or len(texts) == 1:
             lines = [list(range(len(texts)))]
         else:
-            ps = TWO_LINE_SCALE
+            ps = two_line_scale
             f = font(FONT, SIZE * r * ps)
             wid = [f.getlength(t) for t in texts]
             sp *= ps                                         # two lines: the split with the narrowest wider line (top line no longer than +15 %)
@@ -332,9 +347,6 @@ class KineticPainter:
         top = y_last - (len(lines) - 1) * lh - cap_h / 2
         res = {"texts": texts, "pos": pos, "lines": lines, "wid": wid, "sp": sp, "ps": ps, "top": top, "cx": W / 2, "cy": (top + y_last + cap_h / 2) / 2,
                "label_y": top - (24 + LABEL_SIZE * 0.40) * r}
-        if len(self._lay) > 256:
-            self._lay.clear()
-        self._lay[key] = res
         return res
 
     # -- per-frame state
@@ -419,9 +431,11 @@ class KineticPainter:
 
     def extent(self, cap: dict) -> tuple:
         """Largest rectangle (x0, y0, x1, y1) the page can ever paint (peak pop, outline, shadow, label)."""
-        L = self.layout(cap)
+        return self._extent(cap, self.layout(cap))
+
+    def _extent(self, cap: dict, L: dict) -> tuple:
         xs0, ys0, xs1, ys1 = [], [], [], []
-        sc = [max(POP_CAPS, POP_SHOUT) if w["pop"] else 1.0 for w in cap["kin"]["words"]]
+        sc = [(POP_CAPS if w["pop"] == "caps" else POP_SHOUT) if w["pop"] else 1.0 for w in cap["kin"]["words"]]
         xs = {}
         for ln in L["lines"]:                          # every popping word at its peak at once (conservative)
             lw = sum(L["wid"][k] * sc[k] for k in ln) + L["sp"] * (len(ln) - 1)
