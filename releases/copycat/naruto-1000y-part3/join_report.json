@@ -1,0 +1,105 @@
+{
+ "projects": [
+  "naruto-1000y-p3-s1",
+  "naruto-1000y-p3-s2",
+  "naruto-1000y-p3-s3",
+  "naruto-1000y-p3-s4"
+ ],
+ "offsets": [
+  0.0,
+  1055.915,
+  2156.829,
+  3197.238
+ ],
+ "segment_durations": [
+  1055.915,
+  1100.914,
+  1040.409,
+  1063.538
+ ],
+ "master": "releases/copycat/naruto-1000y-part3/master.mp4",
+ "verify": {
+  "ok": true,
+  "checks": [
+   {
+    "name": "duration == sum of segments (+-0.10 s)",
+    "ok": true,
+    "value": "4260.797 vs 4260.776"
+   },
+   {
+    "name": "video / audio stream durations agree (+-0.05 s)",
+    "ok": true,
+    "value": "4260.771 / 4260.797"
+   },
+   {
+    "name": "join 1 @ 1055.91s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 1: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 48.3 ms"
+   },
+   {
+    "name": "join 1: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 1055.936s audio 1055.915s"
+   },
+   {
+    "name": "join 1: no black frames within +-0.6 s",
+    "ok": true,
+    "value": [],
+    "info": "chapter card fading in/out (not a failure): 1055.94-1056.20 s"
+   },
+   {
+    "name": "join 2 @ 2156.83s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 2: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 47.3 ms"
+   },
+   {
+    "name": "join 2: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 2156.850s audio 2156.822s"
+   },
+   {
+    "name": "join 2: no black frames within +-0.6 s",
+    "ok": true,
+    "value": [],
+    "info": "chapter card fading in/out (not a failure): 2156.85-2157.12 s"
+   },
+   {
+    "name": "join 3 @ 3197.24s: audio continuous (+-35 ms)",
+    "ok": true,
+    "value": "max packet gap 0.0 ms"
+   },
+   {
+    "name": "join 3: video frame times continuous (<= 1.5 frames)",
+    "ok": true,
+    "value": "max frame gap 42.4 ms"
+   },
+   {
+    "name": "join 3: next segment's picture and sound start together (+-50 ms)",
+    "ok": true,
+    "value": "video 3197.259s audio 3197.234s"
+   },
+   {
+    "name": "join 3: no black frames within +-0.6 s",
+    "ok": true,
+    "value": [],
+    "info": "chapter card fading in/out (not a failure): 3197.26-3197.53 s"
+   }
+  ],
+  "joins": [
+   1055.915,
+   2156.829,
+   3197.238
+  ],
+  "duration": 4260.797333
+ }
+}
