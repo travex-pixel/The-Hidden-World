@@ -74,6 +74,7 @@ T = """
 2976|object|day|nagato|neutral|closeup|1|Nagato's Rinnegan close
 3003|pain_lair|night|nagato,pain,konan|neutral|wide|1|Nagato in the machine, rods in his back (crop right)
 2738|rain_village|night|masked_man|cold|wide|1|a masked man in a hood under the Rain's arch
+2922|pain_lair|night|masked_man|cold|closeup|1|the masked man, orange spiral mask, frontal in the dark|face=masked_man:0.5,0.3
 2416|akatsuki_cave|day|akatsuki,pain|neutral|medium|1|Akatsuki group
 2852|crater|day|naruto,villagers|joy|wide|0|the village cheers, throwing people into the air in the crater
 2510|myoboku|day|naruto,fukasaku|determined|wide|0|Sage Mode Naruto on Gamabunta's head|face=naruto:0.5,0.25
@@ -99,7 +100,6 @@ T = """
 2999|village_day|day|naruto,naruto_clones|shout|medium|0|a crowd of teen clones, the front one gritting his teeth|face=naruto:0.4,0.45
 3013|village_day|day|naruto,naruto_clones|grin|medium|0|a row of teen clones with signs on a wall
 3014|village_day|day|naruto,naruto_clones|shout|wide|0|teen clones leaping with kunai
-3040|village_day|day|naruto,naruto_clones|shout|wide|0|a sky full of teen clones charging, blue sky (crop off the snow)|fight
 3024|crater|day|naruto_clones|shout|wide|0|a long line of teen clones braced up a grey slope against the push|fight
 3021|crater|day|naruto,naruto_clones|neutral|medium|0|three Sage Mode clones in red cloaks, rocky ground
 3036|crater|day|naruto,pain|shout|medium|0|Naruto drives a Rasengan into the Deva Path, speed lines|fight

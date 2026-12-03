@@ -2890,11 +2890,11 @@
   }
  },
  "b126#1": {
-  "asset_id": "nr_3040",
+  "asset_id": "nr_3024",
   "crop": {
-   "x": 0.5,
-   "y": 0.0,
-   "zoom": 1.25
+   "x": 0.8,
+   "y": 0.21,
+   "zoom": 1.2
   },
   "layout": "fill_force",
   "power": [
@@ -3356,11 +3356,11 @@
   }
  },
  "b152#0": {
-  "asset_id": "nr_3024",
+  "asset_id": "nr_2829",
   "crop": {
-   "x": 0.8,
-   "y": 0.21,
-   "zoom": 1.2
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
   },
   "layout": "fill_force",
   "power": [
@@ -4226,29 +4226,40 @@
   "camera": "slow_push_in"
  },
  "b211#1": {
-  "asset_id": "nr_1463",
+  "asset_id": "nr_3003",
   "crop": {
-   "x": 0.5,
-   "y": 0.0,
-   "zoom": 1.1
+   "x": 0.201,
+   "y": 0.35,
+   "zoom": 1.5
   },
   "layout": "fill_force",
-  "grade": "night"
+  "camera": "slow_push_in"
  },
  "b212#0": {
-  "asset_id": "nr_2738",
+  "asset_id": "nr_2922",
   "crop": {
-   "x": 0.0,
-   "y": 0.0,
-   "zoom": 1.0
+   "x": 0.5,
+   "y": 0.15,
+   "zoom": 1.25
   },
   "layout": "fill_force",
   "camera": "slow_push_in",
-  "cam_amp": 0.35,
-  "power": {
-   "kind": "dim",
-   "v": 0.2,
-   "v1": 0.45
-  }
+  "cam_amp": 0.5,
+  "power": [
+   {
+    "kind": "dim",
+    "v": 0.2,
+    "v1": 0.35
+   },
+   {
+    "kind": "ray_sweep",
+    "t": 2.6,
+    "at": [
+     0.5,
+     0.3
+    ],
+    "k": 0.45
+   }
+  ]
  }
 }
