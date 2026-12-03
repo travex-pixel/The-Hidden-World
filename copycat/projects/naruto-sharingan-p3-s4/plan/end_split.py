@@ -15,8 +15,7 @@ from copycat.compositor import fill_window   # noqa: E402
 SHOTS = [("sc_0266", 0.45, 0.5, 1.08, 1080.0, "b202", "NARRATOR"),     # the ward at night
          ("nr_1063", 0.6, 0.4, 1.5, 1084.1, "b202", "NARRATOR"),       # the jar: a red Sharingan in glass
          ("sc_0261", 0.5, 0.5, 1.0, 1090.8, "b203", "NARRATOR"),       # far away, a figure on a cliff in the rain
-         ("nr_2921", 0.773, 0.35, 2.2, 1094.0, "b204", "MASKED_MAN"),  # the mask's one red eye
-         ("nr_2832", 0.6, 0.357, 1.4, None, "b204", "MASKED_MAN")]     # what grows back: the ringed eyes
+         ("nr_2921", 0.8, 0.33, 2.5, None, "b204", "MASKED_MAN")]    # the mask's one red eye (3 cuts: the brief's two or three)
 
 
 def _pan(asp, c, z, horiz):

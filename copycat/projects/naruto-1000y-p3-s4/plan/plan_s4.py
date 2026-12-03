@@ -367,4 +367,4 @@ cn(b196=2)
 pin("b196#0", "nr_2444", (0.42, 0.5, 1.3))
 pin("b196#1", "nr_1870", (0.5, 0.45, 1.1), power=SG(0.8, ramp=0.6, glow=0.5))
 # END SCENE (CONTRACT 26): the mapper folds b197-b201 into one held shot of the first end beat's frame
-pin("b197#0", "sc_0161")
+pin("b197#0", "sc_0161")   # camera: a slow fractal pull-back in scenes.json (an eased push froze the last second)

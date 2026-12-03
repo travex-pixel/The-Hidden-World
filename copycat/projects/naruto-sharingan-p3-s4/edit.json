@@ -32,8 +32,8 @@
   },
   {
    "id": "s002",
-   "start": 0.0,
-   "end": 5.144,
+   "start": 2.3,
+   "end": 5.106,
    "type": "still",
    "asset_id": "sc_0003",
    "asset_path": "assets/cache/naruto/images/sc_0003.jpg",
@@ -57,7 +57,7 @@
     "zoom": 1.05
    },
    "crop_kind": "manual",
-   "cam_amp": 1.12,
+   "cam_amp": 1.0,
    "power": {
     "kind": "ray_sweep",
     "t": 0.6
@@ -66,17 +66,52 @@
   },
   {
    "id": "s003",
-   "start": 5.144,
-   "end": 7.716,
+   "start": 5.106,
+   "end": 7.911,
    "type": "still",
-   "asset_id": "nr_0706",
-   "asset_path": "assets/cache/naruto/images/nr_0706.jpg",
+   "asset_id": "nr_0761",
+   "asset_path": "assets/cache/naruto/images/nr_0761.jpg",
+   "layout": "fill_force",
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "camera": "slow_pull_out",
+   "vfx": [],
+   "transition_in": "cut",
+   "treatment": "anime",
+   "accent": "crimson",
+   "beat_id": "b001",
+   "speaker": "NARRATOR",
+   "chapter": "ch1",
+   "card": null,
+   "crop": {
+    "x": 0.5,
+    "y": 0.2,
+    "zoom": 1.2
+   },
+   "crop_kind": "manual",
+   "cam_amp": 1.0,
+   "power": {
+    "kind": "speed_burst",
+    "t": 0.0,
+    "dur": 0.6
+   },
+   "key": "b001#1"
+  },
+  {
+   "id": "s004",
+   "start": 7.911,
+   "end": 10.717,
+   "type": "still",
+   "asset_id": "nr_0693",
+   "asset_path": "assets/cache/naruto/images/nr_0693.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
     0.5
    ],
-   "camera": "slow_pull_out",
+   "camera": "drift_up",
    "vfx": [],
    "transition_in": "cut",
    "treatment": "anime",
@@ -92,41 +127,6 @@
    },
    "crop_kind": "manual",
    "grade": "night",
-   "cam_amp": 1.0,
-   "power": {
-    "kind": "speed_burst",
-    "t": 0.0,
-    "dur": 0.6
-   },
-   "key": "b001#1"
-  },
-  {
-   "id": "s004",
-   "start": 7.716,
-   "end": 10.717,
-   "type": "still",
-   "asset_id": "nr_3098",
-   "asset_path": "assets/cache/naruto/images/nr_3098.jpg",
-   "layout": "fill_force",
-   "focus": [
-    1.0,
-    0.367
-   ],
-   "camera": "slow_push_in",
-   "vfx": [],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": "crimson",
-   "beat_id": "b001",
-   "speaker": "NARRATOR",
-   "chapter": "ch1",
-   "card": null,
-   "crop": {
-    "x": 1.0,
-    "y": 0.367,
-    "zoom": 1.6
-   },
-   "crop_kind": "manual",
    "cam_amp": 1.0,
    "power": [
     {
@@ -286,8 +286,8 @@
    "asset_path": "assets/cache/naruto/images/nr_2885.jpg",
    "layout": "fill_force",
    "focus": [
-    0.02,
-    0.0
+    0.743,
+    0.014
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -299,9 +299,9 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 0.02,
-    "y": 0.0,
-    "zoom": 1.6
+    "x": 0.743,
+    "y": 0.014,
+    "zoom": 1.7
    },
    "crop_kind": "manual",
    "cam_amp": 1.25,
@@ -365,6 +365,7 @@
     "zoom": 2.4
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 1.0,
    "power": [
     {
@@ -397,7 +398,7 @@
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.259
+    0.267
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -410,8 +411,8 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.259,
-    "zoom": 1.7
+    "y": 0.267,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
@@ -431,7 +432,7 @@
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.0
+    0.106
    ],
    "camera": "drift_up",
    "vfx": [],
@@ -444,8 +445,8 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.0,
-    "zoom": 1.45
+    "y": 0.106,
+    "zoom": 1.8
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -528,8 +529,8 @@
    "asset_path": "assets/cache/naruto/images/nr_2885.jpg",
    "layout": "fill_force",
    "focus": [
-    0.02,
-    0.0
+    0.743,
+    0.014
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -541,9 +542,9 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 0.02,
-    "y": 0.0,
-    "zoom": 1.6
+    "x": 0.743,
+    "y": 0.014,
+    "zoom": 1.7
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
@@ -582,7 +583,7 @@
   {
    "id": "s018",
    "start": 63.991,
-   "end": 66.463,
+   "end": 69.485,
    "type": "still",
    "asset_id": "nr_0919",
    "asset_path": "assets/cache/naruto/images/nr_0919.jpg",
@@ -608,7 +609,7 @@
     "zoom": 1.15
    },
    "crop_kind": "manual",
-   "cam_amp": 1.0,
+   "cam_amp": 1.19,
    "power": [
     {
      "kind": "memory",
@@ -625,38 +626,6 @@
   },
   {
    "id": "s019",
-   "start": 66.463,
-   "end": 69.485,
-   "type": "still",
-   "asset_id": "nr_0598",
-   "asset_path": "assets/cache/naruto/images/nr_0598.jpg",
-   "layout": "fill_force",
-   "focus": [
-    0.5,
-    0.212
-   ],
-   "camera": "slow_pull_out",
-   "vfx": [
-    "embers"
-   ],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": "crimson",
-   "beat_id": "b013",
-   "speaker": "KURAMA",
-   "chapter": "ch1",
-   "card": null,
-   "crop": {
-    "x": 0.5,
-    "y": 0.212,
-    "zoom": 1.2
-   },
-   "crop_kind": "manual",
-   "cam_amp": 1.0,
-   "key": "b013#1"
-  },
-  {
-   "id": "s020",
    "start": 69.485,
    "end": 73.246,
    "type": "duo",
@@ -714,7 +683,7 @@
    "key": "b014#0"
   },
   {
-   "id": "s021",
+   "id": "s020",
    "start": 73.246,
    "end": 75.519,
    "type": "still",
@@ -764,7 +733,7 @@
    "key": "b015#0"
   },
   {
-   "id": "s022",
+   "id": "s021",
    "start": 75.519,
    "end": 79.923,
    "type": "clone_grid",
@@ -787,15 +756,15 @@
    "grid": {
     "mode": "grid",
     "n": 9,
-    "tilt": 1.3,
+    "tilt": -1.1,
     "hl": [],
     "naruto_panel": 5,
     "grade": "night"
    },
    "panels": [
     {
-     "asset_id": "nr_3040",
-     "variant": "nr_3040.d34",
+     "asset_id": "nr_3014",
+     "variant": "nr_3014.d27",
      "crop": {
       "x": 0.3,
       "y": 0.4,
@@ -804,9 +773,9 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": false,
-     "hue": -0.0,
-     "bright": 0.006,
-     "sat": 0.019,
+     "hue": 1.2,
+     "bright": 0.034,
+     "sat": -0.012,
      "grade": "night",
      "rect": [
       70.0,
@@ -814,23 +783,23 @@
       348.0,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_3040.jpg",
-     "pop": 1.401
+     "path": "assets/cache/naruto/images/nr_3014.jpg",
+     "pop": 0.261
     },
     {
-     "asset_id": "nr_0349",
-     "variant": "nr_0349.d0",
+     "asset_id": "nr_2485",
+     "variant": "nr_2485.d6",
      "crop": {
-      "x": 0.5,
+      "x": 0.3,
       "y": 0.4,
-      "hf": 0.5
+      "hf": 0.4
      },
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": -3.2,
-     "bright": -0.024,
-     "sat": 0.022,
+     "hue": 4.9,
+     "bright": -0.016,
+     "sat": 0.013,
      "grade": "night",
      "rect": [
       428.0,
@@ -838,32 +807,8 @@
       348.0,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_0349.jpg",
-     "pop": 1.634
-    },
-    {
-     "asset_id": "nr_3024",
-     "variant": "nr_3024.d31",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.5
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": false,
-     "hue": 4.4,
-     "bright": -0.042,
-     "sat": -0.012,
-     "grade": "night",
-     "rect": [
-      786.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_3024.jpg",
-     "pop": 1.868
+     "path": "assets/cache/naruto/images/nr_2485.jpg",
+     "pop": 0.784
     },
     {
      "asset_id": "nr_3013",
@@ -876,9 +821,33 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": 6.9,
-     "bright": -0.048,
-     "sat": 0.028,
+     "hue": -3.1,
+     "bright": 0.004,
+     "sat": 0.024,
+     "grade": "night",
+     "rect": [
+      786.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_3013.jpg",
+     "pop": 1.046
+    },
+    {
+     "asset_id": "nr_3024",
+     "variant": "nr_3024.d31",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.5
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": true,
+     "hue": -5.9,
+     "bright": -0.043,
+     "sat": -0.029,
      "grade": "night",
      "rect": [
       1144.0,
@@ -886,23 +855,23 @@
       348.0,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_3013.jpg",
-     "pop": 0.233
+     "path": "assets/cache/naruto/images/nr_3024.jpg",
+     "pop": 1.569
     },
     {
-     "asset_id": "nr_3014",
-     "variant": "nr_3014.d27",
+     "asset_id": "nr_0349",
+     "variant": "nr_0349.d0",
      "crop": {
-      "x": 0.3,
+      "x": 0.5,
       "y": 0.4,
-      "hf": 0.4
+      "hf": 0.5
      },
      "kind": "crowd",
      "expr": "crowd",
-     "flip": false,
-     "hue": 1.1,
-     "bright": -0.042,
-     "sat": -0.012,
+     "flip": true,
+     "hue": 6.2,
+     "bright": -0.057,
+     "sat": 0.031,
      "grade": "night",
      "rect": [
       1502.0,
@@ -910,8 +879,8 @@
       348.0,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_3014.jpg",
-     "pop": 0.7
+     "path": "assets/cache/naruto/images/nr_0349.jpg",
+     "pop": 1.307
     },
     {
      "asset_id": "nr_2999",
@@ -924,9 +893,9 @@
      "kind": "face",
      "expr": "shout",
      "flip": true,
-     "hue": -3.1,
-     "bright": 0.013,
-     "sat": 0.002,
+     "hue": 0.5,
+     "bright": 0.041,
+     "sat": -0.013,
      "grade": "night",
      "rect": [
       70.0,
@@ -936,30 +905,6 @@
      ],
      "path": "assets/cache/naruto/images/nr_2999.jpg",
      "pop": 0.0
-    },
-    {
-     "asset_id": "nr_2485",
-     "variant": "nr_2485.d6",
-     "crop": {
-      "x": 0.3,
-      "y": 0.4,
-      "hf": 0.4
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": false,
-     "hue": -4.0,
-     "bright": 0.05,
-     "sat": -0.024,
-     "grade": "night",
-     "rect": [
-      517.5,
-      434.0,
-      437.5,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_2485.jpg",
-     "pop": 0.467
     },
     {
      "asset_id": "nr_2727",
@@ -972,9 +917,33 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": false,
-     "hue": -4.8,
-     "bright": 0.009,
-     "sat": 0.022,
+     "hue": 0.9,
+     "bright": -0.024,
+     "sat": -0.034,
+     "grade": "night",
+     "rect": [
+      517.5,
+      434.0,
+      437.5,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_2727.jpg",
+     "pop": 0.523
+    },
+    {
+     "asset_id": "nr_3040",
+     "variant": "nr_3040.d33",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.5
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": false,
+     "hue": 5.3,
+     "bright": 0.043,
+     "sat": -0.017,
      "grade": "night",
      "rect": [
       965.0,
@@ -982,8 +951,8 @@
       437.5,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_2727.jpg",
-     "pop": 0.934
+     "path": "assets/cache/naruto/images/nr_3040.jpg",
+     "pop": 2.092
     },
     {
      "asset_id": "nr_2999",
@@ -995,10 +964,10 @@
      },
      "kind": "face",
      "expr": "shout",
-     "flip": false,
-     "hue": 0.5,
-     "bright": -0.037,
-     "sat": -0.019,
+     "flip": true,
+     "hue": 3.7,
+     "bright": 0.008,
+     "sat": -0.009,
      "grade": "night",
      "rect": [
       1412.5,
@@ -1007,23 +976,23 @@
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_2999.jpg",
-     "pop": 1.167
+     "pop": 1.83
     }
    ],
    "provenance": "clone_grid",
    "key": "b016#0"
   },
   {
-   "id": "s023",
+   "id": "s022",
    "start": 79.923,
    "end": 81.635,
    "type": "still",
-   "asset_id": "nr_3098",
-   "asset_path": "assets/cache/naruto/images/nr_3098.jpg",
+   "asset_id": "nr_2856",
+   "asset_path": "assets/cache/naruto/images/nr_2856.jpg",
    "layout": "fill_force",
    "focus": [
-    1.0,
-    0.379
+    0.5,
+    0.5
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -1035,11 +1004,12 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 1.0,
-    "y": 0.379,
-    "zoom": 1.7
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.25
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": [
     {
@@ -1055,7 +1025,7 @@
    "key": "b016#1"
   },
   {
-   "id": "s024",
+   "id": "s023",
    "start": 81.635,
    "end": 86.101,
    "type": "still",
@@ -1091,7 +1061,7 @@
    "key": "b017#0"
   },
   {
-   "id": "s025",
+   "id": "s024",
    "start": 86.101,
    "end": 93.975,
    "type": "still",
@@ -1100,7 +1070,7 @@
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.308
+    0.168
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -1113,8 +1083,8 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.308,
-    "zoom": 1.7
+    "y": 0.168,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -1126,16 +1096,16 @@
    "key": "b018#0"
   },
   {
-   "id": "s026",
+   "id": "s025",
    "start": 93.975,
    "end": 96.833,
    "type": "still",
-   "asset_id": "nr_2999",
-   "asset_path": "assets/cache/naruto/images/nr_2999.jpg",
+   "asset_id": "ns_0321",
+   "asset_path": "assets/cache/naruto/images/ns_0321.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.298
+    0.388,
+    0.491
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -1147,9 +1117,9 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.298,
-    "zoom": 1.25
+    "x": 0.388,
+    "y": 0.491,
+    "zoom": 1.4
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -1162,7 +1132,7 @@
    "key": "b019#0"
   },
   {
-   "id": "s027",
+   "id": "s026",
    "start": 96.833,
    "end": 101.431,
    "type": "still",
@@ -1171,7 +1141,7 @@
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.276
+    0.267
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -1184,15 +1154,15 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.276,
-    "zoom": 1.8
+    "y": 0.267,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
    "key": "b020#0"
   },
   {
-   "id": "s028",
+   "id": "s027",
    "start": 101.431,
    "end": 105.98,
    "type": "duo",
@@ -1240,6 +1210,7 @@
       "y": 0.5015,
       "zoom": 1.4
      },
+     "grade": "night",
      "path": "assets/cache/naruto/images/ns_0216.jpg"
     }
    ],
@@ -1247,7 +1218,7 @@
    "key": "b021#0"
   },
   {
-   "id": "s029",
+   "id": "s028",
    "start": 105.98,
    "end": 112.204,
    "type": "still",
@@ -1273,7 +1244,7 @@
     "zoom": 2.3
    },
    "crop_kind": "manual",
-   "grade": "night",
+   "grade": "mist",
    "cam_amp": 1.35,
    "power": [
     {
@@ -1297,7 +1268,7 @@
    "key": "b022#0"
   },
   {
-   "id": "s030",
+   "id": "s029",
    "start": 112.204,
    "end": 117.828,
    "type": "still",
@@ -1340,7 +1311,7 @@
    "key": "b023#0"
   },
   {
-   "id": "s031",
+   "id": "s030",
    "start": 117.828,
    "end": 121.436,
    "type": "still",
@@ -1366,6 +1337,7 @@
     "zoom": 1.3
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "impact",
@@ -1375,7 +1347,7 @@
    "key": "b024#0"
   },
   {
-   "id": "s032",
+   "id": "s031",
    "start": 121.436,
    "end": 127.731,
    "type": "still",
@@ -1406,7 +1378,7 @@
    "key": "b025#0"
   },
   {
-   "id": "s033",
+   "id": "s032",
    "start": 127.731,
    "end": 131.715,
    "type": "still",
@@ -1415,7 +1387,7 @@
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.276
+    0.267
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -1428,8 +1400,8 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.276,
-    "zoom": 1.8
+    "y": 0.267,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
@@ -1441,7 +1413,7 @@
    "key": "b026#0"
   },
   {
-   "id": "s034",
+   "id": "s033",
    "start": 131.715,
    "end": 133.837,
    "type": "still",
@@ -1471,7 +1443,7 @@
    "key": "b027#0"
   },
   {
-   "id": "s035",
+   "id": "s034",
    "start": 133.837,
    "end": 138.095,
    "type": "still",
@@ -1480,7 +1452,7 @@
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.235
+    0.287
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -1493,8 +1465,8 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.235,
-    "zoom": 1.2
+    "y": 0.287,
+    "zoom": 1.55
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -1511,16 +1483,16 @@
    "key": "b028#0"
   },
   {
-   "id": "s036",
+   "id": "s035",
    "start": 138.095,
    "end": 146.057,
    "type": "still",
-   "asset_id": "ns_0321",
-   "asset_path": "assets/cache/naruto/images/ns_0321.jpg",
+   "asset_id": "ns_0235",
+   "asset_path": "assets/cache/naruto/images/ns_0235.jpg",
    "layout": "fill_force",
    "focus": [
-    0.377,
-    0.493
+    0.5,
+    0.0
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -1532,11 +1504,12 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 0.377,
-    "y": 0.493,
+    "x": 0.5,
+    "y": 0.0,
     "zoom": 1.35
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.6,
    "power": [
     {
@@ -1552,7 +1525,7 @@
    "key": "b029#0"
   },
   {
-   "id": "s037",
+   "id": "s036",
    "start": 146.057,
    "end": 148.916,
    "type": "still",
@@ -1590,16 +1563,16 @@
    "key": "b030#0"
   },
   {
-   "id": "s038",
+   "id": "s037",
    "start": 148.916,
    "end": 157.388,
    "type": "still",
-   "asset_id": "ns_0235",
-   "asset_path": "assets/cache/naruto/images/ns_0235.jpg",
+   "asset_id": "ns_0228",
+   "asset_path": "assets/cache/naruto/images/ns_0228.jpg",
    "layout": "fill_force",
    "focus": [
-    0.481,
-    0.167
+    0.887,
+    0.18
    ],
    "camera": "pan_rl",
    "vfx": [],
@@ -1611,12 +1584,12 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 0.481,
-    "y": 0.167,
+    "x": 0.887,
+    "y": 0.18,
     "zoom": 2.3
    },
    "crop_kind": "manual",
-   "grade": "night",
+   "grade": "mist",
    "cam_amp": 1.6,
    "power": [
     {
@@ -1629,10 +1602,10 @@
     {
      "kind": "eye_open",
      "src_at": [
-      0.5005,
-      0.251
+      0.7395,
+      0.258
      ],
-     "r": 34,
+     "r": 38,
      "t": 0.5,
      "dur": 0.5
     }
@@ -1640,9 +1613,9 @@
    "key": "b031#0"
   },
   {
-   "id": "s039",
+   "id": "s038",
    "start": 157.388,
-   "end": 160.862,
+   "end": 162.652,
    "type": "still",
    "asset_id": "nr_0761",
    "asset_path": "assets/cache/naruto/images/nr_0761.jpg",
@@ -1666,7 +1639,7 @@
     "zoom": 1.2
    },
    "crop_kind": "manual",
-   "cam_amp": 1.0,
+   "cam_amp": 1.14,
    "power": {
     "kind": "speed_burst",
     "t": 0.0
@@ -1674,43 +1647,7 @@
    "key": "b032#0"
   },
   {
-   "id": "s040",
-   "start": 160.862,
-   "end": 162.652,
-   "type": "still",
-   "asset_id": "nr_0693",
-   "asset_path": "assets/cache/naruto/images/nr_0693.jpg",
-   "layout": "fill_force",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "camera": "slow_pull_out",
-   "vfx": [],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": "crimson",
-   "beat_id": "b032",
-   "speaker": "NARRATOR",
-   "chapter": "ch1",
-   "card": null,
-   "crop": {
-    "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.25
-   },
-   "crop_kind": "manual",
-   "grade": "night",
-   "cam_amp": 1.0,
-   "power": {
-    "kind": "speed_burst",
-    "t": 0.0,
-    "dur": 0.5
-   },
-   "key": "b032#1"
-  },
-  {
-   "id": "s041",
+   "id": "s039",
    "start": 162.652,
    "end": 164.646,
    "type": "still",
@@ -1719,7 +1656,7 @@
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.307
+    0.287
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -1732,8 +1669,8 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.307,
-    "zoom": 1.3
+    "y": 0.287,
+    "zoom": 1.55
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -1757,7 +1694,7 @@
    "key": "b033#0"
   },
   {
-   "id": "s042",
+   "id": "s040",
    "start": 164.646,
    "end": 169.298,
    "type": "clone_grid",
@@ -1780,7 +1717,7 @@
    "grid": {
     "mode": "grid",
     "n": 9,
-    "tilt": 1.3,
+    "tilt": -1.1,
     "hl": [],
     "naruto_panel": 5,
     "grade": "night"
@@ -1797,9 +1734,9 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": false,
-     "hue": 0.6,
-     "bright": 0.012,
-     "sat": 0.019,
+     "hue": 6.4,
+     "bright": -0.041,
+     "sat": -0.011,
      "grade": "night",
      "rect": [
       70.0,
@@ -1808,79 +1745,7 @@
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_3024.jpg",
-     "pop": 0.664
-    },
-    {
-     "asset_id": "nr_0349",
-     "variant": "nr_0349.d1",
-     "crop": {
-      "x": 0.3,
-      "y": 0.4,
-      "hf": 0.4
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": false,
-     "hue": -6.1,
-     "bright": -0.026,
-     "sat": 0.002,
-     "grade": "night",
-     "rect": [
-      428.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_0349.jpg",
-     "pop": 0.332
-    },
-    {
-     "asset_id": "nr_2485",
-     "variant": "nr_2485.d5",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.5
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": true,
-     "hue": 5.5,
-     "bright": 0.048,
-     "sat": 0.035,
-     "grade": "night",
-     "rect": [
-      786.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_2485.jpg",
-     "pop": 2.325
-    },
-    {
-     "asset_id": "nr_3040",
-     "variant": "nr_3040.d33",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.5
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": false,
-     "hue": -3.9,
-     "bright": -0.035,
-     "sat": -0.012,
-     "grade": "night",
-     "rect": [
-      1144.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_3040.jpg",
-     "pop": 0.997
+     "pop": 0.302
     },
     {
      "asset_id": "nr_3013",
@@ -1893,42 +1758,42 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": 2.6,
-     "bright": 0.038,
-     "sat": -0.034,
+     "hue": -6.0,
+     "bright": -0.004,
+     "sat": -0.022,
      "grade": "night",
      "rect": [
-      1502.0,
+      428.0,
       118.0,
       348.0,
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_3013.jpg",
-     "pop": 1.661
+     "pop": 0.604
     },
     {
-     "asset_id": "nr_2999",
-     "variant": "nr_2999.d22",
+     "asset_id": "nr_0349",
+     "variant": "nr_0349.d1",
      "crop": {
-      "x": 0.5,
+      "x": 0.3,
       "y": 0.4,
-      "hf": 0.38
+      "hf": 0.4
      },
-     "kind": "face",
-     "expr": "shout",
-     "flip": true,
-     "hue": -4.6,
-     "bright": 0.032,
-     "sat": 0.037,
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": false,
+     "hue": -4.1,
+     "bright": -0.036,
+     "sat": -0.007,
      "grade": "night",
      "rect": [
-      70.0,
-      434.0,
-      437.5,
+      786.0,
+      118.0,
+      348.0,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_2999.jpg",
-     "pop": 0.0
+     "path": "assets/cache/naruto/images/nr_0349.jpg",
+     "pop": 1.813
     },
     {
      "asset_id": "nr_3014",
@@ -1940,10 +1805,82 @@
      },
      "kind": "crowd",
      "expr": "crowd",
+     "flip": true,
+     "hue": -0.7,
+     "bright": -0.0,
+     "sat": -0.037,
+     "grade": "night",
+     "rect": [
+      1144.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_3014.jpg",
+     "pop": 2.115
+    },
+    {
+     "asset_id": "nr_3040",
+     "variant": "nr_3040.d34",
+     "crop": {
+      "x": 0.3,
+      "y": 0.4,
+      "hf": 0.4
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": true,
+     "hue": 2.1,
+     "bright": 0.034,
+     "sat": -0.022,
+     "grade": "night",
+     "rect": [
+      1502.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_3040.jpg",
+     "pop": 0.906
+    },
+    {
+     "asset_id": "nr_2999",
+     "variant": "nr_2999.d21",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.5
+     },
+     "kind": "face",
+     "expr": "shout",
+     "flip": true,
+     "hue": -6.0,
+     "bright": 0.023,
+     "sat": -0.03,
+     "grade": "night",
+     "rect": [
+      70.0,
+      434.0,
+      437.5,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_2999.jpg",
+     "pop": 0.0
+    },
+    {
+     "asset_id": "nr_2485",
+     "variant": "nr_2485.d5",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.5
+     },
+     "kind": "crowd",
+     "expr": "crowd",
      "flip": false,
-     "hue": 2.3,
-     "bright": -0.005,
-     "sat": 0.003,
+     "hue": 3.3,
+     "bright": -0.033,
+     "sat": -0.01,
      "grade": "night",
      "rect": [
       517.5,
@@ -1951,8 +1888,8 @@
       437.5,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_3014.jpg",
-     "pop": 1.329
+     "path": "assets/cache/naruto/images/nr_2485.jpg",
+     "pop": 1.209
     },
     {
      "asset_id": "nr_2727",
@@ -1965,9 +1902,9 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": 1.7,
-     "bright": 0.047,
-     "sat": 0.029,
+     "hue": -4.3,
+     "bright": -0.014,
+     "sat": 0.005,
      "grade": "night",
      "rect": [
       965.0,
@@ -1976,7 +1913,7 @@
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_2727.jpg",
-     "pop": 1.993
+     "pop": 2.417
     },
     {
      "asset_id": "nr_2999",
@@ -1988,10 +1925,10 @@
      },
      "kind": "body",
      "expr": "shout",
-     "flip": true,
-     "hue": -1.8,
-     "bright": 0.044,
-     "sat": -0.035,
+     "flip": false,
+     "hue": 5.5,
+     "bright": 0.053,
+     "sat": 0.018,
      "grade": "night",
      "rect": [
       1412.5,
@@ -2000,14 +1937,14 @@
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_2999.jpg",
-     "pop": 2.657
+     "pop": 1.511
     }
    ],
    "provenance": "clone_grid",
    "key": "b033#1"
   },
   {
-   "id": "s043",
+   "id": "s041",
    "start": 169.298,
    "end": 174.657,
    "type": "duo",
@@ -2053,62 +1990,25 @@
       "zoom": 1.4
      },
      "speaker": "NARUTO",
-     "grade": "night",
      "path": "assets/cache/naruto/images/ns_0351.jpg"
     },
     {
-     "asset_id": "nr_0627",
+     "asset_id": "nr_2775",
      "crop": {
       "x": 0.5,
-      "y": 0.45,
-      "zoom": 1.3
+      "y": 0.42,
+      "zoom": 1.35
      },
      "grade": "night",
-     "path": "assets/cache/naruto/images/nr_0627.jpg"
+     "path": "assets/cache/naruto/images/nr_2775.jpg"
     }
    ],
    "provenance": "duo",
    "key": "b034#0"
   },
   {
-   "id": "s044",
+   "id": "s042",
    "start": 174.657,
-   "end": 177.217,
-   "type": "still",
-   "asset_id": "nr_2639",
-   "asset_path": "assets/cache/naruto/images/nr_2639.jpg",
-   "layout": "fill_force",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "camera": "drift_up",
-   "vfx": [],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": null,
-   "beat_id": "b035",
-   "speaker": "NARRATOR",
-   "chapter": "ch1",
-   "card": null,
-   "crop": {
-    "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.1
-   },
-   "crop_kind": "manual",
-   "cam_amp": 1.0,
-   "power": {
-    "kind": "memory",
-    "times": [
-     0.2
-    ]
-   },
-   "key": "b035#0"
-  },
-  {
-   "id": "s045",
-   "start": 177.217,
    "end": 180.345,
    "type": "still",
    "asset_id": "nr_2649",
@@ -2118,7 +2018,7 @@
     0.5,
     0.42
    ],
-   "camera": "slow_pull_out",
+   "camera": "drift_up",
    "vfx": [],
    "transition_in": "cut",
    "treatment": "anime",
@@ -2133,17 +2033,17 @@
     "zoom": 1.3
    },
    "crop_kind": "manual",
-   "cam_amp": 1.0,
+   "cam_amp": 1.24,
    "power": {
     "kind": "memory",
     "times": [
      0.2
     ]
    },
-   "key": "b035#1"
+   "key": "b035#0"
   },
   {
-   "id": "s046",
+   "id": "s043",
    "start": 180.345,
    "end": 184.821,
    "type": "still",
@@ -2179,7 +2079,7 @@
    "key": "b036#0"
   },
   {
-   "id": "s047",
+   "id": "s044",
    "start": 184.821,
    "end": 188.775,
    "type": "still",
@@ -2210,7 +2110,7 @@
    "key": "b037#0"
   },
   {
-   "id": "s048",
+   "id": "s045",
    "start": 188.775,
    "end": 192.057,
    "type": "duo",
@@ -2273,7 +2173,7 @@
    "key": "b038#0"
   },
   {
-   "id": "s049",
+   "id": "s046",
    "start": 192.057,
    "end": 197.939,
    "type": "clone_grid",
@@ -2296,132 +2196,12 @@
    "grid": {
     "mode": "grid",
     "n": 9,
-    "tilt": 1.3,
+    "tilt": -1.6,
     "hl": [],
     "naruto_panel": 5,
     "grade": "night"
    },
    "panels": [
-    {
-     "asset_id": "ns_0321",
-     "variant": "ns_0321.d55",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.62
-     },
-     "kind": "face",
-     "expr": "angry",
-     "flip": false,
-     "hue": 4.4,
-     "bright": -0.009,
-     "sat": 0.01,
-     "grade": null,
-     "rect": [
-      70.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0321.jpg",
-     "pop": 2.577
-    },
-    {
-     "asset_id": "ns_0351",
-     "variant": "ns_0351.d62",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.38
-     },
-     "kind": "face",
-     "expr": "shout",
-     "flip": true,
-     "hue": -4.5,
-     "bright": 0.018,
-     "sat": 0.028,
-     "grade": "night",
-     "rect": [
-      428.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0351.jpg",
-     "pop": 1.472
-    },
-    {
-     "asset_id": "ns_0216",
-     "variant": "ns_0216.d36",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.46
-     },
-     "kind": "face",
-     "expr": "determined",
-     "flip": false,
-     "hue": 3.9,
-     "bright": 0.055,
-     "sat": 0.008,
-     "grade": null,
-     "rect": [
-      786.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0216.jpg",
-     "pop": 1.104
-    },
-    {
-     "asset_id": "ns_0327",
-     "variant": "ns_0327.d57",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.62
-     },
-     "kind": "face",
-     "expr": "determined",
-     "flip": true,
-     "hue": -2.4,
-     "bright": -0.042,
-     "sat": -0.032,
-     "grade": "night",
-     "rect": [
-      1144.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0327.jpg",
-     "pop": 0.368
-    },
-    {
-     "asset_id": "nr_2999",
-     "variant": "nr_2999.d21",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.5
-     },
-     "kind": "face",
-     "expr": "shout",
-     "flip": false,
-     "hue": -2.0,
-     "bright": 0.029,
-     "sat": 0.016,
-     "grade": "night",
-     "rect": [
-      1502.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_2999.jpg",
-     "pop": 2.209
-    },
     {
      "asset_id": "ns_0235",
      "variant": "ns_0235.d40",
@@ -2432,19 +2212,43 @@
      },
      "kind": "face",
      "expr": "shout",
-     "flip": true,
-     "hue": -1.9,
-     "bright": -0.006,
-     "sat": 0.008,
+     "flip": false,
+     "hue": -5.2,
+     "bright": 0.045,
+     "sat": 0.015,
      "grade": "night",
      "rect": [
       70.0,
-      434.0,
-      437.5,
+      118.0,
+      348.0,
       306.0
      ],
      "path": "assets/cache/naruto/images/ns_0235.jpg",
-     "pop": 0.0
+     "pop": 2.037
+    },
+    {
+     "asset_id": "ns_0321",
+     "variant": "ns_0321.d56",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.46
+     },
+     "kind": "face",
+     "expr": "angry",
+     "flip": true,
+     "hue": 4.1,
+     "bright": 0.056,
+     "sat": -0.028,
+     "grade": null,
+     "rect": [
+      428.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/ns_0321.jpg",
+     "pop": 1.358
     },
     {
      "asset_id": "ns_0216",
@@ -2457,33 +2261,129 @@
      "kind": "face",
      "expr": "determined",
      "flip": false,
-     "hue": 0.5,
-     "bright": 0.018,
-     "sat": -0.025,
+     "hue": 5.6,
+     "bright": 0.012,
+     "sat": -0.015,
      "grade": null,
+     "rect": [
+      786.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/ns_0216.jpg",
+     "pop": 1.019
+    },
+    {
+     "asset_id": "ns_0351",
+     "variant": "ns_0351.d62",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.38
+     },
+     "kind": "face",
+     "expr": "shout",
+     "flip": true,
+     "hue": -1.2,
+     "bright": 0.043,
+     "sat": 0.004,
+     "grade": "night",
+     "rect": [
+      1144.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/ns_0351.jpg",
+     "pop": 1.698
+    },
+    {
+     "asset_id": "ns_0216",
+     "variant": "ns_0216.d36",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.46
+     },
+     "kind": "face",
+     "expr": "determined",
+     "flip": false,
+     "hue": 2.1,
+     "bright": 0.012,
+     "sat": 0.037,
+     "grade": null,
+     "rect": [
+      1502.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/ns_0216.jpg",
+     "pop": 2.377
+    },
+    {
+     "asset_id": "ns_0327",
+     "variant": "ns_0327.d57",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.62
+     },
+     "kind": "face",
+     "expr": "determined",
+     "flip": false,
+     "hue": 4.7,
+     "bright": 0.043,
+     "sat": -0.024,
+     "grade": "night",
+     "rect": [
+      70.0,
+      434.0,
+      437.5,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/ns_0327.jpg",
+     "pop": 0.0
+    },
+    {
+     "asset_id": "nr_2999",
+     "variant": "nr_2999.d22",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.38
+     },
+     "kind": "face",
+     "expr": "shout",
+     "flip": false,
+     "hue": -6.6,
+     "bright": 0.007,
+     "sat": 0.013,
+     "grade": "night",
      "rect": [
       517.5,
       434.0,
       437.5,
       306.0
      ],
-     "path": "assets/cache/naruto/images/ns_0216.jpg",
-     "pop": 0.736
+     "path": "assets/cache/naruto/images/nr_2999.jpg",
+     "pop": 2.717
     },
     {
-     "asset_id": "ns_0351",
-     "variant": "ns_0351.d61",
+     "asset_id": "nr_2485",
+     "variant": "nr_2485.d6",
      "crop": {
-      "x": 0.5,
+      "x": 0.3,
       "y": 0.4,
-      "hf": 0.5
+      "hf": 0.4
      },
-     "kind": "face",
-     "expr": "shout",
-     "flip": false,
-     "hue": -1.3,
-     "bright": 0.027,
-     "sat": 0.014,
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": true,
+     "hue": -4.2,
+     "bright": 0.006,
+     "sat": 0.038,
      "grade": "night",
      "rect": [
       965.0,
@@ -2491,8 +2391,8 @@
       437.5,
       306.0
      ],
-     "path": "assets/cache/naruto/images/ns_0351.jpg",
-     "pop": 1.841
+     "path": "assets/cache/naruto/images/nr_2485.jpg",
+     "pop": 0.679
     },
     {
      "asset_id": "ns_0327",
@@ -2505,9 +2405,9 @@
      "kind": "face",
      "expr": "determined",
      "flip": false,
-     "hue": 2.5,
-     "bright": 0.032,
-     "sat": 0.006,
+     "hue": 6.4,
+     "bright": -0.004,
+     "sat": -0.011,
      "grade": "night",
      "rect": [
       1412.5,
@@ -2516,23 +2416,23 @@
       306.0
      ],
      "path": "assets/cache/naruto/images/ns_0327.jpg",
-     "pop": 2.945
+     "pop": 0.34
     }
    ],
    "provenance": "clone_grid",
    "key": "b039#0"
   },
   {
-   "id": "s050",
+   "id": "s047",
    "start": 197.939,
    "end": 200.227,
    "type": "still",
-   "asset_id": "ns_0228",
-   "asset_path": "assets/cache/naruto/images/ns_0228.jpg",
+   "asset_id": "ns_0321",
+   "asset_path": "assets/cache/naruto/images/ns_0321.jpg",
    "layout": "fill_force",
    "focus": [
-    1.0,
-    0.0
+    0.388,
+    0.491
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -2544,8 +2444,8 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 1.0,
-    "y": 0.0,
+    "x": 0.388,
+    "y": 0.491,
     "zoom": 1.4
    },
    "crop_kind": "manual",
@@ -2557,8 +2457,8 @@
      "t": 0.2,
      "dur": 0.17,
      "src_at": [
-      0.7395,
-      0.258
+      0.468,
+      0.4265
      ]
     },
     {
@@ -2569,7 +2469,7 @@
    "key": "b039#1"
   },
   {
-   "id": "s051",
+   "id": "s048",
    "start": 200.227,
    "end": 209.571,
    "type": "still",
@@ -2602,16 +2502,16 @@
    "key": "b040#0"
   },
   {
-   "id": "s052",
+   "id": "s049",
    "start": 209.571,
    "end": 210.821,
    "type": "still",
-   "asset_id": "ns_0321",
-   "asset_path": "assets/cache/naruto/images/ns_0321.jpg",
+   "asset_id": "ns_0327",
+   "asset_path": "assets/cache/naruto/images/ns_0327.jpg",
    "layout": "fill_force",
    "focus": [
-    0.411,
-    0.47
+    0.564,
+    0.284
    ],
    "camera": "slow_pull_out",
    "vfx": [
@@ -2625,11 +2525,12 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 0.411,
-    "y": 0.47,
+    "x": 0.564,
+    "y": 0.284,
     "zoom": 2.4
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 1.0,
    "power": [
     {
@@ -2653,10 +2554,10 @@
     {
      "kind": "eye_open",
      "src_at": [
-      0.468,
-      0.4265
+      0.5573,
+      0.3157
      ],
-     "r": 52,
+     "r": 42,
      "t": 0.6,
      "dur": 0.5
     }
@@ -2664,7 +2565,7 @@
    "key": "b040#1"
   },
   {
-   "id": "s053",
+   "id": "s050",
    "start": 210.821,
    "end": 216.931,
    "type": "duo",
@@ -2715,6 +2616,7 @@
       "y": 0.5015,
       "zoom": 1.4
      },
+     "grade": "night",
      "path": "assets/cache/naruto/images/ns_0216.jpg"
     }
    ],
@@ -2722,7 +2624,7 @@
    "key": "b041#0"
   },
   {
-   "id": "s054",
+   "id": "s051",
    "start": 216.931,
    "end": 220.79,
    "type": "still",
@@ -2753,16 +2655,16 @@
    "key": "b042#0"
   },
   {
-   "id": "s055",
+   "id": "s052",
    "start": 220.79,
    "end": 227.696,
    "type": "still",
-   "asset_id": "nr_2788",
-   "asset_path": "assets/cache/naruto/images/nr_2788.jpg",
+   "asset_id": "nr_2971",
+   "asset_path": "assets/cache/naruto/images/nr_2971.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.367
+    0.2,
+    0.352
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -2774,16 +2676,17 @@
    "chapter": "ch1",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.367,
-    "zoom": 1.6
+    "x": 0.2,
+    "y": 0.352,
+    "zoom": 1.5
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.5,
    "key": "b043#0"
   },
   {
-   "id": "s056",
+   "id": "s053",
    "start": 227.696,
    "end": 235.685,
    "type": "still",
@@ -2814,7 +2717,7 @@
    "key": "b044#0"
   },
   {
-   "id": "s057",
+   "id": "s054",
    "start": 235.685,
    "end": 242.324,
    "type": "still",
@@ -2851,7 +2754,7 @@
    "key": "b045#0"
   },
   {
-   "id": "s058",
+   "id": "s055",
    "start": 242.324,
    "end": 245.438,
    "type": "duo",
@@ -2904,8 +2807,8 @@
      "asset_id": "ns_0228",
      "crop": {
       "x": 0.7395,
-      "y": 0.3437,
-      "zoom": 1.4
+      "y": 0.3247,
+      "zoom": 1.8
      },
      "grade": "night",
      "path": "assets/cache/naruto/images/ns_0228.jpg"
@@ -2915,7 +2818,7 @@
    "key": "b046#0"
   },
   {
-   "id": "s059",
+   "id": "s056",
    "start": 245.438,
    "end": 247.538,
    "type": "card",
@@ -2940,7 +2843,7 @@
    }
   },
   {
-   "id": "s060",
+   "id": "s057",
    "start": 247.538,
    "end": 255.054,
    "type": "still",
@@ -2976,7 +2879,7 @@
    "key": "b047#0"
   },
   {
-   "id": "s061",
+   "id": "s058",
    "start": 255.054,
    "end": 258.508,
    "type": "still",
@@ -3008,7 +2911,7 @@
    "key": "b048#0"
   },
   {
-   "id": "s062",
+   "id": "s059",
    "start": 258.508,
    "end": 262.73,
    "type": "still",
@@ -3036,7 +2939,6 @@
     "zoom": 2.2
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "eye_open",
@@ -3051,7 +2953,7 @@
    "key": "b048#1"
   },
   {
-   "id": "s063",
+   "id": "s060",
    "start": 262.73,
    "end": 266.626,
    "type": "still",
@@ -3077,11 +2979,12 @@
     "zoom": 1.4
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b049#0"
   },
   {
-   "id": "s064",
+   "id": "s061",
    "start": 266.626,
    "end": 269.617,
    "type": "duo",
@@ -3122,6 +3025,7 @@
       "zoom": 1.3
      },
      "speaker": "SASUKE",
+     "grade": "night",
      "path": "assets/cache/naruto/images/nr_2641.jpg"
     },
     {
@@ -3139,7 +3043,7 @@
    "key": "b050#0"
   },
   {
-   "id": "s065",
+   "id": "s062",
    "start": 269.617,
    "end": 276.018,
    "type": "still",
@@ -3176,7 +3080,7 @@
    "key": "b051#0"
   },
   {
-   "id": "s066",
+   "id": "s063",
    "start": 276.018,
    "end": 279.726,
    "type": "still",
@@ -3202,11 +3106,12 @@
     "zoom": 1.4
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b052#0"
   },
   {
-   "id": "s067",
+   "id": "s064",
    "start": 279.726,
    "end": 282.95,
    "type": "still",
@@ -3243,7 +3148,7 @@
    "key": "b053#0"
   },
   {
-   "id": "s068",
+   "id": "s065",
    "start": 282.95,
    "end": 288.769,
    "type": "still",
@@ -3269,7 +3174,6 @@
     "zoom": 1.35
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.27,
    "power": {
     "kind": "shake",
@@ -3279,7 +3183,7 @@
    "key": "b054#0"
   },
   {
-   "id": "s069",
+   "id": "s066",
    "start": 288.769,
    "end": 291.758,
    "type": "still",
@@ -3310,12 +3214,12 @@
    "key": "b055#0"
   },
   {
-   "id": "s070",
+   "id": "s067",
    "start": 291.758,
    "end": 297.073,
    "type": "still",
-   "asset_id": "nr_0693",
-   "asset_path": "assets/cache/naruto/images/nr_0693.jpg",
+   "asset_id": "nr_0706",
+   "asset_path": "assets/cache/naruto/images/nr_0706.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
@@ -3346,7 +3250,7 @@
    "key": "b055#1"
   },
   {
-   "id": "s071",
+   "id": "s068",
    "start": 297.073,
    "end": 298.347,
    "type": "still",
@@ -3390,7 +3294,7 @@
    "key": "b056#0"
   },
   {
-   "id": "s072",
+   "id": "s069",
    "start": 298.347,
    "end": 303.744,
    "type": "still",
@@ -3398,8 +3302,8 @@
    "asset_path": "assets/cache/naruto/images/nr_3091.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.5
+    0.1,
+    0.367
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -3411,16 +3315,16 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.2
+    "x": 0.1,
+    "y": 0.367,
+    "zoom": 1.6
    },
    "crop_kind": "manual",
    "cam_amp": 1.17,
    "key": "b057#0"
   },
   {
-   "id": "s073",
+   "id": "s070",
    "start": 303.744,
    "end": 306.524,
    "type": "still",
@@ -3446,6 +3350,7 @@
     "zoom": 1.4
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "izanagi",
@@ -3459,7 +3364,7 @@
    "key": "b057#1"
   },
   {
-   "id": "s074",
+   "id": "s071",
    "start": 306.524,
    "end": 309.533,
    "type": "still",
@@ -3489,16 +3394,16 @@
    "key": "b058#0"
   },
   {
-   "id": "s075",
+   "id": "s072",
    "start": 309.533,
    "end": 313.582,
    "type": "still",
-   "asset_id": "ns_0327",
-   "asset_path": "assets/cache/naruto/images/ns_0327.jpg",
+   "asset_id": "ns_0228",
+   "asset_path": "assets/cache/naruto/images/ns_0228.jpg",
    "layout": "fill_force",
    "focus": [
-    0.701,
-    0.155
+    1.0,
+    0.106
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -3510,21 +3415,22 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.701,
-    "y": 0.155,
-    "zoom": 1.4
+    "x": 1.0,
+    "y": 0.106,
+    "zoom": 1.8
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b059#0"
   },
   {
-   "id": "s076",
+   "id": "s073",
    "start": 313.582,
    "end": 317.384,
    "type": "still",
-   "asset_id": "nr_2856",
-   "asset_path": "assets/cache/naruto/images/nr_2856.jpg",
+   "asset_id": "nr_0693",
+   "asset_path": "assets/cache/naruto/images/nr_0693.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
@@ -3542,7 +3448,7 @@
    "crop": {
     "x": 0.5,
     "y": 0.5,
-    "zoom": 1.25
+    "zoom": 1.2
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -3555,16 +3461,16 @@
    "key": "b060#0"
   },
   {
-   "id": "s077",
+   "id": "s074",
    "start": 317.384,
    "end": 321.186,
    "type": "still",
-   "asset_id": "ns_0228",
-   "asset_path": "assets/cache/naruto/images/ns_0228.jpg",
+   "asset_id": "ns_0321",
+   "asset_path": "assets/cache/naruto/images/ns_0321.jpg",
    "layout": "fill_force",
    "focus": [
-    1.0,
-    0.014
+    0.404,
+    0.487
    ],
    "camera": "pan_rl",
    "vfx": [],
@@ -3576,8 +3482,8 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 1.0,
-    "y": 0.014,
+    "x": 0.404,
+    "y": 0.487,
     "zoom": 1.5
    },
    "crop_kind": "manual",
@@ -3588,23 +3494,23 @@
     "t": 0.2,
     "dur": 0.17,
     "src_at": [
-     0.7395,
-     0.258
+     0.468,
+     0.4265
     ]
    },
    "key": "b060#1"
   },
   {
-   "id": "s078",
+   "id": "s075",
    "start": 321.186,
    "end": 327.507,
    "type": "still",
-   "asset_id": "ns_0321",
-   "asset_path": "assets/cache/naruto/images/ns_0321.jpg",
+   "asset_id": "ns_0235",
+   "asset_path": "assets/cache/naruto/images/ns_0235.jpg",
    "layout": "fill_force",
    "focus": [
-    0.408,
-    0.472
+    0.481,
+    0.167
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -3616,11 +3522,12 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.408,
-    "y": 0.472,
+    "x": 0.481,
+    "y": 0.167,
     "zoom": 2.3
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 1.37,
    "power": [
     {
@@ -3633,10 +3540,10 @@
     {
      "kind": "eye_open",
      "src_at": [
-      0.468,
-      0.4265
+      0.5005,
+      0.251
      ],
-     "r": 52,
+     "r": 34,
      "t": 0.6000000000000001,
      "dur": 0.5
     }
@@ -3644,7 +3551,7 @@
    "key": "b061#0"
   },
   {
-   "id": "s079",
+   "id": "s076",
    "start": 327.507,
    "end": 334.178,
    "type": "still",
@@ -3676,7 +3583,7 @@
    "key": "b062#0"
   },
   {
-   "id": "s080",
+   "id": "s077",
    "start": 334.178,
    "end": 340.371,
    "type": "duo",
@@ -3717,7 +3624,6 @@
       "zoom": 1.4
      },
      "speaker": "NARUTO",
-     "grade": "night",
      "path": "assets/cache/naruto/images/ns_0351.jpg"
     },
     {
@@ -3734,16 +3640,16 @@
    "key": "b063#0"
   },
   {
-   "id": "s081",
+   "id": "s078",
    "start": 340.371,
    "end": 342.142,
    "type": "still",
-   "asset_id": "nr_2775",
-   "asset_path": "assets/cache/naruto/images/nr_2775.jpg",
+   "asset_id": "nr_3031",
+   "asset_path": "assets/cache/naruto/images/nr_3031.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.191
+    0.0,
+    0.29
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -3755,17 +3661,16 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.191,
-    "zoom": 1.35
+    "x": 0.0,
+    "y": 0.29,
+    "zoom": 1.6
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
    "key": "b064#0"
   },
   {
-   "id": "s082",
+   "id": "s079",
    "start": 342.142,
    "end": 345.031,
    "type": "still",
@@ -3801,16 +3706,16 @@
    "key": "b065#0"
   },
   {
-   "id": "s083",
+   "id": "s080",
    "start": 345.031,
    "end": 347.918,
    "type": "still",
-   "asset_id": "nr_0761",
-   "asset_path": "assets/cache/naruto/images/nr_0761.jpg",
+   "asset_id": "nr_2856",
+   "asset_path": "assets/cache/naruto/images/nr_2856.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.2
+    0.5
    ],
    "camera": "impact_punch_zoom",
    "vfx": [
@@ -3826,10 +3731,11 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.2,
-    "zoom": 1.2
+    "y": 0.5,
+    "zoom": 1.15
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "speed_burst",
@@ -3838,16 +3744,16 @@
    "key": "b066#0"
   },
   {
-   "id": "s084",
+   "id": "s081",
    "start": 347.918,
    "end": 349.506,
    "type": "still",
-   "asset_id": "ns_0235",
-   "asset_path": "assets/cache/naruto/images/ns_0235.jpg",
+   "asset_id": "ns_0216",
+   "asset_path": "assets/cache/naruto/images/ns_0216.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.0
+    0.954,
+    0.498
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -3859,8 +3765,8 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.0,
+    "x": 0.954,
+    "y": 0.498,
     "zoom": 1.45
    },
    "crop_kind": "manual",
@@ -3872,8 +3778,8 @@
      "t": 0.1,
      "dur": 0.17,
      "src_at": [
-      0.5005,
-      0.251
+      0.641,
+      0.416
      ]
     },
     {
@@ -3885,7 +3791,7 @@
    "key": "b066#1"
   },
   {
-   "id": "s085",
+   "id": "s082",
    "start": 349.506,
    "end": 352.249,
    "type": "still",
@@ -3931,7 +3837,7 @@
    "key": "b066#2"
   },
   {
-   "id": "s086",
+   "id": "s083",
    "start": 352.249,
    "end": 359.746,
    "type": "still",
@@ -3967,7 +3873,7 @@
    "key": "b067#0"
   },
   {
-   "id": "s087",
+   "id": "s084",
    "start": 359.746,
    "end": 362.652,
    "type": "still",
@@ -3976,7 +3882,7 @@
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.289
+    0.217
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -3989,15 +3895,15 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.289,
-    "zoom": 1.9
+    "y": 0.217,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
    "key": "b068#0"
   },
   {
-   "id": "s088",
+   "id": "s085",
    "start": 362.652,
    "end": 369.543,
    "type": "still",
@@ -4028,7 +3934,7 @@
    "key": "b069#0"
   },
   {
-   "id": "s089",
+   "id": "s086",
    "start": 369.543,
    "end": 372.312,
    "type": "still",
@@ -4054,11 +3960,12 @@
     "zoom": 1.4
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b070#0"
   },
   {
-   "id": "s090",
+   "id": "s087",
    "start": 372.312,
    "end": 375.365,
    "type": "still",
@@ -4067,7 +3974,7 @@
    "layout": "fill_force",
    "focus": [
     0.0,
-    0.45
+    0.201
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -4080,8 +3987,8 @@
    "card": null,
    "crop": {
     "x": 0.0,
-    "y": 0.45,
-    "zoom": 1.4
+    "y": 0.201,
+    "zoom": 2.2
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -4093,7 +4000,7 @@
    "key": "b071#0"
   },
   {
-   "id": "s091",
+   "id": "s088",
    "start": 375.365,
    "end": 377.981,
    "type": "still",
@@ -4129,7 +4036,7 @@
    "key": "b071#1"
   },
   {
-   "id": "s092",
+   "id": "s089",
    "start": 377.981,
    "end": 380.598,
    "type": "still",
@@ -4164,7 +4071,7 @@
    "key": "b071#2"
   },
   {
-   "id": "s093",
+   "id": "s090",
    "start": 380.598,
    "end": 383.214,
    "type": "still",
@@ -4200,16 +4107,16 @@
    "key": "b071#3"
   },
   {
-   "id": "s094",
+   "id": "s091",
    "start": 383.214,
    "end": 387.863,
    "type": "still",
-   "asset_id": "nr_2788",
-   "asset_path": "assets/cache/naruto/images/nr_2788.jpg",
+   "asset_id": "nr_0767",
+   "asset_path": "assets/cache/naruto/images/nr_0767.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.367
+    0.5,
+    0.2
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -4221,25 +4128,25 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.367,
-    "zoom": 1.6
+    "x": 0.5,
+    "y": 0.2,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
    "cam_amp": 1.01,
    "key": "b072#0"
   },
   {
-   "id": "s095",
+   "id": "s092",
    "start": 387.863,
    "end": 390.215,
    "type": "still",
-   "asset_id": "ns_0216",
-   "asset_path": "assets/cache/naruto/images/ns_0216.jpg",
+   "asset_id": "ns_0327",
+   "asset_path": "assets/cache/naruto/images/ns_0327.jpg",
    "layout": "fill_force",
    "focus": [
-    0.994,
-    0.503
+    0.701,
+    0.155
    ],
    "camera": "drift_up",
    "vfx": [],
@@ -4251,11 +4158,12 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.994,
-    "y": 0.503,
+    "x": 0.701,
+    "y": 0.155,
     "zoom": 1.4
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "impact",
@@ -4264,7 +4172,7 @@
    "key": "b073#0"
   },
   {
-   "id": "s096",
+   "id": "s093",
    "start": 390.215,
    "end": 394.579,
    "type": "still",
@@ -4298,16 +4206,16 @@
    "key": "b074#0"
   },
   {
-   "id": "s097",
+   "id": "s094",
    "start": 394.579,
    "end": 396.827,
    "type": "still",
-   "asset_id": "nr_2971",
-   "asset_path": "assets/cache/naruto/images/nr_2971.jpg",
+   "asset_id": "nr_1425",
+   "asset_path": "assets/cache/naruto/images/nr_1425.jpg",
    "layout": "fill_force",
    "focus": [
-    0.2,
-    0.352
+    0.14,
+    0.411
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -4319,8 +4227,8 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.2,
-    "y": 0.352,
+    "x": 0.14,
+    "y": 0.411,
     "zoom": 1.5
    },
    "crop_kind": "manual",
@@ -4329,16 +4237,16 @@
    "key": "b074#1"
   },
   {
-   "id": "s098",
+   "id": "s095",
    "start": 396.827,
    "end": 401.113,
    "type": "still",
-   "asset_id": "nr_3031",
-   "asset_path": "assets/cache/naruto/images/nr_3031.jpg",
+   "asset_id": "nr_2321",
+   "asset_path": "assets/cache/naruto/images/nr_2321.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.29
+    0.5,
+    0.42
    ],
    "camera": "slow_push_in",
    "vfx": [
@@ -4352,11 +4260,12 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.29,
-    "zoom": 1.6
+    "x": 0.5,
+    "y": 0.42,
+    "zoom": 1.35
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "ray_sweep",
@@ -4365,7 +4274,7 @@
    "key": "b075#0"
   },
   {
-   "id": "s099",
+   "id": "s096",
    "start": 401.113,
    "end": 402.796,
    "type": "still",
@@ -4403,9 +4312,9 @@
    "key": "b076#0"
   },
   {
-   "id": "s100",
+   "id": "s097",
    "start": 402.796,
-   "end": 406.163,
+   "end": 407.847,
    "type": "still",
    "asset_id": "nr_0706",
    "asset_path": "assets/cache/naruto/images/nr_0706.jpg",
@@ -4430,7 +4339,7 @@
    },
    "crop_kind": "manual",
    "grade": "night",
-   "cam_amp": 1.0,
+   "cam_amp": 1.1,
    "power": {
     "kind": "speed_burst",
     "t": 0.0
@@ -4438,57 +4347,16 @@
    "key": "b076#1"
   },
   {
-   "id": "s101",
-   "start": 406.163,
-   "end": 407.847,
-   "type": "still",
-   "asset_id": "nr_2411",
-   "asset_path": "assets/cache/naruto/images/nr_2411.jpg",
-   "layout": "fill_force",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "camera": "slow_pull_out",
-   "vfx": [],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": "crimson",
-   "beat_id": "b076",
-   "speaker": "NARRATOR",
-   "chapter": "ch2",
-   "card": null,
-   "crop": {
-    "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.2
-   },
-   "crop_kind": "manual",
-   "cam_amp": 1.0,
-   "power": [
-    {
-     "kind": "chroma",
-     "t": 0.0,
-     "k": 8
-    },
-    {
-     "kind": "impact",
-     "t": 0.1
-    }
-   ],
-   "key": "b076#2"
-  },
-  {
-   "id": "s102",
+   "id": "s098",
    "start": 407.847,
    "end": 414.003,
    "type": "still",
-   "asset_id": "nr_2966",
-   "asset_path": "assets/cache/naruto/images/nr_2966.jpg",
+   "asset_id": "nr_0808",
+   "asset_path": "assets/cache/naruto/images/nr_0808.jpg",
    "layout": "fill_force",
    "focus": [
-    1.0,
-    0.289
+    0.5,
+    0.4
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -4500,9 +4368,9 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 1.0,
-    "y": 0.289,
-    "zoom": 1.6
+    "x": 0.5,
+    "y": 0.4,
+    "zoom": 1.3
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -4510,16 +4378,16 @@
    "key": "b077#0"
   },
   {
-   "id": "s103",
+   "id": "s099",
    "start": 414.003,
    "end": 418.292,
    "type": "still",
-   "asset_id": "nr_2321",
-   "asset_path": "assets/cache/naruto/images/nr_2321.jpg",
+   "asset_id": "nr_0925",
+   "asset_path": "assets/cache/naruto/images/nr_0925.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.42
+    0.25
    ],
    "camera": "slow_push_in",
    "vfx": [
@@ -4534,11 +4402,10 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.42,
-    "zoom": 1.35
+    "y": 0.25,
+    "zoom": 1.25
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "surge",
@@ -4549,7 +4416,7 @@
    "key": "b078#0"
   },
   {
-   "id": "s104",
+   "id": "s100",
    "start": 418.292,
    "end": 421.748,
    "type": "still",
@@ -4575,7 +4442,6 @@
     "zoom": 1.3
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "shake",
@@ -4585,16 +4451,16 @@
    "key": "b079#0"
   },
   {
-   "id": "s105",
+   "id": "s101",
    "start": 421.748,
    "end": 425.159,
    "type": "still",
-   "asset_id": "nr_3009",
-   "asset_path": "assets/cache/naruto/images/nr_3009.jpg",
+   "asset_id": "nr_2783",
+   "asset_path": "assets/cache/naruto/images/nr_2783.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.287
+    0.191
    ],
    "camera": "pan_rl",
    "vfx": [],
@@ -4607,15 +4473,16 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.287,
-    "zoom": 1.3
+    "y": 0.191,
+    "zoom": 1.35
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b080#0"
   },
   {
-   "id": "s106",
+   "id": "s102",
    "start": 425.159,
    "end": 432.188,
    "type": "still",
@@ -4655,7 +4522,7 @@
    "punch_cap_s": 2.75
   },
   {
-   "id": "s107",
+   "id": "s103",
    "start": 432.188,
    "end": 433.438,
    "type": "still",
@@ -4683,6 +4550,7 @@
     "zoom": 2.3
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 1.0,
    "power": [
     {
@@ -4717,46 +4585,48 @@
    "key": "b081#1"
   },
   {
-   "id": "s108",
+   "id": "s104",
    "start": 433.438,
    "end": 438.02,
    "type": "still",
-   "asset_id": "ns_0223",
-   "asset_path": "assets/cache/naruto/images/ns_0223.jpg",
+   "asset_id": "nr_2378",
+   "asset_path": "assets/cache/naruto/images/nr_2378.jpg",
    "layout": "fill_force",
    "focus": [
-    0.638,
-    0.725
+    0.5,
+    0.127
    ],
    "camera": "slow_pull_out",
-   "vfx": [],
+   "vfx": [
+    "embers"
+   ],
    "transition_in": "dissolve",
    "treatment": "anime",
-   "accent": "emerald",
+   "accent": "crimson",
    "beat_id": "b082",
    "speaker": "NARUTO",
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.638,
-    "y": 0.725,
-    "zoom": 1.4
+    "x": 0.5,
+    "y": 0.127,
+    "zoom": 1.15
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
    "key": "b082#0"
   },
   {
-   "id": "s109",
+   "id": "s105",
    "start": 438.02,
    "end": 443.254,
    "type": "still",
-   "asset_id": "nr_2921",
-   "asset_path": "assets/cache/naruto/images/nr_2921.jpg",
+   "asset_id": "nr_2966",
+   "asset_path": "assets/cache/naruto/images/nr_2966.jpg",
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.289
+    0.168
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -4769,24 +4639,25 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.289,
-    "zoom": 1.9
+    "y": 0.168,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.14,
    "key": "b083#0"
   },
   {
-   "id": "s110",
+   "id": "s106",
    "start": 443.254,
    "end": 446.353,
    "type": "still",
-   "asset_id": "ns_0358",
-   "asset_path": "assets/cache/naruto/images/ns_0358.jpg",
+   "asset_id": "ns_0223",
+   "asset_path": "assets/cache/naruto/images/ns_0223.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.809
+    0.605,
+    0.643
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -4798,8 +4669,8 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.809,
+    "x": 0.605,
+    "y": 0.643,
     "zoom": 1.6
    },
    "crop_kind": "manual",
@@ -4813,16 +4684,16 @@
    "key": "b084#0"
   },
   {
-   "id": "s111",
+   "id": "s107",
    "start": 446.353,
    "end": 448.419,
    "type": "still",
-   "asset_id": "nr_0808",
-   "asset_path": "assets/cache/naruto/images/nr_0808.jpg",
+   "asset_id": "nr_2921",
+   "asset_path": "assets/cache/naruto/images/nr_2921.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.239
+    1.0,
+    0.217
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -4834,26 +4705,25 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.239,
-    "zoom": 2.0
+    "x": 1.0,
+    "y": 0.217,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
    "key": "b085#0"
   },
   {
-   "id": "s112",
+   "id": "s108",
    "start": 448.419,
    "end": 451.951,
    "type": "still",
-   "asset_id": "nr_2856",
-   "asset_path": "assets/cache/naruto/images/nr_2856.jpg",
+   "asset_id": "nr_0761",
+   "asset_path": "assets/cache/naruto/images/nr_0761.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.5
+    0.2
    ],
    "camera": "impact_punch_zoom",
    "vfx": [
@@ -4869,11 +4739,10 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.15
+    "y": 0.2,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "speed_burst",
@@ -4883,9 +4752,9 @@
    "punch_cap_s": 2.75
   },
   {
-   "id": "s113",
+   "id": "s109",
    "start": 451.951,
-   "end": 455.482,
+   "end": 453.716,
    "type": "still",
    "asset_id": "nr_0693",
    "asset_path": "assets/cache/naruto/images/nr_0693.jpg",
@@ -4918,16 +4787,16 @@
    "key": "b086#1"
   },
   {
-   "id": "s114",
-   "start": 455.482,
+   "id": "s110",
+   "start": 453.716,
    "end": 457.248,
    "type": "still",
-   "asset_id": "ns_0334",
-   "asset_path": "assets/cache/naruto/images/ns_0334.jpg",
+   "asset_id": "nr_0556",
+   "asset_path": "assets/cache/naruto/images/nr_0556.jpg",
    "layout": "fill_force",
    "focus": [
-    0.721,
-    0.427
+    0.5,
+    0.5
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -4939,42 +4808,30 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.721,
-    "y": 0.427,
-    "zoom": 1.5
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
    "grade": "night",
    "cam_amp": 1.0,
-   "power": [
-    {
-     "kind": "impact",
-     "t": 0.0
-    },
-    {
-     "kind": "shake",
-     "t": 0.0,
-     "k": 12
-    },
-    {
-     "kind": "chroma",
-     "t": 0.1,
-     "k": 8
-    }
-   ],
+   "power": {
+    "kind": "impact",
+    "t": 0.0
+   },
    "key": "b086#2"
   },
   {
-   "id": "s115",
+   "id": "s111",
    "start": 457.248,
    "end": 459.137,
    "type": "still",
-   "asset_id": "ns_0223",
-   "asset_path": "assets/cache/naruto/images/ns_0223.jpg",
+   "asset_id": "ns_0334",
+   "asset_path": "assets/cache/naruto/images/ns_0334.jpg",
    "layout": "fill_force",
    "focus": [
-    0.605,
-    0.643
+    0.696,
+    0.424
    ],
    "camera": "pan_rl",
    "vfx": [],
@@ -4986,8 +4843,8 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.605,
-    "y": 0.643,
+    "x": 0.696,
+    "y": 0.424,
     "zoom": 1.6
    },
    "crop_kind": "manual",
@@ -5008,7 +4865,7 @@
    "key": "b087#0"
   },
   {
-   "id": "s116",
+   "id": "s112",
    "start": 459.137,
    "end": 462.646,
    "type": "still",
@@ -5034,6 +4891,7 @@
     "zoom": 2.3
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 1.0,
    "power": [
     {
@@ -5066,7 +4924,7 @@
    "key": "b088#0"
   },
   {
-   "id": "s117",
+   "id": "s113",
    "start": 462.646,
    "end": 466.155,
    "type": "still",
@@ -5074,8 +4932,8 @@
    "asset_path": "assets/cache/naruto/images/nr_2966.jpg",
    "layout": "fill_force",
    "focus": [
-    0.977,
-    0.272
+    1.0,
+    0.168
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -5087,9 +4945,9 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.977,
-    "y": 0.272,
-    "zoom": 2.1
+    "x": 1.0,
+    "y": 0.168,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -5101,16 +4959,16 @@
    "key": "b088#1"
   },
   {
-   "id": "s118",
+   "id": "s114",
    "start": 466.155,
    "end": 471.885,
    "type": "still",
-   "asset_id": "nr_2783",
-   "asset_path": "assets/cache/naruto/images/nr_2783.jpg",
+   "asset_id": "nr_2787",
+   "asset_path": "assets/cache/naruto/images/nr_2787.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.191
+    0.4
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -5123,25 +4981,24 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.191,
+    "y": 0.4,
     "zoom": 1.35
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.25,
    "key": "b089#0"
   },
   {
-   "id": "s119",
+   "id": "s115",
    "start": 471.885,
    "end": 477.17,
    "type": "still",
-   "asset_id": "ns_0358",
-   "asset_path": "assets/cache/naruto/images/ns_0358.jpg",
+   "asset_id": "ns_0223",
+   "asset_path": "assets/cache/naruto/images/ns_0223.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.943
+    0.638,
+    0.725
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -5153,25 +5010,26 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.943,
+    "x": 0.638,
+    "y": 0.725,
     "zoom": 1.4
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.15,
    "key": "b090#0"
   },
   {
-   "id": "s120",
+   "id": "s116",
    "start": 477.17,
    "end": 481.289,
    "type": "still",
-   "asset_id": "nr_0767",
-   "asset_path": "assets/cache/naruto/images/nr_0767.jpg",
+   "asset_id": "nr_2971",
+   "asset_path": "assets/cache/naruto/images/nr_2971.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.2
+    0.2,
+    0.352
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -5183,16 +5041,17 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.2,
-    "zoom": 1.2
+    "x": 0.2,
+    "y": 0.352,
+    "zoom": 1.5
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b091#0"
   },
   {
-   "id": "s121",
+   "id": "s117",
    "start": 481.289,
    "end": 483.414,
    "type": "still",
@@ -5236,16 +5095,16 @@
    "key": "b092#0"
   },
   {
-   "id": "s122",
+   "id": "s118",
    "start": 483.414,
    "end": 488.285,
    "type": "still",
-   "asset_id": "nr_3098",
-   "asset_path": "assets/cache/naruto/images/nr_3098.jpg",
+   "asset_id": "nr_2856",
+   "asset_path": "assets/cache/naruto/images/nr_2856.jpg",
    "layout": "fill_force",
    "focus": [
-    1.0,
-    0.367
+    0.5,
+    0.5
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -5257,11 +5116,12 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 1.0,
-    "y": 0.367,
-    "zoom": 1.6
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.25
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.06,
    "power": {
     "kind": "chroma",
@@ -5271,16 +5131,16 @@
    "key": "b093#0"
   },
   {
-   "id": "s123",
+   "id": "s119",
    "start": 488.285,
    "end": 494.568,
    "type": "still",
-   "asset_id": "nr_0925",
-   "asset_path": "assets/cache/naruto/images/nr_0925.jpg",
+   "asset_id": "nr_1245",
+   "asset_path": "assets/cache/naruto/images/nr_1245.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.25
+    0.5
    ],
    "camera": "pan_lr",
    "vfx": [
@@ -5295,7 +5155,7 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.25,
+    "y": 0.5,
     "zoom": 1.25
    },
    "crop_kind": "manual",
@@ -5303,16 +5163,16 @@
    "key": "b094#0"
   },
   {
-   "id": "s124",
+   "id": "s120",
    "start": 494.568,
    "end": 503.174,
    "type": "still",
-   "asset_id": "nr_1425",
-   "asset_path": "assets/cache/naruto/images/nr_1425.jpg",
+   "asset_id": "nr_0767",
+   "asset_path": "assets/cache/naruto/images/nr_0767.jpg",
    "layout": "fill_force",
    "focus": [
-    0.14,
-    0.411
+    0.5,
+    0.2
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -5324,17 +5184,16 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.14,
-    "y": 0.411,
-    "zoom": 1.5
+    "x": 0.5,
+    "y": 0.2,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.6,
    "key": "b095#0"
   },
   {
-   "id": "s125",
+   "id": "s121",
    "start": 503.174,
    "end": 505.362,
    "type": "still",
@@ -5369,7 +5228,7 @@
    "key": "b096#0"
   },
   {
-   "id": "s126",
+   "id": "s122",
    "start": 505.362,
    "end": 507.351,
    "type": "still",
@@ -5405,7 +5264,7 @@
    "key": "b096#1"
   },
   {
-   "id": "s127",
+   "id": "s123",
    "start": 507.351,
    "end": 511.131,
    "type": "clone_grid",
@@ -5428,26 +5287,26 @@
    "grid": {
     "mode": "grid",
     "n": 9,
-    "tilt": 1.3,
+    "tilt": -1.1,
     "hl": [],
     "naruto_panel": 5,
     "grade": "night"
    },
    "panels": [
     {
-     "asset_id": "ns_0223",
-     "variant": "ns_0223.d38",
+     "asset_id": "nr_2727",
+     "variant": "nr_2727.d15",
      "crop": {
       "x": 0.5,
       "y": 0.4,
-      "hf": 0.46
+      "hf": 0.5
      },
-     "kind": "face",
-     "expr": "shock",
+     "kind": "crowd",
+     "expr": "crowd",
      "flip": false,
-     "hue": 5.5,
-     "bright": 0.035,
-     "sat": 0.014,
+     "hue": 0.8,
+     "bright": 0.046,
+     "sat": -0.032,
      "grade": "night",
      "rect": [
       70.0,
@@ -5455,8 +5314,8 @@
       348.0,
       306.0
      ],
-     "path": "assets/cache/naruto/images/ns_0223.jpg",
-     "pop": 1.803
+     "path": "assets/cache/naruto/images/nr_2727.jpg",
+     "pop": 0.997
     },
     {
      "asset_id": "ns_0334",
@@ -5469,9 +5328,9 @@
      "kind": "face",
      "expr": "determined",
      "flip": false,
-     "hue": 0.6,
-     "bright": 0.045,
-     "sat": 0.021,
+     "hue": 4.9,
+     "bright": -0.045,
+     "sat": 0.016,
      "grade": "night",
      "rect": [
       428.0,
@@ -5480,55 +5339,7 @@
       306.0
      ],
      "path": "assets/cache/naruto/images/ns_0334.jpg",
-     "pop": 0.515
-    },
-    {
-     "asset_id": "ns_0223",
-     "variant": "ns_0223.d37",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.62
-     },
-     "kind": "face",
-     "expr": "shock",
-     "flip": true,
-     "hue": 5.3,
-     "bright": -0.018,
-     "sat": 0.002,
-     "grade": "night",
-     "rect": [
-      786.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0223.jpg",
-     "pop": 1.545
-    },
-    {
-     "asset_id": "ns_0244",
-     "variant": "ns_0244.d42",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.46
-     },
-     "kind": "face",
-     "expr": "determined",
-     "flip": false,
-     "hue": 2.3,
-     "bright": 0.041,
-     "sat": 0.003,
-     "grade": null,
-     "rect": [
-      1144.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0244.jpg",
-     "pop": 0.773
+     "pop": 0.249
     },
     {
      "asset_id": "nr_2999",
@@ -5541,42 +5352,18 @@
      "kind": "body",
      "expr": "shout",
      "flip": false,
-     "hue": 4.6,
-     "bright": -0.008,
-     "sat": 0.029,
+     "hue": 5.1,
+     "bright": -0.013,
+     "sat": 0.018,
      "grade": "night",
      "rect": [
-      1502.0,
+      786.0,
       118.0,
       348.0,
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_2999.jpg",
-     "pop": 1.03
-    },
-    {
-     "asset_id": "ns_0244",
-     "variant": "ns_0244.d41",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.62
-     },
-     "kind": "face",
-     "expr": "determined",
-     "flip": true,
-     "hue": -3.7,
-     "bright": -0.036,
-     "sat": -0.004,
-     "grade": null,
-     "rect": [
-      70.0,
-      434.0,
-      437.5,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0244.jpg",
-     "pop": 0.0
+     "pop": 0.498
     },
     {
      "asset_id": "nr_3024",
@@ -5588,19 +5375,43 @@
      },
      "kind": "crowd",
      "expr": "crowd",
-     "flip": false,
-     "hue": -6.3,
-     "bright": 0.039,
-     "sat": -0.016,
+     "flip": true,
+     "hue": 2.8,
+     "bright": 0.033,
+     "sat": 0.039,
      "grade": "night",
      "rect": [
-      517.5,
-      434.0,
-      437.5,
+      1144.0,
+      118.0,
+      348.0,
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_3024.jpg",
-     "pop": 0.258
+     "pop": 1.993
+    },
+    {
+     "asset_id": "nr_3014",
+     "variant": "nr_3014.d26",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.5
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": true,
+     "hue": 6.6,
+     "bright": -0.031,
+     "sat": 0.034,
+     "grade": "night",
+     "rect": [
+      1502.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_3014.jpg",
+     "pop": 1.744
     },
     {
      "asset_id": "ns_0334",
@@ -5612,23 +5423,23 @@
      },
      "kind": "face",
      "expr": "determined",
-     "flip": true,
-     "hue": 6.1,
-     "bright": -0.049,
-     "sat": 0.02,
+     "flip": false,
+     "hue": -5.0,
+     "bright": -0.035,
+     "sat": 0.012,
      "grade": "night",
      "rect": [
-      965.0,
+      70.0,
       434.0,
       437.5,
       306.0
      ],
      "path": "assets/cache/naruto/images/ns_0334.jpg",
-     "pop": 1.288
+     "pop": 0.0
     },
     {
-     "asset_id": "nr_0349",
-     "variant": "nr_0349.d0",
+     "asset_id": "nr_3040",
+     "variant": "nr_3040.d33",
      "crop": {
       "x": 0.5,
       "y": 0.4,
@@ -5637,9 +5448,57 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": false,
-     "hue": 4.3,
-     "bright": -0.005,
-     "sat": 0.033,
+     "hue": 0.1,
+     "bright": 0.031,
+     "sat": 0.028,
+     "grade": "night",
+     "rect": [
+      517.5,
+      434.0,
+      437.5,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_3040.jpg",
+     "pop": 0.747
+    },
+    {
+     "asset_id": "nr_0349",
+     "variant": "nr_0349.d1",
+     "crop": {
+      "x": 0.3,
+      "y": 0.4,
+      "hf": 0.4
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": true,
+     "hue": -3.6,
+     "bright": -0.033,
+     "sat": -0.014,
+     "grade": "night",
+     "rect": [
+      965.0,
+      434.0,
+      437.5,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_0349.jpg",
+     "pop": 1.495
+    },
+    {
+     "asset_id": "nr_3013",
+     "variant": "nr_3013.d24",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.5
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": false,
+     "hue": -4.2,
+     "bright": -0.043,
+     "sat": -0.035,
      "grade": "night",
      "rect": [
       1412.5,
@@ -5647,24 +5506,24 @@
       437.5,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_0349.jpg",
-     "pop": 2.06
+     "path": "assets/cache/naruto/images/nr_3013.jpg",
+     "pop": 1.246
     }
    ],
    "provenance": "clone_grid",
    "key": "b096#2"
   },
   {
-   "id": "s128",
+   "id": "s124",
    "start": 511.131,
    "end": 513.12,
    "type": "still",
-   "asset_id": "ns_0340",
-   "asset_path": "assets/cache/naruto/images/ns_0340.jpg",
+   "asset_id": "ns_0334",
+   "asset_path": "assets/cache/naruto/images/ns_0334.jpg",
    "layout": "fill_force",
    "focus": [
-    0.485,
-    0.545
+    0.758,
+    0.432
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -5676,8 +5535,8 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.485,
-    "y": 0.545,
+    "x": 0.758,
+    "y": 0.432,
     "zoom": 1.4
    },
    "crop_kind": "manual",
@@ -5689,8 +5548,8 @@
      "t": 0.2,
      "dur": 0.17,
      "src_at": [
-      0.4957,
-      0.4811
+      0.5736,
+      0.367
      ]
     },
     {
@@ -5701,7 +5560,7 @@
    "key": "b096#3"
   },
   {
-   "id": "s129",
+   "id": "s125",
    "start": 513.12,
    "end": 518.895,
    "type": "still",
@@ -5733,48 +5592,50 @@
    "key": "b097#0"
   },
   {
-   "id": "s130",
+   "id": "s126",
    "start": 518.895,
    "end": 523.971,
    "type": "still",
-   "asset_id": "ns_0334",
-   "asset_path": "assets/cache/naruto/images/ns_0334.jpg",
+   "asset_id": "nr_1189",
+   "asset_path": "assets/cache/naruto/images/nr_1189.jpg",
    "layout": "fill_force",
    "focus": [
-    0.758,
-    0.432
+    0.5,
+    0.2
    ],
-   "camera": "slow_pull_out",
-   "vfx": [],
+   "camera": "slow_push_in",
+   "vfx": [
+    "embers"
+   ],
    "transition_in": "cut",
    "treatment": "anime",
-   "accent": "emerald",
+   "accent": "crimson",
    "beat_id": "b098",
    "speaker": "NARUTO",
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.758,
-    "y": 0.432,
-    "zoom": 1.4
+    "x": 0.5,
+    "y": 0.2,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
    "cam_amp": 1.1,
    "key": "b098#0"
   },
   {
-   "id": "s131",
+   "id": "s127",
    "start": 523.971,
    "end": 527.472,
    "type": "still",
-   "asset_id": "nr_2787",
-   "asset_path": "assets/cache/naruto/images/nr_2787.jpg",
+   "asset_id": "nr_1265",
+   "asset_path": "assets/cache/naruto/images/nr_1265.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.4
+    1.0,
+    0.5
    ],
-   "camera": "pan_lr",
+   "camera": "slow_push_in",
    "vfx": [],
    "transition_in": "cut",
    "treatment": "anime",
@@ -5784,16 +5645,17 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.4,
-    "zoom": 1.35
+    "x": 1.0,
+    "y": 0.5,
+    "zoom": 1.1
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b099#0"
   },
   {
-   "id": "s132",
+   "id": "s128",
    "start": 527.472,
    "end": 531.751,
    "type": "still",
@@ -5819,6 +5681,7 @@
     "zoom": 2.4
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 1.0,
    "power": [
     {
@@ -5842,16 +5705,16 @@
    "key": "b099#1"
   },
   {
-   "id": "s133",
+   "id": "s129",
    "start": 531.751,
    "end": 539.18,
-   "type": "duo",
-   "asset_id": null,
-   "asset_path": null,
-   "layout": "duo",
+   "type": "still",
+   "asset_id": "nr_2785",
+   "asset_path": "assets/cache/naruto/images/nr_2785.jpg",
+   "layout": "fill_force",
    "focus": [
     0.5,
-    0.4
+    0.226
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -5862,57 +5725,29 @@
    "speaker": "SASUKE",
    "chapter": "ch2",
    "card": null,
-   "duo": {
-    "variant": "side",
-    "big": 0,
-    "react": 0.5,
-    "speakers": [
-     {
-      "t0": 0.0,
-      "t1": 7.282,
-      "panel": 0
-     }
-    ]
+   "crop": {
+    "x": 0.5,
+    "y": 0.226,
+    "zoom": 1.4
    },
-   "panels": [
-    {
-     "asset_id": "nr_2785",
-     "crop": {
-      "x": 0.5,
-      "y": 0.42,
-      "zoom": 1.4
-     },
-     "speaker": "SASUKE",
-     "grade": "night",
-     "path": "assets/cache/naruto/images/nr_2785.jpg"
-    },
-    {
-     "asset_id": "ns_0340",
-     "crop": {
-      "x": 0.4957,
-      "y": 0.5411,
-      "zoom": 1.5
-     },
-     "grade": "night",
-     "path": "assets/cache/naruto/images/ns_0340.jpg"
-    }
-   ],
-   "provenance": "duo",
+   "crop_kind": "manual",
+   "grade": "night",
+   "cam_amp": 1.6,
    "key": "b100#0"
   },
   {
-   "id": "s134",
+   "id": "s130",
    "start": 539.18,
    "end": 542.827,
    "type": "still",
-   "asset_id": "ns_0358",
-   "asset_path": "assets/cache/naruto/images/ns_0358.jpg",
+   "asset_id": "nr_2803",
+   "asset_path": "assets/cache/naruto/images/nr_2803.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.943
+    0.5,
+    0.5
    ],
-   "camera": "drift_up",
+   "camera": "slow_push_in",
    "vfx": [],
    "transition_in": "cut",
    "treatment": "anime",
@@ -5922,16 +5757,17 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.943,
-    "zoom": 1.4
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.15
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b101#0"
   },
   {
-   "id": "s135",
+   "id": "s131",
    "start": 542.827,
    "end": 548.963,
    "type": "still",
@@ -5964,9 +5800,9 @@
    "key": "b102#0"
   },
   {
-   "id": "s136",
+   "id": "s132",
    "start": 548.963,
-   "end": 555.326,
+   "end": 552.463,
    "type": "still",
    "asset_id": "ns_0334",
    "asset_path": "assets/cache/naruto/images/ns_0334.jpg",
@@ -5990,11 +5826,48 @@
     "zoom": 1.4
    },
    "crop_kind": "manual",
-   "cam_amp": 1.38,
+   "grade": "night",
+   "cam_amp": 1.0,
    "key": "b103#0"
   },
   {
-   "id": "s137",
+   "id": "s133",
+   "start": 552.463,
+   "end": 555.326,
+   "type": "still",
+   "asset_id": "nr_0646",
+   "asset_path": "assets/cache/naruto/images/nr_0646.jpg",
+   "layout": "fill_force",
+   "focus": [
+    0.067,
+    0.283
+   ],
+   "camera": "slow_pull_out",
+   "vfx": [],
+   "transition_in": "cut",
+   "treatment": "anime",
+   "accent": "emerald",
+   "beat_id": "b103",
+   "speaker": "NARUTO",
+   "chapter": "ch2",
+   "card": null,
+   "crop": {
+    "x": 0.067,
+    "y": 0.283,
+    "zoom": 1.3
+   },
+   "crop_kind": "manual",
+   "cam_amp": 1.0,
+   "power": {
+    "kind": "memory",
+    "times": [
+     0.2
+    ]
+   },
+   "key": "b103#1"
+  },
+  {
+   "id": "s134",
    "start": 555.326,
    "end": 557.759,
    "type": "duo",
@@ -6040,6 +5913,7 @@
       "zoom": 1.5
      },
      "speaker": "NARUTO",
+     "grade": "night",
      "path": "assets/cache/naruto/images/ns_0244.jpg"
     },
     {
@@ -6057,16 +5931,16 @@
    "key": "b104#0"
   },
   {
-   "id": "s138",
+   "id": "s135",
    "start": 557.759,
    "end": 564.788,
    "type": "still",
-   "asset_id": "nr_1245",
-   "asset_path": "assets/cache/naruto/images/nr_1245.jpg",
+   "asset_id": "nr_0925",
+   "asset_path": "assets/cache/naruto/images/nr_0925.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.5
+    0.25
    ],
    "camera": "slow_push_in",
    "vfx": [
@@ -6081,7 +5955,7 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.5,
+    "y": 0.25,
     "zoom": 1.25
    },
    "crop_kind": "manual",
@@ -6095,9 +5969,9 @@
    "key": "b105#0"
   },
   {
-   "id": "s139",
+   "id": "s136",
    "start": 564.788,
-   "end": 566.334,
+   "end": 567.881,
    "type": "still",
    "asset_id": "nr_0761",
    "asset_path": "assets/cache/naruto/images/nr_0761.jpg",
@@ -6129,46 +6003,11 @@
     "kind": "speed_burst",
     "t": 0.0
    },
-   "key": "b106#0"
+   "key": "b106#0",
+   "punch_cap_s": 2.75
   },
   {
-   "id": "s140",
-   "start": 566.334,
-   "end": 567.881,
-   "type": "still",
-   "asset_id": "nr_0775",
-   "asset_path": "assets/cache/naruto/images/nr_0775.jpg",
-   "layout": "fill_force",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "camera": "slow_push_in",
-   "vfx": [],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": "crimson",
-   "beat_id": "b106",
-   "speaker": "NARRATOR",
-   "chapter": "ch2",
-   "card": null,
-   "crop": {
-    "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.15
-   },
-   "crop_kind": "manual",
-   "grade": "night",
-   "cam_amp": 1.0,
-   "power": {
-    "kind": "chroma",
-    "t": 0.0,
-    "k": 8
-   },
-   "key": "b106#1"
-  },
-  {
-   "id": "s141",
+   "id": "s137",
    "start": 567.881,
    "end": 570.974,
    "type": "still",
@@ -6179,7 +6018,7 @@
     0.5,
     0.5
    ],
-   "camera": "slow_pull_out",
+   "camera": "slow_push_in",
    "vfx": [],
    "transition_in": "cut",
    "treatment": "anime",
@@ -6200,21 +6039,21 @@
     "kind": "speed_burst",
     "t": 0.0
    },
-   "key": "b106#2"
+   "key": "b106#1"
   },
   {
-   "id": "s142",
+   "id": "s138",
    "start": 570.974,
    "end": 572.52,
    "type": "still",
-   "asset_id": "ns_0340",
-   "asset_path": "assets/cache/naruto/images/ns_0340.jpg",
+   "asset_id": "nr_1988",
+   "asset_path": "assets/cache/naruto/images/nr_1988.jpg",
    "layout": "fill_force",
    "focus": [
-    0.486,
-    0.543
+    0.5,
+    0.5
    ],
-   "camera": "slow_push_in",
+   "camera": "slow_pull_out",
    "vfx": [],
    "transition_in": "cut",
    "treatment": "anime",
@@ -6224,9 +6063,9 @@
    "chapter": "ch2",
    "card": null,
    "crop": {
-    "x": 0.486,
-    "y": 0.543,
-    "zoom": 1.45
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -6235,11 +6074,7 @@
     {
      "kind": "izanagi",
      "t": 0.1,
-     "dur": 0.17,
-     "src_at": [
-      0.4957,
-      0.4811
-     ]
+     "dur": 0.17
     },
     {
      "kind": "shake",
@@ -6247,10 +6082,10 @@
      "k": 10
     }
    ],
-   "key": "b106#3"
+   "key": "b106#2"
   },
   {
-   "id": "s143",
+   "id": "s139",
    "start": 572.52,
    "end": 577.749,
    "type": "still",
@@ -6283,7 +6118,7 @@
    "key": "b107#0"
   },
   {
-   "id": "s144",
+   "id": "s140",
    "start": 577.749,
    "end": 578.999,
    "type": "still",
@@ -6311,6 +6146,7 @@
     "zoom": 2.4
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 1.0,
    "power": [
     {
@@ -6345,7 +6181,7 @@
    "key": "b107#1"
   },
   {
-   "id": "s145",
+   "id": "s141",
    "start": 578.999,
    "end": 584.706,
    "type": "still",
@@ -6354,7 +6190,7 @@
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.289
+    0.217
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -6367,8 +6203,8 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.289,
-    "zoom": 1.9
+    "y": 0.217,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "cam_amp": 1.24,
@@ -6380,7 +6216,7 @@
    "key": "b108#0"
   },
   {
-   "id": "s146",
+   "id": "s142",
    "start": 584.706,
    "end": 586.806,
    "type": "card",
@@ -6405,16 +6241,16 @@
    }
   },
   {
-   "id": "s147",
+   "id": "s143",
    "start": 586.806,
    "end": 592.27,
    "type": "still",
-   "asset_id": "nr_2971",
-   "asset_path": "assets/cache/naruto/images/nr_2971.jpg",
+   "asset_id": "nr_1425",
+   "asset_path": "assets/cache/naruto/images/nr_1425.jpg",
    "layout": "fill_force",
    "focus": [
-    0.2,
-    0.352
+    0.14,
+    0.411
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -6426,8 +6262,8 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.2,
-    "y": 0.352,
+    "x": 0.14,
+    "y": 0.411,
     "zoom": 1.5
    },
    "crop_kind": "manual",
@@ -6436,16 +6272,16 @@
    "key": "b109#0"
   },
   {
-   "id": "s148",
+   "id": "s144",
    "start": 592.27,
    "end": 599.014,
    "type": "still",
-   "asset_id": "ns_0223",
-   "asset_path": "assets/cache/naruto/images/ns_0223.jpg",
+   "asset_id": "nr_0808",
+   "asset_path": "assets/cache/naruto/images/nr_0808.jpg",
    "layout": "fill_force",
    "focus": [
-    0.535,
-    0.57
+    0.5,
+    0.4
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -6457,29 +6293,26 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.535,
-    "y": 0.57,
-    "zoom": 2.3
+    "x": 0.5,
+    "y": 0.4,
+    "zoom": 1.3
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.47,
-   "power": {
-    "kind": "ray_sweep",
-    "t": 0.4
-   },
    "key": "b110#0"
   },
   {
-   "id": "s149",
+   "id": "s145",
    "start": 599.014,
    "end": 604.556,
    "type": "still",
-   "asset_id": "sc_0003",
-   "asset_path": "assets/cache/naruto/images/sc_0003.jpg",
+   "asset_id": "nr_2885",
+   "asset_path": "assets/cache/naruto/images/nr_2885.jpg",
    "layout": "fill_force",
    "focus": [
-    0.358,
-    0.005
+    0.743,
+    0.014
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -6491,9 +6324,9 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.358,
-    "y": 0.005,
-    "zoom": 2.3
+    "x": 0.743,
+    "y": 0.014,
+    "zoom": 1.7
    },
    "crop_kind": "manual",
    "cam_amp": 1.2,
@@ -6504,7 +6337,7 @@
    "key": "b111#0"
   },
   {
-   "id": "s150",
+   "id": "s146",
    "start": 604.556,
    "end": 609.857,
    "type": "still",
@@ -6540,16 +6373,16 @@
    "key": "b112#0"
   },
   {
-   "id": "s151",
+   "id": "s147",
    "start": 609.857,
    "end": 615.157,
    "type": "still",
-   "asset_id": "ns_0244",
-   "asset_path": "assets/cache/naruto/images/ns_0244.jpg",
+   "asset_id": "ns_0223",
+   "asset_path": "assets/cache/naruto/images/ns_0223.jpg",
    "layout": "fill_force",
    "focus": [
-    0.593,
-    0.331
+    0.534,
+    0.563
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -6561,11 +6394,12 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.593,
-    "y": 0.331,
+    "x": 0.534,
+    "y": 0.563,
     "zoom": 2.4
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 1.15,
    "power": [
     {
@@ -6578,10 +6412,10 @@
     {
      "kind": "eye_open",
      "src_at": [
-      0.574,
-      0.343
+      0.54,
+      0.4785
      ],
-     "r": 42,
+     "r": 27,
      "t": 0.7,
      "dur": 0.5
     }
@@ -6589,16 +6423,16 @@
    "key": "b112#1"
   },
   {
-   "id": "s152",
+   "id": "s148",
    "start": 615.157,
    "end": 618.548,
    "type": "still",
-   "asset_id": "ns_0358",
-   "asset_path": "assets/cache/naruto/images/ns_0358.jpg",
+   "asset_id": "ns_0244",
+   "asset_path": "assets/cache/naruto/images/ns_0244.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.943
+    0.759,
+    0.25
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -6610,25 +6444,26 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.943,
+    "x": 0.759,
+    "y": 0.25,
     "zoom": 1.4
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b113#0"
   },
   {
-   "id": "s153",
+   "id": "s149",
    "start": 618.548,
    "end": 623.349,
    "type": "still",
-   "asset_id": "nr_2788",
-   "asset_path": "assets/cache/naruto/images/nr_2788.jpg",
+   "asset_id": "nr_0767",
+   "asset_path": "assets/cache/naruto/images/nr_0767.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.367
+    0.5,
+    0.2
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -6640,25 +6475,25 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.367,
-    "zoom": 1.6
+    "x": 0.5,
+    "y": 0.2,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
    "cam_amp": 1.04,
    "key": "b114#0"
   },
   {
-   "id": "s154",
+   "id": "s150",
    "start": 623.349,
    "end": 629.295,
    "type": "still",
-   "asset_id": "nr_0767",
-   "asset_path": "assets/cache/naruto/images/nr_0767.jpg",
+   "asset_id": "nr_2922",
+   "asset_path": "assets/cache/naruto/images/nr_2922.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.2
+    0.42
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -6671,7 +6506,7 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.2,
+    "y": 0.42,
     "zoom": 1.2
    },
    "crop_kind": "manual",
@@ -6684,18 +6519,18 @@
    "key": "b115#0"
   },
   {
-   "id": "s155",
+   "id": "s151",
    "start": 629.295,
    "end": 634.435,
    "type": "still",
-   "asset_id": "ns_0340",
-   "asset_path": "assets/cache/naruto/images/ns_0340.jpg",
+   "asset_id": "nr_2803",
+   "asset_path": "assets/cache/naruto/images/nr_2803.jpg",
    "layout": "fill_force",
    "focus": [
-    0.485,
-    0.545
+    0.5,
+    0.5
    ],
-   "camera": "slow_pull_out",
+   "camera": "slow_push_in",
    "vfx": [],
    "transition_in": "cut",
    "treatment": "anime",
@@ -6705,16 +6540,17 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.485,
-    "y": 0.545,
-    "zoom": 1.4
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.12,
    "key": "b116#0"
   },
   {
-   "id": "s156",
+   "id": "s152",
    "start": 634.435,
    "end": 639.754,
    "type": "still",
@@ -6744,7 +6580,7 @@
    "key": "b117#0"
   },
   {
-   "id": "s157",
+   "id": "s153",
    "start": 639.754,
    "end": 642.787,
    "type": "still",
@@ -6770,6 +6606,7 @@
     "zoom": 1.5
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "shake",
@@ -6779,7 +6616,7 @@
    "key": "b118#0"
   },
   {
-   "id": "s158",
+   "id": "s154",
    "start": 642.787,
    "end": 644.129,
    "type": "still",
@@ -6809,7 +6646,7 @@
    "key": "b119#0"
   },
   {
-   "id": "s159",
+   "id": "s155",
    "start": 644.129,
    "end": 649.749,
    "type": "still",
@@ -6840,9 +6677,9 @@
    "key": "b120#0"
   },
   {
-   "id": "s160",
+   "id": "s156",
    "start": 649.749,
-   "end": 651.434,
+   "end": 653.12,
    "type": "still",
    "asset_id": "nr_2673",
    "asset_path": "assets/cache/naruto/images/nr_2673.jpg",
@@ -6882,16 +6719,16 @@
    "key": "b121#0"
   },
   {
-   "id": "s161",
-   "start": 651.434,
-   "end": 653.12,
+   "id": "s157",
+   "start": 653.12,
+   "end": 656.49,
    "type": "still",
-   "asset_id": "ns_0223",
-   "asset_path": "assets/cache/naruto/images/ns_0223.jpg",
+   "asset_id": "nr_0693",
+   "asset_path": "assets/cache/naruto/images/nr_0693.jpg",
    "layout": "fill_force",
    "focus": [
-    0.638,
-    0.725
+    0.5,
+    0.5
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -6903,49 +6740,9 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.638,
-    "y": 0.725,
-    "zoom": 1.4
-   },
-   "crop_kind": "manual",
-   "grade": "night",
-   "cam_amp": 1.0,
-   "power": {
-    "kind": "izanagi",
-    "t": 0.2,
-    "dur": 0.17,
-    "src_at": [
-     0.54,
-     0.4785
-    ]
-   },
-   "key": "b121#1"
-  },
-  {
-   "id": "s162",
-   "start": 653.12,
-   "end": 654.805,
-   "type": "still",
-   "asset_id": "nr_2856",
-   "asset_path": "assets/cache/naruto/images/nr_2856.jpg",
-   "layout": "fill_force",
-   "focus": [
-    0.5,
-    0.5
-   ],
-   "camera": "slow_pull_out",
-   "vfx": [],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": "crimson",
-   "beat_id": "b121",
-   "speaker": "NARRATOR",
-   "chapter": "ch3",
-   "card": null,
-   "crop": {
     "x": 0.5,
     "y": 0.5,
-    "zoom": 1.25
+    "zoom": 1.2
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -6959,60 +6756,26 @@
     {
      "kind": "impact",
      "t": 0.1
+    },
+    {
+     "kind": "izanagi",
+     "t": 0.5,
+     "dur": 0.17
     }
    ],
-   "key": "b121#2"
+   "key": "b121#1"
   },
   {
-   "id": "s163",
-   "start": 654.805,
-   "end": 656.49,
-   "type": "still",
-   "asset_id": "ns_0244",
-   "asset_path": "assets/cache/naruto/images/ns_0244.jpg",
-   "layout": "fill_force",
-   "focus": [
-    0.608,
-    0.326
-   ],
-   "camera": "slow_push_in",
-   "vfx": [],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": "crimson",
-   "beat_id": "b121",
-   "speaker": "NARRATOR",
-   "chapter": "ch3",
-   "card": null,
-   "crop": {
-    "x": 0.608,
-    "y": 0.326,
-    "zoom": 2.0
-   },
-   "crop_kind": "manual",
-   "cam_amp": 1.0,
-   "power": {
-    "kind": "izanagi",
-    "t": 0.2,
-    "dur": 0.17,
-    "src_at": [
-     0.574,
-     0.343
-    ]
-   },
-   "key": "b121#3"
-  },
-  {
-   "id": "s164",
+   "id": "s158",
    "start": 656.49,
    "end": 663.77,
    "type": "still",
-   "asset_id": "ns_0358",
-   "asset_path": "assets/cache/naruto/images/ns_0358.jpg",
+   "asset_id": "ns_0223",
+   "asset_path": "assets/cache/naruto/images/ns_0223.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.722
+    0.539,
+    0.597
    ],
    "camera": "drift_up",
    "vfx": [],
@@ -7024,8 +6787,8 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.722,
+    "x": 0.539,
+    "y": 0.597,
     "zoom": 2.0
    },
    "crop_kind": "manual",
@@ -7043,7 +6806,7 @@
    "key": "b122#0"
   },
   {
-   "id": "s165",
+   "id": "s159",
    "start": 663.77,
    "end": 668.374,
    "type": "still",
@@ -7079,7 +6842,7 @@
    "key": "b123#0"
   },
   {
-   "id": "s166",
+   "id": "s160",
    "start": 668.374,
    "end": 671.172,
    "type": "still",
@@ -7109,7 +6872,7 @@
    "key": "b124#0"
   },
   {
-   "id": "s167",
+   "id": "s161",
    "start": 671.172,
    "end": 673.969,
    "type": "still",
@@ -7140,7 +6903,7 @@
    "key": "b124#1"
   },
   {
-   "id": "s168",
+   "id": "s162",
    "start": 673.969,
    "end": 676.852,
    "type": "still",
@@ -7171,7 +6934,7 @@
    "key": "b124#2"
   },
   {
-   "id": "s169",
+   "id": "s163",
    "start": 676.852,
    "end": 680.707,
    "type": "still",
@@ -7207,7 +6970,7 @@
    "key": "b125#0"
   },
   {
-   "id": "s170",
+   "id": "s164",
    "start": 680.707,
    "end": 686.523,
    "type": "clone_grid",
@@ -7230,15 +6993,15 @@
    "grid": {
     "mode": "grid",
     "n": 9,
-    "tilt": -1.1,
+    "tilt": -1.6,
     "hl": [],
     "naruto_panel": 5,
     "grade": "night"
    },
    "panels": [
     {
-     "asset_id": "nr_2727",
-     "variant": "nr_2727.d15",
+     "asset_id": "nr_2485",
+     "variant": "nr_2485.d5",
      "crop": {
       "x": 0.5,
       "y": 0.4,
@@ -7247,9 +7010,9 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": false,
-     "hue": -3.5,
-     "bright": -0.036,
-     "sat": 0.024,
+     "hue": 3.4,
+     "bright": 0.007,
+     "sat": -0.019,
      "grade": "night",
      "rect": [
       70.0,
@@ -7257,60 +7020,12 @@
       348.0,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_2727.jpg",
-     "pop": 0.367
-    },
-    {
-     "asset_id": "nr_3040",
-     "variant": "nr_3040.d33",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.5
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": true,
-     "hue": 6.0,
-     "bright": 0.002,
-     "sat": 0.021,
-     "grade": "night",
-     "rect": [
-      428.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_3040.jpg",
-     "pop": 2.204
+     "path": "assets/cache/naruto/images/nr_2485.jpg",
+     "pop": 0.864
     },
     {
      "asset_id": "nr_3013",
-     "variant": "nr_3013.d24",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.5
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": true,
-     "hue": -2.2,
-     "bright": 0.049,
-     "sat": 0.012,
-     "grade": "night",
-     "rect": [
-      786.0,
-      118.0,
-      348.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_3013.jpg",
-     "pop": 2.572
-    },
-    {
-     "asset_id": "nr_0349",
-     "variant": "nr_0349.d1",
+     "variant": "nr_3013.d25",
      "crop": {
       "x": 0.3,
       "y": 0.4,
@@ -7319,9 +7034,57 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": 2.6,
-     "bright": -0.052,
-     "sat": 0.01,
+     "hue": -2.9,
+     "bright": -0.013,
+     "sat": -0.029,
+     "grade": "night",
+     "rect": [
+      428.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_3013.jpg",
+     "pop": 1.728
+    },
+    {
+     "asset_id": "nr_3024",
+     "variant": "nr_3024.d32",
+     "crop": {
+      "x": 0.3,
+      "y": 0.4,
+      "hf": 0.4
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": false,
+     "hue": -6.6,
+     "bright": -0.007,
+     "sat": -0.026,
+     "grade": "night",
+     "rect": [
+      786.0,
+      118.0,
+      348.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_3024.jpg",
+     "pop": 0.576
+    },
+    {
+     "asset_id": "nr_3040",
+     "variant": "nr_3040.d34",
+     "crop": {
+      "x": 0.3,
+      "y": 0.4,
+      "hf": 0.4
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": true,
+     "hue": 6.5,
+     "bright": 0.046,
+     "sat": 0.016,
      "grade": "night",
      "rect": [
       1144.0,
@@ -7329,23 +7092,23 @@
       348.0,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_0349.jpg",
-     "pop": 1.102
+     "path": "assets/cache/naruto/images/nr_3040.jpg",
+     "pop": 2.304
     },
     {
      "asset_id": "nr_3014",
-     "variant": "nr_3014.d26",
+     "variant": "nr_3014.d27",
      "crop": {
-      "x": 0.5,
+      "x": 0.3,
       "y": 0.4,
-      "hf": 0.5
+      "hf": 0.4
      },
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": 4.1,
-     "bright": 0.007,
-     "sat": 0.026,
+     "hue": 6.1,
+     "bright": -0.031,
+     "sat": 0.011,
      "grade": "night",
      "rect": [
       1502.0,
@@ -7354,7 +7117,7 @@
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_3014.jpg",
-     "pop": 1.47
+     "pop": 1.152
     },
     {
      "asset_id": "nr_2999",
@@ -7367,9 +7130,9 @@
      "kind": "face",
      "expr": "shout",
      "flip": true,
-     "hue": 2.5,
-     "bright": 0.042,
-     "sat": -0.015,
+     "hue": 4.4,
+     "bright": 0.038,
+     "sat": -0.026,
      "grade": "night",
      "rect": [
       70.0,
@@ -7381,19 +7144,19 @@
      "pop": 0.0
     },
     {
-     "asset_id": "nr_2485",
-     "variant": "nr_2485.d5",
+     "asset_id": "nr_2727",
+     "variant": "nr_2727.d16",
      "crop": {
-      "x": 0.5,
+      "x": 0.3,
       "y": 0.4,
-      "hf": 0.5
+      "hf": 0.4
      },
      "kind": "crowd",
      "expr": "crowd",
      "flip": false,
-     "hue": 4.5,
-     "bright": 0.013,
-     "sat": 0.028,
+     "hue": 0.9,
+     "bright": 0.043,
+     "sat": 0.03,
      "grade": "night",
      "rect": [
       517.5,
@@ -7401,23 +7164,23 @@
       437.5,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_2485.jpg",
-     "pop": 1.837
+     "path": "assets/cache/naruto/images/nr_2727.jpg",
+     "pop": 2.016
     },
     {
-     "asset_id": "nr_3024",
-     "variant": "nr_3024.d32",
+     "asset_id": "nr_0349",
+     "variant": "nr_0349.d0",
      "crop": {
-      "x": 0.3,
+      "x": 0.5,
       "y": 0.4,
-      "hf": 0.4
+      "hf": 0.5
      },
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": 5.5,
-     "bright": -0.033,
-     "sat": 0.022,
+     "hue": -3.9,
+     "bright": 0.045,
+     "sat": -0.004,
      "grade": "night",
      "rect": [
       965.0,
@@ -7425,23 +7188,23 @@
       437.5,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_3024.jpg",
-     "pop": 2.939
+     "path": "assets/cache/naruto/images/nr_0349.jpg",
+     "pop": 1.44
     },
     {
-     "asset_id": "nr_3040",
-     "variant": "nr_3040.d34",
+     "asset_id": "nr_2999",
+     "variant": "nr_2999.d23",
      "crop": {
-      "x": 0.3,
-      "y": 0.4,
-      "hf": 0.4
+      "x": 0.5,
+      "y": 0.5,
+      "hf": 0.9
      },
-     "kind": "crowd",
-     "expr": "crowd",
+     "kind": "body",
+     "expr": "shout",
      "flip": false,
-     "hue": -5.4,
-     "bright": -0.037,
-     "sat": 0.036,
+     "hue": 1.9,
+     "bright": -0.009,
+     "sat": 0.024,
      "grade": "night",
      "rect": [
       1412.5,
@@ -7449,24 +7212,24 @@
       437.5,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_3040.jpg",
-     "pop": 0.735
+     "path": "assets/cache/naruto/images/nr_2999.jpg",
+     "pop": 0.288
     }
    ],
    "provenance": "clone_grid",
    "key": "b126#0"
   },
   {
-   "id": "s171",
+   "id": "s165",
    "start": 686.523,
    "end": 688.044,
    "type": "still",
-   "asset_id": "nr_0345",
-   "asset_path": "assets/cache/naruto/images/nr_0345.jpg",
+   "asset_id": "nr_0613",
+   "asset_path": "assets/cache/naruto/images/nr_0613.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.5
+    0.2
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -7479,20 +7242,26 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.15
+    "y": 0.2,
+    "zoom": 1.2
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
-   "power": {
-    "kind": "speed_burst",
-    "t": 0.0
-   },
+   "power": [
+    {
+     "kind": "impact",
+     "t": 0.0,
+     "hue": "blue"
+    },
+    {
+     "kind": "speed_burst",
+     "t": 0.0
+    }
+   ],
    "key": "b126#1"
   },
   {
-   "id": "s172",
+   "id": "s166",
    "start": 688.044,
    "end": 689.654,
    "type": "still",
@@ -7527,7 +7296,7 @@
    "key": "b126#2"
   },
   {
-   "id": "s173",
+   "id": "s167",
    "start": 689.654,
    "end": 695.382,
    "type": "still",
@@ -7563,16 +7332,16 @@
    "key": "b127#0"
   },
   {
-   "id": "s174",
+   "id": "s168",
    "start": 695.382,
    "end": 697.629,
    "type": "still",
-   "asset_id": "nr_2922",
-   "asset_path": "assets/cache/naruto/images/nr_2922.jpg",
+   "asset_id": "nr_2966",
+   "asset_path": "assets/cache/naruto/images/nr_2966.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.339
+    1.0,
+    0.168
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -7584,16 +7353,17 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.339,
-    "zoom": 1.7
+    "x": 1.0,
+    "y": 0.168,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b128#0"
   },
   {
-   "id": "s175",
+   "id": "s169",
    "start": 697.629,
    "end": 706.738,
    "type": "still",
@@ -7627,7 +7397,7 @@
    "punch_cap_s": 2.75
   },
   {
-   "id": "s176",
+   "id": "s170",
    "start": 706.738,
    "end": 707.988,
    "type": "still",
@@ -7655,7 +7425,7 @@
     "zoom": 2.3
    },
    "crop_kind": "manual",
-   "grade": "night",
+   "grade": "mist",
    "cam_amp": 1.0,
    "power": [
     {
@@ -7690,16 +7460,16 @@
    "key": "b129#1"
   },
   {
-   "id": "s177",
+   "id": "s171",
    "start": 707.988,
    "end": 712.907,
    "type": "still",
-   "asset_id": "nr_1425",
-   "asset_path": "assets/cache/naruto/images/nr_1425.jpg",
+   "asset_id": "nr_2971",
+   "asset_path": "assets/cache/naruto/images/nr_2971.jpg",
    "layout": "fill_force",
    "focus": [
-    0.14,
-    0.411
+    0.2,
+    0.352
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -7711,8 +7481,8 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.14,
-    "y": 0.411,
+    "x": 0.2,
+    "y": 0.352,
     "zoom": 1.5
    },
    "crop_kind": "manual",
@@ -7721,7 +7491,7 @@
    "key": "b130#0"
   },
   {
-   "id": "s178",
+   "id": "s172",
    "start": 712.907,
    "end": 715.677,
    "type": "duo",
@@ -7767,14 +7537,15 @@
       "zoom": 1.4
      },
      "speaker": "NARUTO",
+     "grade": "night",
      "path": "assets/cache/naruto/images/ns_0317.jpg"
     },
     {
      "asset_id": "nr_2885",
      "crop": {
-      "x": 0.32,
+      "x": 0.64,
       "y": 0.3,
-      "zoom": 1.6
+      "zoom": 1.7
      },
      "path": "assets/cache/naruto/images/nr_2885.jpg"
     }
@@ -7783,7 +7554,7 @@
    "key": "b131#0"
   },
   {
-   "id": "s179",
+   "id": "s173",
    "start": 715.677,
    "end": 717.061,
    "type": "still",
@@ -7814,7 +7585,7 @@
    "key": "b132#0"
   },
   {
-   "id": "s180",
+   "id": "s174",
    "start": 717.061,
    "end": 722.939,
    "type": "clone_grid",
@@ -7837,7 +7608,7 @@
    "grid": {
     "mode": "grid",
     "n": 6,
-    "tilt": 1.3,
+    "tilt": -1.1,
     "hl": [],
     "naruto_panel": 0,
     "grade": "night"
@@ -7853,10 +7624,10 @@
      },
      "kind": "face",
      "expr": "shout",
-     "flip": true,
-     "hue": 0.7,
-     "bright": 0.01,
-     "sat": -0.028,
+     "flip": false,
+     "hue": 1.8,
+     "bright": -0.042,
+     "sat": 0.008,
      "grade": "night",
      "rect": [
       70.0,
@@ -7868,19 +7639,19 @@
      "pop": 0.0
     },
     {
-     "asset_id": "nr_2485",
-     "variant": "nr_2485.d6",
+     "asset_id": "nr_3040",
+     "variant": "nr_3040.d33",
      "crop": {
-      "x": 0.3,
+      "x": 0.5,
       "y": 0.4,
-      "hf": 0.4
+      "hf": 0.5
      },
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": -1.0,
-     "bright": -0.047,
-     "sat": -0.017,
+     "hue": 0.8,
+     "bright": -0.022,
+     "sat": 0.006,
      "grade": "night",
      "rect": [
       666.7,
@@ -7888,8 +7659,8 @@
       586.7,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_2485.jpg",
-     "pop": 0.578
+     "path": "assets/cache/naruto/images/nr_3040.jpg",
+     "pop": 0.653
     },
     {
      "asset_id": "nr_3014",
@@ -7901,10 +7672,10 @@
      },
      "kind": "crowd",
      "expr": "crowd",
-     "flip": true,
-     "hue": -2.9,
-     "bright": 0.029,
-     "sat": -0.039,
+     "flip": false,
+     "hue": 4.1,
+     "bright": 0.055,
+     "sat": 0.009,
      "grade": "night",
      "rect": [
       1263.3,
@@ -7913,55 +7684,7 @@
       306.0
      ],
      "path": "assets/cache/naruto/images/nr_3014.jpg",
-     "pop": 2.891
-    },
-    {
-     "asset_id": "nr_3013",
-     "variant": "nr_3013.d25",
-     "crop": {
-      "x": 0.3,
-      "y": 0.4,
-      "hf": 0.4
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": true,
-     "hue": 5.7,
-     "bright": -0.011,
-     "sat": -0.029,
-     "grade": "night",
-     "rect": [
-      70.0,
-      434.0,
-      586.7,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_3013.jpg",
-     "pop": 1.735
-    },
-    {
-     "asset_id": "nr_2727",
-     "variant": "nr_2727.d16",
-     "crop": {
-      "x": 0.3,
-      "y": 0.4,
-      "hf": 0.4
-     },
-     "kind": "crowd",
-     "expr": "crowd",
-     "flip": false,
-     "hue": 1.4,
-     "bright": 0.001,
-     "sat": -0.011,
-     "grade": "night",
-     "rect": [
-      666.7,
-      434.0,
-      586.7,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/nr_2727.jpg",
-     "pop": 2.313
+     "pop": 1.306
     },
     {
      "asset_id": "nr_3024",
@@ -7974,9 +7697,57 @@
      "kind": "crowd",
      "expr": "crowd",
      "flip": true,
-     "hue": -6.2,
-     "bright": 0.04,
-     "sat": 0.015,
+     "hue": -5.8,
+     "bright": 0.03,
+     "sat": 0.017,
+     "grade": "night",
+     "rect": [
+      70.0,
+      434.0,
+      586.7,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_3024.jpg",
+     "pop": 2.613
+    },
+    {
+     "asset_id": "nr_2485",
+     "variant": "nr_2485.d5",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.5
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": true,
+     "hue": -3.3,
+     "bright": 0.008,
+     "sat": 0.0,
+     "grade": "night",
+     "rect": [
+      666.7,
+      434.0,
+      586.7,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/nr_2485.jpg",
+     "pop": 1.96
+    },
+    {
+     "asset_id": "nr_2727",
+     "variant": "nr_2727.d15",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.5
+     },
+     "kind": "crowd",
+     "expr": "crowd",
+     "flip": true,
+     "hue": 5.4,
+     "bright": -0.039,
+     "sat": 0.013,
      "grade": "night",
      "rect": [
       1263.3,
@@ -7984,24 +7755,24 @@
       586.7,
       306.0
      ],
-     "path": "assets/cache/naruto/images/nr_3024.jpg",
-     "pop": 1.156
+     "path": "assets/cache/naruto/images/nr_2727.jpg",
+     "pop": 3.266
     }
    ],
    "provenance": "clone_grid",
    "key": "b133#0"
   },
   {
-   "id": "s181",
+   "id": "s175",
    "start": 722.939,
    "end": 726.245,
    "type": "still",
-   "asset_id": "nr_3098",
-   "asset_path": "assets/cache/naruto/images/nr_3098.jpg",
+   "asset_id": "nr_2856",
+   "asset_path": "assets/cache/naruto/images/nr_2856.jpg",
    "layout": "fill_force",
    "focus": [
-    1.0,
-    0.367
+    0.5,
+    0.5
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -8013,11 +7784,12 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 1.0,
-    "y": 0.367,
-    "zoom": 1.6
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.25
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "chroma",
@@ -8027,7 +7799,7 @@
    "key": "b133#1"
   },
   {
-   "id": "s182",
+   "id": "s176",
    "start": 726.245,
    "end": 730.48,
    "type": "still",
@@ -8059,7 +7831,7 @@
    "key": "b134#0"
   },
   {
-   "id": "s183",
+   "id": "s177",
    "start": 730.48,
    "end": 733.747,
    "type": "still",
@@ -8090,7 +7862,7 @@
    "key": "b135#0"
   },
   {
-   "id": "s184",
+   "id": "s178",
    "start": 733.747,
    "end": 741.848,
    "type": "still",
@@ -8124,7 +7896,7 @@
    "key": "b136#0"
   },
   {
-   "id": "s185",
+   "id": "s179",
    "start": 741.848,
    "end": 746.482,
    "type": "still",
@@ -8159,7 +7931,7 @@
    "key": "b137#0"
   },
   {
-   "id": "s186",
+   "id": "s180",
    "start": 746.482,
    "end": 749.042,
    "type": "still",
@@ -8195,12 +7967,12 @@
    "key": "b138#0"
   },
   {
-   "id": "s187",
+   "id": "s181",
    "start": 749.042,
    "end": 750.883,
    "type": "still",
-   "asset_id": "nr_0693",
-   "asset_path": "assets/cache/naruto/images/nr_0693.jpg",
+   "asset_id": "nr_0706",
+   "asset_path": "assets/cache/naruto/images/nr_0706.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
@@ -8230,7 +8002,7 @@
    "key": "b139#0"
   },
   {
-   "id": "s188",
+   "id": "s182",
    "start": 750.883,
    "end": 752.355,
    "type": "still",
@@ -8239,7 +8011,7 @@
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.307
+    0.287
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -8252,8 +8024,8 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.307,
-    "zoom": 1.3
+    "y": 0.287,
+    "zoom": 1.55
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -8277,7 +8049,7 @@
    "key": "b139#1"
   },
   {
-   "id": "s189",
+   "id": "s183",
    "start": 752.355,
    "end": 753.46,
    "type": "still",
@@ -8319,7 +8091,7 @@
    "key": "b139#2"
   },
   {
-   "id": "s190",
+   "id": "s184",
    "start": 753.46,
    "end": 754.38,
    "type": "still",
@@ -8362,7 +8134,7 @@
    "key": "b139#3"
   },
   {
-   "id": "s191",
+   "id": "s185",
    "start": 754.38,
    "end": 755.178,
    "type": "still",
@@ -8405,7 +8177,7 @@
    "key": "b139#4"
   },
   {
-   "id": "s192",
+   "id": "s186",
    "start": 755.178,
    "end": 759.573,
    "type": "clone_grid",
@@ -8428,60 +8200,12 @@
    "grid": {
     "mode": "grid",
     "n": 4,
-    "tilt": -1.1,
+    "tilt": 1.7,
     "hl": [],
     "naruto_panel": 0,
     "grade": "night"
    },
    "panels": [
-    {
-     "asset_id": "ns_0259",
-     "variant": "ns_0259.d46",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.46
-     },
-     "kind": "face",
-     "expr": "sad_cry",
-     "flip": false,
-     "hue": 5.4,
-     "bright": -0.019,
-     "sat": 0.039,
-     "grade": "night",
-     "rect": [
-      70.0,
-      118.0,
-      560.0,
-      622.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0259.jpg",
-     "pop": 0.0
-    },
-    {
-     "asset_id": "ns_0305",
-     "variant": "ns_0305.d47",
-     "crop": {
-      "x": 0.5,
-      "y": 0.4,
-      "hf": 0.62
-     },
-     "kind": "face",
-     "expr": "gentle",
-     "flip": true,
-     "hue": 0.0,
-     "bright": 0.017,
-     "sat": 0.008,
-     "grade": "night",
-     "rect": [
-      640.0,
-      118.0,
-      650.0,
-      306.0
-     ],
-     "path": "assets/cache/naruto/images/ns_0305.jpg",
-     "pop": 1.454
-    },
     {
      "asset_id": "ns_0317",
      "variant": "ns_0317.d54",
@@ -8493,18 +8217,18 @@
      "kind": "face",
      "expr": "shock",
      "flip": false,
-     "hue": -3.6,
-     "bright": -0.02,
-     "sat": 0.03,
+     "hue": -6.7,
+     "bright": -0.008,
+     "sat": 0.007,
      "grade": null,
      "rect": [
-      640.0,
-      434.0,
-      650.0,
-      306.0
+      70.0,
+      118.0,
+      560.0,
+      622.0
      ],
      "path": "assets/cache/naruto/images/ns_0317.jpg",
-     "pop": 0.727
+     "pop": 0.0
     },
     {
      "asset_id": "ns_0311",
@@ -8517,9 +8241,57 @@
      "kind": "face",
      "expr": "gentle",
      "flip": true,
-     "hue": 5.0,
-     "bright": -0.015,
-     "sat": 0.012,
+     "hue": 3.2,
+     "bright": -0.006,
+     "sat": -0.04,
+     "grade": "night",
+     "rect": [
+      640.0,
+      118.0,
+      650.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/ns_0311.jpg",
+     "pop": 0.551
+    },
+    {
+     "asset_id": "ns_0259",
+     "variant": "ns_0259.d45",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.62
+     },
+     "kind": "face",
+     "expr": "sad_cry",
+     "flip": true,
+     "hue": 5.4,
+     "bright": -0.014,
+     "sat": 0.035,
+     "grade": "night",
+     "rect": [
+      640.0,
+      434.0,
+      650.0,
+      306.0
+     ],
+     "path": "assets/cache/naruto/images/ns_0259.jpg",
+     "pop": 1.102
+    },
+    {
+     "asset_id": "ns_0305",
+     "variant": "ns_0305.d48",
+     "crop": {
+      "x": 0.5,
+      "y": 0.4,
+      "hf": 0.46
+     },
+     "kind": "face",
+     "expr": "gentle",
+     "flip": true,
+     "hue": -0.4,
+     "bright": -0.031,
+     "sat": 0.009,
      "grade": "night",
      "rect": [
       1300.0,
@@ -8527,15 +8299,15 @@
       550.0,
       622.0
      ],
-     "path": "assets/cache/naruto/images/ns_0311.jpg",
-     "pop": 2.181
+     "path": "assets/cache/naruto/images/ns_0305.jpg",
+     "pop": 1.653
     }
    ],
    "provenance": "clone_grid",
    "key": "b140#0"
   },
   {
-   "id": "s193",
+   "id": "s187",
    "start": 759.573,
    "end": 762.266,
    "type": "still",
@@ -8579,7 +8351,7 @@
    "key": "b140#1"
   },
   {
-   "id": "s194",
+   "id": "s188",
    "start": 762.266,
    "end": 767.799,
    "type": "still",
@@ -8612,16 +8384,16 @@
    "key": "b141#0"
   },
   {
-   "id": "s195",
+   "id": "s189",
    "start": 767.799,
    "end": 771.816,
    "type": "still",
-   "asset_id": "nr_2971",
-   "asset_path": "assets/cache/naruto/images/nr_2971.jpg",
+   "asset_id": "nr_1425",
+   "asset_path": "assets/cache/naruto/images/nr_1425.jpg",
    "layout": "fill_force",
    "focus": [
-    0.2,
-    0.352
+    0.14,
+    0.411
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -8633,8 +8405,8 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.2,
-    "y": 0.352,
+    "x": 0.14,
+    "y": 0.411,
     "zoom": 1.5
    },
    "crop_kind": "manual",
@@ -8643,7 +8415,7 @@
    "key": "b142#0"
   },
   {
-   "id": "s196",
+   "id": "s190",
    "start": 771.816,
    "end": 774.398,
    "type": "still",
@@ -8689,7 +8461,7 @@
    "key": "b143#0"
   },
   {
-   "id": "s197",
+   "id": "s191",
    "start": 774.398,
    "end": 777.842,
    "type": "still",
@@ -8717,6 +8489,7 @@
     "zoom": 1.35
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 0.3,
    "power": [
     {
@@ -8744,7 +8517,7 @@
    "key": "b144#0"
   },
   {
-   "id": "s198",
+   "id": "s192",
    "start": 777.842,
    "end": 780.492,
    "type": "still",
@@ -8772,6 +8545,7 @@
     "zoom": 2.4
    },
    "crop_kind": "manual",
+   "grade": "mist",
    "cam_amp": 0.12,
    "power": [
     {
@@ -8808,7 +8582,7 @@
    "key": "b144#1"
   },
   {
-   "id": "s199",
+   "id": "s193",
    "start": 780.492,
    "end": 782.537,
    "type": "still",
@@ -8816,8 +8590,8 @@
    "asset_path": "assets/cache/naruto/images/nr_3101.jpg",
    "layout": "fill_force",
    "focus": [
-    0.995,
-    0.321
+    1.0,
+    0.267
    ],
    "camera": "pan_rl",
    "vfx": [],
@@ -8829,9 +8603,9 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.995,
-    "y": 0.321,
-    "zoom": 1.8
+    "x": 1.0,
+    "y": 0.267,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
@@ -8844,7 +8618,7 @@
    "key": "b145#0"
   },
   {
-   "id": "s200",
+   "id": "s194",
    "start": 782.537,
    "end": 784.21,
    "type": "still",
@@ -8881,7 +8655,7 @@
    "key": "b145#1"
   },
   {
-   "id": "s201",
+   "id": "s195",
    "start": 784.21,
    "end": 785.396,
    "type": "still",
@@ -8907,12 +8681,13 @@
     "zoom": 1.3
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 0.18,
    "lock_exempt": true,
    "key": "b146#0"
   },
   {
-   "id": "s202",
+   "id": "s196",
    "start": 785.396,
    "end": 789.215,
    "type": "still",
@@ -8948,7 +8723,7 @@
    "key": "b147#0"
   },
   {
-   "id": "s203",
+   "id": "s197",
    "start": 789.215,
    "end": 793.034,
    "type": "still",
@@ -8984,7 +8759,7 @@
    "key": "b147#1"
   },
   {
-   "id": "s204",
+   "id": "s198",
    "start": 793.034,
    "end": 796.697,
    "type": "still",
@@ -9029,7 +8804,7 @@
    "key": "b148#0"
   },
   {
-   "id": "s205",
+   "id": "s199",
    "start": 796.697,
    "end": 801.173,
    "type": "still",
@@ -9060,7 +8835,7 @@
    "key": "b148#1"
   },
   {
-   "id": "s206",
+   "id": "s200",
    "start": 801.173,
    "end": 809.077,
    "type": "still",
@@ -9068,8 +8843,8 @@
    "asset_path": "assets/cache/naruto/images/nr_2885.jpg",
    "layout": "fill_force",
    "focus": [
-    0.02,
-    0.0
+    0.743,
+    0.014
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -9081,16 +8856,16 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.02,
-    "y": 0.0,
-    "zoom": 1.6
+    "x": 0.743,
+    "y": 0.014,
+    "zoom": 1.7
    },
    "crop_kind": "manual",
    "cam_amp": 1.6,
    "key": "b149#0"
   },
   {
-   "id": "s207",
+   "id": "s201",
    "start": 809.077,
    "end": 813.401,
    "type": "still",
@@ -9122,7 +8897,7 @@
    "key": "b150#0"
   },
   {
-   "id": "s208",
+   "id": "s202",
    "start": 813.401,
    "end": 819.123,
    "type": "duo",
@@ -9180,7 +8955,7 @@
    "key": "b151#0"
   },
   {
-   "id": "s209",
+   "id": "s203",
    "start": 819.123,
    "end": 821.89,
    "type": "duo",
@@ -9239,7 +9014,7 @@
    "key": "b152#0"
   },
   {
-   "id": "s210",
+   "id": "s204",
    "start": 821.89,
    "end": 824.666,
    "type": "still",
@@ -9270,15 +9045,15 @@
    "key": "b153#0"
   },
   {
-   "id": "s211",
+   "id": "s205",
    "start": 824.666,
    "end": 828.804,
    "type": "still",
-   "asset_id": "nr_2856",
-   "asset_path": "assets/cache/naruto/images/nr_2856.jpg",
+   "asset_id": "nr_3085",
+   "asset_path": "assets/cache/naruto/images/nr_3085.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
+    0.014,
     0.5
    ],
    "camera": "slow_push_in",
@@ -9291,26 +9066,25 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.5,
+    "x": 0.014,
     "y": 0.5,
-    "zoom": 1.15
+    "zoom": 1.7
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
    "key": "b154#0"
   },
   {
-   "id": "s212",
+   "id": "s206",
    "start": 828.804,
    "end": 834.215,
    "type": "still",
-   "asset_id": "nr_2788",
-   "asset_path": "assets/cache/naruto/images/nr_2788.jpg",
+   "asset_id": "nr_0693",
+   "asset_path": "assets/cache/naruto/images/nr_0693.jpg",
    "layout": "fill_force",
    "focus": [
-    0.0,
-    0.367
+    0.5,
+    0.5
    ],
    "camera": "pan_rl",
    "vfx": [],
@@ -9322,11 +9096,12 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.0,
-    "y": 0.367,
-    "zoom": 1.6
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.25
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.18,
    "power": {
     "kind": "speed_burst",
@@ -9335,7 +9110,7 @@
    "key": "b155#0"
   },
   {
-   "id": "s213",
+   "id": "s207",
    "start": 834.215,
    "end": 840.585,
    "type": "still",
@@ -9361,7 +9136,7 @@
     "zoom": 2.2
    },
    "crop_kind": "manual",
-   "grade": "night",
+   "grade": "mist",
    "cam_amp": 0.25,
    "power": [
     {
@@ -9384,7 +9159,7 @@
    "key": "b156#0"
   },
   {
-   "id": "s214",
+   "id": "s208",
    "start": 840.585,
    "end": 842.558,
    "type": "still",
@@ -9393,7 +9168,7 @@
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.327
+    0.287
    ],
    "camera": "pan_lr",
    "vfx": [],
@@ -9406,8 +9181,8 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.327,
-    "zoom": 1.35
+    "y": 0.287,
+    "zoom": 1.55
    },
    "crop_kind": "manual",
    "grade": "night",
@@ -9425,7 +9200,7 @@
    "key": "b157#0"
   },
   {
-   "id": "s215",
+   "id": "s209",
    "start": 842.558,
    "end": 847.451,
    "type": "still",
@@ -9468,7 +9243,7 @@
    "key": "b158#0"
   },
   {
-   "id": "s216",
+   "id": "s210",
    "start": 847.451,
    "end": 850.45,
    "type": "still",
@@ -9494,6 +9269,7 @@
     "zoom": 1.5
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": [
     {
@@ -9517,7 +9293,7 @@
    "key": "b158#1"
   },
   {
-   "id": "s217",
+   "id": "s211",
    "start": 850.45,
    "end": 857.754,
    "type": "still",
@@ -9551,7 +9327,7 @@
    "key": "b159#0"
   },
   {
-   "id": "s218",
+   "id": "s212",
    "start": 857.754,
    "end": 859.004,
    "type": "still",
@@ -9579,7 +9355,7 @@
     "zoom": 2.5
    },
    "crop_kind": "manual",
-   "grade": "night",
+   "grade": "mist",
    "cam_amp": 1.0,
    "power": [
     {
@@ -9607,7 +9383,7 @@
    "key": "b159#1"
   },
   {
-   "id": "s219",
+   "id": "s213",
    "start": 859.004,
    "end": 864.63,
    "type": "duo",
@@ -9666,16 +9442,16 @@
    "key": "b160#0"
   },
   {
-   "id": "s220",
+   "id": "s214",
    "start": 864.63,
    "end": 870.86,
    "type": "still",
-   "asset_id": "nr_2966",
-   "asset_path": "assets/cache/naruto/images/nr_2966.jpg",
+   "asset_id": "nr_3101",
+   "asset_path": "assets/cache/naruto/images/nr_3101.jpg",
    "layout": "fill_force",
    "focus": [
-    0.977,
-    0.272
+    1.0,
+    0.267
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -9687,26 +9463,25 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.977,
-    "y": 0.272,
-    "zoom": 2.1
+    "x": 1.0,
+    "y": 0.267,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.35,
    "key": "b161#0"
   },
   {
-   "id": "s221",
+   "id": "s215",
    "start": 870.86,
    "end": 875.619,
    "type": "still",
-   "asset_id": "ns_0252",
-   "asset_path": "assets/cache/naruto/images/ns_0252.jpg",
+   "asset_id": "nr_2922",
+   "asset_path": "assets/cache/naruto/images/nr_2922.jpg",
    "layout": "fill_force",
    "focus": [
-    1.0,
-    0.391
+    0.5,
+    0.339
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -9718,17 +9493,20 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 1.0,
-    "y": 0.391,
-    "zoom": 1.45
+    "x": 0.5,
+    "y": 0.339,
+    "zoom": 1.7
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.03,
+   "power": {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
    "key": "b162#0"
   },
   {
-   "id": "s222",
+   "id": "s216",
    "start": 875.619,
    "end": 877.036,
    "type": "still",
@@ -9776,16 +9554,16 @@
    "key": "b163#0"
   },
   {
-   "id": "s223",
+   "id": "s217",
    "start": 877.036,
    "end": 878.454,
    "type": "still",
-   "asset_id": "nr_2321",
-   "asset_path": "assets/cache/naruto/images/nr_2321.jpg",
+   "asset_id": "nr_2892",
+   "asset_path": "assets/cache/naruto/images/nr_2892.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.42
+    0.117
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -9798,11 +9576,10 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.42,
-    "zoom": 1.35
+    "y": 0.117,
+    "zoom": 1.15
    },
    "crop_kind": "manual",
-   "grade": "night",
    "cam_amp": 1.0,
    "power": [
     {
@@ -9818,12 +9595,12 @@
    "key": "b163#1"
   },
   {
-   "id": "s224",
+   "id": "s218",
    "start": 878.454,
    "end": 880.628,
    "type": "still",
-   "asset_id": "nr_2745",
-   "asset_path": "assets/cache/naruto/images/nr_2745.jpg",
+   "asset_id": "nr_2411",
+   "asset_path": "assets/cache/naruto/images/nr_2411.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
@@ -9852,7 +9629,7 @@
    "key": "b164#0"
   },
   {
-   "id": "s225",
+   "id": "s219",
    "start": 880.628,
    "end": 884.666,
    "type": "still",
@@ -9888,7 +9665,7 @@
    "key": "b164#1"
   },
   {
-   "id": "s226",
+   "id": "s220",
    "start": 884.666,
    "end": 891.531,
    "type": "still",
@@ -9920,16 +9697,16 @@
    "key": "b165#0"
   },
   {
-   "id": "s227",
+   "id": "s221",
    "start": 891.531,
    "end": 893.174,
    "type": "still",
-   "asset_id": "sc_0003",
-   "asset_path": "assets/cache/naruto/images/sc_0003.jpg",
+   "asset_id": "nr_2966",
+   "asset_path": "assets/cache/naruto/images/nr_2966.jpg",
    "layout": "fill_force",
    "focus": [
-    0.358,
-    0.005
+    1.0,
+    0.168
    ],
    "camera": "drift_up",
    "vfx": [],
@@ -9941,16 +9718,17 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.358,
-    "y": 0.005,
-    "zoom": 2.3
+    "x": 1.0,
+    "y": 0.168,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "key": "b166#0"
   },
   {
-   "id": "s228",
+   "id": "s222",
    "start": 893.174,
    "end": 896.511,
    "type": "still",
@@ -9958,8 +9736,8 @@
    "asset_path": "assets/cache/naruto/images/nr_3091.jpg",
    "layout": "fill_force",
    "focus": [
-    0.5,
-    0.5
+    0.1,
+    0.367
    ],
    "camera": "slow_pull_out",
    "vfx": [],
@@ -9971,25 +9749,25 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.2
+    "x": 0.1,
+    "y": 0.367,
+    "zoom": 1.6
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
    "key": "b166#1"
   },
   {
-   "id": "s229",
+   "id": "s223",
    "start": 896.511,
    "end": 900.431,
    "type": "still",
-   "asset_id": "nr_3101",
-   "asset_path": "assets/cache/naruto/images/nr_3101.jpg",
+   "asset_id": "nr_2971",
+   "asset_path": "assets/cache/naruto/images/nr_2971.jpg",
    "layout": "fill_force",
    "focus": [
-    1.0,
-    0.276
+    0.2,
+    0.352
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -10001,11 +9779,12 @@
    "chapter": "ch3",
    "card": null,
    "crop": {
-    "x": 1.0,
-    "y": 0.276,
-    "zoom": 1.8
+    "x": 0.2,
+    "y": 0.352,
+    "zoom": 1.5
    },
    "crop_kind": "manual",
+   "grade": "night",
    "cam_amp": 1.0,
    "power": {
     "kind": "chroma",
@@ -10015,7 +9794,7 @@
    "key": "b167#0"
   },
   {
-   "id": "s230",
+   "id": "s224",
    "start": 900.431,
    "end": 906.107,
    "type": "still",
@@ -10046,7 +9825,7 @@
    "key": "b168#0"
   },
   {
-   "id": "s231",
+   "id": "s225",
    "start": 906.107,
    "end": 911.714,
    "type": "still",
@@ -10081,7 +9860,7 @@
    "key": "b169#0"
   },
   {
-   "id": "s232",
+   "id": "s226",
    "start": 911.714,
    "end": 918.232,
    "type": "still",
@@ -10117,7 +9896,7 @@
    "key": "b170#0"
   },
   {
-   "id": "s233",
+   "id": "s227",
    "start": 918.232,
    "end": 921.795,
    "type": "duo",
@@ -10176,7 +9955,7 @@
    "key": "b171#0"
   },
   {
-   "id": "s234",
+   "id": "s228",
    "start": 921.795,
    "end": 927.295,
    "type": "still",
@@ -10207,7 +9986,7 @@
    "key": "b172#0"
   },
   {
-   "id": "s235",
+   "id": "s229",
    "start": 927.295,
    "end": 929.395,
    "type": "card",
@@ -10232,7 +10011,7 @@
    }
   },
   {
-   "id": "s236",
+   "id": "s230",
    "start": 929.395,
    "end": 936.488,
    "type": "still",
@@ -10262,7 +10041,7 @@
    "key": "b173#0"
   },
   {
-   "id": "s237",
+   "id": "s231",
    "start": 936.488,
    "end": 942.419,
    "type": "still",
@@ -10292,7 +10071,7 @@
    "key": "b174#0"
   },
   {
-   "id": "s238",
+   "id": "s232",
    "start": 942.419,
    "end": 948.063,
    "type": "still",
@@ -10322,7 +10101,7 @@
    "key": "b175#0"
   },
   {
-   "id": "s239",
+   "id": "s233",
    "start": 948.063,
    "end": 953.069,
    "type": "still",
@@ -10353,7 +10132,7 @@
    "key": "b176#0"
   },
   {
-   "id": "s240",
+   "id": "s234",
    "start": 953.069,
    "end": 955.517,
    "type": "still",
@@ -10383,7 +10162,7 @@
    "key": "b177#0"
   },
   {
-   "id": "s241",
+   "id": "s235",
    "start": 955.517,
    "end": 960.062,
    "type": "duo",
@@ -10442,7 +10221,7 @@
    "key": "b178#0"
   },
   {
-   "id": "s242",
+   "id": "s236",
    "start": 960.062,
    "end": 965.264,
    "type": "still",
@@ -10473,7 +10252,7 @@
    "key": "b179#0"
   },
   {
-   "id": "s243",
+   "id": "s237",
    "start": 965.264,
    "end": 968.733,
    "type": "still",
@@ -10504,16 +10283,16 @@
    "key": "b180#0"
   },
   {
-   "id": "s244",
+   "id": "s238",
    "start": 968.733,
    "end": 971.952,
    "type": "still",
-   "asset_id": "nr_2621",
-   "asset_path": "assets/cache/naruto/images/nr_2621.jpg",
+   "asset_id": "nr_2854",
+   "asset_path": "assets/cache/naruto/images/nr_2854.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
-    0.0
+    0.117
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -10526,8 +10305,8 @@
    "card": null,
    "crop": {
     "x": 0.5,
-    "y": 0.0,
-    "zoom": 1.1
+    "y": 0.117,
+    "zoom": 1.15
    },
    "crop_kind": "manual",
    "cam_amp": 1.0,
@@ -10540,7 +10319,7 @@
    "key": "b181#0"
   },
   {
-   "id": "s245",
+   "id": "s239",
    "start": 971.952,
    "end": 975.887,
    "type": "still",
@@ -10576,7 +10355,7 @@
    "key": "b181#1"
   },
   {
-   "id": "s246",
+   "id": "s240",
    "start": 975.887,
    "end": 980.314,
    "type": "still",
@@ -10612,7 +10391,7 @@
    "key": "b182#0"
   },
   {
-   "id": "s247",
+   "id": "s241",
    "start": 980.314,
    "end": 984.571,
    "type": "duo",
@@ -10670,7 +10449,7 @@
    "key": "b183#0"
   },
   {
-   "id": "s248",
+   "id": "s242",
    "start": 984.571,
    "end": 990.947,
    "type": "still",
@@ -10700,7 +10479,7 @@
    "key": "b184#0"
   },
   {
-   "id": "s249",
+   "id": "s243",
    "start": 990.947,
    "end": 993.822,
    "type": "still",
@@ -10730,7 +10509,7 @@
    "key": "b185#0"
   },
   {
-   "id": "s250",
+   "id": "s244",
    "start": 993.822,
    "end": 996.696,
    "type": "still",
@@ -10760,9 +10539,9 @@
    "key": "b185#1"
   },
   {
-   "id": "s251",
+   "id": "s245",
    "start": 996.696,
-   "end": 1002.125,
+   "end": 999.682,
    "type": "still",
    "asset_id": "nr_2424",
    "asset_path": "assets/cache/naruto/images/nr_2424.jpg",
@@ -10786,7 +10565,7 @@
     "zoom": 1.3
    },
    "crop_kind": "manual",
-   "cam_amp": 1.18,
+   "cam_amp": 1.0,
    "power": {
     "kind": "ray_sweep",
     "t": 0.5
@@ -10794,12 +10573,42 @@
    "key": "b186#0"
   },
   {
-   "id": "s252",
-   "start": 1002.125,
-   "end": 1006.889,
+   "id": "s246",
+   "start": 999.682,
+   "end": 1002.125,
    "type": "still",
-   "asset_id": "nr_0222",
-   "asset_path": "assets/cache/naruto/images/nr_0222.jpg",
+   "asset_id": "nr_2637",
+   "asset_path": "assets/cache/naruto/images/nr_2637.jpg",
+   "layout": "fill_force",
+   "focus": [
+    0.5,
+    0.0
+   ],
+   "camera": "slow_pull_out",
+   "vfx": [],
+   "transition_in": "cut",
+   "treatment": "anime",
+   "accent": null,
+   "beat_id": "b186",
+   "speaker": "TSUNADE",
+   "chapter": "ch4",
+   "card": null,
+   "crop": {
+    "x": 0.5,
+    "y": 0.0,
+    "zoom": 1.1
+   },
+   "crop_kind": "manual",
+   "cam_amp": 1.0,
+   "key": "b186#1"
+  },
+  {
+   "id": "s247",
+   "start": 1002.125,
+   "end": 1004.269,
+   "type": "still",
+   "asset_id": "nr_1870",
+   "asset_path": "assets/cache/naruto/images/nr_1870.jpg",
    "layout": "fill_force",
    "focus": [
     0.5,
@@ -10820,11 +10629,41 @@
     "zoom": 1.1
    },
    "crop_kind": "manual",
-   "cam_amp": 1.04,
+   "cam_amp": 1.0,
    "key": "b187#0"
   },
   {
-   "id": "s253",
+   "id": "s248",
+   "start": 1004.269,
+   "end": 1006.889,
+   "type": "still",
+   "asset_id": "nr_0222",
+   "asset_path": "assets/cache/naruto/images/nr_0222.jpg",
+   "layout": "fill_force",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "camera": "pan_lr",
+   "vfx": [],
+   "transition_in": "cut",
+   "treatment": "anime",
+   "accent": "emerald",
+   "beat_id": "b187",
+   "speaker": "NARRATOR",
+   "chapter": "ch4",
+   "card": null,
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "crop_kind": "manual",
+   "cam_amp": 1.0,
+   "key": "b187#1"
+  },
+  {
+   "id": "s249",
    "start": 1006.889,
    "end": 1008.455,
    "type": "still",
@@ -10854,7 +10693,7 @@
    "key": "b188#0"
   },
   {
-   "id": "s254",
+   "id": "s250",
    "start": 1008.455,
    "end": 1010.021,
    "type": "still",
@@ -10884,7 +10723,7 @@
    "key": "b188#1"
   },
   {
-   "id": "s255",
+   "id": "s251",
    "start": 1010.021,
    "end": 1011.587,
    "type": "still",
@@ -10914,7 +10753,7 @@
    "key": "b188#2"
   },
   {
-   "id": "s256",
+   "id": "s252",
    "start": 1011.587,
    "end": 1013.153,
    "type": "still",
@@ -10944,7 +10783,7 @@
    "key": "b188#3"
   },
   {
-   "id": "s257",
+   "id": "s253",
    "start": 1013.153,
    "end": 1014.719,
    "type": "still",
@@ -10974,7 +10813,7 @@
    "key": "b188#4"
   },
   {
-   "id": "s258",
+   "id": "s254",
    "start": 1014.719,
    "end": 1018.05,
    "type": "still",
@@ -11004,7 +10843,7 @@
    "key": "b189#0"
   },
   {
-   "id": "s259",
+   "id": "s255",
    "start": 1018.05,
    "end": 1021.381,
    "type": "still",
@@ -11034,7 +10873,7 @@
    "key": "b189#1"
   },
   {
-   "id": "s260",
+   "id": "s256",
    "start": 1021.381,
    "end": 1025.471,
    "type": "still",
@@ -11064,7 +10903,7 @@
    "key": "b190#0"
   },
   {
-   "id": "s261",
+   "id": "s257",
    "start": 1025.471,
    "end": 1032.859,
    "type": "duo",
@@ -11127,7 +10966,7 @@
    "key": "b191#0"
   },
   {
-   "id": "s262",
+   "id": "s258",
    "start": 1032.859,
    "end": 1037.397,
    "type": "still",
@@ -11157,7 +10996,7 @@
    "key": "b193#0"
   },
   {
-   "id": "s263",
+   "id": "s259",
    "start": 1037.397,
    "end": 1041.346,
    "type": "still",
@@ -11187,7 +11026,7 @@
    "key": "b194#0"
   },
   {
-   "id": "s264",
+   "id": "s260",
    "start": 1041.346,
    "end": 1045.037,
    "type": "still",
@@ -11221,7 +11060,7 @@
    "key": "b195#0"
   },
   {
-   "id": "s265",
+   "id": "s261",
    "start": 1045.037,
    "end": 1048.727,
    "type": "still",
@@ -11257,7 +11096,7 @@
    "key": "b195#1"
   },
   {
-   "id": "s266",
+   "id": "s262",
    "start": 1048.727,
    "end": 1052.153,
    "type": "still",
@@ -11287,7 +11126,7 @@
    "key": "b196#0"
   },
   {
-   "id": "s267",
+   "id": "s263",
    "start": 1052.153,
    "end": 1054.469,
    "type": "still",
@@ -11317,7 +11156,7 @@
    "key": "b197#0"
   },
   {
-   "id": "s268",
+   "id": "s264",
    "start": 1054.469,
    "end": 1057.294,
    "type": "still",
@@ -11347,7 +11186,7 @@
    "key": "b198#0"
   },
   {
-   "id": "s269",
+   "id": "s265",
    "start": 1057.294,
    "end": 1061.203,
    "type": "still",
@@ -11377,7 +11216,7 @@
    "key": "b199#0"
   },
   {
-   "id": "s270",
+   "id": "s266",
    "start": 1061.203,
    "end": 1065.112,
    "type": "still",
@@ -11411,7 +11250,7 @@
    "key": "b199#1"
   },
   {
-   "id": "s271",
+   "id": "s267",
    "start": 1065.112,
    "end": 1068.774,
    "type": "still",
@@ -11441,7 +11280,7 @@
    "key": "b200#0"
   },
   {
-   "id": "s272",
+   "id": "s268",
    "start": 1068.774,
    "end": 1071.981,
    "type": "still",
@@ -11471,7 +11310,7 @@
    "key": "b201#0"
   },
   {
-   "id": "s273",
+   "id": "s269",
    "start": 1071.981,
    "end": 1075.901,
    "type": "still",
@@ -11513,7 +11352,7 @@
    "key": "b201#1"
   },
   {
-   "id": "s274a",
+   "id": "s270a",
    "start": 1075.901,
    "end": 1080.0,
    "type": "still",
@@ -11548,7 +11387,7 @@
    }
   },
   {
-   "id": "s274b",
+   "id": "s270b",
    "start": 1080.0,
    "end": 1084.1,
    "type": "still",
@@ -11583,7 +11422,7 @@
    }
   },
   {
-   "id": "s274c",
+   "id": "s270c",
    "start": 1084.1,
    "end": 1090.8,
    "type": "still",
@@ -11618,16 +11457,16 @@
    }
   },
   {
-   "id": "s274d",
+   "id": "s270d",
    "start": 1090.8,
-   "end": 1094.0,
+   "end": 1098.216,
    "type": "still",
    "asset_id": "nr_2921",
    "asset_path": "assets/cache/naruto/images/nr_2921.jpg",
    "layout": "fill_force",
    "focus": [
     1.0,
-    0.225
+    0.217
    ],
    "camera": "slow_push_in",
    "vfx": [],
@@ -11640,47 +11479,12 @@
    "card": null,
    "crop": {
     "x": 1.0,
-    "y": 0.225,
-    "zoom": 2.2
+    "y": 0.217,
+    "zoom": 2.5
    },
    "crop_kind": "manual",
    "cam_amp": 0.9,
    "key": "b204#end3",
-   "end_scene": {
-    "layout": "right",
-    "darken": 0.62,
-    "ramp": 0.01
-   }
-  },
-  {
-   "id": "s274e",
-   "start": 1094.0,
-   "end": 1098.216,
-   "type": "still",
-   "asset_id": "nr_2832",
-   "asset_path": "assets/cache/naruto/images/nr_2832.jpg",
-   "layout": "fill_force",
-   "focus": [
-    0.85,
-    0.0
-   ],
-   "camera": "slow_push_in",
-   "vfx": [],
-   "transition_in": "cut",
-   "treatment": "anime",
-   "accent": "crimson",
-   "beat_id": "b204",
-   "speaker": "MASKED_MAN",
-   "chapter": "ch4",
-   "card": null,
-   "crop": {
-    "x": 0.85,
-    "y": 0.0,
-    "zoom": 1.4
-   },
-   "crop_kind": "manual",
-   "cam_amp": 0.7,
-   "key": "b204#end4",
    "end_scene": {
     "layout": "right",
     "darken": 0.62,

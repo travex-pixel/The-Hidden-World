@@ -21,7 +21,7 @@ ns_0228|neutral_portrait|day|naruto,sasuke|determined|closeup|CU calm resolve, l
 # ---- the eye, dim 0.8 (200 .. 100)
 ns_0334|neutral_portrait|day|naruto|determined|closeup|CU steady, rock wall, left eye dimmed 0.8
 ns_0223|neutral_portrait|day|naruto|shock|closeup|CU startled, white bg, grey-toned, left eye dimmed 0.8
-ns_0244|neutral_portrait|night|naruto|determined|closeup|CU serious, stormy grey sky, left eye dimmed 0.8
+ns_0244|neutral_portrait|day|naruto|determined|closeup|CU serious, stormy grey sky, left eye dimmed 0.8
 ns_0358|forest|day|naruto|tired_sick|medium|lying on his back in grass, face up, left eye dimmed 0.8 (sideways)
 ns_0340|house|interior|naruto,sakura,kakashi|neutral|medium|MCU 3/4 looking off, left eye dimmed 0.8 (crop to Naruto only)
 # ---- the eye, dim 0.95 (10 .. 1)
