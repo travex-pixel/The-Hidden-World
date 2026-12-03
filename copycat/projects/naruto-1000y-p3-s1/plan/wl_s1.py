@@ -10,6 +10,7 @@ T = """
 sc_0006|battlefield|day|naruto,naruto_clones|determined|wide|fractal: one sage face -> a plain of a hundred thousand clones
 sc_0002|village_day|dusk|itachi,sasuke|calm|medium|the brothers walk home through the Leaf at sunset
 sc_0001|village_day|day|pain|cold|wide|six Paths on high ground above the Leaf
+sc_0101|forest|night|pain,konan|cold|medium|the six Paths and Konan march toward the forest in the rain (composite of nr_2679 + rain)
 nr_2931|battlefield|night|zetsu|cold|wide|rows of White Zetsu in the dark
 nr_2945|battlefield|day|zetsu|cold|closeup|a wall of identical white faces, yellow eyes
 nr_2944|battlefield|day|zetsu|intense|wide|White Zetsu army clashing with shinobi, spikes
@@ -229,6 +230,26 @@ nr_1611|village_day|day|-|neutral|wide|a vast crater ring
 nr_3043|rain_village|night|-|neutral|wide|a toad shop summoned in the rain
 nr_2756|rain_village|night|jiraiya|intense|wide|a jet of water through a dark hall of pipes
 nr_0445|object|night|-|neutral|closeup|an open palm in black rain
+nr_2929|battlefield|night|masked_man|cold|closeup|the masked man's pale war mask, one eye-hole (flash-forward war)
+nr_2938|battlefield|day|-|intense|wide|two armies charge across a dusty plain under rock spires
+nr_2995|battlefield|night|zetsu|cold|medium|White Zetsu bodies hanging in rows in a dark lair
+nr_2913|battlefield|day|zetsu|cold|closeup|White Zetsu grinning, close
+nr_2840|rain_village|day|nagato,yahiko,konan|sad|closeup|young Nagato, Yahiko and Konan in profile (memory)
+nr_2531|rain_village|day|nagato,yahiko,konan|calm|medium|the three Rain orphans, young (memory)
+nr_2848|forest|day|nagato|cold|medium|adult Nagato, red hair, ringed eye, cloak
+nr_2851|rain_village|night|nagato|cold|closeup|Nagato in his throne of black rods, dark
+nr_3004|rain_village|night|pain|cold|wide|the Deva Path between two water pillars in a stone hall
+nr_2490|myoboku|day|-|neutral|wide|Mount Myoboku, giant mushrooms, green sun
+nr_3028|myoboku|day|naruto|calm|wide|teen Naruto meditating on a plank between stone spikes
+nr_0713|village_day|day|-|neutral|wide|the Leaf as a vast crater ringed by forest, aerial
+nr_1870|landscape|day|-|neutral|wide|the sun rising over hills, rays
+nr_0195|bar_interior|interior|jiraiya,tsunade|neutral|medium|Jiraiya drinking sake at a bar (crop right, away from Tsunade)
+nr_0560|object|interior|jiraiya|neutral|closeup|fingers glowing with blue seal kanji
+nr_2530|myoboku|day|jiraiya,fukasaku|shout|wide|Sage Art: a huge stream of fire and wind
+nr_0186|parents_flashback|day|jiraiya,minato|calm|medium|young Minato with his teacher Jiraiya (memory)
+nr_2525|myoboku|day|-|neutral|wide|Mount Myoboku stone spikes, bright sky
+nr_2789|neutral_portrait|day|naruto|sad|closeup|teen Naruto crying, close
+nr_2860|hospital|day|naruto|grin|closeup|teen Naruto laughing with tears, bandaged
 """
 out = {"_note": "naruto-1000y-p3-s1: hand-verified frames (picture editor pass, plan/wl_s1.py); labels per copycat/whitelist.py"}
 for line in T.strip().splitlines():

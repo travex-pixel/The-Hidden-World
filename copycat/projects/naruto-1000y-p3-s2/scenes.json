@@ -1,0 +1,121 @@
+{
+ "scenes": [
+  {
+   "id": "sc_0123",
+   "name": "clone_at_ichiraku",
+   "note": "A grinning Naruto clone (real nr_1749) in front of the Ichiraku ramen stand (real nr_0718)",
+   "subjects": [
+    "naruto",
+    "naruto_clones",
+    "ichiraku"
+   ],
+   "mood": [
+    "funny"
+   ],
+   "time": "day",
+   "location": "village_day",
+   "shotType": "medium",
+   "bg": {
+    "asset": "nr_0718",
+    "z": 7,
+    "blur": 1.6,
+    "focus": [
+     0.55,
+     0.45
+    ]
+   },
+   "layers": [
+    {
+     "asset": "nr_1749",
+     "matte": {
+      "method": "isnet",
+      "lo": 0.3,
+      "hi": 0.75,
+      "largest": true,
+      "erode": 1.2,
+      "cut": [
+       [
+        [
+         0.648,
+         0.62
+        ],
+        [
+         0.662,
+         0.592
+        ],
+        [
+         0.675,
+         0.6
+        ],
+        [
+         0.677,
+         0.757
+        ],
+        [
+         0.667,
+         0.762
+        ],
+        [
+         0.655,
+         0.66
+        ]
+       ]
+      ]
+     },
+     "x": 0.3,
+     "y": 1.0,
+     "h": 1.01,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.3
+     },
+     "rim": {
+      "k": 0.6,
+      "width": 4
+     },
+     "wrap": 0.35,
+     "soften": 0.5
+    }
+   ],
+   "light": {
+    "dir": [
+     0.7,
+     -1
+    ],
+    "color": [
+     1.0,
+     0.96,
+     0.88
+    ],
+    "k": 0.6
+   },
+   "grade": "none",
+   "camera": {
+    "move": "push_in",
+    "amp": 0.6,
+    "target": [
+     0.35,
+     0.4
+    ]
+   }
+  }
+ ],
+ "dropped": [
+  {
+   "id": "sc_0122",
+   "why": "crowd matte came out as a rectangle"
+  },
+  {
+   "id": "sc_0124",
+   "why": "pasted Jiraiya, light mismatch"
+  },
+  {
+   "id": "sc_0121",
+   "why": "green field left in the matte, robe edge smeared"
+  }
+ ]
+}

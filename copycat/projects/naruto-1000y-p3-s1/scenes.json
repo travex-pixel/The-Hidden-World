@@ -820,6 +820,80 @@
     "hold": 0.12
    },
    "still_t": 1.0
+  },
+  {
+   "id": "sc_0101",
+   "name": "pain_marches_in_rain",
+   "note": "The six Paths (and Konan) walk toward the forest under rain: real line-up nr_2679 with rain, mist and a rain grade",
+   "subjects": [
+    "pain",
+    "konan"
+   ],
+   "mood": [
+    "ominous"
+   ],
+   "time": "dusk",
+   "location": "forest",
+   "shotType": "medium",
+   "bg": {
+    "asset": "nr_2679",
+    "z": 4,
+    "blur": 0.0,
+    "focus": [
+     0.4,
+     0.45
+    ]
+   },
+   "layers": [],
+   "light": {
+    "dir": [
+     0.3,
+     -1
+    ],
+    "color": [
+     0.8,
+     0.85,
+     0.95
+    ],
+    "k": 0.3
+   },
+   "fog": {
+    "color": [
+     0.55,
+     0.6,
+     0.66
+    ],
+    "density": 0.015
+   },
+   "atmosphere": {
+    "rain": {
+     "z": 1.5,
+     "k": 0.95,
+     "density": 1.4,
+     "angle": 12,
+     "speed": 1.0,
+     "length": 1.0,
+     "splash": 0.4,
+     "ground": 0.6
+    },
+    "mist": {
+     "z": 3,
+     "k": 0.35,
+     "y0": 0.45,
+     "y1": 0.9,
+     "drift": 0.4
+    }
+   },
+   "grade": {
+    "preset": "rain",
+    "k": 1.0,
+    "exp": -0.12
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 1.0
+   },
+   "still_t": 0.5
   }
  ]
 }
