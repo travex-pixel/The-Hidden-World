@@ -49,7 +49,8 @@ EYE = {"ns_0201": (.5836, .4065, 75), "ns_0202": (.5604, .3833, 31), "ns_0203": 
 DIMOF = {"ns_0313": "ns_0203", "ns_0301": "ns_0201", "ns_0319": "ns_0207", "ns_0233": "ns_0232", "ns_0214": "ns_0211",
          "ns_0307": "ns_0202", "ns_0325": "ns_0204",                                                         # 0.2
          "ns_0332": "ns_0205", "ns_0221": "ns_0212", "ns_0350": "ns_0209", "ns_0356": "ns_0210", "ns_0338": "ns_0206",  # 0.4
-         "ns_0243": "ns_0239", "ns_0249": "ns_0240", "ns_0228": "ns_0213", "ns_0345": "ns_0208", "ns_0257": "ns_0254"}        # 0.6
+         "ns_0243": "ns_0239", "ns_0249": "ns_0240", "ns_0228": "ns_0213", "ns_0345": "ns_0208", "ns_0257": "ns_0254",        # 0.6
+         "ns_0245": "ns_0239", "ns_0251": "ns_0240", "ns_0230": "ns_0213", "ns_0259": "ns_0254"}        # 0.95 (after Kirin)
 
 
 def _win_h(a, z):
@@ -85,6 +86,10 @@ def EO2(a, t=0.0, z=1.3, **kw):     # the eye flares open (red flare + ring) on 
 def IZE(a, t=0.3, **kw):            # izanagi centred on the eye of an ns_ frame
     x, y, _ = EYE[DIMOF.get(a, a)]
     return IZ(t, at=(x, y), **kw)
+
+
+def TICKF():                        # the counter moment after Kirin: surge + impact, the grey eye dims, no red flare
+    return [GOLD(0.05, glow=0.6), IMP(0.3, k=0.6), DIM(0.1, 0.4, v1=0.3, dur=1.6)]
 
 
 def TICKP(a):                       # the counter moment: surge + the eye dims a shade
@@ -252,15 +257,15 @@ CUTS("b155", [0, .45, 1], S("sc_0243", .8, .5, 1.6, None, camera="slow_push_in",
 G("b156", ("g4", 0, .65), ("real", .65, 1, S("0613", .5, .5, 1.2, N, power=[IZ(0.3), SHK(0.0, k=10)])))
 B("b157", S("1265", .5, .5, 1.4, N, power=FL(0.0)))
 CUTS("b158", [0, tickf("b158"), 1], S("0710", .5, .5, 1.15, M, camera="slow_push_in"),
-     NS("ns_0257", 1.4, power=TICKP("ns_0257")))
+     NS("ns_0259", 1.4, power=TICKF()))
 D("b159#0", "side", ("1421", .5, .45, 1.4, "SASUKE", N), ("3089", .5, .42, 1.35, "ITACHI", N), react=0.5, absorb=["b160"])
 D("b161#0", "side", ("2860", .5, .42, 1.35, "NARUTO"), ("0985", .5, .5, 1.4, None, N), react=0.5)
 B("b162", S("3090", .5, .45, 1.4, N, camera="slow_push_in", power=RAY(0.3)))
 B("b163", S("3009", .5, .45, 1.4, N))
 B("b164", S("1443", .5, .42, 1.3, N, camera="slow_push_in", power=RAY(0.3)))
 B("b165", S("0739", .5, .42, 1.3, N))
-B("b166", NS("ns_0228", 2.0, N, du=-0.04, power=[EO2("ns_0228", 1.0), IMP(1.0, k=0.5)]))
-B("b167", E("ns_0243", 2.2, N, cam_amp=0.3, power=DIM(0.2, 0.0, v1=0.45)))
+B("b166", NS("ns_0230", 2.0, N, du=-0.04, power=[IMP(0.9, k=0.5), SHK(1.0, k=8), DIM(0.15, 1.2, v1=0.35)]))
+B("b167", E("ns_0245", 2.2, N, cam_amp=0.3, power=DIM(0.2, 0.0, v1=0.45)))
 B("b168", S("2533", .62, .5, 2.2, N, power=SHK(0.0, k=5)))
 B("b169", S("2378", .5, .45, 1.25, None, camera="slow_push_in"), S("0991", .5, .45, 1.15, None, camera="slow_pull_out"))
 B("b170", S("2785", .5, .42, 1.35, N, power=SPD(0.0)), S("sc_0243", .55, .5, 1.2, None))
@@ -270,10 +275,10 @@ D("b173#0", "side", ("3009", .5, .45, 1.45, "SASUKE", N), ("0739", .5, .42, 1.4,
 B("b175", S("2787", .5, .4, 1.4, N))
 B("b176", S("1311", .5, .5, 1.5, N, camera="slow_push_in"))
 B("b177", S("3087", .5, .42, 1.85, N, camera="slow_pull_out"))
-D("b178#0", "side", ("0985", .5, .5, 1.4, "ITACHI", N), DP("ns_0249", 1.4, None, N), react=0.5)
+D("b178#0", "side", ("0985", .5, .5, 1.4, "ITACHI", N), DP("ns_0251", 1.4, None, N), react=0.5)
 OV["b178#1"] = S("2352", .5, .45, 1.15, None, power=MEM(0.3))
 cn(b178=2)
-B("b179", NS("ns_0228", 2.0, N, du=-0.04))
+B("b179", NS("ns_0230", 2.0, N, du=-0.04, power=DIM(0.1, 0.0)))
 D("b180#0", "side", ("0837", .5, .4, 1.4, "ITACHI", N), ("2785", .5, .42, 1.4, "SASUKE", N), react=0.5, absorb=["b181"])
 B("b182", S("0627", .5, .45, 1.15, None, camera="slow_push_in"), S("0945", .5, .45, 1.15, None, power=MEM(0.3)))
 B("b183", S("1443", .5, .42, 1.5, N, camera="slow_push_in", cam_amp=0.3))
@@ -284,8 +289,8 @@ B("b186", S("2773", .5, .5, 1.15, M, camera="slow_pull_out"))
 B("b187", S("1245", .5, .5, 1.2, None, power=[IMP(0.0), SHK(0.0, k=14)]), S("2783", .5, .42, 1.4, None, power=RAY(0.2)))
 B("b188", S("0925", .5, .5, 1.3, None, camera="slow_push_in"), S("1207", .5, .45, 1.15, None, power=MEM(0.3)))
 B("b189", S("2381", .5, .45, 1.2, None, camera="slow_push_in"))
-B("b190", NS("ns_0257", 1.5, N, camera="slow_push_in"))
-D("b191#0", "side", ("1325", .5, .42, 1.45, "SASUKE", N), DP("ns_0243", 1.45, "NARUTO", N), react=0.5, absorb=["b192"])
+B("b190", NS("ns_0259", 1.5, N, camera="slow_push_in", power=DIM(0.1, 0.0)))
+D("b191#0", "side", ("1325", .5, .42, 1.45, "SASUKE", N), DP("ns_0245", 1.45, "NARUTO", N), react=0.5, absorb=["b192"])
 B("b193", S("3009", .5, .45, 1.5, N, camera="slow_push_in"))
 B("b194", S("2781", .47, .33, 2.0, N, camera="slow_push_in"))
 B("b195", S("2856", .5, .5, 1.1, None, power=RAY(0.2)), S("3085", .5, .5, 1.25, N, camera="slow_push_in"))
@@ -294,15 +299,16 @@ B("b197", S("2788", .8, .5, 2.2, N, power=RAY(0.2)), S("3101", .72, .4, 1.8, N, 
 B("b198", S("0925", .5, .5, 1.4, None, power=SHK(0.0, k=6)))
 B("b199", S("2922", .5, .4, 1.3, N, power=RAY(0.3)), S("0653", .5, .45, 1.2, None, power=MEM(0.3)))
 B("b200", S("1245", .5, .5, 1.5, None, power=IMP(0.0)))
-B("b201", S("3098", .82, .45, 2.4, N, power=[SPD(0.0), IMP(0.1)]), S("2783", .5, .42, 1.5, None, power=[FL(0.0), SHK(0.1, k=10), IZ(1.6)]))
-G("b202", ("g4", 0, tickf("b202")), ("real", tickf("b202"), 1, NS("ns_0228", 2.0, N, du=-0.04, power=TICKP("ns_0228"))))
-D("b203#0", "side", DP("ns_0243", 1.45, "NARUTO", N), ("2921", .72, .45, 1.4, None, N), react=0.4, absorb=["b204"])
-B("b205", S("0808", .5, .45, 1.25, N, camera="slow_push_in"), S("2409", .5, .5, 1.35, None, camera="slow_push_in"))
+B("b201", S("2321", .6, .62, 1.15, None, power=[SPD(0.0), IMP(0.1), SHK(0.2, k=8)]), S("2783", .5, .42, 1.5, None, power=[FL(0.0), SHK(0.1, k=10), IZ(1.6)]))
+G("b202", ("g4", 0, tickf("b202")), ("real", tickf("b202"), 1, NS("ns_0230", 2.0, N, du=-0.04, power=TICKF())))
+D("b203#0", "side", DP("ns_0245", 1.45, "NARUTO", N), ("0808", .45, .4, 1.3, None, N), react=0.4, absorb=["b204"])
+CUTS("b205", [0, .5, 1], S("2921", .88, .42, 2.5, N, camera="slow_push_in"), E("ns_0259", 2.0, None, camera="slow_push_in", cam_amp=0.4, power=DIM(0.1, 0.0)))
 B("b206", S("0761", .5, .45, 1.15, None, camera="slow_push_in", cam_amp=0.4))
 
 _A = ["ns_0313", "ns_0301", "ns_0319", "ns_0233", "ns_0214", "ns_0325", "ns_0307"]
 _Bp = ["ns_0332", "ns_0221", "ns_0350", "ns_0356"]
 _C = ["ns_0243", "ns_0249", "ns_0257"]
+_F = ["ns_0245", "ns_0251", "ns_0259"]   # after Kirin: the colour is gone
 _CL = ["nr_2485", "nr_3014", "nr_3024", "nr_2727", "nr_2999", "nr_3040"]
 GRID_SETS_PLAN = {
     "b026": _CL,
@@ -312,8 +318,8 @@ GRID_SETS_PLAN = {
     "b064": ["ns_0301", "ns_0325", "ns_0233", "ns_0307"],
     "b113": _Bp,
     "b119": _C,
-    "b156": _C,
-    "b202": _C,
+    "b156": _F,
+    "b202": _F,
 }
 
 

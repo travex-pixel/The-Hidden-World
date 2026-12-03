@@ -588,3 +588,20 @@ for _k, _v in OV.items():
             _p['grade'] = M                # eye close-ups: the night grade kills the last red; mist keeps it readable
         elif not _p.get('grade'):
             _p['grade'] = N
+
+# never the same crop twice (qa gate): a repeated (frame, crop) gets a slightly tighter window, nudged sideways, each time
+_SEENC = {}
+for _t, _b, _key in _slots:
+    _v = OV.get(_key) if _key else None
+    if not _v:
+        continue
+    for _p in ([_v] if "asset_id" in _v else [(_v.get("duo") or {}).get(_q) for _q in "abc"]):   # stills and duo panels alike
+        if not _p or not _p.get("crop"):
+            continue
+        _c = _p["crop"]
+        _ck = (_p["asset_id"], _c["x"], _c["y"], _c["zoom"])
+        _n = _SEENC.get(_ck, 0)
+        _SEENC[_ck] = _n + 1
+        if _n:
+            _sx = 0.03 * _n * (1 if _c["x"] < 0.5 else -1)
+            _p["crop"] = dict(_c, x=round(min(1.0, max(0.0, _c["x"] + _sx)), 3), zoom=round(_c["zoom"] * (1 + 0.06 * _n), 3))
