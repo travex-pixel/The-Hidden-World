@@ -1,99 +1,5048 @@
 {
-  "_config": {
-    "avg_shot_s": 5.6,
-    "split_bias": 1.35,
-    "max_shot": 9.0,
-    "merge_short_s": 5.0,
-    "merge_cross_s": 3.8,
-    "merge_max_s": 9.0,
-    "cold_avg": 4.8,
-    "lock_seconds": 45,
-    "era": "shippuden",
-    "crowd_penalty": 0.0,
-    "strict_reuse": true,
-    "lock_shots": 4,
-    "avoid_assets_from": [],
-    "grid_faces": "auto",
-    "avg_by_chapter": {
-      "ch9": 4.6,
-      "ch10": 4.2,
-      "ch11": 4.4,
-      "ch12": 4.8
+ "_config": {
+  "avg_shot_s": 5.6,
+  "split_bias": 1.35,
+  "max_shot": 9.0,
+  "merge_short_s": 5.0,
+  "merge_cross_s": 3.8,
+  "merge_max_s": 9.0,
+  "cold_avg": 4.8,
+  "lock_seconds": 45,
+  "era": "shippuden",
+  "crowd_penalty": 0.0,
+  "strict_reuse": true,
+  "lock_shots": 4,
+  "avoid_assets_from": [],
+  "grid_faces": "auto",
+  "avg_by_chapter": {
+   "ch9": 4.6,
+   "ch10": 4.2,
+   "ch11": 4.4,
+   "ch12": 4.8
+  },
+  "scoreboard": {
+   "start_years": 760,
+   "label": "IZANAGI LEFT",
+   "mode": "down",
+   "style": "blood",
+   "moment_years": null,
+   "moment_text": "1 LEFT",
+   "align": "landing",
+   "align_moment": true
+  },
+  "fade_in_s": 0.0,
+  "fade_out_s": 0.0,
+  "wl": {
+   "reuse_cap": 5,
+   "min_gap_s": 15,
+   "speaker_fallback": {},
+   "extra_who": [
+    "itachi",
+    "hiruzen",
+    "shisui",
+    "danzo",
+    "elders",
+    "uchiha_family",
+    "kurama",
+    "masked_man",
+    "root",
+    "sasuke",
+    "akatsuki",
+    "fugaku",
+    "anbu"
+   ],
+   "insert_bg": {},
+   "speaker_who": {
+    "ITACHI": [
+     "itachi"
+    ],
+    "HIRUZEN": [
+     "hiruzen"
+    ],
+    "KURAMA": [
+     "kurama"
+    ],
+    "MASKED_M": [
+     "masked_man",
+     "akatsuki"
+    ],
+    "MASKED_MAN": [
+     "masked_man",
+     "akatsuki"
+    ],
+    "SASUKE": [
+     "sasuke"
+    ]
+   },
+   "mention": {
+    "itachi": "\\bitachi\\b",
+    "shisui": "\\bshisui\\b",
+    "danzo": "\\bdanzo\\b",
+    "kurama": "\\b(fox|kurama)\\b"
+   },
+   "no_grade_scenes": [
+    "seal_mindscape",
+    "uchiha_flashback",
+    "memory"
+   ],
+   "windows": {},
+   "chapters": {
+    "ch9": {
+     "time": "night"
     },
-    "scoreboard": {
-      "start_years": 760,
-      "label": "IZANAGI LEFT",
-      "mode": "down",
-      "style": "blood",
-      "moment_years": null,
-      "moment_text": "1 LEFT",
-      "align": "landing",
-      "align_moment": true
+    "ch10": {
+     "time": "day"
     },
-    "fade_in_s": 0.0,
-    "fade_out_s": 0.0,
-    "wl": {
-      "reuse_cap": 5,
-      "min_gap_s": 45,
-      "speaker_fallback": {},
-      "extra_who": [
-        "orochimaru",
-        "kurama",
-        "shikamaru",
-        "choji",
-        "kiba",
-        "akamaru",
-        "neji",
-        "rock_lee",
-        "sound_four",
-        "kimimaro",
-        "itachi",
-        "shisui",
-        "hiruzen",
-        "uchiha_family",
-        "zabuza",
-        "kisame",
-        "gaara"
-      ],
-      "insert_bg": {},
-      "speaker_who": {
-        "SHIKAMARU": [
-          "shikamaru"
-        ],
-        "NEJI": [
-          "neji"
-        ],
-        "KURAMA": [
-          "kurama"
-        ],
-        "SAKURA": [
-          "sakura"
-        ],
-        "SASUKE": [
-          "sasuke"
-        ],
-        "KAKASHI": [
-          "kakashi"
-        ],
-        "CLONE": [
-          "naruto",
-          "naruto_clones"
-        ]
-      },
-      "mention": {},
-      "no_grade_scenes": [
-        "seal_mindscape",
-        "parents_flashback",
-        "uchiha_flashback",
-        "tsukuyomi"
-      ],
-      "windows": {},
-      "chapters": {},
-      "grid_faces": "auto"
+    "ch11": {
+     "time": "day"
     },
-    "grid_plan": [],
-    "extra_inserts": {},
-    "gap_exempt": [],
-    "captions": "kinetic"
+    "ch12": {
+     "time": "night"
+    }
+   },
+   "grid_faces": "auto",
+   "beats": {
+    "b026..b037": {
+     "time": "day"
+    },
+    "b119": {
+     "time": "night"
+    },
+    "b156": {
+     "time": "night"
+    },
+    "b202": {
+     "time": "night"
+    }
+   },
+   "frame_only": {
+    "ns_0313": [
+     "b004",
+     "b014",
+     "b021",
+     "b033",
+     "b034",
+     "b046",
+     "b050"
+    ],
+    "ns_0301": [
+     "b033",
+     "b034",
+     "b046",
+     "b064"
+    ],
+    "ns_0319": [
+     "b008",
+     "b022",
+     "b033",
+     "b037",
+     "b046",
+     "b056"
+    ],
+    "ns_0233": [
+     "b013",
+     "b030",
+     "b033",
+     "b044",
+     "b046",
+     "b059",
+     "b064"
+    ],
+    "ns_0214": [
+     "b007",
+     "b023",
+     "b033",
+     "b046",
+     "b048",
+     "b063"
+    ],
+    "ns_0307": [
+     "b033",
+     "b036",
+     "b046",
+     "b064"
+    ],
+    "ns_0325": [
+     "b017",
+     "b033",
+     "b040",
+     "b046",
+     "b052",
+     "b064"
+    ],
+    "ns_0332": [
+     "b067",
+     "b079",
+     "b098",
+     "b113"
+    ],
+    "ns_0221": [
+     "b075",
+     "b092",
+     "b113",
+     "b114"
+    ],
+    "ns_0350": [
+     "b069",
+     "b088",
+     "b101",
+     "b113",
+     "b116"
+    ],
+    "ns_0356": [
+     "b093",
+     "b113"
+    ],
+    "ns_0243": [
+     "b116",
+     "b119",
+     "b137",
+     "b156",
+     "b167",
+     "b191",
+     "b202",
+     "b203"
+    ],
+    "ns_0249": [
+     "b119",
+     "b129",
+     "b141",
+     "b156",
+     "b178",
+     "b202"
+    ],
+    "ns_0257": [
+     "b118",
+     "b119",
+     "b156",
+     "b158",
+     "b190",
+     "b202"
+    ],
+    "nr_2683": [
+     "b031",
+     "b085",
+     "b112",
+     "b154"
+    ],
+    "nr_2684": [
+     "b001"
+    ],
+    "nr_2467": [
+     "b001"
+    ],
+    "nr_2485": [
+     "b026",
+     "b049"
+    ],
+    "nr_2727": [
+     "b026",
+     "b049"
+    ],
+    "nr_2999": [
+     "b026",
+     "b046",
+     "b049"
+    ],
+    "nr_3014": [
+     "b026",
+     "b046",
+     "b049"
+    ],
+    "nr_3024": [
+     "b026",
+     "b046",
+     "b049"
+    ],
+    "nr_3040": [
+     "b024",
+     "b026",
+     "b049"
+    ],
+    "nr_2860": [
+     "b041",
+     "b068",
+     "b104",
+     "b131",
+     "b161"
+    ],
+    "nr_2794": [
+     "b001"
+    ],
+    "nr_3038": [
+     "b001"
+    ],
+    "nr_2533": [
+     "b126",
+     "b149",
+     "b168"
+    ]
+   }
+  },
+  "grid_plan": [
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b007",
+      "f": [
+       0,
+       0.3
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b007",
+      "f": [
+       0.3,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "g6",
+      "b": "b026",
+      "f": [
+       0,
+       0.6
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b026",
+      "f": [
+       0.6,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b031",
+      "f": [
+       0,
+       0.3
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b031",
+      "f": [
+       0.3,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b033",
+      "f": [
+       0,
+       0.3
+      ]
+     },
+     {
+      "k": "g9",
+      "b": "b033",
+      "f": [
+       0.3,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b034",
+      "f": [
+       0,
+       0.7919
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b034",
+      "f": [
+       0.7919,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "g16z",
+      "b": "b046",
+      "f": [
+       0,
+       0.6
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b046",
+      "f": [
+       0.6,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b049",
+      "f": [
+       0,
+       0.3
+      ]
+     },
+     {
+      "k": "g9",
+      "b": "b049",
+      "f": [
+       0.3,
+       0.75
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b049",
+      "f": [
+       0.75,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "g4",
+      "b": "b064",
+      "f": [
+       0,
+       0.55
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b064",
+      "f": [
+       0.55,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b067",
+      "f": [
+       0,
+       0.8244
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b067",
+      "f": [
+       0.8244,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b092",
+      "f": [
+       0,
+       0.8463
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b092",
+      "f": [
+       0.8463,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b113",
+      "f": [
+       0,
+       0.35
+      ]
+     },
+     {
+      "k": "g9",
+      "b": "b113",
+      "f": [
+       0.35,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b116",
+      "f": [
+       0,
+       0.7603
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b116",
+      "f": [
+       0.7603,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "g4",
+      "b": "b119",
+      "f": [
+       0,
+       0.7
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b119",
+      "f": [
+       0.7,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b155",
+      "f": [
+       0,
+       0.45
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b155",
+      "f": [
+       0.45,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "g4",
+      "b": "b156",
+      "f": [
+       0,
+       0.65
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b156",
+      "f": [
+       0.65,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b158",
+      "f": [
+       0,
+       0.8285
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b158",
+      "f": [
+       0.8285,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
+      "b": "b184",
+      "f": [
+       0,
+       0.55
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b184",
+      "f": [
+       0.55,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "g4",
+      "b": "b202",
+      "f": [
+       0,
+       0.847
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b202",
+      "f": [
+       0.847,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "extra_inserts": {},
+  "gap_exempt": [
+   "b031..b032",
+   "b086..b087",
+   "b153..b155"
+  ],
+  "captions": "kinetic",
+  "cut_n": {
+   "b001": 2,
+   "b002": 2,
+   "b003": 2,
+   "b004": 1,
+   "b005": 2,
+   "b006": 3,
+   "b007": 2,
+   "b008": 1,
+   "b009": 3,
+   "b010": 1,
+   "b011": 1,
+   "b012": 2,
+   "b013": 1,
+   "b014": 1,
+   "b015": 2,
+   "b016": 2,
+   "b017": 1,
+   "b018": 1,
+   "b019": 1,
+   "b020": 3,
+   "b021": 1,
+   "b022": 1,
+   "b023": 1,
+   "b024": 1,
+   "b025": 2,
+   "b026": 1,
+   "b027": 1,
+   "b028": 3,
+   "b029": 2,
+   "b030": 1,
+   "b031": 2,
+   "b032": 2,
+   "b033": 1,
+   "b034": 2,
+   "b035": 1,
+   "b036": 1,
+   "b037": 1,
+   "b038": 2,
+   "b039": 1,
+   "b040": 1,
+   "b041": 1,
+   "b042": 0,
+   "b043": 2,
+   "b044": 1,
+   "b045": 0,
+   "b046": 1,
+   "b047": 1,
+   "b048": 1,
+   "b049": 2,
+   "b050": 1,
+   "b051": 2,
+   "b052": 1,
+   "b053": 1,
+   "b054": 1,
+   "b055": 2,
+   "b056": 1,
+   "b057": 0,
+   "b058": 2,
+   "b059": 1,
+   "b060": 1,
+   "b061": 0,
+   "b062": 1,
+   "b063": 2,
+   "b064": 1,
+   "b065": 2,
+   "b066": 1,
+   "b067": 2,
+   "b068": 1,
+   "b069": 1,
+   "b070": 0,
+   "b071": 1,
+   "b072": 1,
+   "b073": 2,
+   "b074": 1,
+   "b075": 1,
+   "b076": 2,
+   "b077": 2,
+   "b078": 1,
+   "b079": 1,
+   "b080": 2,
+   "b081": 1,
+   "b082": 0,
+   "b083": 1,
+   "b084": 1,
+   "b085": 1,
+   "b086": 1,
+   "b087": 2,
+   "b088": 1,
+   "b089": 1,
+   "b090": 1,
+   "b091": 2,
+   "b092": 2,
+   "b093": 1,
+   "b094": 0,
+   "b095": 1,
+   "b096": 1,
+   "b097": 2,
+   "b098": 1,
+   "b099": 0,
+   "b100": 1,
+   "b101": 1,
+   "b102": 1,
+   "b103": 1,
+   "b104": 1,
+   "b105": 1,
+   "b106": 1,
+   "b107": 1,
+   "b108": 1,
+   "b109": 1,
+   "b110": 1,
+   "b111": 1,
+   "b112": 2,
+   "b113": 1,
+   "b114": 1,
+   "b115": 2,
+   "b116": 2,
+   "b117": 1,
+   "b118": 1,
+   "b119": 1,
+   "b120": 2,
+   "b121": 1,
+   "b122": 0,
+   "b123": 2,
+   "b124": 2,
+   "b125": 1,
+   "b126": 1,
+   "b127": 1,
+   "b128": 1,
+   "b129": 1,
+   "b130": 1,
+   "b131": 1,
+   "b132": 0,
+   "b133": 2,
+   "b134": 1,
+   "b135": 1,
+   "b136": 2,
+   "b137": 1,
+   "b138": 0,
+   "b139": 1,
+   "b140": 1,
+   "b141": 2,
+   "b142": 1,
+   "b143": 2,
+   "b144": 1,
+   "b145": 1,
+   "b146": 0,
+   "b147": 2,
+   "b148": 2,
+   "b149": 1,
+   "b150": 0,
+   "b151": 2,
+   "b152": 1,
+   "b153": 1,
+   "b154": 1,
+   "b155": 2,
+   "b156": 1,
+   "b157": 1,
+   "b158": 2,
+   "b159": 1,
+   "b160": 0,
+   "b161": 1,
+   "b162": 1,
+   "b163": 1,
+   "b164": 1,
+   "b165": 1,
+   "b166": 1,
+   "b167": 1,
+   "b168": 1,
+   "b169": 2,
+   "b170": 2,
+   "b171": 1,
+   "b172": 1,
+   "b173": 1,
+   "b174": 0,
+   "b175": 1,
+   "b176": 1,
+   "b177": 1,
+   "b178": 2,
+   "b179": 1,
+   "b180": 1,
+   "b181": 0,
+   "b182": 2,
+   "b183": 1,
+   "b184": 2,
+   "b185": 1,
+   "b186": 1,
+   "b187": 2,
+   "b188": 2,
+   "b189": 1,
+   "b190": 1,
+   "b191": 1,
+   "b192": 0,
+   "b193": 1,
+   "b194": 1,
+   "b195": 2,
+   "b196": 1,
+   "b197": 2,
+   "b198": 1,
+   "b199": 2,
+   "b200": 1,
+   "b201": 2,
+   "b202": 1,
+   "b203": 1,
+   "b204": 0,
+   "b205": 2,
+   "b206": 1
   }
+ },
+ "b001#0": {
+  "asset_id": "nr_0855",
+  "crop": {
+   "x": 0.5,
+   "y": 0.42,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp",
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.3
+  }
+ },
+ "b001#1": {
+  "asset_id": "nr_1054",
+  "crop": {
+   "x": 0.5,
+   "y": 0.067,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp"
+ },
+ "b002#0": {
+  "asset_id": "nr_2644",
+  "crop": {
+   "x": 1.0,
+   "y": 0.307,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "speed_burst",
+   "t": 0.0
+  }
+ },
+ "b002#1": {
+  "asset_id": "nr_0610",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp"
+ },
+ "b003#0": {
+  "asset_id": "nr_0702",
+  "crop": {
+   "x": 0.5,
+   "y": 0.6,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp",
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.4
+  }
+ },
+ "b003#1": {
+  "asset_id": "nr_2351",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b004#0": {
+  "asset_id": "ns_0313",
+  "crop": {
+   "x": 0.782,
+   "y": 0.686,
+   "zoom": 1.45
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b005#0": {
+  "asset_id": "nr_0629",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp"
+ },
+ "b005#1": {
+  "asset_id": "nr_3053",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b006#0": {
+  "asset_id": "nr_2367",
+  "crop": {
+   "x": 0.5,
+   "y": 0.208,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b006#1": {
+  "asset_id": "nr_0776",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b006#2": {
+  "asset_id": "nr_2363",
+  "crop": {
+   "x": 0.5,
+   "y": 0.361,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b007#0": {
+  "asset_id": "nr_0690",
+  "crop": {
+   "x": 0.5,
+   "y": 0.131,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp"
+ },
+ "b007#1": {
+  "asset_id": "ns_0214",
+  "crop": {
+   "x": 0.742,
+   "y": 0.473,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.641,
+     0.416
+    ],
+    "r": 47,
+    "t": 0.4,
+    "dur": 0.5
+   },
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 0.5,
+    "glow": 0.3
+   }
+  ],
+  "camera": "slow_push_in",
+  "cam_amp": 0.35
+ },
+ "b008#0": {
+  "asset_id": "ns_0319",
+  "crop": {
+   "x": 0.397,
+   "y": 0.489,
+   "zoom": 1.45
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.4,
+   "k": 4
+  }
+ },
+ "b009#0": {
+  "asset_id": "nr_2654",
+  "crop": {
+   "x": 0.5,
+   "y": 0.283,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": "night"
+ },
+ "b009#1": {
+  "asset_id": "nr_3006",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b009#2": {
+  "asset_id": "nr_2364",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b010#0": {
+  "asset_id": "nr_2967",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp",
+  "camera": "slow_push_in"
+ },
+ "b011#0": {
+  "asset_id": "nr_0316",
+  "crop": {
+   "x": 0.0,
+   "y": 0.37,
+   "zoom": 1.6
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b012#0": {
+  "asset_id": "nr_2353",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b012#1": {
+  "asset_id": "nr_1627",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.8
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b013#0": {
+  "asset_id": "ns_0233",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp",
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0,
+    "k": 0.5
+   },
+   {
+    "kind": "shake",
+    "t": 0.1,
+    "k": 8
+   }
+  ]
+ },
+ "b014#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_0702",
+    "crop": {
+     "x": 0.5,
+     "y": 0.62,
+     "zoom": 1.4
+    },
+    "speaker": "HIRUZEN",
+    "grade": "interior_lamp"
+   },
+   "b": {
+    "asset_id": "ns_0313",
+    "crop": {
+     "x": 0.5875,
+     "y": 0.5607,
+     "zoom": 1.4
+    }
+   }
+  }
+ },
+ "b015#0": {
+  "asset_id": "nr_3007",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b015#1": {
+  "asset_id": "nr_0626",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b016#0": {
+  "asset_id": "nr_0977",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b016#1": {
+  "asset_id": "nr_0944",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ],
+   "echoes": 2
+  }
+ },
+ "b017#0": {
+  "asset_id": "ns_0325",
+  "crop": {
+   "x": 0.701,
+   "y": 0.155,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp",
+  "camera": "slow_push_in"
+ },
+ "b018#0": {
+  "asset_id": "nr_0855",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp",
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.4
+  }
+ },
+ "b019#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "power": {
+    "kind": "memory",
+    "times": [
+     0.4
+    ]
+   },
+   "a": {
+    "asset_id": "nr_1054",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.35
+    },
+    "speaker": "HIRUZEN",
+    "grade": "interior_lamp"
+   },
+   "b": {
+    "asset_id": "nr_2401",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.3
+    }
+   }
+  }
+ },
+ "b020#0": {
+  "asset_id": "nr_3008",
+  "crop": {
+   "x": 0.05,
+   "y": 0.352,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "pan_rl"
+ },
+ "b020#1": {
+  "asset_id": "nr_1955",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b020#2": {
+  "asset_id": "nr_0653",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b021#0": {
+  "asset_id": "ns_0313",
+  "crop": {
+   "x": 0.635,
+   "y": 0.59,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp",
+  "power": {
+   "kind": "dim",
+   "v": 0.15,
+   "t": 0.5,
+   "v1": 0.4
+  },
+  "camera": "slow_push_in",
+  "cam_amp": 0.4
+ },
+ "b022#0": {
+  "asset_id": "ns_0319",
+  "crop": {
+   "x": 0.41,
+   "y": 0.485,
+   "zoom": 1.55
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b023#0": {
+  "asset_id": "ns_0214",
+  "crop": {
+   "x": 1.0,
+   "y": 0.532,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 14
+   }
+  ]
+ },
+ "b024#0": {
+  "asset_id": "nr_3040",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": {
+   "kind": "speed_burst",
+   "t": 0.0
+  }
+ },
+ "b025#0": {
+  "asset_id": "nr_0610",
+  "crop": {
+   "x": 0.5,
+   "y": 0.2,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": "interior_lamp"
+ },
+ "b025#1": {
+  "asset_id": "nr_2238",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "pan_lr"
+ },
+ "b026#1": {
+  "asset_id": "nr_3024",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "speed_burst",
+   "t": 0.0
+  }
+ },
+ "b027#0": {
+  "asset_id": "nr_0710",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": "mist",
+  "camera": "slow_push_in",
+  "cam_amp": 0.35
+ },
+ "b028#0": {
+  "asset_id": "nr_2787",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.0,
+   "k": 10
+  }
+ },
+ "b028#1": {
+  "asset_id": "nr_2772",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "impact",
+    "t": 0.2
+   }
+  ]
+ },
+ "b028#2": {
+  "asset_id": "nr_3090",
+  "crop": {
+   "x": 0.5,
+   "y": 0.325,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0,
+    "hue": "red"
+   },
+   {
+    "kind": "chroma",
+    "t": 0.2
+   }
+  ]
+ },
+ "b029#0": {
+  "asset_id": "nr_3091",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "chroma",
+   "t": 0.1
+  }
+ },
+ "b029#1": {
+  "asset_id": "nr_2410",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "speed_burst",
+   "t": 0.1
+  }
+ },
+ "b030#0": {
+  "asset_id": "ns_0233",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.45
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.0,
+   "k": 8
+  }
+ },
+ "b031#0": {
+  "asset_id": "nr_2683",
+  "crop": {
+   "x": 0.5,
+   "y": 0.235,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0
+   },
+   {
+    "kind": "seal",
+    "at": [
+     0.5,
+     0.45
+    ],
+    "t": 0.2,
+    "color": "blue"
+   }
+  ]
+ },
+ "b031#1": {
+  "asset_id": "sc_0241",
+  "crop": {
+   "x": 0.0,
+   "y": 0.0,
+   "zoom": 1.0
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0,
+    "hue": "white",
+    "flash": 5
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 16
+   },
+   {
+    "kind": "izanagi",
+    "t": 2.6,
+    "dur": 0.17
+   }
+  ]
+ },
+ "b032#0": {
+  "asset_id": "sc_0241",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "izanagi",
+   "t": 1.4,
+   "dur": 0.17
+  }
+ },
+ "b032#1": {
+  "asset_id": "sc_0241",
+  "crop": {
+   "x": 0.5,
+   "y": 0.257,
+   "zoom": 1.7
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "izanagi",
+    "t": 0.6,
+    "dur": 0.17
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 1.5,
+    "v1": 0.25
+   }
+  ]
+ },
+ "b033#0": {
+  "asset_id": "nr_2411",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "izanagi",
+   "t": 0.5,
+   "dur": 0.17
+  }
+ },
+ "b034#0": {
+  "asset_id": "ns_0313",
+  "crop": {
+   "x": 0.763,
+   "y": 0.665,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b034#1": {
+  "asset_id": "ns_0301",
+  "crop": {
+   "x": 0.72,
+   "y": 0.451,
+   "zoom": 1.6
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": [
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 0.05,
+    "glow": 0.6
+   },
+   {
+    "kind": "impact",
+    "t": 0.3,
+    "k": 0.6
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 0.4,
+    "v1": 0.3,
+    "dur": 1.6
+   },
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.5836,
+     0.4065
+    ],
+    "r": 90,
+    "t": 0.6,
+    "dur": 0.5
+   }
+  ]
+ },
+ "b035#0": {
+  "asset_id": "nr_1421",
+  "crop": {
+   "x": 0.5,
+   "y": 0.325,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.0,
+   "k": 0.5
+  }
+ },
+ "b036#0": {
+  "asset_id": "ns_0307",
+  "crop": {
+   "x": 0.733,
+   "y": 0.45,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b037#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.45,
+   "a": {
+    "asset_id": "nr_0837",
+    "crop": {
+     "x": 0.5,
+     "y": 0.4,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI"
+   },
+   "b": {
+    "asset_id": "ns_0319",
+    "crop": {
+     "x": 0.468,
+     "y": 0.4865,
+     "zoom": 1.5
+    }
+   }
+  }
+ },
+ "b038#0": {
+  "asset_id": "nr_3085",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.05
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.0
+  }
+ },
+ "b038#1": {
+  "asset_id": "nr_2770",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "impact",
+    "t": 0.3
+   },
+   {
+    "kind": "shake",
+    "t": 0.5,
+    "k": 10
+   }
+  ]
+ },
+ "b039#0": {
+  "asset_id": "nr_2641",
+  "crop": {
+   "x": 0.5,
+   "y": 0.45,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.2,
+   "k": 6
+  }
+ },
+ "b040#0": {
+  "asset_id": "ns_0325",
+  "crop": {
+   "x": 0.721,
+   "y": 0.132,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b041#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_1325",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.45
+    },
+    "speaker": "SASUKE",
+    "grade": "night"
+   },
+   "b": {
+    "asset_id": "nr_2860",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.35
+    },
+    "speaker": "NARUTO"
+   }
+  }
+ },
+ "b043#0": {
+  "asset_id": "nr_3095",
+  "crop": {
+   "x": 0.5,
+   "y": 0.284,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b043#1": {
+  "asset_id": "nr_3093",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b044#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_2787",
+    "crop": {
+     "x": 0.5,
+     "y": 0.38,
+     "zoom": 1.35
+    },
+    "speaker": "SASUKE"
+   },
+   "b": {
+    "asset_id": "ns_0233",
+    "crop": {
+     "x": 0.5005,
+     "y": 0.3338,
+     "zoom": 1.45
+    },
+    "speaker": "NARUTO"
+   }
+  }
+ },
+ "b046#1": {
+  "asset_id": "nr_3014",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "speed_burst",
+   "t": 0.0
+  }
+ },
+ "b047#0": {
+  "asset_id": "nr_1311",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "cam_amp": 0.3
+ },
+ "b048#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_3019",
+    "crop": {
+     "x": 0.5,
+     "y": 0.3,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI"
+   },
+   "b": {
+    "asset_id": "ns_0214",
+    "crop": {
+     "x": 0.641,
+     "y": 0.5047,
+     "zoom": 1.35
+    }
+   }
+  }
+ },
+ "b049#0": {
+  "asset_id": "nr_3033",
+  "crop": {
+   "x": 0.5,
+   "y": 0.283,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "impact",
+    "t": 0.2
+   }
+  ]
+ },
+ "b049#2": {
+  "asset_id": "nr_2485",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0,
+    "hue": "white",
+    "flash": 5
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 10
+   }
+  ]
+ },
+ "b050#0": {
+  "asset_id": "ns_0313",
+  "crop": {
+   "x": 0.806,
+   "y": 0.712,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.0,
+   "k": 6
+  }
+ },
+ "b051#0": {
+  "asset_id": "nr_0837",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b051#1": {
+  "asset_id": "nr_3092",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_pull_out"
+ },
+ "b052#0": {
+  "asset_id": "ns_0325",
+  "crop": {
+   "x": 0.672,
+   "y": 0.187,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b053#0": {
+  "asset_id": "nr_2380",
+  "crop": {
+   "x": 0.5,
+   "y": 0.122,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b054#0": {
+  "asset_id": "nr_2781",
+  "crop": {
+   "x": 0.5,
+   "y": 0.283,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "impact",
+    "t": 0.3
+   }
+  ]
+ },
+ "b055#0": {
+  "asset_id": "nr_2771",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.1
+  }
+ },
+ "b055#1": {
+  "asset_id": "nr_0613",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 10
+   },
+   {
+    "kind": "chroma",
+    "t": 0.1
+   }
+  ]
+ },
+ "b056#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "ns_0319",
+    "crop": {
+     "x": 0.468,
+     "y": 0.4908,
+     "zoom": 1.4
+    },
+    "speaker": "NARUTO"
+   },
+   "b": {
+    "asset_id": "nr_0211",
+    "crop": {
+     "x": 0.5,
+     "y": 0.3,
+     "zoom": 1.5
+    },
+    "speaker": "ITACHI"
+   }
+  }
+ },
+ "b058#0": {
+  "asset_id": "nr_1625",
+  "crop": {
+   "x": 0.7,
+   "y": 0.45,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.2,
+   "hue": "red"
+  }
+ },
+ "b058#1": {
+  "asset_id": "nr_2410",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "speed_burst",
+   "t": 0.0
+  }
+ },
+ "b059#0": {
+  "asset_id": "ns_0233",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.0
+  }
+ },
+ "b060#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_1311",
+    "crop": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI"
+   },
+   "b": {
+    "asset_id": "nr_2912",
+    "crop": {
+     "x": 0.25,
+     "y": 0.45,
+     "zoom": 1.6
+    },
+    "speaker": "SASUKE"
+   }
+  }
+ },
+ "b062#0": {
+  "asset_id": "nr_3092",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "shake",
+   "t": 3.5,
+   "k": 10
+  }
+ },
+ "b063#0": {
+  "asset_id": "nr_2773",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 16
+   }
+  ]
+ },
+ "b063#1": {
+  "asset_id": "ns_0214",
+  "crop": {
+   "x": 0.994,
+   "y": 0.503,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "izanagi",
+    "t": 0.3,
+    "dur": 0.17,
+    "src_at": [
+     0.641,
+     0.416
+    ]
+   },
+   {
+    "kind": "impact",
+    "t": 0.6,
+    "k": 0.6
+   }
+  ]
+ },
+ "b064#1": {
+  "asset_id": "ns_0301",
+  "crop": {
+   "x": 0.748,
+   "y": 0.46,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "izanagi",
+   "t": 0.4,
+   "dur": 0.17,
+   "src_at": [
+    0.5836,
+    0.4065
+   ]
+  }
+ },
+ "b065#0": {
+  "asset_id": "nr_2641",
+  "crop": {
+   "x": 0.5,
+   "y": 0.45,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "impact",
+    "t": 0.2
+   }
+  ]
+ },
+ "b065#1": {
+  "asset_id": "nr_2338",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.0,
+   "hue": "white",
+   "flash": 5
+  }
+ },
+ "b066#0": {
+  "asset_id": "nr_2968",
+  "crop": {
+   "x": 0.633,
+   "y": 0.924,
+   "zoom": 1.6
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.0,
+   "k": 5
+  }
+ },
+ "b067#0": {
+  "asset_id": "nr_3085",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": "mist",
+  "camera": "slow_push_in"
+ },
+ "b067#1": {
+  "asset_id": "ns_0332",
+  "crop": {
+   "x": 0.721,
+   "y": 0.427,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 0.05,
+    "glow": 0.6
+   },
+   {
+    "kind": "impact",
+    "t": 0.3,
+    "k": 0.6
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 0.4,
+    "v1": 0.3,
+    "dur": 1.6
+   },
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.5736,
+     0.367
+    ],
+    "r": 42,
+    "t": 0.6,
+    "dur": 0.5
+   }
+  ]
+ },
+ "b068#0": {
+  "asset_id": "nr_2860",
+  "crop": {
+   "x": 0.5,
+   "y": 0.22,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b069#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_1325",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.45
+    },
+    "speaker": "SASUKE"
+   },
+   "b": {
+    "asset_id": "ns_0350",
+    "crop": {
+     "x": 0.6822,
+     "y": 0.3837,
+     "zoom": 1.4
+    },
+    "speaker": "NARUTO"
+   }
+  }
+ },
+ "b071#0": {
+  "asset_id": "nr_3093",
+  "crop": {
+   "x": 0.5,
+   "y": 0.191,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b072#0": {
+  "asset_id": "nr_1265",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b073#0": {
+  "asset_id": "nr_3087",
+  "crop": {
+   "x": 0.5,
+   "y": 0.42,
+   "zoom": 1.85
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.3
+  }
+ },
+ "b073#1": {
+  "asset_id": "nr_3095",
+  "crop": {
+   "x": 0.5,
+   "y": 0.326,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "chroma",
+   "t": 0.2
+  }
+ },
+ "b074#0": {
+  "asset_id": "nr_3025",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b075#0": {
+  "asset_id": "ns_0221",
+  "crop": {
+   "x": 0.652,
+   "y": 0.76,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b076#0": {
+  "asset_id": "nr_0985",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b076#1": {
+  "asset_id": "nr_1072",
+  "crop": {
+   "x": 1.0,
+   "y": 0.4,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "speed_burst",
+   "t": 0.0
+  }
+ },
+ "b077#0": {
+  "asset_id": "nr_2777",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.05
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 16
+   }
+  ]
+ },
+ "b077#1": {
+  "asset_id": "nr_3033",
+  "crop": {
+   "x": 0.5,
+   "y": 0.307,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "chroma",
+    "t": 0.3
+   }
+  ]
+ },
+ "b078#0": {
+  "asset_id": "nr_1421",
+  "crop": {
+   "x": 0.5,
+   "y": 0.325,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b079#0": {
+  "asset_id": "ns_0332",
+  "crop": {
+   "x": 0.758,
+   "y": 0.432,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b080#0": {
+  "asset_id": "nr_2781",
+  "crop": {
+   "x": 0.5,
+   "y": 0.2,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "impact",
+    "t": 1.5,
+    "hue": "white",
+    "flash": 5
+   }
+  ]
+ },
+ "b080#1": {
+  "asset_id": "nr_2778",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.2
+  }
+ },
+ "b081#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "power": {
+    "kind": "shake",
+    "t": 3.0,
+    "k": 8
+   },
+   "a": {
+    "asset_id": "nr_3093",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI"
+   },
+   "b": {
+    "asset_id": "nr_2641",
+    "crop": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.35
+    },
+    "speaker": "SASUKE"
+   }
+  }
+ },
+ "b083#0": {
+  "asset_id": "nr_3009",
+  "crop": {
+   "x": 0.5,
+   "y": 0.287,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b084#0": {
+  "asset_id": "nr_2776",
+  "crop": {
+   "x": 1.0,
+   "y": 0.4,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "cam_amp": 0.3
+ },
+ "b085#0": {
+  "asset_id": "nr_2683",
+  "crop": {
+   "x": 0.5,
+   "y": 0.307,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "seal",
+   "at": [
+    0.5,
+    0.45
+   ],
+   "t": 0.3,
+   "color": "blue"
+  }
+ },
+ "b086#0": {
+  "asset_id": "sc_0242",
+  "crop": {
+   "x": 0.0,
+   "y": 0.0,
+   "zoom": 1.0
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0
+   },
+   {
+    "kind": "shake",
+    "t": 0.2,
+    "k": 10
+   }
+  ]
+ },
+ "b087#0": {
+  "asset_id": "sc_0242",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "izanagi",
+   "t": 1.0,
+   "dur": 0.17
+  }
+ },
+ "b087#1": {
+  "asset_id": "sc_0242",
+  "crop": {
+   "x": 0.5,
+   "y": 0.233,
+   "zoom": 1.6
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "izanagi",
+    "t": 0.5,
+    "dur": 0.17
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 1.2,
+    "v1": 0.3
+   }
+  ]
+ },
+ "b088#0": {
+  "asset_id": "ns_0350",
+  "crop": {
+   "x": 1.0,
+   "y": 0.025,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.3,
+   "k": 5
+  }
+ },
+ "b089#0": {
+  "asset_id": "nr_2912",
+  "crop": {
+   "x": 0.0,
+   "y": 0.408,
+   "zoom": 2.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.0
+  }
+ },
+ "b090#0": {
+  "asset_id": "nr_0211",
+  "crop": {
+   "x": 0.5,
+   "y": 0.156,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b091#0": {
+  "asset_id": "nr_2787",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b091#1": {
+  "asset_id": "nr_2621",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b092#0": {
+  "asset_id": "nr_2778",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.25
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b092#1": {
+  "asset_id": "ns_0221",
+  "crop": {
+   "x": 0.619,
+   "y": 0.675,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 0.05,
+    "glow": 0.6
+   },
+   {
+    "kind": "impact",
+    "t": 0.3,
+    "k": 0.6
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 0.4,
+    "v1": 0.3,
+    "dur": 1.6
+   },
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.54,
+     0.4785
+    ],
+    "r": 27,
+    "t": 0.6,
+    "dur": 0.5
+   }
+  ]
+ },
+ "b093#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_0933",
+    "crop": {
+     "x": 0.5,
+     "y": 0.4,
+     "zoom": 1.4
+    },
+    "speaker": "SASUKE"
+   },
+   "b": {
+    "asset_id": "ns_0356",
+    "crop": {
+     "x": 0.2986,
+     "y": 0.5408,
+     "zoom": 1.5
+    },
+    "speaker": "NARUTO"
+   }
+  }
+ },
+ "b095#0": {
+  "asset_id": "nr_2777",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ],
+   "echoes": 3
+  },
+  "camera": "slow_pull_out"
+ },
+ "b096#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.45,
+   "a": {
+    "asset_id": "nr_0837",
+    "crop": {
+     "x": 0.5,
+     "y": 0.4,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI"
+   },
+   "b": {
+    "asset_id": "nr_1421",
+    "crop": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.4
+    }
+   }
+  }
+ },
+ "b097#0": {
+  "asset_id": "nr_3085",
+  "crop": {
+   "x": 1.0,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b097#1": {
+  "asset_id": "nr_3092",
+  "crop": {
+   "x": 0.5,
+   "y": 0.2,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b098#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_0211",
+    "crop": {
+     "x": 0.5,
+     "y": 0.3,
+     "zoom": 1.5
+    },
+    "speaker": "ITACHI"
+   },
+   "b": {
+    "asset_id": "ns_0332",
+    "crop": {
+     "x": 0.5736,
+     "y": 0.4339,
+     "zoom": 1.35
+    },
+    "speaker": "NARUTO"
+   }
+  }
+ },
+ "b100#0": {
+  "asset_id": "nr_3087",
+  "crop": {
+   "x": 0.5,
+   "y": 0.42,
+   "zoom": 1.85
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b101#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "ns_0350",
+    "crop": {
+     "x": 0.6822,
+     "y": 0.3837,
+     "zoom": 1.4
+    },
+    "speaker": "NARUTO"
+   },
+   "b": {
+    "asset_id": "nr_2912",
+    "crop": {
+     "x": 0.25,
+     "y": 0.45,
+     "zoom": 1.5
+    }
+   }
+  }
+ },
+ "b102#0": {
+  "asset_id": "nr_1325",
+  "crop": {
+   "x": 0.5,
+   "y": 0.42,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": "night"
+ },
+ "b103#0": {
+  "asset_id": "nr_2654",
+  "crop": {
+   "x": 0.5,
+   "y": 0.307,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in"
+ },
+ "b104#0": {
+  "asset_id": "nr_2860",
+  "crop": {
+   "x": 0.5,
+   "y": 0.191,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b105#0": {
+  "asset_id": "nr_2356",
+  "crop": {
+   "x": 0.5,
+   "y": 0.45,
+   "zoom": 1.25
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b106#0": {
+  "asset_id": "nr_0494",
+  "crop": {
+   "x": 0.5,
+   "y": 0.45,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  },
+  "camera": "slow_push_in"
+ },
+ "b107#0": {
+  "asset_id": "nr_1311",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.6
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b108#0": {
+  "asset_id": "nr_2409",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "dim",
+   "v": 0.1,
+   "t": 3.0,
+   "v1": 0.3
+  }
+ },
+ "b109#0": {
+  "asset_id": "nr_1421",
+  "crop": {
+   "x": 0.5,
+   "y": 0.325,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b110#0": {
+  "asset_id": "nr_0985",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": [
+   {
+    "kind": "ray_sweep",
+    "t": 0.2
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 1.5,
+    "v1": 0.3
+   }
+  ]
+ },
+ "b111#0": {
+  "asset_id": "sc_0242",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "cam_amp": 0.3,
+  "power": [
+   {
+    "kind": "memory",
+    "times": [
+     0.2
+    ]
+   },
+   {
+    "kind": "izanagi",
+    "t": 1.2,
+    "dur": 0.17
+   }
+  ]
+ },
+ "b112#0": {
+  "asset_id": "nr_2912",
+  "crop": {
+   "x": 0.0,
+   "y": 0.408,
+   "zoom": 2.2
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b112#1": {
+  "asset_id": "nr_2683",
+  "crop": {
+   "x": 0.5,
+   "y": 0.235,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "seal",
+   "at": [
+    0.5,
+    0.45
+   ],
+   "t": 0.3,
+   "color": "blue"
+  }
+ },
+ "b113#0": {
+  "asset_id": "nr_2776",
+  "crop": {
+   "x": 1.0,
+   "y": 0.4,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "izanagi",
+   "t": 0.4,
+   "dur": 0.17
+  }
+ },
+ "b114#0": {
+  "asset_id": "ns_0221",
+  "crop": {
+   "x": 0.638,
+   "y": 0.725,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.2,
+   "k": 5
+  }
+ },
+ "b115#0": {
+  "asset_id": "nr_3089",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.3
+  }
+ },
+ "b115#1": {
+  "asset_id": "nr_3019",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b116#0": {
+  "asset_id": "ns_0350",
+  "crop": {
+   "x": 1.0,
+   "y": 0.064,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b116#1": {
+  "asset_id": "ns_0243",
+  "crop": {
+   "x": 0.722,
+   "y": 0.269,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 0.05,
+    "glow": 0.6
+   },
+   {
+    "kind": "impact",
+    "t": 0.3,
+    "k": 0.6
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 0.4,
+    "v1": 0.3,
+    "dur": 1.6
+   },
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.574,
+     0.343
+    ],
+    "r": 42,
+    "t": 0.6,
+    "dur": 0.5
+   }
+  ]
+ },
+ "b117#0": {
+  "asset_id": "nr_0959",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 10
+   }
+  ]
+ },
+ "b118#0": {
+  "asset_id": "ns_0257",
+  "crop": {
+   "x": 1.0,
+   "y": 0.362,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.0,
+   "k": 6
+  }
+ },
+ "b119#1": {
+  "asset_id": "nr_2777",
+  "crop": {
+   "x": 0.5,
+   "y": 0.25,
+   "zoom": 1.25
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "izanagi",
+   "t": 0.3,
+   "dur": 0.17
+  }
+ },
+ "b120#0": {
+  "asset_id": "nr_2787",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b120#1": {
+  "asset_id": "ns_0228",
+  "crop": {
+   "x": 0.897,
+   "y": 0.136,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b121#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "power": {
+    "kind": "impact",
+    "t": 0.0,
+    "k": 0.5
+   },
+   "a": {
+    "asset_id": "nr_1265",
+    "crop": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.35
+    },
+    "speaker": "SASUKE"
+   },
+   "b": {
+    "asset_id": "nr_1472",
+    "crop": {
+     "x": 0.5,
+     "y": 0.4,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI"
+   }
+  }
+ },
+ "b123#0": {
+  "asset_id": "nr_0837",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b123#1": {
+  "asset_id": "nr_3093",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b124#0": {
+  "asset_id": "nr_0985",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.45
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "dim",
+   "v": 0.1,
+   "t": 0.0,
+   "v1": 0.3
+  }
+ },
+ "b124#1": {
+  "asset_id": "nr_2360",
+  "crop": {
+   "x": 0.5,
+   "y": 0.285,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b125#0": {
+  "asset_id": "nr_2382",
+  "crop": {
+   "x": 0.5,
+   "y": 0.289,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "dim",
+   "v": 0.1,
+   "t": 3.0,
+   "v1": 0.35
+  }
+ },
+ "b126#0": {
+  "asset_id": "nr_2533",
+  "crop": {
+   "x": 0.72,
+   "y": 0.5,
+   "zoom": 2.2
+  },
+  "layout": "fill_force",
+  "grade": "mist"
+ },
+ "b127#0": {
+  "asset_id": "nr_3089",
+  "crop": {
+   "x": 0.5,
+   "y": 0.191,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "cam_amp": 0.3,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.4
+  }
+ },
+ "b128#0": {
+  "asset_id": "nr_3090",
+  "crop": {
+   "x": 0.5,
+   "y": 0.307,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b129#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "ns_0249",
+    "crop": {
+     "x": 0.659,
+     "y": 0.4686,
+     "zoom": 1.4
+    },
+    "speaker": "NARUTO"
+   },
+   "b": {
+    "asset_id": "nr_2409",
+    "crop": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.3
+    }
+   }
+  }
+ },
+ "b130#0": {
+  "asset_id": "nr_3019",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.3
+  }
+ },
+ "b131#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.6,
+   "a": {
+    "asset_id": "nr_3095",
+    "crop": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI"
+   },
+   "b": {
+    "asset_id": "nr_2860",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.35
+    },
+    "speaker": "NARUTO"
+   }
+  }
+ },
+ "b133#0": {
+  "asset_id": "nr_1472",
+  "crop": {
+   "x": 0.5,
+   "y": 0.379,
+   "zoom": 1.85
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b133#1": {
+  "asset_id": "nr_3086",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b134#0": {
+  "asset_id": "nr_2778",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b135#0": {
+  "asset_id": "nr_2968",
+  "crop": {
+   "x": 0.633,
+   "y": 0.924,
+   "zoom": 1.6
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b136#0": {
+  "asset_id": "ns_0228",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.05
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0,
+    "hue": "white",
+    "flash": 5
+   },
+   {
+    "kind": "impact",
+    "t": 0.1
+   }
+  ]
+ },
+ "b136#1": {
+  "asset_id": "nr_3085",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": "mist"
+ },
+ "b137#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.4,
+   "a": {
+    "asset_id": "nr_3093",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI"
+   },
+   "b": {
+    "asset_id": "ns_0243",
+    "crop": {
+     "x": 0.574,
+     "y": 0.4287,
+     "zoom": 1.4
+    },
+    "speaker": "NARUTO"
+   }
+  }
+ },
+ "b139#0": {
+  "asset_id": "nr_0936",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "memory",
+    "times": [
+     0.2
+    ]
+   },
+   {
+    "kind": "ray_sweep",
+    "t": 0.3
+   }
+  ],
+  "camera": "slow_push_in"
+ },
+ "b140#0": {
+  "asset_id": "nr_1325",
+  "crop": {
+   "x": 0.5,
+   "y": 0.42,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": "night"
+ },
+ "b141#0": {
+  "asset_id": "ns_0249",
+  "crop": {
+   "x": 1.0,
+   "y": 0.391,
+   "zoom": 1.45
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.0,
+   "k": 0.5
+  }
+ },
+ "b141#1": {
+  "asset_id": "nr_0594",
+  "crop": {
+   "x": 0.5,
+   "y": 0.129,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "memory",
+    "times": [
+     0.2
+    ]
+   },
+   {
+    "kind": "ray_sweep",
+    "t": 0.3
+   }
+  ]
+ },
+ "b142#0": {
+  "asset_id": "nr_2785",
+  "crop": {
+   "x": 0.5,
+   "y": 0.198,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b143#0": {
+  "asset_id": "nr_1917",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b143#1": {
+  "asset_id": "nr_1208",
+  "crop": {
+   "x": 0.5,
+   "y": 0.191,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.2
+   ]
+  }
+ },
+ "b144#0": {
+  "asset_id": "nr_3009",
+  "crop": {
+   "x": 0.5,
+   "y": 0.328,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "cam_amp": 0.3
+ },
+ "b145#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_0933",
+    "crop": {
+     "x": 0.5,
+     "y": 0.4,
+     "zoom": 1.4
+    },
+    "speaker": "SASUKE"
+   },
+   "b": {
+    "asset_id": "nr_3089",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.4
+    },
+    "grade": "night"
+   }
+  }
+ },
+ "b147#0": {
+  "asset_id": "nr_0211",
+  "crop": {
+   "x": 0.5,
+   "y": 0.169,
+   "zoom": 1.55
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.0,
+   "k": 0.6
+  }
+ },
+ "b147#1": {
+  "asset_id": "nr_3095",
+  "crop": {
+   "x": 0.5,
+   "y": 0.35,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b148#0": {
+  "asset_id": "nr_1238",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": {
+   "kind": "impact",
+   "t": 1.0,
+   "hue": "white",
+   "flash": 5
+  }
+ },
+ "b148#1": {
+  "asset_id": "nr_2773",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": {
+   "kind": "impact",
+   "t": 0.8,
+   "hue": "white",
+   "flash": 5
+  }
+ },
+ "b149#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.4,
+   "power": {
+    "kind": "speed_burst",
+    "t": 2.6
+   },
+   "a": {
+    "asset_id": "nr_2533",
+    "crop": {
+     "x": 0.65,
+     "y": 0.45,
+     "zoom": 1.5
+    },
+    "speaker": "NARUTO",
+    "grade": "night"
+   },
+   "b": {
+    "asset_id": "nr_2781",
+    "crop": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.35
+    },
+    "speaker": "SASUKE"
+   }
+  }
+ },
+ "b151#0": {
+  "asset_id": "nr_1511",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.05
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 16
+   }
+  ]
+ },
+ "b151#1": {
+  "asset_id": "nr_3033",
+  "crop": {
+   "x": 0.5,
+   "y": 0.283,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "impact",
+    "t": 0.4,
+    "hue": "white",
+    "flash": 5
+   }
+  ]
+ },
+ "b152#0": {
+  "asset_id": "nr_3087",
+  "crop": {
+   "x": 0.5,
+   "y": 0.42,
+   "zoom": 1.85
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in"
+ },
+ "b153#0": {
+  "asset_id": "sc_0243",
+  "crop": {
+   "x": 0.0,
+   "y": 0.0,
+   "zoom": 1.0
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "cam_amp": 0.35
+ },
+ "b154#0": {
+  "asset_id": "nr_2683",
+  "crop": {
+   "x": 0.5,
+   "y": 0.327,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": {
+   "kind": "seal",
+   "at": [
+    0.5,
+    0.45
+   ],
+   "t": 0.1,
+   "color": "blue"
+  }
+ },
+ "b155#0": {
+  "asset_id": "sc_0243",
+  "crop": {
+   "x": 1.0,
+   "y": 0.5,
+   "zoom": 1.6
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "cam_amp": 0.3
+ },
+ "b155#1": {
+  "asset_id": "nr_2338",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0,
+    "hue": "white",
+    "flash": 5
+   },
+   {
+    "kind": "izanagi",
+    "t": 0.6,
+    "dur": 0.17
+   },
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 1.2,
+    "glow": 0.6
+   }
+  ]
+ },
+ "b156#1": {
+  "asset_id": "nr_0613",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "izanagi",
+    "t": 0.3,
+    "dur": 0.17
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 10
+   }
+  ]
+ },
+ "b157#0": {
+  "asset_id": "nr_1265",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": {
+   "kind": "impact",
+   "t": 0.0,
+   "hue": "white",
+   "flash": 5
+  }
+ },
+ "b158#0": {
+  "asset_id": "nr_0710",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": "mist",
+  "camera": "slow_push_in"
+ },
+ "b158#1": {
+  "asset_id": "ns_0257",
+  "crop": {
+   "x": 1.0,
+   "y": 0.362,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 0.05,
+    "glow": 0.6
+   },
+   {
+    "kind": "impact",
+    "t": 0.3,
+    "k": 0.6
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 0.4,
+    "v1": 0.3,
+    "dur": 1.6
+   },
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.675,
+     0.375
+    ],
+    "r": 44,
+    "t": 0.6,
+    "dur": 0.5
+   }
+  ]
+ },
+ "b159#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_1421",
+    "crop": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.4
+    },
+    "speaker": "SASUKE"
+   },
+   "b": {
+    "asset_id": "nr_3089",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.35
+    },
+    "speaker": "ITACHI",
+    "grade": "night"
+   }
+  }
+ },
+ "b161#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_2860",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.35
+    },
+    "speaker": "NARUTO"
+   },
+   "b": {
+    "asset_id": "nr_0985",
+    "crop": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.4
+    },
+    "grade": "night"
+   }
+  }
+ },
+ "b162#0": {
+  "asset_id": "nr_3090",
+  "crop": {
+   "x": 0.5,
+   "y": 0.325,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.3
+  }
+ },
+ "b163#0": {
+  "asset_id": "nr_3009",
+  "crop": {
+   "x": 0.5,
+   "y": 0.328,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b164#0": {
+  "asset_id": "nr_1443",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.3
+  }
+ },
+ "b165#0": {
+  "asset_id": "nr_0739",
+  "crop": {
+   "x": 0.5,
+   "y": 0.153,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": "night"
+ },
+ "b166#0": {
+  "asset_id": "ns_0228",
+  "crop": {
+   "x": 0.897,
+   "y": 0.136,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": [
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.7395,
+     0.258
+    ],
+    "r": 38,
+    "t": 1.0,
+    "dur": 0.5
+   },
+   {
+    "kind": "impact",
+    "t": 1.0,
+    "k": 0.5
+   }
+  ]
+ },
+ "b167#0": {
+  "asset_id": "ns_0243",
+  "crop": {
+   "x": 0.599,
+   "y": 0.329,
+   "zoom": 2.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "cam_amp": 0.3,
+  "power": {
+   "kind": "dim",
+   "v": 0.2,
+   "t": 0.0,
+   "v1": 0.45
+  }
+ },
+ "b168#0": {
+  "asset_id": "nr_2533",
+  "crop": {
+   "x": 0.72,
+   "y": 0.5,
+   "zoom": 2.2
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": {
+   "kind": "shake",
+   "t": 0.0,
+   "k": 5
+  }
+ },
+ "b169#0": {
+  "asset_id": "nr_2378",
+  "crop": {
+   "x": 0.5,
+   "y": 0.256,
+   "zoom": 1.25
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b169#1": {
+  "asset_id": "nr_0991",
+  "crop": {
+   "x": 0.5,
+   "y": 0.124,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_pull_out"
+ },
+ "b170#0": {
+  "asset_id": "nr_2785",
+  "crop": {
+   "x": 0.5,
+   "y": 0.198,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": {
+   "kind": "speed_burst",
+   "t": 0.0
+  }
+ },
+ "b170#1": {
+  "asset_id": "sc_0243",
+  "crop": {
+   "x": 0.8,
+   "y": 0.5,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b171#0": {
+  "asset_id": "nr_0933",
+  "crop": {
+   "x": 0.5,
+   "y": 0.15,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in"
+ },
+ "b172#0": {
+  "asset_id": "nr_1443",
+  "crop": {
+   "x": 0.5,
+   "y": 0.22,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in",
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.3
+  }
+ },
+ "b173#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_3009",
+    "crop": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.45
+    },
+    "speaker": "SASUKE"
+   },
+   "b": {
+    "asset_id": "nr_0739",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI",
+    "grade": "night"
+   }
+  }
+ },
+ "b175#0": {
+  "asset_id": "nr_2787",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null
+ },
+ "b176#0": {
+  "asset_id": "nr_1311",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in"
+ },
+ "b177#0": {
+  "asset_id": "nr_3087",
+  "crop": {
+   "x": 0.5,
+   "y": 0.42,
+   "zoom": 1.85
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_pull_out"
+ },
+ "b178#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_0985",
+    "crop": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI",
+    "grade": "night"
+   },
+   "b": {
+    "asset_id": "ns_0249",
+    "crop": {
+     "x": 0.659,
+     "y": 0.4686,
+     "zoom": 1.4
+    }
+   }
+  }
+ },
+ "b178#1": {
+  "asset_id": "nr_2352",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b179#0": {
+  "asset_id": "ns_0228",
+  "crop": {
+   "x": 0.897,
+   "y": 0.136,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": "night"
+ },
+ "b180#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_0837",
+    "crop": {
+     "x": 0.5,
+     "y": 0.4,
+     "zoom": 1.4
+    },
+    "speaker": "ITACHI",
+    "grade": "night"
+   },
+   "b": {
+    "asset_id": "nr_2785",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.4
+    },
+    "speaker": "SASUKE",
+    "grade": "night"
+   }
+  }
+ },
+ "b182#0": {
+  "asset_id": "nr_0627",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b182#1": {
+  "asset_id": "nr_0945",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b183#0": {
+  "asset_id": "nr_1443",
+  "crop": {
+   "x": 0.5,
+   "y": 0.26,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in",
+  "cam_amp": 0.3
+ },
+ "b184#0": {
+  "asset_id": "nr_2784",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "cam_amp": 0.3
+ },
+ "b184#1": {
+  "asset_id": "sc_0243",
+  "crop": {
+   "x": 1.0,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "surge",
+   "tone": "gold",
+   "t": 0.6,
+   "glow": 0.4
+  }
+ },
+ "b185#0": {
+  "asset_id": "nr_0933",
+  "crop": {
+   "x": 0.5,
+   "y": 0.178,
+   "zoom": 1.45
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": {
+   "kind": "shake",
+   "t": 0.1,
+   "k": 8
+  }
+ },
+ "b186#0": {
+  "asset_id": "nr_2773",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": "mist",
+  "camera": "slow_pull_out"
+ },
+ "b187#0": {
+  "asset_id": "nr_1245",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0
+   },
+   {
+    "kind": "shake",
+    "t": 0.0,
+    "k": 14
+   }
+  ]
+ },
+ "b187#1": {
+  "asset_id": "nr_2783",
+  "crop": {
+   "x": 0.5,
+   "y": 0.22,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b188#0": {
+  "asset_id": "nr_0925",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b188#1": {
+  "asset_id": "nr_1207",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b189#0": {
+  "asset_id": "nr_2381",
+  "crop": {
+   "x": 0.5,
+   "y": 0.21,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b190#0": {
+  "asset_id": "ns_0257",
+  "crop": {
+   "x": 1.0,
+   "y": 0.365,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in"
+ },
+ "b191#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.5,
+   "a": {
+    "asset_id": "nr_1325",
+    "crop": {
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.45
+    },
+    "speaker": "SASUKE",
+    "grade": "night"
+   },
+   "b": {
+    "asset_id": "ns_0243",
+    "crop": {
+     "x": 0.574,
+     "y": 0.4258,
+     "zoom": 1.45
+    },
+    "speaker": "NARUTO"
+   }
+  }
+ },
+ "b193#0": {
+  "asset_id": "nr_3009",
+  "crop": {
+   "x": 0.5,
+   "y": 0.352,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b194#0": {
+  "asset_id": "nr_2968",
+  "crop": {
+   "x": 0.633,
+   "y": 0.924,
+   "zoom": 1.6
+  },
+  "layout": "fill_force",
+  "grade": "night"
+ },
+ "b195#0": {
+  "asset_id": "nr_2856",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.1
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b195#1": {
+  "asset_id": "nr_3085",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.25
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b196#0": {
+  "asset_id": "nr_0598",
+  "crop": {
+   "x": 0.5,
+   "y": 0.291,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0,
+    "k": 0.5
+   },
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.5,
+     0.45
+    ],
+    "r": 60,
+    "t": 0.2
+   }
+  ]
+ },
+ "b197#0": {
+  "asset_id": "nr_2788",
+  "crop": {
+   "x": 0.5,
+   "y": 0.2,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.2
+  }
+ },
+ "b197#1": {
+  "asset_id": "nr_3101",
+  "crop": {
+   "x": 0.995,
+   "y": 0.276,
+   "zoom": 1.8
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b198#0": {
+  "asset_id": "nr_0925",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "shake",
+   "t": 0.0,
+   "k": 6
+  }
+ },
+ "b199#0": {
+  "asset_id": "nr_2922",
+  "crop": {
+   "x": 0.5,
+   "y": 0.4,
+   "zoom": 1.3
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "ray_sweep",
+   "t": 0.3
+  }
+ },
+ "b199#1": {
+  "asset_id": "nr_0653",
+  "crop": {
+   "x": 0.5,
+   "y": 0.2,
+   "zoom": 1.2
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "memory",
+   "times": [
+    0.3
+   ]
+  }
+ },
+ "b200#0": {
+  "asset_id": "nr_1245",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": {
+   "kind": "impact",
+   "t": 0.0
+  }
+ },
+ "b201#0": {
+  "asset_id": "nr_3098",
+  "crop": {
+   "x": 1.0,
+   "y": 0.414,
+   "zoom": 2.4
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "speed_burst",
+    "t": 0.0
+   },
+   {
+    "kind": "impact",
+    "t": 0.1
+   }
+  ]
+ },
+ "b201#1": {
+  "asset_id": "nr_2783",
+  "crop": {
+   "x": 0.5,
+   "y": 0.26,
+   "zoom": 1.5
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "power": [
+   {
+    "kind": "impact",
+    "t": 0.0,
+    "hue": "white",
+    "flash": 5
+   },
+   {
+    "kind": "shake",
+    "t": 0.1,
+    "k": 10
+   },
+   {
+    "kind": "izanagi",
+    "t": 1.6,
+    "dur": 0.17
+   }
+  ]
+ },
+ "b202#1": {
+  "asset_id": "ns_0228",
+  "crop": {
+   "x": 0.897,
+   "y": 0.136,
+   "zoom": 2.0
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "power": [
+   {
+    "kind": "surge",
+    "tone": "gold",
+    "t": 0.05,
+    "glow": 0.6
+   },
+   {
+    "kind": "impact",
+    "t": 0.3,
+    "k": 0.6
+   },
+   {
+    "kind": "dim",
+    "v": 0.1,
+    "t": 0.4,
+    "v1": 0.3,
+    "dur": 1.6
+   },
+   {
+    "kind": "eye_open",
+    "src_at": [
+     0.7395,
+     0.258
+    ],
+    "r": 38,
+    "t": 0.6,
+    "dur": 0.5
+   }
+  ]
+ },
+ "b203#0": {
+  "duo": {
+   "variant": "side",
+   "big": 0,
+   "react": 0.4,
+   "a": {
+    "asset_id": "ns_0243",
+    "crop": {
+     "x": 0.574,
+     "y": 0.4258,
+     "zoom": 1.45
+    },
+    "speaker": "NARUTO"
+   },
+   "b": {
+    "asset_id": "nr_2921",
+    "crop": {
+     "x": 0.72,
+     "y": 0.45,
+     "zoom": 1.4
+    }
+   }
+  }
+ },
+ "b205#0": {
+  "asset_id": "nr_0808",
+  "crop": {
+   "x": 0.5,
+   "y": 0.45,
+   "zoom": 1.25
+  },
+  "layout": "fill_force",
+  "grade": "night",
+  "camera": "slow_push_in"
+ },
+ "b205#1": {
+  "asset_id": "nr_2409",
+  "crop": {
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1.35
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in"
+ },
+ "b206#0": {
+  "asset_id": "nr_0761",
+  "crop": {
+   "x": 0.5,
+   "y": 0.117,
+   "zoom": 1.15
+  },
+  "layout": "fill_force",
+  "grade": null,
+  "camera": "slow_push_in",
+  "cam_amp": 0.4
+ }
 }

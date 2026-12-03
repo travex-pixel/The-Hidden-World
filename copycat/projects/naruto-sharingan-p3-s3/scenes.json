@@ -1,0 +1,309 @@
+{
+ "scenes": [
+  {
+   "id": "sc_0241",
+   "name": "naruto_in_the_black_fire",
+   "note": "Naruto (15, Shisui's eye dimmed 0.2: real ns_0313 <- nr_2342) swapped into Itachi's black Amaterasu fire (real nr_2411 behind him and rising in front of him)",
+   "subjects": [
+    "naruto",
+    "naruto_sharingan",
+    "itachi"
+   ],
+   "mood": [
+    "epic",
+    "ominous"
+   ],
+   "time": "night",
+   "location": "uchiha_hideout",
+   "shotType": "medium",
+   "bg": {
+    "asset": "nr_2411",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "z": 8,
+    "blur": 2.0,
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "grade": {
+     "exp": -0.25,
+     "sat": 0.9
+    }
+   },
+   "layers": [
+    {
+     "asset": "ns_0313",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.05,
+       0.0,
+       0.95,
+       1.0
+      ],
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "x": 0.5,
+     "y": 1.12,
+     "h": 1.22,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "exp": -0.05,
+      "sat": 1.0,
+      "tint": [
+       1.08,
+       0.92,
+       0.8
+      ],
+      "match": 0.25
+     },
+     "rim": {
+      "k": 0.9,
+      "width": 5,
+      "color": [
+       1.0,
+       0.6,
+       0.25
+      ]
+     },
+     "wrap": 0.5,
+     "soften": 0.2
+    },
+    {
+     "type": "plate",
+     "asset": "nr_2411",
+     "crop": [
+      0.0,
+      0.35,
+      1.0,
+      1.0
+     ],
+     "z": 0.8,
+     "top": 0.7,
+     "fade": [
+      0.0,
+      0.3
+     ],
+     "grade": {
+      "exp": -0.1
+     }
+    }
+   ],
+   "light": {
+    "dir": [
+     0,
+     1
+    ],
+    "color": [
+     1.0,
+     0.6,
+     0.3
+    ],
+    "k": 0.6
+   },
+   "atmosphere": {
+    "embers": {
+     "count": 70,
+     "speed": 1.2
+    },
+    "bloom": 0.35
+   },
+   "grade": {
+    "preset": "dusk",
+    "k": 0.3
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.9
+   }
+  },
+  {
+   "id": "sc_0242",
+   "name": "naruto_in_the_red_fist",
+   "note": "Naruto (15, Shisui's eye dimmed 0.4: real ns_0221 <- nr_2992) inside the red chakra of Itachi's Susanoo (real nr_2777, the red ribs and swirls)",
+   "subjects": [
+    "naruto",
+    "naruto_sharingan",
+    "itachi"
+   ],
+   "mood": [
+    "epic",
+    "ominous"
+   ],
+   "time": "day",
+   "location": "uchiha_hideout",
+   "shotType": "closeup",
+   "bg": {
+    "asset": "nr_2777",
+    "crop": [
+     0.3,
+     0.04,
+     0.95,
+     0.68
+    ],
+    "z": 8,
+    "blur": 1.5,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "grade": {
+     "exp": -0.15,
+     "sat": 1.05
+    }
+   },
+   "layers": [
+    {
+     "asset": "ns_0221",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.0,
+       0.0,
+       0.85,
+       1.0
+      ],
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "x": 0.5,
+     "y": 1.0,
+     "h": 1.16,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "exp": -0.1,
+      "sat": 1.0,
+      "tint": [
+       1.1,
+       0.9,
+       0.86
+      ],
+      "match": 0.3
+     },
+     "rim": {
+      "k": 1.0,
+      "width": 6,
+      "color": [
+       1.0,
+       0.25,
+       0.15
+      ]
+     },
+     "wrap": 0.55,
+     "soften": 0.2
+    }
+   ],
+   "light": {
+    "dir": [
+     1,
+     -0.3
+    ],
+    "color": [
+     1.0,
+     0.3,
+     0.2
+    ],
+    "k": 0.7
+   },
+   "atmosphere": {
+    "embers": {
+     "count": 40,
+     "speed": 0.8
+    },
+    "bloom": 0.3
+   },
+   "grade": "none",
+   "camera": {
+    "move": "push_in",
+    "amp": 1.0,
+    "shake": [
+     {
+      "t": 0.6,
+      "k": 6,
+      "dur": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "sc_0243",
+   "name": "rain_on_the_broken_hall",
+   "note": "Rain through the broken roof of the Uchiha hideout hall (real nr_3085, the dark hall, with rain and mist)",
+   "subjects": [
+    "itachi",
+    "sasuke"
+   ],
+   "mood": [
+    "sad"
+   ],
+   "time": "night",
+   "location": "uchiha_hideout",
+   "shotType": "wide",
+   "bg": {
+    "asset": "nr_3085",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "z": 6,
+    "blur": 0.0,
+    "focus": [
+     0.55,
+     0.55
+    ],
+    "grade": {
+     "exp": 0.25,
+     "sat": 0.8
+    }
+   },
+   "layers": [],
+   "atmosphere": {
+    "rain": {
+     "z": 2.0,
+     "k": 0.8,
+     "density": 1.0,
+     "angle": 8,
+     "speed": 1.0
+    },
+    "mist": {
+     "z": 3.0,
+     "k": 0.35,
+     "y0": 0.6,
+     "y1": 1.0,
+     "drift": 0.01,
+     "color": [
+      0.45,
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "grade": {
+    "preset": "rain",
+    "k": 0.6
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.6
+   }
+  }
+ ]
+}
