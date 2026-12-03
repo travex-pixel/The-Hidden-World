@@ -560,6 +560,254 @@
     "amp": 0.7
    },
    "dropped": "not convincing at full size: Naruto is only a head fragment on the ground"
+  },
+  {
+   "id": "sc_0201",
+   "name": "sea_of_trees_streets_night",
+   "note": "The wood takes the streets at night: the real Wood Release frame nr_0740 (trees bursting up through a street grid, from above) graded to night with drifting dust and a slow push",
+   "subjects": [
+    "wood",
+    "konoha"
+   ],
+   "mood": [
+    "ominous",
+    "action"
+   ],
+   "time": "night",
+   "location": "village_night",
+   "shotType": "wide",
+   "bg": {
+    "asset": "nr_0740",
+    "z": 5,
+    "blur": 0.0,
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "layers": [],
+   "light": {
+    "dir": [
+     0.3,
+     -1
+    ],
+    "color": [
+     0.75,
+     0.82,
+     1.0
+    ],
+    "k": 0.3
+   },
+   "fog": {
+    "color": [
+     0.2,
+     0.24,
+     0.32
+    ],
+    "density": 0.004
+   },
+   "atmosphere": {
+    "dust": {
+     "count": 70
+    },
+    "mist": {
+     "z": 3,
+     "k": 0.15,
+     "y0": 0.3,
+     "y1": 1.0,
+     "drift": 0.3,
+     "color": [
+      0.35,
+      0.4,
+      0.5
+     ]
+    }
+   },
+   "grade": {
+    "preset": "night",
+    "k": 0.75,
+    "exp": 0.25
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 1.0,
+    "shake": [
+     {
+      "t": 0.3,
+      "k": 10,
+      "dur": 0.5
+     }
+    ]
+   },
+   "still_t": 0.5
+  },
+  {
+   "id": "sc_0202",
+   "name": "sea_of_trees_sunrise",
+   "note": "The wood's last grab at sunrise: the real Wood Release frame nr_0740 under a sunrise grade with low god-rays and dust",
+   "subjects": [
+    "wood",
+    "konoha"
+   ],
+   "mood": [
+    "action",
+    "epic"
+   ],
+   "time": "dusk",
+   "location": "village_day",
+   "shotType": "wide",
+   "bg": {
+    "asset": "nr_0740",
+    "z": 5,
+    "blur": 0.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "layers": [],
+   "light": {
+    "dir": [
+     -0.6,
+     -1
+    ],
+    "color": [
+     1.0,
+     0.82,
+     0.6
+    ],
+    "k": 0.6
+   },
+   "atmosphere": {
+    "dust": {
+     "count": 60
+    },
+    "rays": {
+     "at": [
+      0.1,
+      -0.05
+     ],
+     "z": 6,
+     "k": 0.5,
+     "count": 12,
+     "spread": [
+      10,
+      80
+     ],
+     "sweep": 1.0,
+     "color": [
+      1.0,
+      0.85,
+      0.6
+     ]
+    },
+    "bloom": 0.3
+   },
+   "grade": {
+    "preset": "sunset",
+    "k": 0.9
+   },
+   "camera": {
+    "move": "pull_out",
+    "amp": 1.0
+   },
+   "still_t": 0.5,
+   "dropped": "not convincing: a top-down grey street under a sunset grade reads purple and murky, not sunrise; a graded real frame does it better"
+  },
+  {
+   "id": "sc_0203",
+   "name": "naruto_leaps_at_sunrise",
+   "note": "Naruto comes off the roof at sunrise: a real leaping teen Naruto (nr_3014, the near clone, cut edge at the frame edge) over the real sunrise nr_1870, rim-lit from the sun",
+   "subjects": [
+    "naruto"
+   ],
+   "mood": [
+    "action",
+    "epic"
+   ],
+   "time": "dusk",
+   "location": "village_day",
+   "shotType": "medium",
+   "bg": {
+    "asset": "nr_1870",
+    "z": 8,
+    "blur": 2.0,
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "layers": [
+    {
+     "asset": "nr_3014",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.58,
+       0.22,
+       1.0,
+       1.0
+      ],
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "x": 0.66,
+     "y": 1.0,
+     "h": 0.9,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.4,
+      "exp": -0.25
+     },
+     "rim": {
+      "k": 1.0,
+      "width": 5,
+      "color": [
+       1.0,
+       0.85,
+       0.6
+      ]
+     },
+     "wrap": 0.45
+    }
+   ],
+   "light": {
+    "dir": [
+     -0.3,
+     -1
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.62
+    ],
+    "k": 0.8
+   },
+   "atmosphere": {
+    "dust": {
+     "count": 40
+    },
+    "bloom": 0.35
+   },
+   "grade": {
+    "preset": "sunset",
+    "k": 0.6
+   },
+   "camera": {
+    "move": "push_lr",
+    "amp": 1.0
+   },
+   "still_t": 0.5,
+   "dropped": "fake: the matte keeps a slab of the gorge behind him and a hard vertical cut; he floats over the sun"
   }
  ]
 }

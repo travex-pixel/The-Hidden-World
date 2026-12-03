@@ -1,0 +1,127 @@
+{
+ "scenes": [
+  {
+   "id": "sc_0221",
+   "name": "sasuke_over_the_white_snake",
+   "note": "Shippuden Sasuke (white shirt, Chidori blade lowered; real nr_2641) standing over the collapsed mass of Orochimaru's white snakes in the dark (real nr_2733, the kill, ep 115)",
+   "subjects": [
+    "sasuke",
+    "orochimaru"
+   ],
+   "mood": [
+    "ominous",
+    "epic"
+   ],
+   "time": "night",
+   "location": "hideout",
+   "shotType": "medium",
+   "bg": {
+    "asset": "nr_2733",
+    "crop": [
+     0.0,
+     0.58,
+     0.5,
+     1.0
+    ],
+    "z": 8,
+    "blur": 3.0,
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "grade": {
+     "exp": -0.55,
+     "sat": 0.7
+    }
+   },
+   "layers": [
+    {
+     "asset": "nr_2641",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.25,
+       0.0,
+       0.9,
+       1.0
+      ],
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "x": 0.52,
+     "y": 1.0,
+     "h": 0.92,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "exp": -0.35,
+      "sat": 0.85,
+      "match": 0.4
+     },
+     "rim": {
+      "k": 0.7,
+      "width": 4,
+      "color": [
+       0.75,
+       0.6,
+       1.0
+      ]
+     },
+     "wrap": 0.45,
+     "soften": 0.3
+    },
+    {
+     "type": "mist",
+     "z": 2.0,
+     "k": 0.45,
+     "y0": 0.72,
+     "y1": 1.0,
+     "color": [
+      0.45,
+      0.38,
+      0.5
+     ],
+     "drift": 0.012
+    }
+   ],
+   "light": {
+    "dir": [
+     -0.4,
+     -1
+    ],
+    "color": [
+     0.8,
+     0.7,
+     1.0
+    ],
+    "k": 0.6
+   },
+   "fog": {
+    "color": [
+     0.3,
+     0.25,
+     0.35
+    ],
+    "density": 0.04
+   },
+   "atmosphere": {
+    "dust": {
+     "count": 50
+    },
+    "bloom": 0.3
+   },
+   "grade": {
+    "preset": "night",
+    "k": 0.45
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.8
+   }
+  }
+ ]
+}

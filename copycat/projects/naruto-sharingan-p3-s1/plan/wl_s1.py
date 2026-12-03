@@ -52,6 +52,7 @@ nr_3014|forest|day|naruto_clones|shout|wide|teen clones leaping with kunai over 
 nr_3013|village_day|day|naruto_clones|grin|medium|teen clones in a row with signs
 nr_2557|object|day|naruto|determined|closeup|a Rasengan in an open hand
 nr_2444|village_day|day|naruto|grin|wide|teen Naruto on a pole above the Leaf, Hokage faces behind
+nr_2731|neutral_portrait|day|naruto|neutral|medium|crop RIGHT: Naruto, hand raised, blue sky (Yamato, Kakashi behind)
 nr_2712|neutral_portrait|day|naruto,kakashi|neutral|medium|Naruto and Kakashi waist-up, blue sky
 nr_2854|rooftop|dusk|naruto,kakashi|gentle|closeup|Kakashi and Naruto side by side, smiling
 nr_2912|neutral_portrait|day|naruto,sasuke|determined|closeup|crop RIGHT half only: Naruto, eyes blue
@@ -124,6 +125,8 @@ nr_0719|training_ground|day|kakashi|determined|medium|Kakashi in the flak jacket
 nr_0168|object|day|kakashi|determined|closeup|Kakashi's Sharingan, eye close-up
 nr_2450|training_ground|day|kakashi|neutral|wide|a training field split into cracked slabs
 nr_2663|object|day||neutral|closeup|two bells on a string
+nr_2648|aftermath|day|sakura,naruto|gentle|medium|Sakura heals Naruto lying down, green glow on his chest
+nr_1735|neutral_portrait|day|sakura|neutral|medium|crop RIGHT: Sakura standing (Ino and Choji at left)
 nr_2649|neutral_portrait|day|sakura|sad_cry|closeup|Sakura in tears
 nr_2666|neutral_portrait|day|sakura|determined|closeup|Sakura pulls her glove tight
 nr_2667|training_ground|day|sakura|shout|medium|Sakura lifts a boulder
@@ -174,6 +177,7 @@ nr_0494|uchiha_district|interior||neutral|medium|the Uchiha shrine room, the fan
 nr_1955|uchiha_district|night|itachi|neutral|wide|the Uchiha police building under the moon (crop top: a figure below)
 nr_0505|village_night|day||shock|wide|a roof bursting apart, debris
 nr_0506|village_night|day||shock|wide|a floor smashed in, debris
+sc_0201|village_night|night||neutral|wide|BUILT: the Wood Release sea of trees through the streets at night (nr_0740 graded, dust)
 nr_0368|village_night|day||neutral|wide|grey wooden roots crawl over a tiled roof
 nr_0740|village_night|day||neutral|wide|trees burst up through a street grid, from above
 nr_0604|forest|night||neutral|wide|dark writhing trees at night
