@@ -275,6 +275,8 @@ class CaptionPainter:
         return res
 
     def draw_plate(self, frame, cap, fr, fps):
+        if "kin" in cap:                                   # kinetic captions: heavy outline instead of a plate
+            return
         c0, c1 = int(round(cap["start"] * fps)), int(round(cap["end"] * fps))
         if not (c0 <= fr < c1):
             return
@@ -290,6 +292,9 @@ class CaptionPainter:
         frame[ya:yb, xa:xb] = np.clip(roi * (1 - aa), 0, 255).astype(np.uint8)
 
     def draw(self, frame, cap, fr, fps):
+        if "kin" in cap:                                   # kinetic caption page (captions_kinetic.py)
+            from .captions_kinetic import painter
+            return painter(self.W, self.H).draw(frame, cap, fr, fps)
         c0, c1 = int(round(cap["start"] * fps)), int(round(cap["end"] * fps))
         if not (c0 <= fr < c1):
             return
@@ -830,6 +835,9 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
     fr = shot_frames(shots, fps)
     total = fr[-1][1]
     caps_all = expand_captions(edit.get("captions")) if captions else []
+    if captions and edit.get("caption_style") == "kinetic":     # opt-in (_config.captions); other edits are untouched
+        from .captions_kinetic import kinetic_caps
+        caps_all = kinetic_caps(edit)
     fade = edit.get("fade") or {}                                   # long-form segments: {"in": s, "out": s}; absent = 12 / 30 frames
     extra = dict(fade_in=int(round(float(fade["in"]) * fps)) if "in" in fade else FADE_IN_F,
                  fade_out=int(round(float(fade["out"]) * fps)) if "out" in fade else FADE_OUT_F)

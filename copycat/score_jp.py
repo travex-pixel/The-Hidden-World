@@ -1067,7 +1067,7 @@ def kweighted_db(x: np.ndarray) -> float:
     return 10 * math.log10(ms + 1e-20) - 0.691
 
 
-REF_K_DB = -25.5    # K-weighted level of the new cues at target_rms_db -26 (old cues measure -25.5 .. -23.8 there; the new score is denser)
+REF_K_DB = -25.0    # K-weighted level of the new cues at target_rms_db -26 (old cues measure -25.5 .. -23.8 there; the new score is denser)
 
 
 def normalise(bed: np.ndarray, cue: str, target_rms_db: float = -26.0) -> np.ndarray:

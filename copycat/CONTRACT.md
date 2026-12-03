@@ -507,3 +507,126 @@ requests and cache keys, pauses, mix and master (tests; a finished segment rebui
   tick; a repeated value (no tick on the picture) gets no roll unless it is the moment beat.  Without those keys (all Part 1 projects) the old rule
   (first counter >= 1,000 of the segment) runs unchanged.  A `moment_beat` that is not a counter beat, or a placeholder `start_years`, stops the
   build with a clear error.
+
+
+---------------------------------------------------------------------------------------------------------------------
+# Part 3 films: "100,000 YEARS" (`naruto-1000y-p3-s1` .. `s4`) and "1,000 IZANAGI" (`naruto-sharingan-p3-s1` .. `s4`): the retention engine
+
+Plan: `docs/PART3_STRATEGY.md`; bibles `copycat/projects/naruto-1000y-p3-s1/brief.md`, `copycat/projects/naruto-sharingan-p3-s1/brief.md`
+("THE BEAST SPEC", "The scoreboard").  Everything is opt-in: a script with top-level `"beast": true` and / or the `_config` keys below.  Finished
+projects render exactly as before except for the code stamp (mapper dry runs of every finished project reproduce their `edit.json`; the
+Part 1 / Part 2 badge is pixel-identical).
+
+## 23. The beast validator (`copycat/beast.py`)
+`python -m copycat.beast check <project> [<project> ...]` (one segment each) and `python -m copycat.beast check --film <s1> <s2> <s3> <s4>`
+(or `--film naruto-1000y-p3` = the prefix's -s1..-s4 that have a script; the segments are laid end to end on the film's clock).
+`python -m copycat.script_tools <project>` runs it too for `"beast": true` scripts (breaches listed as `beast: ...`).  Exit code 1 on any breach.
+* **Times**: `build/copycat/<id>/audio/timing.json` when its beat ids match the script; otherwise an estimate built with the audio engine's own
+  `audio_drama.build_timeline` (Naruto profile: lead-in, card gap, pause classes, register breaths, counter pauses, the scoreboard's odometer
+  moment) from speech at **165 wpm** (+1 s for a `[laughing]` / `[sigh]` / `[gasping]` cue).
+* **Beat fields read**: `spike` (`tick | reveal | fight | averted | quote | turn`), `loop_open` / `loop_close` (an id or a list of ids),
+  `flash_forward`, `ladder` (optional: marks the promise-ladder beats; default = the narrator run after the flash-forward up to its first
+  spike), `midpoint` (optional), `end_scene`, `music_hit` (`drop | slam`), `counter` (+ `flip`); chapter `music` / `music_changes`; script
+  `segment`, `loops_carried` (loops open when a single segment starts; default: replayed from the earlier segments' scripts).
+* **Rules**: segment 1: the first beat is the title statement (<= 12 words, ends by 0:06, not a flash-forward); the `flash_forward` beats are
+  one run inside 0:05-0:30 (start tolerance 1 s); the promise ladder ends by 1:00; the first counter tick by 1:15; the first loop opens by 0:30.
+  Every segment: >= 6 counter ticks (a counter beat that changes the value; a flip counts), consecutive ticks never more than 4:00 apart; a
+  spike in every 3:00 window (segment start / end count as edges); average sentence <= 12 words; chapter music from the Part 3 score
+  (`shakuhachi_mist, koto_grief, shamisen_chase, taiko_war, temple_dread, festival_triumph, silence` + any key of `score_jp.CUES`), at most
+  one `silence` chapter.  Loops: a `loop_close` needs that loop open; from 0:30 of segment 1 to the end at least two loops are open.  Film:
+  a spike between 33:00 and 37:00 (a beat marked `midpoint` must lie there); ticks <= 4:00 apart across the joins; segment 4 ends on one run of
+  `end_scene` beats (12-25 s noted; the design holds 15-20 s); no `end_scene` elsewhere.
+* **Output**: a header (length, timing source), the spike map (`minute:kinds`, T tick, R reveal, F fight, A averted, Q quote, U turn, `-` none;
+  ten minutes a row), notes (sentence average, flash-forward / ladder times, loops open at the end, midpoint spikes, end-scene length) and
+  `BREACH: ...` lines.
+
+## 24. Counter 2.0 (`copycat/scoreboard.py`; mapper -> `edit.json scoreboard` -> compositor)
+New `_config.scoreboard` keys (all flow into `edit.json scoreboard`; absent = the Part 1 / 2 badge, unchanged):
+
+| key | meaning |
+|---|---|
+| `progress: {"from": a, "to": b}` | thin bar under the plate (same width; gold, blood-red in the blood style; faint tenth marks, bright head) that fills with the value, eased with the drums on a tick; it fades out in compact mode; the moment's tag slides out below it |
+| `style` | `null` (orange, gold after the moment), `"gold"` (gold from frame 0, implies `gold_from_start`), `"blood"` (IZANAGI LEFT: blood-red plate, white digits / keyline / label, red glow, sparks, rings and tag) |
+| `mode` | `"up"` (default) or `"down"`: a count-down; the number moment is then the first event that reaches `moment_years` from ABOVE (the audio odometer only knows the "from below" rule: use `moment_beat` for count-downs) |
+| `preview` | a number or `{"years", "label", "style", "mode"}`: during the beats with `"flash_forward": true` (edit.json `preview.spans`, mapper-computed) the badge shows that FUTURE value (label / style default to the current ones); needs `start_years` |
+
+* **Flip**: a counter beat `"counter": {"years": 1000, "flip": {"label": "IZANAGI LEFT", "mode": "down", "style": "blood"}}` (style defaults to
+  `blood` for `mode: down`) turns the badge over: 1.15 s, the old face squashes to edge-on (darkening as it turns) by 0.40 s, the faces swap,
+  the new face lands with an overshoot (scale bump +22 %), a plate flash, a sheen, 34 sparks and a 0.8 s frame-edge colour pulse in the new
+  style.  From then on the badge shows the new label / style / mode.  A flip is an event even when the value does not change.  With
+  `align: "landing"` its edge-on instant (`FLIP_MID`) lands on the exported click.
+* **Count-down ticks** roll every drum the other way; a dropped leading drum (1,000 -> 999, 10 -> 1) rolls to 0 and fades, the comma fades,
+  the rest close up after it.  The badge shows 0.  `moment_beat` on the value-1 beat + `moment_text: "1 LEFT"` = the "1 LEFT" moment
+  (backward 1.5 s roll in the big pose, blood-red tag and rings).
+* **Six digits**: `plate_width(6)` = 284 design px ("100,000"), compact 0.70x; the 99,999 -> 100,000 moment adds the sixth drum exactly like
+  9,470 -> 10,000 did (the plate grows with the new drum; centred in the moment pose).  Everything stays inside `qa_verify`'s 360 x 170 badge zone.
+* **Preview events** (`Timeline` kinds `ff_in` / `ff_out`): entering, every drum spins forward to the future value (0.6 s); leaving, a quick
+  reverse roll back to the real value (0.45 s); when label / style differ, a quick face swap (0.55 s) instead.  Real counter events inside a
+  span are folded into its `ff_out`.  The preview never counts as the moment.  Kinds now: `first | tick | moment | flip | ff_in | ff_out`
+  (`qa_verify` counts all of them as expected badge events; flips join the contact sheet).
+* **timing.json** (beast scripts): every `counters[]` entry also carries `"kind": "tick" | "flip" | "moment"` (moment = the big roll the audio
+  build gave it) and, on a flip, `"flip": {...}` as in the script; `time` stays the landing click, `roll_start` the roll's start.  The music
+  engine reads these for risers / hits.
+* **Review**: `python -m copycat.scoreboard test --scenario 100k` and `--scenario izanagi` (default out `build/copycat/part3/scoreboard_test/<scenario>/`,
+  JPEG stills + a clip; `--stills-only`).  100k: gold 10,000 + bar, preview 100,000 over a flash-forward look, snap back, tick, 99,999, the
+  100,000 moment, compact.  izanagi: JUTSU COPIED 3,400, preview "1" IZANAGI LEFT (swap in / out), 3,600 tick, the flip, 1,000 -> 999,
+  400 -> 300, the 1 LEFT moment, 0, compact.
+
+## 25. Izanagi, dim and the flash-forward look (`copycat/vfx.py`)
+* Power kind **`izanagi`** (`"power": {"kind": "izanagi", "t": 0.4, "dur": 0.17, "k": 1.0, "at" | "src_at": [x, y]}`): reality rewinds.  `dur`
+  = the grey phase, 0.10-0.20 s = 3-6 frames: on its first frame the picture jumps in (zoom 1 + 0.10 k about the centre point) and pulls back
+  out over the phase (the rewind) while it drains to cold grey and a glowing scan band travels UP the frame rippling the rows (thin tracking
+  lines); then 2 frames of white flash (78 %, 36 %) with the colour back underneath, then the colour snaps back with a 2.5 % settle punch.
+* Power kind **`dim`** (`{"kind": "dim", "v": 0.3, "v1": null, "t", "dur", "k"}`): the eye dimming as a frame-wide vignette: darkens the centre
+  by 16 % x v and the edges up to 90 % x v, with a little desaturation toward the edges; `v1` ramps from `v` over `dur` (default the shot).
+  Use lightly (0.1-0.4).
+* **Flash-forward look**: beats with `"flash_forward": true` -> `edit.json "flash_forward": [[t0, t1], ...]` (runs of beats, from the first
+  beat's start to the next beat's start).  The compositor wraps those frames (`vfx.FlashForwardScene`, before captions and badge): a cold silver
+  bleach that grows toward the edges (30 % centre, 88 % corners), lifted washed corners, a faint 11 Hz projector flicker, and a 4-frame white
+  "time skip" (26 %) at each end of a span.  The badge shows `scoreboard.preview` meanwhile.
+* `python -m copycat.power_demo <project> --only izanagi | dim | end_scene [--out DIR]` (review set: `build/copycat/part3/fx_test/`).
+
+## 26. End scene (opt-in: the last beats carry `"end_scene": true`)
+The mapper (`end_scene_shots`) folds the shots of the end-scene beats into ONE held shot: the first of them (its frame, crop and type), extended
+to the end of the video, camera `slow_push_in` with `cam_amp` = `push` (1.6), carrying `shots[].end_scene = {layout, darken, ramp}`.  The
+compositor (`vfx.EndSceneWrap`) darkens it with a gradient that grows in over `ramp` s (1.2) to `darken` (0.62) with a little extra depth
+behind the two end-screen rectangles, slightly desaturated.  Two 16:9 rectangles (YouTube end-screen video elements, 1080p px) are left clean:
+`layout: "side"` (default) = (230, 384)-(870, 744) and (1050, 384)-(1690, 744); `"right"` = (1250, 120)-(1810, 435) and (1250, 462)-(1810, 777).
+Captions stay in their band (top >= 780 px for two lines + tag), the badge in its corner (bottom <= 170 px): neither reaches a rectangle.
+`_config.end_scene` overrides `layout / darken / ramp / push`.  Segment 4 keeps `fade_out_s` 0: the end scene is the ending (no fade to black).
+Review: `python -m copycat.power_demo <project> --only end_scene` (`end_scene_guides.png` outlines the rectangles; the film never does).
+
+## 27. Fixes from Part 2 (PART3_STRATEGY section 9)
+* **Mux limiter**: `compositor.mux` encodes AAC after `volume=-0.5dB,alimiter=limit=0.79:attack=1:release=40:level=disabled` for projects whose
+  script has `"beast"` or `"registers"` (`compositor.mux_audio_filter`); older projects keep `volume=-0.5dB`.
+* **Duo lock**: `mapper.lock_check(shots, lock_shots, min_gap, cap, exempt_beats)` applies `qa_verify`'s picture lock to stills AND duo panels
+  (the same shot / seconds spacing, cap, and exemption: both shots `lock_exempt` or on `gap_exempt` beats).  The mapper prints
+  `WARNING [mapper] duo lock: ...` / `duo cap: ...`, lists them in `warnings`, adds `duo_lock_violations` / `duo_lock_detail` to the report
+  and exits 1 while any remain (duo panels are the editor's choice: it never swaps them).  `qa_verify.provenance` honours the same exemptions for
+  duos as for stills (`exempt_beats` = `_config.gap_exempt` expanded in script order, `qa_verify.gap_exempt_beats`).
+* **Same picture at two sizes** (`copycat/neardup.py`): a 6x6x6 colour-histogram prefilter (intersection >= 0.62) then a normalised
+  cross-correlation of the grey thumbnails' centres at five scales, both ways (>= 0.86).  Finds nr_1154 / nr_2401, nr_1069 / nr_0702,
+  nr_0940 / nr_1788, nr_2410 / nr_1444 / nr_2412 (and every `ns_` edit with its source frame); pair scores cached in
+  `build/copycat/neardup_cache.json`.  The mapper adds these pairs to its near-duplicate rule (never within `NEAR_GAP` shots) when
+  `_config.near_dup_crops` is true, or by default for `"beast"` scripts in whitelist mode (`"auto"`); off for every other project.
+* **Punch-zoom freeze**: shots with camera `impact_punch_zoom` longer than the cap get `shots[].punch_cap_s` (beast scripts: 2.75 s, or
+  `_config.punch_cap_s`); `compositor.camera_path(..., cap)` then keeps the drift after the punch at the rate of a 3 s shot (+0.03 zoom per
+  2.75 s, linear) instead of stretching it over the whole shot (which read as frozen video at the end).  The punch itself is unchanged.
+* **Render slots**: `python -m copycat.renders [--count]` lists the projects rendering now, one line each (`<project>  <processes>`, or `none`):
+  only real Python `-m copycat.compositor <project>` processes (not `--plan`; pool workers share the line) and ffmpeg writing into
+  `build/copycat/<project>/video/`; shell wait loops that mention the module are not counted.
+
+## 28. Part 3 scaffolding
+`copycat/projects/naruto-1000y-p3-s{1..4}/` and `naruto-sharingan-p3-s{1..4}/`: `shot_overrides.json` (only `_config`), `README.md`, `plan/`
+(`plan.py`, `uses.py` as in Part 2; `crops.py` = Part 2 gen_s1.py's window-centre crop helper as a module (`crop_of(w, h, (cx, cy, zoom))`,
+`Crops(whitelist).crop(asset, c)`); `gen.py` = cfg_base.json + `plan_<sN>.py` -> shot_overrides.json with `pin / duo / grid / g / cn`;
+`cfg_base.json`).  Tuning of the matching Part 2 segment (section 21's rules), `era: "shippuden"`, `avg_by_chapter` keyed by the new scripts'
+chapter ids (by position).
+* 100,000 YEARS: `{"start_years": 10000 | 12500 | 15800 | 48700, "label": "YEARS TRAINED", "style": "gold", "gold_from_start": true,
+  "progress": {"from": 10000, "to": 100000}, "moment_years": 100000, "moment_text": "100,000 YEARS", "align": "landing", "align_moment": true}`,
+  s1 `"preview": 100000`.
+* 1,000 IZANAGI: s1 `{"start_years": 3400, "label": "JUTSU COPIED", "style": "gold", "gold_from_start": true, "moment_years": null,
+  "preview": {"years": 1, "label": "IZANAGI LEFT", "style": "blood", "mode": "down"}, ...}` (the flip is the script's counter beat);
+  s2-s4 `{"start_years": 990 | 760 | 400, "label": "IZANAGI LEFT", "mode": "down", "style": "blood", "moment_years": null, "moment_text": "1 LEFT"}`,
+  s4 `"moment_beat": "TODO"` (the owner sets the value-1 beat; the mapper and the audio build stop until then).
+* `fade_in_s` 0.4 on s1, 0 elsewhere; `fade_out_s` 0 everywhere (s4 ends on its end scene, `_config.end_scene` `{"layout": "side", ...}`).

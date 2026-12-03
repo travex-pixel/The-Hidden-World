@@ -188,7 +188,7 @@ def raw_matte(ref, box=(0, 0, 1, 1), cache=True) -> np.ndarray:
     if cache and cp.exists():
         sub = np.asarray(Image.open(cp), np.float32) / 255.0
     else:
-        sub = _isnet(np.ascontiguousarray(rgb[Y0:Y1, X0:X1]))
+        sub = np.round(_isnet(np.ascontiguousarray(rgb[Y0:Y1, X0:X1])) * 255).astype(np.float32) / 255.0
         if cache:
             cp.parent.mkdir(parents=True, exist_ok=True)
             Image.fromarray(np.clip(sub * 255 + 0.5, 0, 255).astype(np.uint8)).save(cp)
@@ -240,7 +240,8 @@ def refine_matte(a, spec, shape):
     lo, hi = float(spec.get("lo", 0.2)), float(spec.get("hi", 0.7))
     a = smooth(lo, hi, a).astype(np.float32)
     if spec.get("keep"):
-        a = a * np.clip(cv2.GaussianBlur(poly_mask(shape, spec["keep"]), (0, 0), 1.2), 0, 1)
+        kb = float(spec.get("keep_blur", 1.2)) * (shape[0] / 1080.0 if spec.get("keep_blur") else 1.0)
+        a = a * np.clip(cv2.GaussianBlur(poly_mask(shape, spec["keep"]), (0, 0), kb), 0, 1)
     if spec.get("add"):
         a = np.maximum(a, poly_mask(shape, spec["add"]))
     if spec.get("cut"):
@@ -344,6 +345,7 @@ def get_matte(ref, spec=None, cache=True) -> np.ndarray:
     else:
         raise ValueError(f"matte method {method!r}")
     a = refine_matte(a, spec, shape)
+    a = np.round(a * 255).astype(np.float32) / 255.0               # exactly what the cache holds: a cold and a warm build match
     if cache:
         cp.parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8)).save(cp)
@@ -476,9 +478,30 @@ def _grade_overcast(x):
     return 0.03 + x * 0.94
 
 
+def _grade_night_px(x):
+    """The pixel-wise part of ``vfx.night_grade`` (same curve; its moonlight rim is added separately, see Scene._grade)."""
+    L = lum(x)[..., None]
+    x = L + (x - L) * 0.50
+    x = x * np.array([0.68, 0.90, 1.12], np.float32)
+    x = np.power(np.clip(x, 0, 1), 1.25) * 0.68
+    x = np.where(x > 0.55, 0.55 + (x - 0.55) * 0.55, x)
+    return x + np.array([0.010, 0.026, 0.060], np.float32) * (1.0 - x) ** 2
+
+
+def night_rim(x):
+    """Moonlight rim of ``vfx.night_grade``, computed at quarter resolution (it is a wide soft glow)."""
+    H, W = x.shape[:2]
+    sm = cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    hi = np.clip(lum(sm) - 0.30, 0, 1)
+    sig = max(0.5, W * 0.012 / 4)
+    rim = np.clip(cv2.GaussianBlur(hi, (0, 0), sig) - 0.85 * cv2.GaussianBlur(hi, (0, 0), sig * 4.0), 0, 1)
+    rim = cv2.resize(rim, (W, H), interpolation=cv2.INTER_LINEAR)
+    return cv2.merge([rim * 0.10, rim * 0.22, rim * 0.40])
+
+
 def _grade_night(x):
-    from .vfx import night_grade
-    return night_grade(np.clip(x * 255, 0, 255).astype(np.uint8)).astype(np.float32) / 255.0
+    y = _grade_night_px(x)
+    return y + night_rim(y) if x.ndim == 3 and x.shape[0] > 8 and x.shape[1] > 8 else y
 
 
 GRADE_PRESETS = {"rain": _grade_rain, "sunset": _grade_sunset, "dusk": _grade_dusk, "overcast": _grade_overcast,
@@ -672,10 +695,8 @@ class CutoutLayer:
             s = float(spec.get("scale", 1.0)) * H / 1080.0
         headroom = scene.zoom_need(self.z)
         sp = min(1.0, s * headroom)                               # never upsample beyond what is needed
-        if spec.get("line"):
-            r = (0.6 / s if spec["line"] == "auto" else float(spec["line"])) * (1.0 if spec["line"] == "auto" else 1.0)
-            if spec["line"] == "auto":
-                r = max(0.0, 0.55 * (1.0 / max(s, 1e-3) - 1.0))
+        if spec.get("line"):                                       # keep the stroke weight of a cut-out that is scaled down a lot
+            r = max(0.0, 0.55 * (1.0 / max(s, 1e-3) - 1.0)) if spec["line"] == "auto" else float(spec["line"])
             rgb = thicken_lines(rgb, a, min(r, 3.0))
         tw, th = max(2, int(round(rgb.shape[1] * sp))), max(2, int(round(rgb.shape[0] * sp)))
         interp = cv2.INTER_AREA if sp < 1 else cv2.INTER_CUBIC
@@ -794,9 +815,6 @@ class ShadowSprite:
         m *= self.k
         if cast:
             dx, sy = float(cast[0]), float(cast[1]) if len(cast) > 1 else 0.3
-            # silhouette flipped about the feet line, squashed to sy, sheared dx per unit of height
-            M = np.float32([[1, -dx / max(sy, 1e-3) * sy, 0], [0, -sy, 0]])
-            M = np.float32([[1, dx, pad + fx - fx - dx * fy * 0], [0, -sy, 0]])
             src = np.zeros((Hc, Wc), np.float32)
             src[pad:pad + h, pad:pad + w] = a
             yb = fy + pad
@@ -852,6 +870,12 @@ class PlateLayer:
         if not is_bg:
             rgb = scene.fog_mix(rgb, self.z)
         k = cover / sp
+        if spec.get("top") is not None:                            # a ground plate: full width, its top edge at `top` (output fraction)
+            k = W * margin / rgb.shape[1]
+            self.M0 = np.array([[k, 0, W / 2 - rgb.shape[1] * k / 2], [0, k, float(spec["top"]) * H]], np.float64)
+            self.rgb, self.a = rgb, a
+            self.sprite = Sprite(rgb, a if a is not None else np.ones(rgb.shape[:2], np.float32))
+            return
         fx, fy = spec.get("focus", [0.5, 0.5])
         cx, cy = fx * rgb.shape[1] * k, fy * rgb.shape[0] * k
         cx = min(max(cx, W / 2), rgb.shape[1] * k - W / 2)
@@ -1181,9 +1205,11 @@ class RaysLayer:
         cx = M[0, 0] * self.at[0] * self.W + M[0, 2]
         cy = M[1, 1] * self.at[1] * self.H + M[1, 2]
         f = self.field(t, cx, cy)
-        f = cv2.resize(f, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
-        g = np.clip(f * self.k, 0, 1)[..., None] * self.col
-        out[:] = 1 - (1 - out) * (1 - g)
+        f = cv2.resize(np.clip(f * self.k, 0, 1).astype(np.float32), (self.W, self.H), interpolation=cv2.INTER_LINEAR)
+        g = cv2.merge([f * float(c) for c in self.col])
+        tmp = 1.0 - out                                            # screen: out + g * (1 - out), in place
+        tmp *= g
+        out += tmp
 
 
 class InsetLayer:
@@ -1308,13 +1334,37 @@ class Scene:
         out = np.zeros((self.H, self.W, 3), np.float32)
         for L in self.layers:
             L.draw(out, cam, self, t)
-        out = scene_grade(np.clip(out, 0, 1), self.spec.get("grade"))
+        out = self._grade(np.clip(out, 0, 1))
         if self.bloom > 0:
             hi = np.clip(lum(out) - 0.6, 0, 1)
             sig = self.W * 0.015
             g = cv2.GaussianBlur(hi, (0, 0), sig)[..., None]
             out = 1 - (1 - out) * (1 - g * self.bloom)
         return np.clip(out, 0, 1)
+
+    def _grade(self, out):
+        """The scene grade.  Pixel-wise presets run through a 64^3 LUT (ordered dither, ~10x faster than the float maths);
+        ``night`` has a spatial glow and runs in full."""
+        g = self.spec.get("grade")
+        if not g or g == "none" or (isinstance(g, dict) and g.get("preset", "none") == "none" and len(g) <= 1):
+            return out
+        preset = g if isinstance(g, str) else g.get("preset", "none")
+        if getattr(self, "_lut", None) is None:
+            n = 64
+            v = (np.arange(n, dtype=np.float32) + 0.5) / n
+            r, gg, b = np.meshgrid(v, v, v, indexing="ij")
+            cube = np.stack([r, gg, b], -1).reshape(-1, 1, 3)
+            self._lut = np.clip(scene_grade(cube, g), 0, 1).reshape(-1, 3).astype(np.float32)
+        n = 64
+        H, W = out.shape[:2]
+        d = np.tile(_BAYER, (H // 4 + 1, W // 4 + 1))[:H, :W, None]
+        q = np.clip((out * n + d).astype(np.int32), 0, n - 1)
+        idx = (q[..., 0] << 12) | (q[..., 1] << 6) | q[..., 2]
+        y = self._lut[idx]
+        if preset == "night":                                      # the moonlight rim is spatial: added after the LUT
+            k = 1.0 if isinstance(g, str) else float(g.get("k", 1.0))
+            y += night_rim(y) * k
+        return y
 
     def render_u8(self, p, t=None, i=None):
         fr = np.ascontiguousarray(np.clip(self.render(p, t, i) * 255 + 0.5, 0, 255).astype(np.uint8))
@@ -1327,6 +1377,9 @@ class Scene:
         """(sx, sy) fractions of the composed still -> output px under the camera (z = 1 plane)."""
         M = self.camera.matrix(self.camera.at(p, t), 1.0)
         return lambda sx, sy, M=M: (M[0, 0] * sx * self.W + M[0, 2], M[1, 1] * sy * self.H + M[1, 2])
+
+
+_BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) + 0.5) / 16.0 - 0.5
 
 
 def add_grain(fr, seed, k=2.2):
@@ -1410,10 +1463,7 @@ def vault_entry(spec, img):
     srcs = sources_of(spec)
     first = vi.get(spec["bg"].get("asset"), {})
     subs = []
-    for r in srcs:
-        for s in (vi.get(r, {}).get("tags", {}).get("subjects") or []):
-            pass
-    for s in spec.get("subjects") or []:
+    for s in spec.get("subjects") or []:                           # who is IN the composite (sources carry other people too)
         if s not in subs:
             subs.append(s)
     from .visuals import imgutil
@@ -1642,7 +1692,7 @@ def cmd_add(a):
          "layers": [], "camera": {"move": "push_in"}, "grade": "none"}
     d["scenes"].append(s)
     save_spec(a.film, d)
-    print(f"{sid} added to {spec_path(a.film).relative_to(ROOT)}")
+    print(f"{sid} added to {spec_path(a.film)}")
 
 
 def cmd_matte(a):

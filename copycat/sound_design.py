@@ -253,7 +253,7 @@ def spectral_duck(mus: np.ndarray, tl_beats: list[dict], regs: dict[str, str], r
     gl = (10 ** (-np.interp(tt, tc, gl) / 20)).astype(np.float32)[:, None]
     gp = (10 ** (-np.interp(tt, tc, gp) / 20)).astype(np.float32)[:, None]
     x = mus.astype(np.float32)
-    low = D.lp(x, LOW_HZ, 4)
-    rest = x - low
-    pres = D.bp(rest, *PRES_HZ, 2)
+    low = sg.sosfiltfilt(sg.butter(2, LOW_HZ, "lp", fs=SR, output="sos"), x, axis=0).astype(np.float32)   # zero-phase: the
+    rest = x - low                                                                                          # splits add back
+    pres = sg.sosfiltfilt(sg.butter(2, PRES_HZ, "bp", fs=SR, output="sos"), rest, axis=0).astype(np.float32)
     return (low * gl + pres * gp + (rest - pres)).astype(np.float32)

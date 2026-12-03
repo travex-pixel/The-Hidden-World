@@ -29,6 +29,10 @@ Events
 A five-digit value ("10,000") widens the plate to the right (``plate_width``: the drums keep the 4-digit side margin, the label keeps
 its size); the width eases with the drum layout while the new digit rolls in.  Up to "9,999" the plate is always ``PW`` wide.
 
+Counter 2.0 (Part 3, CONTRACT section 24): ``progress`` (a bar under the plate), ``style`` (gold / blood), ``mode`` "down" (count-down: drums roll
+backwards, a dropped drum fades), a counter event's ``flip`` (the badge turns over to a new label / style / mode), ``preview`` (the future value
+during flash-forward spans: ``ff_in`` / ``ff_out`` events), six digits ("100,000").
+
 Corner rule (``badge_mode``): a ``clone_grid`` shot whose panels reach the badge (or any mosaic) and every paper ``insert`` shot
 put the badge in COMPACT mode (0.70x, docked closer to the corner); stills and cards keep it at full size.  The mode blends over
 9 frames across a cut and is overridden (full pose) while the 1,000 moment plays.  The clone grid planner reserves a top band

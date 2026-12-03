@@ -13,4 +13,4 @@ End scene: the last beats carry `"end_scene": true`; `_config.end_scene` = layou
 
 `plan/`: `plan.py` (dry-run shot list), `uses.py` (frame uses / repeated crops), `crops.py` (window-centre crops, from Part 2's
 gen_s1.py), `gen.py` (cfg_base.json + plan_s4.py -> shot_overrides.json), `cfg_base.json` (this starting config).
-Keys: `copycat/CONTRACT.md` sections 9, 17, 20, 21, 23-27.  Before voicing: `python -m copycat.beast check naruto-sharingan-p3-s4`.
+Keys: `copycat/CONTRACT.md` sections 9, 17, 20, 21, 23-28.  Before voicing: `python -m copycat.beast check naruto-sharingan-p3-s4`.

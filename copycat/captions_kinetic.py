@@ -31,18 +31,19 @@ from .fonts import font
 ROOT = Path(__file__).resolve().parent.parent
 
 # --------------------------------------------------------------------------- style (1080p design px; scaled by H/1080)
-FONT, SIZE = "anton", 88            # heavy condensed caps: big on a phone (cap height ~77 px = 14 px at 360 px wide)
+FONT, SIZE = "anton", 96            # heavy condensed caps: big on a phone (cap height 84 px = 16 px at 360 px wide)
 UPPER = True
 LINE_H = 1.0                         # line pitch in em
 SPACE = 0.24                         # word gap in em
 STROKE = 9                           # outline px (each side)
 SHADOW = (0, 7, 9, 0.78)             # dx, dy, blur, opacity
-GLOW = (16, 0.42)                    # wide soft dark halo (blur, opacity): text holds on white / busy frames
-ONE_LINE_W = 0.56                    # a page goes on one line when it fits this share of the width
-MAX_LINE_W = 0.80
-BOTTOM = 0.905                       # baseline-ish bottom of the last line (share of H); stays above the bottom 6 %
+GLOW = (12, 0.36)                    # wide soft dark halo (blur, opacity): text holds on white / busy frames
+ONE_LINE_W = 0.74                    # a page goes on one line when it fits this share of the width (most pages)
+TWO_LINE_SCALE = 0.80                # longer pages: two balanced lines at this size, so the block stays in the band
+BAND_TOP = 780                       # 1080p px: nothing above (end-scene rectangles end at 777, CONTRACT section 26)
+BOTTOM = 0.890                       # baseline-ish bottom of the last line (share of H); stays above the bottom 6 %
 SAFE_BOTTOM = 0.94                   # nothing drawn below this (YouTube progress bar)
-LABEL_FONT, LABEL_SIZE, LABEL_TRACK = "bebas", 40, 3.0
+LABEL_FONT, LABEL_SIZE, LABEL_TRACK = "bebas", 54, 4.0
 WHITE = (255, 255, 255)
 INK = (10, 9, 14)
 NARRATOR_HL = (255, 212, 58)         # warm yellow
@@ -169,6 +170,21 @@ def build_pages(beats: list[dict], colours: dict | None = None) -> list[dict]:
     return out
 
 
+def snap_to_cuts(pages: list[dict], cuts: list[float], early: float = 0.2) -> None:
+    """A page start within `early` s before a picture cut moves onto the cut (at most 40 ms past its first word's onset)."""
+    if not cuts:
+        return
+    cuts = sorted(cuts)
+    import bisect
+    for k, c in enumerate(pages):
+        first = c["kin"]["words"][0]["t"] + 0.04         # the page may open with its first word already lit
+        j = bisect.bisect_left(cuts, c["start"] - 1e-6)
+        if j < len(cuts) and cuts[j] - c["start"] <= early and cuts[j] <= first and cuts[j] > c["start"]:
+            if k and pages[k - 1]["end"] >= c["start"] - 1e-6:
+                pages[k - 1]["end"] = round(cuts[j], 3)
+            c["start"] = round(cuts[j], 3)
+
+
 def kinetic_caps(edit: dict, colours: dict | None = None) -> list[dict]:
     """Caption pages for an edit: words.json of the edit's project when it matches the captions, else estimated words."""
     from . import words as W
@@ -188,6 +204,7 @@ def kinetic_caps(edit: dict, colours: dict | None = None) -> list[dict]:
         beats = [{"speaker": c.get("speaker") or "NARRATOR", "words": W.estimate_words(c["text"], float(c["start"]), float(c["end"]))}
                  for c in caps]
     out = build_pages(beats, colours)
+    snap_to_cuts(out, [float(sh["start"]) for sh in edit.get("shots") or []])
     stamp = _code_stamp()
     for c in out:
         c["kin"]["code"] = stamp                       # segment cache key follows this module's code (kinetic edits only)
@@ -285,20 +302,25 @@ class KineticPainter:
         wid = [f.getlength(t) for t in texts]
         sp = SPACE * SIZE * r
         total = sum(wid) + sp * (len(wid) - 1)
+        ps = 1.0
         if total <= ONE_LINE_W * W or len(texts) == 1:
             lines = [list(range(len(texts)))]
-        else:                                         # two lines: the split with the narrowest wider line (top line no longer than +15 %)
+        else:
+            ps = TWO_LINE_SCALE
+            f = font(FONT, SIZE * r * ps)
+            wid = [f.getlength(t) for t in texts]
+            sp *= ps                                         # two lines: the split with the narrowest wider line (top line no longer than +15 %)
             best = None
             for k in range(1, len(texts)):
                 a = sum(wid[:k]) + sp * (k - 1)
                 b = sum(wid[k:]) + sp * (len(texts) - k - 1)
-                cost = max(a, b) + (0.15 * SIZE * r if a < b * 0.6 else 0)
+                cost = max(a, b) + (0.15 * SIZE * r * ps if a < b * 0.6 else 0)
                 if best is None or cost < best[0]:
                     best = (cost, k)
             lines = [list(range(best[1])), list(range(best[1], len(texts)))]
-        lh = LINE_H * SIZE * r
+        lh = LINE_H * SIZE * r * ps
         cap_h = (f.getbbox("H")[3] - f.getbbox("H")[1])
-        y_last = BOTTOM * H - cap_h / 2               # centre of the last line's caps
+        y_last = BOTTOM * H - (font(FONT, SIZE * r).getbbox("H")[3] - font(FONT, SIZE * r).getbbox("H")[1]) / 2   # centre of the last line's caps
         pos = [None] * len(texts)
         for li, ln in enumerate(lines):
             lw = sum(wid[i] for i in ln) + sp * (len(ln) - 1)
@@ -308,8 +330,8 @@ class KineticPainter:
                 pos[i] = (x + wid[i] / 2, cy)
                 x += wid[i] + sp
         top = y_last - (len(lines) - 1) * lh - cap_h / 2
-        res = {"texts": texts, "pos": pos, "lines": lines, "top": top, "cx": W / 2, "cy": (top + y_last + cap_h / 2) / 2,
-               "label_y": top - (14 + LABEL_SIZE * 0.45) * r}
+        res = {"texts": texts, "pos": pos, "lines": lines, "wid": wid, "sp": sp, "ps": ps, "top": top, "cx": W / 2, "cy": (top + y_last + cap_h / 2) / 2,
+               "label_y": top - (24 + LABEL_SIZE * 0.40) * r}
         if len(self._lay) > 256:
             self._lay.clear()
         self._lay[key] = res
@@ -379,23 +401,37 @@ class KineticPainter:
             la = 1.0 if kin.get("prev_sp") == sp else alpha
             lab = self.sprite(sp.replace("_", " "), 1.0, label=True)
             self._blend(frame, lab, L["cx"], L["label_y"], tuple(kin["col"]), la)
+        xs = {}
+        for ln in L["lines"]:                          # a popping word pushes its neighbours apart: the line re-centres
+            lw = sum(L["wid"][k] * ws[k][0] for k in ln) + L["sp"] * (len(ln) - 1)
+            x = L["cx"] - lw / 2
+            for k in ln:
+                xs[k] = x + L["wid"][k] * ws[k][0] / 2
+                x += L["wid"][k] * ws[k][0] + L["sp"]
         order = sorted(range(len(ws)), key=lambda k: (ws[k][1] > 0.5, ws[k][0]))   # lit / popped words on top
         for k in order:
             s, h = ws[k]
-            cx, cy = L["pos"][k]
+            cx, cy = xs[k], L["pos"][k][1]
             cx = L["cx"] + (cx - L["cx"]) * sc
             cy = L["cy"] + (cy - L["cy"]) * sc
-            spr = self.sprite(L["texts"][k], s * sc)
+            spr = self.sprite(L["texts"][k], s * sc * L["ps"])
             self._blend(frame, spr, cx, cy, tuple(white * (1 - h) + hl * h), alpha)
 
     def extent(self, cap: dict) -> tuple:
         """Largest rectangle (x0, y0, x1, y1) the page can ever paint (peak pop, outline, shadow, label)."""
         L = self.layout(cap)
         xs0, ys0, xs1, ys1 = [], [], [], []
+        sc = [max(POP_CAPS, POP_SHOUT) if w["pop"] else 1.0 for w in cap["kin"]["words"]]
+        xs = {}
+        for ln in L["lines"]:                          # every popping word at its peak at once (conservative)
+            lw = sum(L["wid"][k] * sc[k] for k in ln) + L["sp"] * (len(ln) - 1)
+            x = L["cx"] - lw / 2
+            for k in ln:
+                xs[k] = x + L["wid"][k] * sc[k] / 2
+                x += L["wid"][k] * sc[k] + L["sp"]
         for k, w in enumerate(cap["kin"]["words"]):
-            s = max(POP_CAPS, POP_SHOUT) if w["pop"] else 1.0
-            spr = self.sprite(L["texts"][k], s)
-            cx, cy = L["pos"][k]
+            spr = self.sprite(L["texts"][k], sc[k] * L["ps"])
+            cx, cy = xs[k], L["pos"][k][1]
             ink = _ink_box(spr)
             xs0.append(cx - spr.ox + ink[0]); ys0.append(cy - spr.oy + ink[1])
             xs1.append(cx - spr.ox + ink[2]); ys1.append(cy - spr.oy + ink[3])
@@ -407,7 +443,7 @@ class KineticPainter:
         return min(xs0), min(ys0), max(xs1), max(ys1)
 
 
-def _ink_box(spr: _Sprite, thr: float = 0.02):
+def _ink_box(spr: _Sprite, thr: float = 0.04):
     a = np.maximum(spr.shadow[..., 0], spr.line[..., 0])
     ys, xs = np.where(a > thr)
     return (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1) if len(xs) else (0, 0, 0, 0)
