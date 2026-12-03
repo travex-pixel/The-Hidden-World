@@ -284,6 +284,15 @@ def main():
     desc = ["# " + cfg["title"].title() + " (YouTube upload sheet)", "", f"File: `{final.relative_to(ROOT)}` · {ts(got)} · {loud:.1f} LUFS", "",
             "## Chapters (paste into the description)", "", "```"] + [f"{ts(c)} {n}" for c, n in chapters] + ["```", "", "## Reported by (paste under the chapters)", "", "```"]
     desc += [f"Case {i}: {c['title']}: {', '.join(c['sources'])}" for i, (_, c) in enumerate(order, 1)] + ["```", ""]
+    yt = cfg.get("youtube")
+    if yt:
+        head = desc[:4] + ["## Title (pick one)", ""] + [f"- {x}" for x in yt["titles"]] + ["", "## Description, top part (paste first)", "", "```"]
+        head += ["\n\n".join(yt["description"]), "", yt["ask"], "", " ".join(yt["hashtags"]), "```", ""]
+        tail = ["## Tags", "", "```", ", ".join(yt["tags"]), "```", "", "## Thumbnail", "", f"`{(cards / 'thumb.png').relative_to(ROOT)}` (1280x720)", "",
+                "## Upload settings", "", "- Audience: not made for kids.",
+                "- Altered or synthetic content: the picture is illustration and the narration is a synthetic voice (both are stated on screen and in the description). Read YouTube's question at upload and answer it as worded that day; \"Yes\" is the cautious answer.",
+                "- End screen: the last 9 seconds are left clear for a subscribe button and a suggested video.", ""]
+        desc = head + desc[4:] + tail
     (out / "youtube.md").write_text("\n".join(desc))
     print(json.dumps({"file": str(final), "seconds": round(got, 2), "planned": round(t, 2), "lufs": loud, "segments": len(segs)}))
     return 0

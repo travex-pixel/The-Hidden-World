@@ -5,28 +5,176 @@
   "voice": "am_fenrir",
   "bed_case": 93,
   "cold_open": [
-    {"say": "A jacket, made of cocaine.", "tone": "hook", "show": "A JACKET|MADE OF COCAINE", "bg": 97},
-    {"say": "A cannon, built into a van.", "tone": "hook", "show": "A CANNON|BUILT INTO A VAN", "bg": 92},
-    {"say": "A Jeep, stuck on top of a border fence.", "tone": "hook", "show": "A JEEP|STUCK ON A BORDER FENCE", "bg": 63},
-    {"say": "Sixteen case files. Every one of them real.", "tone": "confident", "show": "16 CASE FILES|EVERY ONE REAL", "bg": 96},
-    {"say": "This is how smugglers hid it.", "tone": "reveal", "show": "@title", "bg": 94},
-    {"say": "And how it went wrong.", "tone": "resolve", "show": "@title", "bg": 94}
+    {
+      "say": "A jacket, made of cocaine.",
+      "tone": "hook",
+      "show": "A JACKET|MADE OF COCAINE",
+      "bg": 97
+    },
+    {
+      "say": "A cannon, built into a van.",
+      "tone": "hook",
+      "show": "A CANNON|BUILT INTO A VAN",
+      "bg": 92
+    },
+    {
+      "say": "A Jeep, stuck on top of a border fence.",
+      "tone": "hook",
+      "show": "A JEEP|STUCK ON A BORDER FENCE",
+      "bg": 63
+    },
+    {
+      "say": "Sixteen case files. Every one of them real.",
+      "tone": "confident",
+      "show": "16 CASE FILES|EVERY ONE REAL",
+      "bg": 96
+    },
+    {
+      "say": "This is how smugglers hid it.",
+      "tone": "reveal",
+      "show": "@title",
+      "bg": 94
+    },
+    {
+      "say": "And how it went wrong.",
+      "tone": "resolve",
+      "show": "@title",
+      "bg": 94
+    }
   ],
   "acts": [
-    {"numeral": "ONE", "name": "THE DISGUISE", "cases": [97, 98, 94, 105],
-     "lines": [["Act one. The disguise.", "confident"], ["Drugs made to look like something else. Or hidden where nobody thought to look.", "curious"]]},
-    {"numeral": "TWO", "name": "THE MACHINE", "cases": [92, 59, 63, 96, 83],
-     "lines": [["Act two. The machine.", "confident"], ["When hiding it isn't enough, some smugglers build something.", "curious"]]},
-    {"numeral": "THREE", "name": "THE BIG PLAY", "cases": [104, 95, 93, 75],
-     "lines": [["Act three. The big play.", "confident"], ["Bigger loads. Bigger plans. And further to fall.", "tense"]]},
-    {"numeral": "FOUR", "name": "THE RUN", "cases": [107, 108, 109],
-     "lines": [["Act four. The run.", "confident"], ["When the hiding place fails, there is one move left.", "tense"]]}
+    {
+      "numeral": "ONE",
+      "name": "THE DISGUISE",
+      "cases": [
+        97,
+        98,
+        94,
+        105
+      ],
+      "lines": [
+        [
+          "Act one. The disguise.",
+          "confident"
+        ],
+        [
+          "Drugs made to look like something else. Or hidden where nobody thought to look.",
+          "curious"
+        ]
+      ]
+    },
+    {
+      "numeral": "TWO",
+      "name": "THE MACHINE",
+      "cases": [
+        92,
+        59,
+        63,
+        96,
+        83
+      ],
+      "lines": [
+        [
+          "Act two. The machine.",
+          "confident"
+        ],
+        [
+          "When hiding it isn't enough, some smugglers build something.",
+          "curious"
+        ]
+      ]
+    },
+    {
+      "numeral": "THREE",
+      "name": "THE BIG PLAY",
+      "cases": [
+        104,
+        95,
+        93,
+        75
+      ],
+      "lines": [
+        [
+          "Act three. The big play.",
+          "confident"
+        ],
+        [
+          "Bigger loads. Bigger plans. And further to fall.",
+          "tense"
+        ]
+      ]
+    },
+    {
+      "numeral": "FOUR",
+      "name": "THE RUN",
+      "cases": [
+        107,
+        108,
+        109
+      ],
+      "lines": [
+        [
+          "Act four. The run.",
+          "confident"
+        ],
+        [
+          "When the hiding place fails, there is one move left.",
+          "tense"
+        ]
+      ]
+    }
   ],
   "outro": [
-    ["Sixteen case files. Closed.", "resolve"],
-    ["Which one was the smartest? And which was the dumbest?", "curious"],
-    ["Tell us in the comments.", "confident"],
-    ["Subscribe for the next case file. This is The Hidden World.", "resolve"]
+    [
+      "Sixteen case files. Closed.",
+      "resolve"
+    ],
+    [
+      "Which one was the smartest? And which was the dumbest?",
+      "curious"
+    ],
+    [
+      "Tell us in the comments.",
+      "confident"
+    ],
+    [
+      "Subscribe for the next case file. This is The Hidden World.",
+      "resolve"
+    ]
   ],
-  "outro_show": ["WHICH WAS THE SMARTEST?", "WHICH WAS THE DUMBEST?", "TELL US IN THE COMMENTS"]
+  "outro_show": [
+    "WHICH WAS THE SMARTEST?",
+    "WHICH WAS THE DUMBEST?",
+    "TELL US IN THE COMMENTS"
+  ],
+  "youtube": {
+    "titles": [
+      "How They Hid It: 16 Real Smuggling Cases, and How Each One Went Wrong",
+      "A Jacket Made of Cocaine, a Cannon in a Van: 16 Real Smuggling Cases",
+      "16 Smuggling Plans That Almost Worked"
+    ],
+    "description": [
+      "Sixteen real smuggling cases, and how each one went wrong. A jacket made of cocaine. A cannon built into a van. A Jeep stuck on top of a border fence.",
+      "Every case comes from official releases and published news reports, listed below.",
+      "Illustrated reconstruction. Real people are shown only as silhouettes, never likenesses. Narration is a synthetic voice."
+    ],
+    "ask": "Which one was the smartest, and which was the dumbest? Tell us in the comments.",
+    "tags": [
+      "true crime",
+      "smuggling",
+      "drug smuggling",
+      "documentary",
+      "case files",
+      "border",
+      "customs",
+      "cocaine bust",
+      "true crime documentary",
+      "the hidden world"
+    ],
+    "hashtags": [
+      "#truecrime",
+      "#smuggling",
+      "#documentary"
+    ]
+  }
 }
