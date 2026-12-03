@@ -91,6 +91,11 @@ nr_2788|akatsuki|night|masked_man|cold|wide|the masked man by a railing in the d
 nr_0767|akatsuki|night|masked_man|cold|medium|the masked man from behind, roots, dark
 nr_2966|forest|day|masked_man|cold|closeup|the orange mask among trees (crop RIGHT: Deidara at left)
 nr_0706|object|day|masked_man|neutral|closeup|a black sleeve, a kunai in the hand
+nr_1425|amegakure|day|masked_man|cold|wide|the masked man standing on a ruin in the rain (crop to him: another cloak small at right)
+nr_2971|amegakure|day|masked_man|cold|wide|the masked man on a ruin in the rain (other take; crop to him)
+nr_2885|summit_hall|interior|masked_man|cold|medium|the orange spiral mask from below, the cloak
+nr_0693|object|day|masked_man|cold|wide|shuriken fly out of a Kamui swirl
+nr_0919|memory|night|masked_man|cold|medium|the hooded masked man holds the newborn Naruto, a kunai (the night of the birth)
 # ---- the fox
 nr_0959|seal_mindscape|interior|kurama|angry|closeup|teeth behind the bars
 nr_2378|seal_mindscape|interior|kurama|angry|wide|Kurama profile, red cage
@@ -177,6 +182,7 @@ nr_2832|object|night||cold|closeup|two ringed purple eyes over dark speed lines 
 nr_2714|object|night||cold|closeup|two ringed eyes glowing in darkness
 nr_2976|object|day||cold|closeup|a ringed eye, extreme close-up
 """
+CLONES_NIGHT = {"nr_2485", "nr_3014", "nr_3024", "nr_2727", "nr_2999", "nr_3040", "nr_3013", "nr_0349"}   # clone frames: night-graded in night grids
 out = {"_note": "naruto-sharingan-p3-s4: hand-verified frames (picture editor pass, plan/wl_s4.py); labels per copycat/whitelist.py"}
 for line in T.strip().splitlines():
     if not line.strip() or line.startswith("#"):
@@ -184,7 +190,7 @@ for line in T.strip().splitlines():
     k, scene, time, who, ex, scale, note = line.split("|")
     a = V[k]
     out[k] = {"scene": scene, "time": time, "who": [w for w in who.split(",") if w], "expression": ex, "scale": scale,
-              "ok_as_night": time in ("night", "interior", "dusk") or scale == "closeup", "note": note, "w": a["width"], "h": a["height"]}
+              "ok_as_night": time in ("night", "interior", "dusk") or scale == "closeup" or who == "naruto_clones" or k in CLONES_NIGHT, "note": note, "w": a["width"], "h": a["height"]}
     if scene == "memory":
         out[k]["flashback"] = True
 EXTRA_SC = {"sc_0003": ("uchiha_hideout", "night", ["naruto", "sasuke", "masked_man"], "Naruto and Sasuke side by side against the masked man (s1 composite)")}

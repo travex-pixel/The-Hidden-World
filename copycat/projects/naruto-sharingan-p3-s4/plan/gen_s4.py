@@ -31,7 +31,7 @@ N, L = "night", "interior_lamp"
 
 
 def _aid(i):
-    return i if i.startswith(('nr_', 'ns_', 'sc_')) else 'nr_' + i
+    return i if i.startswith(('nr_', 'ns_', 'sc_', 'da_')) else 'nr_' + i
 
 
 def _pan(asp, c, z, horiz):
