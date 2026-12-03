@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 # speakers whose formal, uncontracted speech is characterisation
-FORMAL = {"KURAMA", "OROCHIMARU", "HIRUZEN", "HAKU", "GAARA", "KABUTO", "ITACHI", "DANZO", "NEJI", "PAIN", "SASORI"}
+FORMAL = {"KURAMA", "OROCHIMARU", "HIRUZEN", "HAKU", "GAARA", "KABUTO", "ITACHI", "DANZO", "NEJI", "PAIN", "SASORI",
+          "NAGATO", "KONAN", "MASKED_MAN", "KAKUZU"}
 NARR_UNCONTRACTED_CAP = 3
 
 I = re.I
