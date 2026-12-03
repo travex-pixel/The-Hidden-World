@@ -98,6 +98,15 @@ read of fish.audio's terms by the owner. Instagram's AI label applies either way
 **Clip B: alex with the `[excited]` cue**, the Naruto narrator exactly as that series uses him. It is the Case Files
 narrator from here on.
 
+## Correction, 3 December 2026: the current narrator's clip in this test was faulty
+
+The Kokoro clip in the blind test (clip D) and its row in the table (57.5 s, 17 % word errors) were made on a rebuilt
+container that had installed sherpa-onnx 2.0.3, which silently skips every word missing from Kokoro's lexicon
+("smugglers", "arrested", "comments"). So clip D had words missing and its figures are too short and too error-prone;
+the Fish clips were not affected. The engine is now pinned to 1.13.8 (`requirements.txt`; `pipeline/kokoro.py` refuses
+2.x), which reproduces the posted Reels' lengths exactly. The owner's pick was by ear between Fish voices and a faulty
+Kokoro clip, so the comparison against Kokoro should be re-listened before it is treated as settled.
+
 ## What was built on that verdict
 
 `--tts fish` on `pipeline.build` and `produce.py`, and `"provider": "fish"` in a slate's narrator profile
