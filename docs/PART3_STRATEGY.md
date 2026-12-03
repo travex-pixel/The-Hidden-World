@@ -138,7 +138,7 @@ deny it. He can die for anyone, a thousand times.
 **Promise ladder:** He copies the one jutsu that cheats death. He dies for people who were supposed to die. He learns the
 truth about Itachi in time. And he has one left when it matters.
 
-- **s1 — TEN SHARINGAN.** Opens on the thumbnail (the eye cracking, "1 LEFT"), then two and a half years earlier-later: he is
+- **s1 — TEN SHARINGAN.** Opens on the thumbnail (the eye cracking, "1 LEFT"), then the story picks up two and a half years after Part 2: he is
   fifteen (Shippuden-era frames: far more sharp close-ups, so the eye library is rebuilt in HD). Danzo, stripped of Root
   in Part 2, comes for Shisui's eye himself with ten Sharingan in his arm. He dies ten times and gets up ten times.
   Naruto's clones watch all ten. The badge flips. Danzo's dying confession plants the truth about Itachi. Naruto takes
