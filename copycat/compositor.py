@@ -37,7 +37,7 @@ from .vfx import ACCENTS, Atmosphere, Power, dissolve, flash, seed_of, smoothste
 
 cv2.setNumThreads(1)
 ROOT = Path(__file__).resolve().parent.parent
-CODE_FILES = ["compositor.py", "vfx.py", "cards.py", "fonts.py", "stamp.py", "scoreboard.py", "inserts.py", "inserts_s1.py", "clone_grid.py", "duo.py", "visuals/paper.py"]
+CODE_FILES = ["compositor.py", "vfx.py", "vfx_motion.py", "scene.py", "cards.py", "fonts.py", "stamp.py", "scoreboard.py", "inserts.py", "inserts_s1.py", "clone_grid.py", "duo.py", "visuals/paper.py"]
 
 SPEAKER_COLORS = {
     "ASTA": (46, 204, 113), "LIEBE": (222, 36, 52), "YUNO": (104, 190, 255),
@@ -641,6 +641,11 @@ def make_scene(shot, W, H, fps, vig):
     if shot.get("type") == "clone_grid":
         from .clone_grid import CloneGridScene, NARUTO_RGB
         return CloneGridScene(shot, W, H, fps, vig, SPEAKER_COLORS.get("NARUTO", NARUTO_RGB))
+    if str(shot.get("asset_id") or "").startswith("sc_") or shot.get("camera") == "parallax":   # scene builder (scene.py): layers + parallax
+        from .scene import make_scene_shot
+        sc = make_scene_shot(shot, W, H, fps, vig)
+        if sc is not None:
+            return sc
     return StillScene(shot, W, H, fps, vig)
 
 

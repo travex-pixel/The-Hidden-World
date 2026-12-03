@@ -378,7 +378,7 @@ class KineticPainter:
         if sp != "NARRATOR":                           # speaker label: steady across pages of the same speaker
             la = 1.0 if kin.get("prev_sp") == sp else alpha
             lab = self.sprite(sp.replace("_", " "), 1.0, label=True)
-            self._blend(frame, lab, L["cx"], L["label_y"], tuple(kin["col"]), la * (alpha if kin.get("prev_sp") != sp else 1.0))
+            self._blend(frame, lab, L["cx"], L["label_y"], tuple(kin["col"]), la)
         order = sorted(range(len(ws)), key=lambda k: (ws[k][1] > 0.5, ws[k][0]))   # lit / popped words on top
         for k in order:
             s, h = ws[k]
@@ -494,8 +494,6 @@ def review(pid: str, t0: float, t1: float, out_dir: Path, stills: list[float] | 
                     "-shortest", str(final)], check=True)
     vid.unlink(missing_ok=True)
     wav.unlink(missing_ok=True)
-    for f in out_dir.glob("s*.mp4"):                  # build_jobs' segment paths are never written here; keep the folder clean
-        pass
     return final, shots_png
 
 
