@@ -34,7 +34,7 @@
       30,
       90
     ],
-    "narr_min": 60,
+    "narr_min": 50,
     "reveals": 12,
     "punch": 24
   },
@@ -99,7 +99,7 @@
           "cue": "festival_triumph"
         },
         {
-          "beat": "b053",
+          "beat": "b054",
           "cue": "temple_dread"
         }
       ],
@@ -130,8 +130,7 @@
           "sfx": [
             "whoosh"
           ],
-          "spike": "turn",
-          "loop_open": "plan"
+          "spike": "turn"
         },
         {
           "id": "b002",
@@ -184,7 +183,8 @@
           ],
           "camera": "slow_pull_out",
           "vfx": [],
-          "sfx": []
+          "sfx": [],
+          "loop_open": "beasts"
         },
         {
           "id": "b004",
@@ -757,7 +757,7 @@
         {
           "id": "b025",
           "speaker": "NARRATOR",
-          "text": "Twenty days out, the samurai open the gates of the Land of Iron, and the Leaf walks into the summit hall.",
+          "text": "A month after the hawk, the samurai open the gates of the Land of Iron, and the Leaf walks into the summit hall.",
           "register": "level",
           "direction": "",
           "emotion": "",
@@ -1301,7 +1301,7 @@
         {
           "id": "b046",
           "speaker": "NARRATOR",
-          "text": "Two countries south, at that same sunset, a hundred thousand clones pop. Sixty-five thousand one hundred years.",
+          "text": "Far to the south, at that same sunset, a hundred thousand clones pop. Sixty-five thousand one hundred years.",
           "register": "drive",
           "direction": "[rising]",
           "emotion": "rising",
@@ -1483,6 +1483,32 @@
         },
         {
           "id": "b053",
+          "speaker": "RAIKAGE",
+          "text": "Don't cry on my form, boy! It's the only one with FIVE names on it!",
+          "register": "shout",
+          "direction": "[shouting]",
+          "emotion": "shouting",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "hiruzen"
+              ],
+              "location": null,
+              "mood": "comedy",
+              "shot": "medium",
+              "query": "the Raikage pointing a huge finger, grinning",
+              "non_canon": false
+            }
+          ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": [],
+          "spike": "quote"
+        },
+        {
+          "id": "b054",
           "speaker": "NARRATOR",
           "text": "Then, in the empty middle of the table, the air begins to twist into a spiral.",
           "register": "low",
@@ -1502,7 +1528,7 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "heartbeat"
@@ -1510,7 +1536,7 @@
           "music_hit": "drop"
         },
         {
-          "id": "b054",
+          "id": "b055",
           "speaker": "MASKED_MAN",
           "text": "Congratulations, Naruto Uzumaki. Jonin.",
           "register": "low",
@@ -1547,21 +1573,21 @@
       "music": "temple_dread",
       "music_changes": [
         {
-          "beat": "b085",
+          "beat": "b086",
           "cue": "taiko_war"
         },
         {
-          "beat": "b090",
+          "beat": "b091",
           "cue": "shakuhachi_mist"
         },
         {
-          "beat": "b100",
+          "beat": "b101",
           "cue": "shamisen_chase"
         }
       ],
       "beats": [
         {
-          "id": "b055",
+          "id": "b056",
           "speaker": "NARRATOR",
           "text": "The Raikage moves first. His fist goes into the mask, through the head behind it, and out the other side, touching nothing.",
           "register": "drive",
@@ -1581,7 +1607,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "whoosh"
@@ -1589,7 +1615,7 @@
           "spike": "fight"
         },
         {
-          "id": "b056",
+          "id": "b057",
           "speaker": "RAIKAGE",
           "text": "He's not THERE! My fist went straight through him!",
           "register": "shout",
@@ -1609,12 +1635,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b057",
+          "id": "b058",
           "speaker": "MASKED_MAN",
           "text": "Sit down, Raikage. You cannot hit me. I came to talk, and then to declare a war.",
           "register": "low",
@@ -1635,12 +1661,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b058",
+          "id": "b059",
           "speaker": "NARRATOR",
           "text": "Samurai swords slide out along every wall. Gaara's sand lifts off the floor. Kakashi steps in front of the Third.",
           "register": "low",
@@ -1671,14 +1697,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "sword_ring"
           ]
         },
         {
-          "id": "b059",
+          "id": "b060",
           "speaker": "MASKED_MAN",
           "text": "Some of you know the name from the old wars. I am Madara Uchiha.",
           "register": "level",
@@ -1698,14 +1724,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b060",
+          "id": "b061",
           "speaker": "GAARA",
-          "text": "Madara Uchiha died before any of us were born.",
+          "text": "Madara Uchiha died at the Valley of the End, long ago.",
           "register": "low",
           "direction": "[calm]",
           "emotion": "calm",
@@ -1723,12 +1749,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b061",
+          "id": "b062",
           "speaker": "NARRATOR",
           "text": "The Tsuchikage goes white. He fought Madara as a boy, and he still can't tell if this is the same man.",
           "register": "low",
@@ -1748,13 +1774,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
         },
         {
-          "id": "b062",
+          "id": "b063",
           "speaker": "NARUTO",
           "text": "It isn't. Nagato told me you'd say that.",
           "register": "level",
@@ -1774,13 +1800,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b063",
+          "id": "b064",
           "speaker": "MASKED_MAN",
           "text": "Two hundred and seventy-four years a day. I have been counting too, Naruto.",
           "register": "low",
@@ -1800,7 +1826,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "heartbeat"
@@ -1808,10 +1834,10 @@
           "spike": "reveal"
         },
         {
-          "id": "b064",
+          "id": "b065",
           "speaker": "NARUTO",
           "text": "Then you know what's coming.",
-          "register": "level",
+          "register": "low",
           "direction": "[serious]",
           "emotion": "serious",
           "pause_class": "banter",
@@ -1828,12 +1854,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b065",
+          "id": "b066",
           "speaker": "MASKED_MAN",
           "text": "Here is my plan, so that none of you can say I hid it.",
           "register": "level",
@@ -1853,12 +1879,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b066",
+          "id": "b067",
           "speaker": "MASKED_MAN",
           "text": "I will gather every tailed beast, all nine of them.",
           "register": "level",
@@ -1879,12 +1905,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b067",
+          "id": "b068",
           "speaker": "MASKED_MAN",
           "text": "I will turn the moon into a mirror, and cast one genjutsu on the whole world.",
           "register": "low",
@@ -1904,12 +1930,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b068",
+          "id": "b069",
           "speaker": "MASKED_MAN",
           "text": "The Infinite Tsukuyomi. One dream for everyone. No war. No losers. No end.",
           "register": "whisper",
@@ -1930,14 +1956,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "spike": "reveal",
           "loop_close": "plan"
         },
         {
-          "id": "b069",
+          "id": "b070",
           "speaker": "RAIKAGE",
           "text": "A DREAM? You crawled in here to sell us a NAP?!",
           "register": "shout",
@@ -1958,12 +1984,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b070",
+          "id": "b071",
           "speaker": "NARRATOR",
           "text": "Every Kage at that table has buried friends. For one second, you can watch a few of them think about it.",
           "register": "level",
@@ -1984,12 +2010,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b071",
+          "id": "b072",
           "speaker": "HIRUZEN",
           "text": "A dream you cannot wake from has another name. A grave.",
           "register": "low",
@@ -2009,13 +2035,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b072",
+          "id": "b073",
           "speaker": "MASKED_MAN",
           "text": "Then I take the beasts the hard way. The Nine-Tails first. Then the Eight.",
           "register": "level",
@@ -2035,12 +2061,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b073",
+          "id": "b074",
           "speaker": "RAIKAGE",
           "text": "The Eight-Tails is my BROTHER! You'll take him over my dead body!",
           "register": "shout",
@@ -2061,12 +2087,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b074",
+          "id": "b075",
           "speaker": "MASKED_MAN",
           "text": "That can be arranged. I brought an army.",
           "register": "low",
@@ -2086,12 +2112,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b075",
+          "id": "b076",
           "speaker": "NARRATOR",
           "text": "The spiral behind him opens wide. For one second they all see a white field to the edge of the world.",
           "register": "drive",
@@ -2118,7 +2144,7 @@
           ]
         },
         {
-          "id": "b076",
+          "id": "b077",
           "speaker": "NARRATOR",
           "text": "A hundred thousand pale faces, every one the same, every one smiling.",
           "register": "low",
@@ -2148,7 +2174,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "riser"
@@ -2157,7 +2183,7 @@
           "loop_open": "war"
         },
         {
-          "id": "b077",
+          "id": "b078",
           "speaker": "MASKED_MAN",
           "text": "One hundred thousand soldiers. Grown, not trained. They never sleep, and they never stop.",
           "register": "low",
@@ -2178,12 +2204,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b078",
+          "id": "b079",
           "speaker": "KAKASHI",
           "text": "Lord Third. That's more ninja than all five villages put together.",
           "register": "whisper",
@@ -2204,12 +2230,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b079",
+          "id": "b080",
           "speaker": "NARUTO",
           "text": "Then come and get me! I'm right HERE!",
           "register": "shout",
@@ -2229,13 +2255,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b080",
+          "id": "b081",
           "speaker": "MASKED_MAN",
           "text": "I know. That is why I am coming.",
           "register": "whisper",
@@ -2255,12 +2281,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b081",
+          "id": "b082",
           "speaker": "NARRATOR",
           "text": "The spiral folds in on itself, and the man in the mask is gone.",
           "register": "low",
@@ -2280,12 +2306,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b082",
+          "id": "b083",
           "speaker": "NARRATOR",
           "text": "Five Kage stare at each other across a table split down the middle.",
           "register": "level",
@@ -2306,12 +2332,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b083",
+          "id": "b084",
           "speaker": "NARUTO",
           "text": "So he's got a hundred thousand. I make a hundred thousand every morning. That's a tie, right?",
           "register": "level",
@@ -2331,13 +2357,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b084",
+          "id": "b085",
           "speaker": "GAARA",
           "text": "It is not a tie. He has one army. You have a new one every day.",
           "register": "low",
@@ -2357,12 +2383,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b085",
+          "id": "b086",
           "speaker": "RAIKAGE",
           "text": "HA! I like this boy! Five nations, ONE army!",
           "register": "shout",
@@ -2383,12 +2409,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b086",
+          "id": "b087",
           "speaker": "NARRATOR",
           "text": "It takes a month of shouting to turn five old enemies into one army.",
           "register": "level",
@@ -2408,12 +2434,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b087",
+          "id": "b088",
           "speaker": "NARRATOR",
           "text": "By the time the last Kage signs, the clones have sent home eight thousand more years. Seventy-three thousand four hundred.",
           "register": "drive",
@@ -2433,7 +2459,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "bell"
@@ -2444,7 +2470,7 @@
           "spike": "tick"
         },
         {
-          "id": "b088",
+          "id": "b089",
           "speaker": "NARRATOR",
           "text": "The Allied Shinobi Forces. Eighty thousand ninja from five nations, under one headband with one word on it, for the first time since the villages were built.",
           "register": "drive",
@@ -2474,14 +2500,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "crowd_murmur"
           ]
         },
         {
-          "id": "b089",
+          "id": "b090",
           "speaker": "HIRUZEN",
           "text": "I have lived through three of these wars. I never thought I would see all five of us on one side.",
           "register": "low",
@@ -2501,12 +2527,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b090",
+          "id": "b091",
           "speaker": "NARRATOR",
           "text": "The night the Leaf's party comes home, Itachi hears the whole story on the Uchiha porch.",
           "register": "low",
@@ -2526,12 +2552,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b091",
+          "id": "b092",
           "speaker": "NARRATOR",
           "text": "His little brother sits on the step below him and listens too.",
           "register": "level",
@@ -2552,12 +2578,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b092",
+          "id": "b093",
           "speaker": "ITACHI",
           "text": "Tsukuyomi on the whole world. In mine, three days passed in one second.",
           "register": "whisper",
@@ -2577,12 +2603,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b093",
+          "id": "b094",
           "speaker": "NARUTO",
           "text": "I remember. I counted every one of those seconds.",
           "register": "low",
@@ -2602,12 +2628,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b094",
+          "id": "b095",
           "speaker": "ITACHI",
           "text": "Then you understand what he is offering, Naruto. It is not peace. It is time.",
           "register": "whisper",
@@ -2627,14 +2653,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "spike": "reveal",
           "loop_open": "dream"
         },
         {
-          "id": "b095",
+          "id": "b096",
           "speaker": "NARRATOR",
           "text": "Naruto looks up at the moon for a long while and says nothing.",
           "register": "low",
@@ -2655,12 +2681,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b096",
+          "id": "b097",
           "speaker": "NARRATOR",
           "text": "Deep under the seal, the fox opens one eye and keeps it open.",
           "register": "level",
@@ -2681,12 +2707,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b097",
+          "id": "b098",
           "speaker": "SASUKE",
           "text": "Whatever you're thinking, idiot. Don't.",
           "register": "level",
@@ -2706,12 +2732,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b098",
+          "id": "b099",
           "speaker": "NARUTO",
           "text": "Ha! Me? I'm thinking about ramen!",
           "register": "break",
@@ -2731,12 +2757,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b099",
+          "id": "b100",
           "speaker": "NARRATOR",
           "text": "He isn't. Kurama knows it, Itachi knows it, and Sasuke stays on that step until Naruto finally goes home.",
           "register": "level",
@@ -2757,12 +2783,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b100",
+          "id": "b101",
           "speaker": "NARRATOR",
           "text": "Then the work starts. Clones bury marked kunai on every hill and crossroad between the five nations.",
           "register": "drive",
@@ -2783,12 +2809,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b101",
+          "id": "b102",
           "speaker": "JIRAIYA",
           "text": "Twelve hundred kunai on one border! Kid, you'll be standing everywhere at once!",
           "register": "shout",
@@ -2808,12 +2834,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b102",
+          "id": "b103",
           "speaker": "NARRATOR",
           "text": "Sakura takes over the medical corps. Her first order is that every Naruto clone learns to close a wound before lunch.",
           "register": "drive",
@@ -2833,12 +2859,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b103",
+          "id": "b104",
           "speaker": "SAKURA",
           "text": "A HUNDRED thousand medics?! Naruto, I'm going to need a bigger tent!",
           "register": "shout",
@@ -2858,12 +2884,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b104",
+          "id": "b105",
           "speaker": "NARRATOR",
           "text": "Tsunade watches one clone close a deep cut in four seconds flat, and for a moment she can't speak.",
           "register": "level",
@@ -2893,12 +2919,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b105",
+          "id": "b106",
           "speaker": "TSUNADE",
           "text": "Four seconds. It took me thirty years to get that fast.",
           "register": "level",
@@ -2918,12 +2944,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b106",
+          "id": "b107",
           "speaker": "CLONE",
           "text": "Ha! It took me thirty years too, Granny. Just all at once!",
           "register": "break",
@@ -2943,12 +2969,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b107",
+          "id": "b108",
           "speaker": "NARRATOR",
           "text": "In the Uchiha district, Itachi teaches a thousand clones to break a genjutsu before it closes.",
           "register": "drive",
@@ -2969,12 +2995,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b108",
+          "id": "b109",
           "speaker": "NARRATOR",
           "text": "Next door, Sasuke teaches the same thousand to cut whatever comes after it.",
           "register": "level",
@@ -2994,12 +3020,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b109",
+          "id": "b110",
           "speaker": "SASUKE",
           "text": "Tch. They're slow. All thousand of them.",
           "register": "level",
@@ -3019,12 +3045,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b110",
+          "id": "b111",
           "speaker": "ITACHI",
           "text": "They are faster than you were at their age, Sasuke.",
           "register": "low",
@@ -3044,12 +3070,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b111",
+          "id": "b112",
           "speaker": "NARRATOR",
           "text": "In the Land of Lightning, the Raikage's brother takes one look at the clone sent to guard him and starts making up a rap about it.",
           "register": "drive",
@@ -3069,12 +3095,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b112",
+          "id": "b113",
           "speaker": "CLONE",
           "text": "He's been rhyming at me for NINE hours, boss! Send help!",
           "register": "shout",
@@ -3094,13 +3120,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b113",
+          "id": "b114",
           "speaker": "NARRATOR",
           "text": "Far to the north, one clone lying flat in the snow watches the white army climb out of the ground, and pops itself to tell him.",
           "register": "low",
@@ -3130,7 +3156,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "wind"
@@ -3138,7 +3164,7 @@
           "spike": "reveal"
         },
         {
-          "id": "b114",
+          "id": "b115",
           "speaker": "NARRATOR",
           "text": "The news lands with another month of training. Eighty-two thousand years. The white army reaches the border valley in sixty-six days.",
           "register": "drive",
@@ -3169,7 +3195,7 @@
           "spike": "tick"
         },
         {
-          "id": "b115",
+          "id": "b116",
           "speaker": "KURAMA",
           "text": "Sixty-six days, brat. Two hundred and seventy-four years a day. Do the sum.",
           "register": "low",
@@ -3190,12 +3216,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b116",
+          "id": "b117",
           "speaker": "NARUTO",
           "text": "That's one hundred thousand. On the morning of the war.",
           "register": "whisper",
@@ -3215,12 +3241,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b117",
+          "id": "b118",
           "speaker": "KURAMA",
           "text": "To the day. Waste none of them.",
           "register": "level",
@@ -3240,12 +3266,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b118",
+          "id": "b119",
           "speaker": "NARRATOR",
           "text": "The man in the mask chose the valley. He chose the day. And he has no idea that he chose the number too.",
           "register": "drive",
@@ -3265,7 +3291,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "turn"
@@ -3280,33 +3306,33 @@
       "music": "silence",
       "music_changes": [
         {
-          "beat": "b127",
+          "beat": "b129",
           "cue": "taiko_war"
-        },
-        {
-          "beat": "b151",
-          "cue": "festival_triumph"
         },
         {
           "beat": "b153",
+          "cue": "festival_triumph"
+        },
+        {
+          "beat": "b155",
           "cue": "taiko_war"
         },
         {
-          "beat": "b167",
+          "beat": "b169",
           "cue": "temple_dread"
         },
         {
-          "beat": "b171",
+          "beat": "b173",
           "cue": "taiko_war"
         },
         {
-          "beat": "b173",
+          "beat": "b175",
           "cue": "koto_grief"
         }
       ],
       "beats": [
         {
-          "id": "b119",
+          "id": "b120",
           "speaker": "NARRATOR",
           "text": "Thirty-three days later, eighty thousand ninja march toward one valley on the border.",
           "register": "low",
@@ -3326,12 +3352,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b120",
+          "id": "b121",
           "speaker": "RAIKAGE",
           "text": "Eighty thousand! Move it! The white things won't punch themselves!",
           "register": "shout",
@@ -3351,12 +3377,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b121",
+          "id": "b122",
           "speaker": "NARRATOR",
           "text": "After that, for days, the only sound on the road is the sound of boots.",
           "register": "level",
@@ -3376,14 +3402,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "wind"
           ]
         },
         {
-          "id": "b122",
+          "id": "b123",
           "speaker": "NARRATOR",
           "text": "Every sunset, far behind them, smoke rises off the forest where the clones train. Ninety-one thousand years.",
           "register": "level",
@@ -3403,7 +3429,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "bell"
@@ -3414,7 +3440,7 @@
           "spike": "tick"
         },
         {
-          "id": "b123",
+          "id": "b124",
           "speaker": "NARRATOR",
           "text": "The Third Hokage walks at the front of the Leaf's column, seventy-two years old, and refuses to be carried.",
           "register": "low",
@@ -3434,12 +3460,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b124",
+          "id": "b125",
           "speaker": "HIRUZEN",
           "text": "I walked to my first war. I will walk to my last.",
           "register": "level",
@@ -3459,12 +3485,38 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b125",
+          "id": "b126",
+          "speaker": "JIRAIYA",
+          "text": "Then I'll walk next to you, Sensei. Same as the first time.",
+          "register": "level",
+          "direction": "[warm]",
+          "emotion": "warm",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "jiraiya",
+                "hiruzen"
+              ],
+              "location": null,
+              "mood": "emotional",
+              "shot": "medium",
+              "query": "Jiraiya walking beside the Third Hokage",
+              "non_canon": false
+            }
+          ],
+          "camera": "drift_up",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b127",
           "speaker": "KAKASHI",
           "text": "You're quiet. You're never quiet.",
           "register": "low",
@@ -3484,12 +3536,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b126",
+          "id": "b128",
           "speaker": "NARUTO",
           "text": "I'm counting, sensei. Every one of these people has a name.",
           "register": "low",
@@ -3509,13 +3561,13 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b127",
+          "id": "b129",
           "speaker": "NARRATOR",
           "text": "Thirty-three more days of marching, digging, and waiting for the white army.",
           "register": "drive",
@@ -3535,12 +3587,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b128",
+          "id": "b130",
           "speaker": "NARRATOR",
           "text": "On the last night, the whole army camps behind one long, bare hill above the valley.",
           "register": "level",
@@ -3560,12 +3612,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b129",
+          "id": "b131",
           "speaker": "NARUTO",
           "text": "Listen up! Tomorrow, every one of you goes home! I didn't train ninety-nine thousand years to lose ONE of you!",
           "register": "shout",
@@ -3585,13 +3637,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b130",
+          "id": "b132",
           "speaker": "GAARA",
           "text": "He means it. In the Sand, we learned to believe him.",
           "register": "low",
@@ -3611,12 +3663,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b131",
+          "id": "b133",
           "speaker": "SAKURA",
           "text": "Naruto. When a clone falls tomorrow, do you feel it?",
           "register": "low",
@@ -3636,12 +3688,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b132",
+          "id": "b134",
           "speaker": "NARUTO",
           "text": "Every one. Every one of them comes home to me.",
           "register": "whisper",
@@ -3661,12 +3713,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b133",
+          "id": "b135",
           "speaker": "SASUKE",
           "text": "Don't die out there, idiot.",
           "register": "low",
@@ -3686,12 +3738,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b134",
+          "id": "b136",
           "speaker": "NARUTO",
           "text": "Can't. I'm a jonin now.",
           "register": "level",
@@ -3711,12 +3763,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b135",
+          "id": "b137",
           "speaker": "NARRATOR",
           "text": "That night the clones come home for the last time before the war. Ninety-nine thousand nine hundred and ninety-nine years. One year short.",
           "register": "low",
@@ -3736,7 +3788,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "heartbeat"
@@ -3747,7 +3799,7 @@
           "spike": "tick"
         },
         {
-          "id": "b136",
+          "id": "b138",
           "speaker": "NARRATOR",
           "text": "He does that on purpose. Behind the hill, three hundred and sixty-five clones stay out all night. One year of training, on one last thing.",
           "register": "level",
@@ -3767,13 +3819,13 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "loop_open": "last_year"
         },
         {
-          "id": "b137",
+          "id": "b139",
           "speaker": "NARRATOR",
           "text": "In the show, the white soldiers copy the faces of allied ninja and walk straight into camp. The clones in the north saw them do it.",
           "register": "low",
@@ -3793,12 +3845,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b138",
+          "id": "b140",
           "speaker": "KURAMA",
           "text": "The white ones have no hearts, brat. Nothing to smell. So learn the smell of nothing.",
           "register": "low",
@@ -3818,12 +3870,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b139",
+          "id": "b141",
           "speaker": "CLONE",
           "text": "Got it. It smells like a hole in the air.",
           "register": "whisper",
@@ -3843,12 +3895,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b140",
+          "id": "b142",
           "speaker": "NARRATOR",
           "text": "Before dawn, a hundred thousand Narutos climb the bare hill, sit down shoulder to shoulder, close their eyes, and go still.",
           "register": "level",
@@ -3868,12 +3920,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b141",
+          "id": "b143",
           "speaker": "NARRATOR",
           "text": "Dawn comes up grey. On the far hill, alone, stands the man in the mask.",
           "register": "low",
@@ -3903,12 +3955,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b142",
+          "id": "b144",
           "speaker": "KAKASHI",
           "text": "Here they come.",
           "register": "whisper",
@@ -3928,12 +3980,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b143",
+          "id": "b145",
           "speaker": "NARRATOR",
           "text": "Behind the man in the mask, all along the far slope, the ground starts to move.",
           "register": "level",
@@ -3953,7 +4005,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "heartbeat"
@@ -3961,7 +4013,7 @@
           "music_hit": "drop"
         },
         {
-          "id": "b144",
+          "id": "b146",
           "speaker": "NARRATOR",
           "text": "The first day of the war. A hundred thousand white faces come over the hill, and the hill is already full.",
           "register": "drive",
@@ -3982,7 +4034,7 @@
               "non_canon": true
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "riser"
@@ -3990,7 +4042,7 @@
           "spike": "reveal"
         },
         {
-          "id": "b145",
+          "id": "b147",
           "speaker": "MASKED_MAN",
           "text": "One boy against the whole world.",
           "register": "low",
@@ -4010,12 +4062,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b146",
+          "id": "b148",
           "speaker": "NARUTO",
           "text": "Count again.",
           "register": "shout",
@@ -4035,13 +4087,13 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b147",
+          "id": "b149",
           "speaker": "NARRATOR",
           "text": "A hundred thousand Narutos open their eyes at once.",
           "register": "drive",
@@ -4079,7 +4131,7 @@
           "spike": "reveal"
         },
         {
-          "id": "b148",
+          "id": "b150",
           "speaker": "NARRATOR",
           "text": "Orange rings around every eye. Sage Mode, a hundred thousand times over. Behind them, eighty thousand allies forget to breathe.",
           "register": "low",
@@ -4109,12 +4161,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b149",
+          "id": "b151",
           "speaker": "MASKED_MAN",
           "text": "So many of you.",
           "register": "whisper",
@@ -4134,12 +4186,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b150",
+          "id": "b152",
           "speaker": "NARRATOR",
           "text": "Then both armies run. White against orange, a hundred thousand each, straight down the slopes. They meet in the valley with a sound you feel in your teeth.",
           "register": "drive",
@@ -4169,7 +4221,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "whoosh"
@@ -4177,7 +4229,7 @@
           "spike": "fight"
         },
         {
-          "id": "b151",
+          "id": "b153",
           "speaker": "NARRATOR",
           "text": "And behind the hill, the last three hundred and sixty-five clones pop. One year comes home. Naruto Uzumaki, fifteen years old, has trained for one hundred thousand years.",
           "register": "drive",
@@ -4222,7 +4274,7 @@
           "music_hit": "slam"
         },
         {
-          "id": "b152",
+          "id": "b154",
           "speaker": "HIRUZEN",
           "text": "One hundred thousand. Minato. Kushina. I hope you can see your boy.",
           "register": "break",
@@ -4242,12 +4294,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b153",
+          "id": "b155",
           "speaker": "NARRATOR",
           "text": "The white line hits the orange line and stops dead in the grass.",
           "register": "drive",
@@ -4268,13 +4320,13 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "spike": "fight"
         },
         {
-          "id": "b154",
+          "id": "b156",
           "speaker": "NARRATOR",
           "text": "Then a hundred thousand Rasengans go off down the valley at once.",
           "register": "level",
@@ -4299,7 +4351,7 @@
           "sfx": []
         },
         {
-          "id": "b155",
+          "id": "b157",
           "speaker": "RAIKAGE",
           "text": "HA! Minato's boy! You're stealing my WAR!",
           "register": "shout",
@@ -4319,12 +4371,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b156",
+          "id": "b158",
           "speaker": "NARRATOR",
           "text": "Here, in the medical tent, a Sasuke walks up behind Sakura. He's smiling.",
           "register": "level",
@@ -4344,16 +4396,16 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b157",
+          "id": "b159",
           "speaker": "NARRATOR",
-          "text": "A clone hits him from the side. In the clone's hands the face melts away, and underneath it is white.",
+          "text": "A clone hits him from the side, and in its hands the face melts away. Underneath, it's white.",
           "register": "drive",
           "direction": "[fast]",
           "emotion": "fast",
@@ -4379,7 +4431,7 @@
           "spike": "averted"
         },
         {
-          "id": "b158",
+          "id": "b160",
           "speaker": "CLONE",
           "text": "He smells like NOTHING! Sakura-chan, the real one doesn't smile!",
           "register": "shout",
@@ -4399,13 +4451,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b159",
+          "id": "b161",
           "speaker": "SAKURA",
           "text": "He was right behind me. He was RIGHT behind me.",
           "register": "break",
@@ -4425,14 +4477,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b160",
+          "id": "b162",
           "speaker": "NARRATOR",
-          "text": "That was the last year. All down the valley, Narutos pull fakes out of the crowd by the collar. Four hundred and twelve before noon.",
+          "text": "That was the last year. All down the valley, Narutos pull the fakes out by the collar. Four hundred and twelve before noon.",
           "register": "drive",
           "direction": "[rising]",
           "emotion": "rising",
@@ -4451,14 +4503,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "spike": "reveal",
           "loop_close": "last_year"
         },
         {
-          "id": "b161",
+          "id": "b163",
           "speaker": "KURAMA",
           "text": "Now, brat! Give them my chakra! ALL of them!",
           "register": "shout",
@@ -4486,7 +4538,7 @@
           "spike": "fight"
         },
         {
-          "id": "b162",
+          "id": "b164",
           "speaker": "NARRATOR",
           "text": "Orange fire pours out of every clone and wraps around eighty thousand allies, old enemies glowing the same color.",
           "register": "drive",
@@ -4507,12 +4559,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b163",
+          "id": "b165",
           "speaker": "GAARA",
           "text": "It is warm. Naruto, your fox is warm.",
           "register": "low",
@@ -4532,15 +4584,15 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b164",
+          "id": "b166",
           "speaker": "NARRATOR",
-          "text": "On the left flank, the two Uchiha brothers fight back to back, and nothing white gets past them.",
+          "text": "On the left flank, the Uchiha brothers fight back to back. Nothing white gets past.",
           "register": "level",
           "direction": "",
           "emotion": "",
@@ -4559,12 +4611,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b165",
+          "id": "b167",
           "speaker": "ITACHI",
           "text": "Sasuke. Your left.",
           "register": "whisper",
@@ -4584,12 +4636,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b166",
+          "id": "b168",
           "speaker": "SASUKE",
           "text": "I SEE it, brother! Watch your own!",
           "register": "shout",
@@ -4609,12 +4661,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b167",
+          "id": "b169",
           "speaker": "NARRATOR",
           "text": "At noon, on the far hill, the man in the mask finally starts to move.",
           "register": "low",
@@ -4634,12 +4686,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b168",
+          "id": "b170",
           "speaker": "NARRATOR",
           "text": "One step out of the spiral and he's behind Naruto, reaching for the seal. His hand closes on smoke. Clone.",
           "register": "drive",
@@ -4670,17 +4722,18 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "whoosh"
           ],
-          "spike": "fight"
+          "spike": "fight",
+          "loop_close": "beasts"
         },
         {
-          "id": "b169",
+          "id": "b171",
           "speaker": "NARRATOR",
-          "text": "The real Naruto flashes in with a Rasengan, and it passes straight through the mask.",
+          "text": "The real Naruto flashes in with a Rasengan. It goes straight through.",
           "register": "drive",
           "direction": "[rising]",
           "emotion": "rising",
@@ -4703,7 +4756,7 @@
           "sfx": []
         },
         {
-          "id": "b170",
+          "id": "b172",
           "speaker": "MASKED_MAN",
           "text": "You cannot touch me, boy.",
           "register": "low",
@@ -4723,12 +4776,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b171",
+          "id": "b173",
           "speaker": "NARUTO",
           "text": "I don't NEED to! I just need you standing here while I win!",
           "register": "shout",
@@ -4748,13 +4801,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b172",
+          "id": "b174",
           "speaker": "NARRATOR",
           "text": "By sunset the white army is gone, sealed, buried, or wrapped up in sand.",
           "register": "level",
@@ -4774,12 +4827,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b173",
+          "id": "b175",
           "speaker": "NARRATOR",
           "text": "Then the medical corps counts the allied dead, twice, to be sure.",
           "register": "low",
@@ -4800,13 +4853,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "music_hit": "drop"
         },
         {
-          "id": "b174",
+          "id": "b176",
           "speaker": "SAKURA",
           "text": "Zero. Tsunade-sama, it's zero. Eighty thousand of us, and it's ZERO.",
           "register": "break",
@@ -4826,14 +4879,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [],
           "spike": "averted",
           "loop_close": "war"
         },
         {
-          "id": "b175",
+          "id": "b177",
           "speaker": "NARRATOR",
           "text": "On the far hill, the man in the mask turns away, and the spiral takes him.",
           "register": "low",
@@ -4853,12 +4906,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b176",
+          "id": "b178",
           "speaker": "ITACHI",
           "text": "He did not come to win today, Sasuke. He came to watch Naruto.",
           "register": "whisper",
@@ -4878,7 +4931,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [],
           "spike": "reveal"
@@ -4893,21 +4946,21 @@
       "music": "koto_grief",
       "music_changes": [
         {
-          "beat": "b183",
+          "beat": "b185",
           "cue": "festival_triumph"
         },
         {
-          "beat": "b186",
+          "beat": "b188",
           "cue": "shakuhachi_mist"
         },
         {
-          "beat": "b195",
+          "beat": "b197",
           "cue": "temple_dread"
         }
       ],
       "beats": [
         {
-          "id": "b177",
+          "id": "b179",
           "speaker": "NARRATOR",
           "text": "That night, the Third Hokage finds Naruto alone on the bare hill, without a single clone out.",
           "register": "level",
@@ -4928,12 +4981,12 @@
               "non_canon": true
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b178",
+          "id": "b180",
           "speaker": "NARRATOR",
           "text": "In the show, the Third dies on a rooftop when Naruto is twelve.",
           "register": "low",
@@ -4953,13 +5006,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "spike": "averted"
         },
         {
-          "id": "b179",
+          "id": "b181",
           "speaker": "NARRATOR",
           "text": "Tonight he's seventy-two, sitting in the grass, complaining about his knees.",
           "register": "level",
@@ -4979,12 +5032,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b180",
+          "id": "b182",
           "speaker": "HIRUZEN",
           "text": "I promised your father I would watch you grow up. I did not know it would take a hundred thousand years.",
           "register": "low",
@@ -5004,13 +5057,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b181",
+          "id": "b183",
           "speaker": "NARUTO",
           "text": "Ha! Sorry, old man. I'm a slow learner.",
           "register": "break",
@@ -5030,12 +5083,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b182",
+          "id": "b184",
           "speaker": "HIRUZEN",
           "text": "You are a jonin now. Next, I suppose, you will want my hat.",
           "register": "level",
@@ -5055,12 +5108,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b183",
+          "id": "b185",
           "speaker": "NARUTO",
           "text": "Next WEEK! I'll take it next week!",
           "register": "shout",
@@ -5080,12 +5133,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b184",
+          "id": "b186",
           "speaker": "NARRATOR",
           "text": "By the fires, Jiraiya is three hundred pages into a new book.",
           "register": "level",
@@ -5106,12 +5159,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b185",
+          "id": "b187",
           "speaker": "JIRAIYA",
           "text": "My first book had a hero named Naruto. It flopped. This one won't.",
           "register": "low",
@@ -5131,13 +5184,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b186",
+          "id": "b188",
           "speaker": "NARRATOR",
           "text": "At the edge of the firelight, Itachi stops beside his brother and taps two fingers on Sasuke's forehead.",
           "register": "low",
@@ -5158,12 +5211,12 @@
               "non_canon": true
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b187",
+          "id": "b189",
           "speaker": "ITACHI",
           "text": "Goodnight, Sasuke. There will be a next time. A great many of them.",
           "register": "whisper",
@@ -5183,13 +5236,13 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "spike": "quote"
         },
         {
-          "id": "b188",
+          "id": "b190",
           "speaker": "SASUKE",
           "text": "Tch. You're going to do that forever now, aren't you?",
           "register": "break",
@@ -5209,12 +5262,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b189",
+          "id": "b191",
           "speaker": "NARRATOR",
           "text": "Up on the hill, Naruto lies back in the grass and goes inside, down to the fox.",
           "register": "level",
@@ -5245,12 +5298,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b190",
+          "id": "b192",
           "speaker": "NARUTO",
           "text": "A hundred thousand years, Kurama. We did it.",
           "register": "low",
@@ -5271,12 +5324,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b191",
+          "id": "b193",
           "speaker": "KURAMA",
           "text": "A hundred thousand years, and not one of them spent asleep.",
           "register": "level",
@@ -5296,12 +5349,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b192",
+          "id": "b194",
           "speaker": "NARUTO",
           "text": "And nobody died. Not one, Kurama. Not one.",
           "register": "break",
@@ -5321,12 +5374,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b193",
+          "id": "b195",
           "speaker": "KURAMA",
           "text": "Sleep, Naruto. Tonight, I keep watch.",
           "register": "whisper",
@@ -5346,12 +5399,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b194",
+          "id": "b196",
           "speaker": "NARRATOR",
           "text": "You watched Naruto climb to a hundred thousand years one sunset at a time. Next time, somebody offers to skip the sunsets.",
           "register": "level",
@@ -5372,12 +5425,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b195",
+          "id": "b197",
           "speaker": "NARRATOR",
           "text": "Far away, on a cliff under a full moon, the man in the mask looks up.",
           "register": "low",
@@ -5398,7 +5451,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "wind"
@@ -5409,7 +5462,7 @@
           "end_scene": true
         },
         {
-          "id": "b196",
+          "id": "b198",
           "speaker": "MASKED_MAN",
           "text": "A hundred thousand years, all of it awake.",
           "register": "low",
@@ -5429,13 +5482,13 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [],
           "end_scene": true
         },
         {
-          "id": "b197",
+          "id": "b199",
           "speaker": "MASKED_MAN",
           "text": "I am going to give the whole world a dream.",
           "register": "whisper",
@@ -5455,13 +5508,13 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [],
           "end_scene": true
         },
         {
-          "id": "b198",
+          "id": "b200",
           "speaker": "MASKED_MAN",
           "text": "In a dream, one second can last forever.",
           "register": "low",
@@ -5481,13 +5534,13 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [],
           "end_scene": true
         },
         {
-          "id": "b199",
+          "id": "b201",
           "speaker": "MASKED_MAN",
           "text": "How long could you train in there?",
           "register": "whisper",
@@ -5508,7 +5561,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "bass_drop"

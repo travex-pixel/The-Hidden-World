@@ -1072,14 +1072,14 @@ class Izanagi(_Fx):
             bh = 0.20 * H
             y = np.arange(H, dtype=np.float32)
             bm = np.exp(-((y - band_c) / bh) ** 2)
-            dx = (np.sin(y / (17.0 * r) + f * 1.9) * 16.0 * r * k * bm + np.sin(y / (5.0 * r) + f) * 3.0 * r * k * bm)
+            dx = (np.sin(y / (17.0 * r) + f * 1.9) * 26.0 * r * k * bm + np.sin(y / (5.0 * r) + f) * 3.0 * r * k * bm)
             mx = np.tile(np.arange(W, dtype=np.float32)[None, :], (H, 1)) - dx[:, None]
             my = np.tile(y[:, None], (1, W))
             out = cv2.remap(out, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             f32 = out.astype(np.float32)
             g = min(1.0, (f + 1) / 2.0) * min(1.0, 0.85 * k)
             f32 = _grey(f32, g, (0.92, 0.98, 1.10))
-            f32 = f32 * (1 + 0.22 * bm[:, None, None] * k) + 26 * bm[:, None, None] * k        # the band glows a little
+            f32 = f32 * (1 + 0.30 * bm[:, None, None] * k) + 34 * bm[:, None, None] * k        # the band glows a little
             lines = (np.sin(y * 0.9 + f * 7.0) > 0.985).astype(np.float32) * 0.35 * k          # thin tracking lines
             f32 = f32 + 255 * lines[:, None, None] * bm[:, None, None]
             fr[:] = np.clip(f32, 0, 255).astype(np.uint8)
@@ -1107,8 +1107,8 @@ class Dim(_Fx):
         if v <= 0.002:
             return fr
         m = _radial(self.W, self.H)
-        mul = 1.0 - v * (0.10 + 0.62 * np.clip(m - 0.25, 0, 1) ** 1.3)
-        f32 = _grey(fr.astype(np.float32), 0.22 * v * np.clip(m, 0, 1), (0.95, 1.0, 1.06)) * mul
+        mul = 1.0 - v * (0.16 + 0.74 * np.clip((m - 0.15) / 0.85, 0, 1) ** 1.2)
+        f32 = _grey(fr.astype(np.float32), v * (0.12 + 0.30 * np.clip(m, 0, 1)), (0.95, 1.0, 1.06)) * mul
         fr[:] = np.clip(f32, 0, 255).astype(np.uint8)
         return fr
 

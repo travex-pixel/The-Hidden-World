@@ -521,7 +521,7 @@ def plan_events(beats: list[dict], card_starts: list[float], stamp_offset: float
             if repeated and not big:
                 continue
         land_in = ODO_BIG_LAND_S if big else ODO_LAND_S
-        land = b["end"] + ODO_AFTER_S
+        land = b["end"] + (float(odo.get("moment_after", ODO_AFTER_S)) if (big and odo) else ODO_AFTER_S)   # beast: room for the hush
         nxt = beats[i + 1]["start"] if i + 1 < len(beats) else None
         over = nxt is not None and nxt - land < 0.35          # the pause is too short: land over the last word, quieter
         if over:

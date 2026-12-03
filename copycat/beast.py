@@ -293,7 +293,7 @@ def check_film(segs, errs, notes):
     elif not mid:
         errs.append("no spike between 33:00 and 37:00 of the film (the midpoint)")
     else:
-        notes.append("midpoint spikes: " + ", ".join(f"{p} {b} {k} {mmss(t)}" for t, b, k, p in mid))
+        notes.append(f"midpoint: {len(mid)} spikes {mmss(mid[0][0])}-{mmss(mid[-1][0])} ({', '.join(sorted({k for _t, _b, k, _p in mid}))})")
     for b in [b for s in segs for b in s.beats if b.get("midpoint")]:
         if not MIDPOINT[0] <= b["_t0"] <= MIDPOINT[1]:
             errs.append(f"{b['id']} is marked midpoint at {mmss(b['_t0'])} (33:00-37:00)")

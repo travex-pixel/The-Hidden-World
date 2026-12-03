@@ -1,6 +1,6 @@
 """Review stills / clips of the power treatments over real frames.
 
-    python -m copycat.power_demo <project_id> [--out DIR] [--clips]
+    python -m copycat.power_demo <project_id> [--out DIR] [--clips] [--only kind|duo|end_scene]
 
 Writes ``build/copycat/<id>/fx_test/<kind>_<frame>_<t>.png`` (and, with --clips, a short mp4 per treatment) using the real
 StillScene + caption painter, so what you see is what the compositor renders.  The demo table is the list of
@@ -36,7 +36,15 @@ DEMOS = [
     ("eye_open", "ns_0004", {"x": 0.55, "y": 0.45, "zoom": 1.0}, {"kind": "eye_open", "src_at": [0.6281, 0.4306], "r": 34, "t": 0.3}, [0.2, 0.33, 0.4, 0.5, 0.65, 0.9]),
     ("eye_open", "ns_0019", {"x": 0.5, "y": 0.5, "zoom": 1.0}, {"kind": "eye_open", "src_at": [0.5444, 0.4702], "r": 22, "t": 0.3}, [0.4, 0.55]),
     ("seal", "nr_0952", {"x": 0.5, "y": 0.85, "zoom": 1.0}, {"kind": "seal", "at": [0.5, 0.40], "color": "gold"}, [1.5]),
+    # Part 3: Izanagi (rewind: jump in + pull back, grey, upward scan ripple; 2 white frames; colour snaps back) and the eye dimming
+    ("izanagi", "nr_1124", {"x": 0.5, "y": 0.5, "zoom": 1.0}, {"kind": "izanagi", "t": 0.4, "at": [0.5, 0.45]},
+     [0.367, 0.4, 0.467, 0.533, 0.567, 0.6, 0.667, 1.0]),
+    ("izanagi", "ns_0004", {"x": 0.55, "y": 0.45, "zoom": 1.0}, {"kind": "izanagi", "t": 0.3, "src_at": [0.6281, 0.4306], "dur": 0.2},
+     [0.333, 0.4, 0.5, 0.6]),
+    ("dim", "ns_0004", {"x": 0.55, "y": 0.45, "zoom": 1.0}, {"kind": "dim", "v": 0.0, "v1": 1.0, "dur": 3.0}, [0.1, 1.5, 2.95]),
+    ("dim", "nr_1187", {"x": 0.5, "y": 0.45, "zoom": 1.0}, {"kind": "dim", "v": 0.35}, [0.5]),
 ]
+END_DEMO = ("nr_0950", {"x": 0.5, "y": 0.45, "zoom": 1.0}, {"layout": "side"})
 
 
 DUO_DEMOS = [
@@ -64,6 +72,33 @@ def duo_stills(out, vault):
             Image.fromarray(fr).save(out / f"duo_{name}_{t:.2f}.png")
 
 
+def end_scene_stills(out, vault):
+    """The end scene (vfx.end_scene) over a held still with a caption and the gold badge, plain and with the two end-screen
+    rectangles outlined (review only: nothing is drawn inside them in the film)."""
+    from .compositor import StillScene, make_vignette, CaptionPainter
+    from .scoreboard import ScoreboardPainter
+    from .vfx import EndSceneWrap, end_scene
+    W, H, fps = 1920, 1080, 30
+    aid, crop, es = END_DEMO
+    D = 18.0
+    n = int(D * fps)
+    shot = dict(id="demo_end", type="still", layout="fill", focus=[crop["x"], crop["y"]], crop=crop, camera="slow_push_in", cam_amp=1.6,
+                vfx=[], treatment="anime", _abs_path=str(ROOT / vault[aid]["path"]), end_scene=es)
+    sc = EndSceneWrap(StillScene(shot, W, H, fps, make_vignette(W, H)), es, fps)
+    cap = CaptionPainter(W, H)
+    sb = ScoreboardPainter(W, H, dict(start_years=100000, gold_from_start=True, moment_years=100000, label="YEARS TRAINED",
+                                      progress={"from": 10000, "to": 100000}, events=[]))
+    line = dict(lines=["In a dream, one second can last forever.", "How long could you train in there?"], speaker="MASKED_MAN", start=0, end=99)
+    for t in (0.3, 2.0, 17.5):
+        fr = sc.frame(int(t * fps), n)
+        cap.draw(fr, line, int(t * fps), fps)
+        sb.draw(fr, t)
+        Image.fromarray(fr).save(out / f"end_scene_{t:.1f}.png")
+        if t == 2.0:
+            end_scene(fr, 99, dict(es, darken=0.0), guides=True)
+            Image.fromarray(fr).save(out / "end_scene_guides.png")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("project", nargs="?", default="naruto-1000y-s1")
@@ -82,8 +117,10 @@ def main(argv=None):
     caption = dict(lines=["The caption zone stays clean of every treatment."], speaker="NARRATOR", start=0, end=9)
     if not a.only or a.only == "duo":
         duo_stills(out, vault)
+    if not a.only or a.only == "end_scene":
+        end_scene_stills(out, vault)
     for kind, aid, crop, spec, times in DEMOS:
-        if a.only and kind != a.only or a.only == "duo":
+        if a.only and kind != a.only or a.only in ("duo", "end_scene"):
             continue
         dur = max(times) + 0.8
         n = int(dur * fps)

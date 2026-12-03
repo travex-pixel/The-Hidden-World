@@ -264,6 +264,12 @@ def main(argv):
         except ImportError:
             import registers as _rg
         errs += [f"registers: {e}" for e in _rg.check(s)[0]]
+    if s.get("beast") is True:          # Part 3 retention spec (copycat/beast.py; the spike map: python -m copycat.beast check <id>)
+        try:
+            from . import beast as _bs
+        except ImportError:
+            import beast as _bs
+        errs += [f"beast: {e}" for e in _bs.run([argv[0]], out=lambda *_a: None)]
     for e in errs:
         print("VIOLATION:", e)
     print("OK" if not errs else f"{len(errs)} violation(s)")

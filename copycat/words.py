@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SR = 48000
-VERSION = "f2"
+VERSION = "f3"
 MODEL = "sherpa-onnx-nemo-ctc-en-conformer-medium"
 FRAME = 0.04            # CTC frame (10 ms features, 4x subsampling)
 CTC_DELAY = 0.11        # CTC emits a word's first piece ~110 ms after its acoustic onset (median over 14 hand-labelled words)
@@ -276,10 +276,10 @@ def onset_env(x, hop=0.005):
     return 20 * np.log10(e), hop
 
 
-def snap_onset(t: float, env, hop: float, win: float = 0.12) -> float:
-    """A word that starts after a pause: move its start to where the level rises out of the gap (within +/- win)."""
+def snap_onset(t: float, env, hop: float, back: float = 0.25, fwd: float = 0.2) -> float:
+    """A word that starts after a pause: move its start to where the level rises out of the deepest gap in [t-back, t+fwd]."""
     import numpy as np
-    i0, i1 = max(0, int((t - win) / hop)), min(len(env), int((t + win) / hop) + 1)
+    i0, i1 = max(0, int((t - back) / hop)), min(len(env), int((t + fwd) / hop) + 1)
     if i1 - i0 < 4:
         return t
     seg = env[i0:i1]
@@ -372,7 +372,7 @@ def align_words(text: str, al: "Aligner", x, start: float, end: float) -> tuple[
         s = max(0.0, min(st[i], dur - MIN_WORD))
         if i == 0 or pause_after(ws[i - 1]) >= 0.9 or (out and s - out[-1]["e"] > 0.06):
             s = snap_onset(s, env, hop)                  # after a pause the level rise is the true onset
-        elif norm(w).startswith(FRIC):
+        if i and norm(w).startswith(FRIC):
             s = fricative_start(s, hf, hop, out[-1]["s"] + MIN_WORD)
         out.append({"w": w, "s": s, "e": en[i]})
     for i, o in enumerate(out):                         # monotonic, no overlap, minimum length
