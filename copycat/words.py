@@ -388,8 +388,15 @@ def out_path(pid: str) -> Path:
     return ROOT / "build/copycat" / pid / "audio/words.json"
 
 
-def beat_key(b: dict, clip: Path | None) -> str:
-    return hashlib.sha1(json.dumps([VERSION, b["text"], b["start"], b["end"], clip.name if clip else None], ensure_ascii=False).encode()).hexdigest()[:12]
+def beat_key(b: dict) -> str:
+    """Cache key of a beat: its text and placement (a re-voiced clip changes the placement).  Not the clip file, so an
+    aligned beat stays aligned after the Fish cache is cleaned to save disk."""
+    return hashlib.sha1(json.dumps([VERSION, b["text"], b["start"], b["end"]], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def _same_beat(o: dict, b: dict) -> bool:
+    return (o.get("start") == b["start"] and o.get("end") == b["end"] and o.get("v", VERSION) == VERSION
+            and [w["w"] for w in o.get("words", [])] == split_words(b["text"]))
 
 
 def build(pid: str, estimate_only: bool = False, force: bool = False, log=print) -> dict:
@@ -406,8 +413,10 @@ def build(pid: str, estimate_only: bool = False, force: bool = False, log=print)
     beats, n_al, n_est, n_cached = [], 0, 0, 0
     for b in timing["beats"]:
         clip = None if estimate_only else find_clip(b, rows.get(b["id"]))
-        key = beat_key(b, clip)
+        key = beat_key(b)
         o = old.get(b["id"])
+        if o and o.get("key") != key and o.get("method") == "align" and _same_beat(o, b):
+            o["key"] = key                               # rows written before the key left out the clip file
         if o and o.get("key") == key and (o["method"] == "align" or "conf" in o or clip is None or estimate_only or aligner() is None):
             beats.append(o)
             n_cached += 1

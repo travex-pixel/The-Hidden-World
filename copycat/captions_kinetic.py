@@ -285,7 +285,7 @@ class KineticPainter:
         # ink box centre (cap height centre, horizontal centre of the advance)
         bb = f.getbbox("H")
         s.ox, s.oy = pad + tw / 2, pad + (bb[1] + bb[3]) / 2
-        if len(self._spr) > 400:
+        if len(self._spr) > 120:                     # ~1 MB per sprite: keep a worker small
             self._spr.clear()
         self._spr[key] = s
         return s
@@ -523,10 +523,34 @@ def _dialogue(pid: str, t0: float, t1: float):
     return out / pk * 0.89 if pk > 0.89 else out
 
 
+def _soundtrack(pid: str, t0: float, t1: float, wav: Path) -> str:
+    """Write the [t0, t1) audio of the project to wav: its master.wav, else a joined release that contains it, else the
+    beats' own dialogue clips.  -> the source used."""
+    import subprocess
+    import soundfile as sf
+    m = ROOT / "build/copycat" / pid / "audio/master.wav"
+    if m.exists():
+        x, sr = sf.read(m, start=int(t0 * 48000), stop=int(t1 * 48000), dtype="float32")
+        sf.write(wav, x, sr, subtype="PCM_16")
+        return "master.wav"
+    for rep in sorted((ROOT / "releases/copycat").glob("*/join_report.json")):
+        try:
+            j = json.loads(rep.read_text())
+            off = j["offsets"][j["projects"].index(pid)]
+            src = ROOT / j["master"]
+        except (ValueError, KeyError, OSError, json.JSONDecodeError):
+            continue
+        if src.exists():
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{off + t0:.3f}", "-t", f"{t1 - t0:.3f}", "-i", str(src),
+                            "-vn", "-ac", "2", "-ar", "48000", str(wav)], check=True)
+            return str(src.relative_to(ROOT))
+    sf.write(wav, _dialogue(pid, t0, t1), 48000, subtype="PCM_16")
+    return "dialogue clips"
+
+
 def review(pid: str, t0: float, t1: float, out_dir: Path, stills: list[float] | None = None, small: bool = True):
     """Render [t0, t1) of the project's edit with kinetic captions -> out_dir/review.mp4 (+ dialogue), stills PNG."""
     import subprocess
-    import soundfile as sf
     from . import compositor as C
     edit = json.loads(C.find_edit(pid).read_text())
     edit["caption_style"] = "kinetic"
@@ -563,8 +587,9 @@ def review(pid: str, t0: float, t1: float, out_dir: Path, stills: list[float] | 
                 shots_png.append(p)
     proc.stdin.close()
     proc.wait()
-    wav = out_dir / "dialogue.wav"
-    sf.write(wav, _dialogue(pid, f_lo / fps, f_hi / fps), 48000, subtype="PCM_16")
+    wav = out_dir / "soundtrack.wav"
+    src = _soundtrack(pid, f_lo / fps, f_hi / fps, wav)
+    print(f"[captions_kinetic] sound: {src}")
     final = out_dir / "review.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(wav), "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
                     "-shortest", str(final)], check=True)

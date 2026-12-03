@@ -5095,7 +5095,7 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "page_flutter"
@@ -5181,6 +5181,73 @@
      "spike": "turn"
     },
     {
+     "id": "b186",
+     "speaker": "NARRATOR",
+     "register": "drive",
+     "text": "Back on the hills, twenty thousand door clones let go of the hands they're holding and pop. Forty-two days come home at once. Fifteen thousand eight hundred years.",
+     "direction": "[excited]",
+     "emotion": "excited",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto_clones",
+        "villagers"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "wide",
+       "query": "Naruto clones letting go of villagers' hands and vanishing in smoke",
+       "non_canon": false
+      },
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": null,
+       "mood": "triumphant",
+       "shot": "closeup",
+       "query": "Naruto closing his eyes as memories land",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": [
+      "bass_drop"
+     ],
+     "counter": {
+      "years": 15800
+     },
+     "spike": "tick"
+    },
+    {
+     "id": "b187",
+     "speaker": "KURAMA",
+     "register": "break",
+     "text": "Got it. All of it. Do not ever ask me for more, brat.",
+     "direction": "[gasping]",
+     "emotion": "gasping",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "kurama"
+       ],
+       "location": "seal_cage",
+       "mood": "emotional",
+       "shot": "medium",
+       "query": "the Nine-Tails lying down, exhausted",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_pull_out",
+     "vfx": [],
+     "sfx": []
+    },
+    {
      "id": "b193",
      "speaker": "JIRAIYA",
      "register": "whisper",
@@ -5263,7 +5330,7 @@
      "id": "b196",
      "speaker": "NARRATOR",
      "register": "level",
-     "text": "He's strapped into a machine, with black rods running out of his back.",
+     "text": "He's strapped into a machine, black rods running out of his back.",
      "direction": "",
      "emotion": "level",
      "pause_class": "turn",
@@ -5288,7 +5355,7 @@
      "id": "b197",
      "speaker": "NARRATOR",
      "register": "level",
-     "text": "Nagato. The real Pain. The ringed eyes are his, and they're the only part of him that's still strong.",
+     "text": "Nagato, the real Pain. Only the ringed eyes still look strong.",
      "direction": "",
      "emotion": "level",
      "pause_class": "turn",
@@ -5389,7 +5456,7 @@
      "id": "b201",
      "speaker": "NARUTO",
      "register": "level",
-     "text": "I've trained fifteen thousand years. Want to know what taught me the most?",
+     "text": "Fifteen thousand years of training. Want to know what taught me the most?",
      "direction": "[serious]",
      "emotion": "serious",
      "pause_class": "turn",
@@ -5476,7 +5543,7 @@
      "id": "b204",
      "speaker": "NARRATOR",
      "register": "low",
-     "text": "For a long time, Nagato just looks at his teacher. Then at Konan. Then at the hills, where twenty thousand people are still cheering.",
+     "text": "For a long time Nagato looks at his teacher, then at Konan, then at the hills, where twenty thousand people are still cheering.",
      "direction": "[softly]",
      "emotion": "softly",
      "pause_class": "turn",
@@ -5577,6 +5644,32 @@
      "spike": "turn"
     },
     {
+     "id": "b208",
+     "speaker": "NARRATOR",
+     "register": "level",
+     "text": "Down in the crater, six bodies go still, and this time they stay that way.",
+     "direction": "",
+     "emotion": "level",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "pain"
+       ],
+       "location": "konoha_village",
+       "mood": "emotional",
+       "shot": "wide",
+       "query": "the six Paths of Pain lying still in the rubble",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": [],
+     "loop_close": "zero"
+    },
+    {
      "id": "b209",
      "speaker": "KONAN",
      "register": "break",
@@ -5629,143 +5722,10 @@
      "loop_close": "nagato"
     },
     {
-     "id": "b208",
-     "speaker": "NARRATOR",
-     "register": "level",
-     "text": "Down in the crater, six bodies go still, and this time they stay that way.",
-     "direction": "",
-     "emotion": "level",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "pain"
-       ],
-       "location": "konoha_village",
-       "mood": "emotional",
-       "shot": "wide",
-       "query": "the six Paths of Pain lying still in the rubble",
-       "non_canon": false
-      }
-     ],
-     "camera": "drift_up",
-     "vfx": [],
-     "sfx": [],
-     "loop_close": "zero"
-    },
-    {
-     "id": "b185",
-     "speaker": "NARRATOR",
-     "register": "level",
-     "text": "On the hills, twenty thousand door clones finally let go of the hands they're holding, and pop.",
-     "direction": "[serious]",
-     "emotion": "serious",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "naruto_clones",
-        "villagers"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "wide",
-       "query": "Naruto clones letting go of villagers' hands and vanishing in smoke",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b186",
-     "speaker": "NARRATOR",
-     "register": "drive",
-     "text": "Forty-two days of waiting come home at once. Fifteen thousand eight hundred years.",
-     "direction": "[excited]",
-     "emotion": "excited",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "naruto"
-       ],
-       "location": null,
-       "mood": "triumphant",
-       "shot": "closeup",
-       "query": "Naruto closing his eyes as memories land",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": [
-      "bass_drop"
-     ],
-     "counter": {
-      "years": 15800
-     },
-     "spike": "tick"
-    },
-    {
-     "id": "b187",
-     "speaker": "KURAMA",
-     "register": "break",
-     "text": "Got it. All of it. That nearly broke me, brat. Do not ever ask me for more.",
-     "direction": "[gasping]",
-     "emotion": "gasping",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "kurama"
-       ],
-       "location": "seal_cage",
-       "mood": "emotional",
-       "shot": "medium",
-       "query": "the Nine-Tails lying down, exhausted",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_pull_out",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b188",
-     "speaker": "NARUTO",
-     "register": "whisper",
-     "text": "Thank you, Kurama.",
-     "direction": "[whispering]",
-     "emotion": "whispering",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "naruto"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "Naruto smiling with closed eyes",
-       "non_canon": false
-      }
-     ],
-     "camera": "drift_up",
-     "vfx": [],
-     "sfx": []
-    },
-    {
      "id": "b211",
      "speaker": "NAGATO",
      "register": "level",
-     "text": "One more thing, Jiraiya-sensei's student. Your clones saw a man walk out of my tower wall. Akatsuki answers to him, not to me.",
+     "text": "One more thing. Your clones saw a man walk out of my tower wall. Akatsuki answers to him, not to me.",
      "direction": "[serious]",
      "emotion": "serious",
      "pause_class": "turn",
