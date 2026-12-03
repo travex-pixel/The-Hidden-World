@@ -1,7 +1,7 @@
 """Writes copycat/projects/naruto-sharingan-p3-s3/whitelist.json: hand-verified frames (picture editor pass, Part 3 s3, 1,000 IZANAGI).
 Every frame below was looked at on a contact sheet (build/copycat/naruto-sharingan-p3-s3/scratch/sheets/).  Fields: scene|time|who|expression|scale|note.
 THE EYE (eye_library.md + bible): Shisui's Sharingan in Naruto's LEFT eye (viewer's right).  Count 760 .. 700 (b001-b066) = dim 0.2;
-640 .. 580 (b067-b115) = dim 0.4; 520 .. 460 (b116-b155) = dim 0.6; after Kirin (b156-b206, "only grey") = dim 0.95.  One step per series per segment.
+640 .. 580 (b067-b115) = dim 0.4; 520 .. 460 (b116-b155) = dim 0.6; after Kirin (b156-b206, duller, matching s4 at 400) = dim 0.8.  One step per series per segment.
 New bases added for this segment (sharingan_edit add --new, then series): ns_0239 <- nr_3026 (storm sky, serious), ns_0240 <- nr_2789 (crying).
     python3 copycat/projects/naruto-sharingan-p3-s3/plan/wl_s3.py"""
 import json
@@ -30,11 +30,11 @@ ns_0249|neutral_portrait|night|naruto|sad_cry|closeup|CU crying, tears, left eye
 ns_0228|neutral_portrait|day|naruto,sasuke|determined|closeup|CU calm resolve, left eye dimmed 0.6 (crop RIGHT half: Sasuke at left)
 ns_0345|forest|day|naruto,sasuke|gentle|medium|profile facing left toward Sasuke, left eye dimmed 0.6
 ns_0257|neutral_portrait|day|naruto|sad_cry|closeup|CU weeping, tears, face tilted, warm-grey light, left eye dimmed 0.6 (p3-s3 edit)
-# ---- the eye, dim 0.95 (after Kirin, 460 .. 400: the colour is gone)
-ns_0245|neutral_portrait|night|naruto|determined|closeup|CU serious, stormy grey sky, left eye dimmed 0.95 (p3-s3 edit)
-ns_0251|neutral_portrait|night|naruto|sad_cry|closeup|CU crying, tears, left eye dimmed 0.95 (p3-s3 edit)
-ns_0230|neutral_portrait|day|naruto,sasuke|determined|closeup|CU calm resolve, left eye dimmed 0.95 (crop RIGHT half: Sasuke at left)
-ns_0259|neutral_portrait|day|naruto|sad_cry|closeup|CU weeping, tears, face tilted, warm-grey light, left eye dimmed 0.95 (p3-s3 edit)
+# ---- the eye, dim 0.8 (after Kirin, 460 .. 400: duller, faded pinkish; matches s4 at 400)
+ns_0244|neutral_portrait|night|naruto|determined|closeup|CU serious, stormy grey sky, left eye dimmed 0.8 (p3-s3 edit)
+ns_0250|neutral_portrait|night|naruto|sad_cry|closeup|CU crying, tears, left eye dimmed 0.8 (p3-s3 edit)
+ns_0229|neutral_portrait|day|naruto,sasuke|determined|closeup|CU calm resolve, left eye dimmed 0.8 (crop RIGHT half: Sasuke at left)
+ns_0258|neutral_portrait|day|naruto|sad_cry|closeup|CU weeping, tears, face tilted, warm-grey light, left eye dimmed 0.8 (p3-s3 edit)
 # ---- Naruto at fifteen, eyes hidden / shut / small
 nr_2683|forest|day|naruto,naruto_clones|determined|medium|two Narutos clasping hands (the seal)
 nr_2684|forest|day|naruto,naruto_clones|shout|medium|clone and Naruto with a Rasengan
