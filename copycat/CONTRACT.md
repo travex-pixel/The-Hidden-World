@@ -685,6 +685,11 @@ Every result is an EDIT of real frames and says so in its vault entry.
 * **Method that works**: pick sources whose light and line weight already agree; scale so heads and shoulders agree with the people next to
   them; put a figure's cut edge at the frame edge (or under fog); `match` .3-.45 + the global grade does most of the matching; `wrap` and
   `rim` from the background's light direction hide the seam; LOOK at the still at full size and at a 100 % crop of every edge.
+* **Hero shots (vault, `edit: scene_composite`)**: sc_0001 six Pain bodies above the Leaf, sc_0002 Itachi + Sasuke at the Leaf at
+  sunset, sc_0003 Naruto + Sasuke vs the masked man (film B), sc_0006 one face -> 100,000 sage Narutos (fractal zoom-out). Dropped
+  (`"dropped"` in the spec, never registered): sc_0004 Valley-of-the-End rain (no real frame of Naruto lying down whole), sc_0005 clones vs
+  army (low-res near clones, army reads as texture); Naruto carrying Jiraiya: no usable real carrying pose. Review files:
+  `build/copycat/part3/scenes_test/`.
 
 ## 30. Part 3 score and sound design (`copycat/score_jp.py`, `copycat/sound_design.py`)
 **Score.** Seven chapter `music` keys (also `music_changes`), rendered by `score_jp.render_cue` through `music.render_score` (sections,
