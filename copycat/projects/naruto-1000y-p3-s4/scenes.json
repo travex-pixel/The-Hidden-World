@@ -1,0 +1,210 @@
+{
+ "scenes": [
+  {
+   "id": "sc_0161",
+   "name": "masked_man_under_full_moon",
+   "note": "End scene / Part 4 hook: the masked man (real nr_0808, flipped, cut at the frame edge) in the dark before the real full moon nr_1899 (its own small cliff figure cropped out)",
+   "subjects": [
+    "masked_man",
+    "moon"
+   ],
+   "mood": [
+    "dread"
+   ],
+   "time": "night",
+   "location": "cliff",
+   "shotType": "medium",
+   "bg": {
+    "asset": "nr_1899",
+    "crop": [
+     0.1,
+     0.0,
+     0.817,
+     0.72
+    ],
+    "z": 14,
+    "blur": 0.8
+   },
+   "layers": [
+    {
+     "asset": "nr_0808",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.2,
+       0.0,
+       0.8,
+       1.0
+      ],
+      "lo": 0.3,
+      "hi": 0.7,
+      "largest": true,
+      "fill": 0.002,
+      "add": [
+       [
+        [
+         0.58,
+         0.22
+        ],
+        [
+         0.635,
+         0.26
+        ],
+        [
+         0.63,
+         0.4
+        ],
+        [
+         0.61,
+         0.48
+        ],
+        [
+         0.742,
+         0.51
+        ],
+        [
+         0.742,
+         0.75
+        ],
+        [
+         0.828,
+         0.812
+        ],
+        [
+         0.888,
+         0.893
+        ],
+        [
+         0.915,
+         1.0
+        ],
+        [
+         0.5,
+         1.0
+        ],
+        [
+         0.5,
+         0.3
+        ]
+       ]
+      ],
+      "cut": [
+       [
+        [
+         0.668,
+         0.0
+        ],
+        [
+         1.0,
+         0.0
+        ],
+        [
+         1.0,
+         1.0
+        ],
+        [
+         0.932,
+         1.0
+        ],
+        [
+         0.898,
+         0.884
+        ],
+        [
+         0.838,
+         0.8
+        ],
+        [
+         0.753,
+         0.742
+        ],
+        [
+         0.756,
+         0.497
+        ],
+        [
+         0.645,
+         0.468
+        ],
+        [
+         0.65,
+         0.25
+        ],
+        [
+         0.672,
+         0.2
+        ]
+       ]
+      ]
+     },
+     "x": 0.27,
+     "y": 1.03,
+     "h": 0.84,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 0.9,
+     "flip": true,
+     "grade": {
+      "exp": 0.62,
+      "contrast": 1.12,
+      "sat": 0.95,
+      "tint": [
+       0.82,
+       0.88,
+       1.0
+      ],
+      "match": 0.1
+     },
+     "rim": {
+      "k": 0.75,
+      "width": 4,
+      "color": [
+       0.92,
+       0.95,
+       0.8
+      ]
+     },
+     "wrap": 0.15
+    }
+   ],
+   "light": {
+    "dir": [
+     1,
+     -0.3
+    ],
+    "color": [
+     0.9,
+     0.95,
+     0.8
+    ],
+    "k": 0.5
+   },
+   "fog": {
+    "color": [
+     0.2,
+     0.28,
+     0.3
+    ],
+    "density": 0.02
+   },
+   "atmosphere": {
+    "mist": {
+     "z": 6,
+     "k": 0.15,
+     "y0": 0.85,
+     "y1": 1.0
+    }
+   },
+   "grade": {
+    "preset": "night",
+    "k": 0.45
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.5
+   }
+  }
+ ]
+}

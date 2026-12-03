@@ -33,22 +33,18 @@ nr_2727|forest|day|naruto_clones|determined|wide|four clones wind chakra, dead f
 nr_2789|neutral_portrait|day|naruto|sad_cry|closeup|crying, pale
 nr_3034|neutral_portrait|day|naruto|sad_cry|closeup|weeping, tears
 nr_2860|neutral_portrait|day|naruto|grin|closeup|laughing, eyes shut, bandaged face
-nr_2870|forest|night|naruto|tired_sick|closeup|Naruto lying limp, eyes open (crop LEFT: the face only)
 nr_2682|forest|day|naruto|tired_sick|medium|Naruto lying on his back in grass, eyes open, blue eyes (source of ns_0210/ns_0355)
 nr_3035|forest|day|naruto,kakuzu|tired_sick|medium|Naruto pinned under grey thread tendrils
 nr_2726|forest|day|naruto,kakuzu|shout|wide|Naruto flies at Kakuzu, speed lines
 nr_2999|forest|day|naruto,naruto_clones|shout|medium|a crowd of teen clones, gritted teeth
 nr_3014|forest|day|naruto_clones|shout|wide|teen clones leaping with kunai
 nr_3024|forest|day|naruto_clones|shout|wide|a river of teen clones charging up a slope
-nr_3040|forest|day|naruto_clones|shout|wide|a sea of clones charging, blue sky
-nr_0349|object|day|naruto_clones|shout|wide|a heap of clones bursting into smoke
 nr_0600|forest|night|naruto,naruto_clones,sakura|shout|wide|clone and Naruto with a Rasengan, Sakura watching
 nr_2557|object|day|naruto|determined|closeup|a Rasengan in an open hand
 nr_2712|forest|day|naruto,kakashi|neutral|medium|Naruto and Kakashi waist-up, blue sky
 nr_2854|forest|dusk|naruto,kakashi|gentle|closeup|Kakashi and Naruto side by side, smiling
 nr_2468|forest|dusk|naruto,kakashi,sakura|neutral|wide|Kakashi, Sakura, Naruto in a red autumn forest at dusk (crop away the old woman)
 nr_2794|neutral_portrait|dusk|naruto|sad|closeup|sad, warm light, eyes lowered
-nr_2529|neutral_portrait|night|naruto|determined|closeup|serious, grey-toned, dark
 nr_2731|forest|day|naruto,shikamaru,kakashi,sakura|neutral|wide|Naruto and Yamato in front, Team 7 and Team 10 behind, dead trees
 nr_2803|forest|day|naruto|neutral|wide|Naruto from behind in a field
 # ---- Hidan
