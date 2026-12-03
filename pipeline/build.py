@@ -113,6 +113,7 @@ def main(argv=None) -> int:
     ap.add_argument("--quality", choices=QUALITY, default="final")
     ap.add_argument("--target-duration", type=float, default=None, help="optional; narration speed is nudged toward it")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--any-length", action="store_true", help="skip the Reel target-length check (long-form cuts only; a Reel for posting must pass it)")
     ap.add_argument("--end-card", choices=["full", "question"], default="full",
                     help="question = keep the end card only down to its question (drops the send/follow/next-file lines; for long-form cuts)")
     ap.add_argument("--visual", choices=["art", "svg"], default=None, help="art = illustrated panels (episode default); svg = code-drawn scenes")
@@ -170,7 +171,7 @@ def main(argv=None) -> int:
     if prop:
         narr_meta["proportional_word_timing"] = prop
         log(f"WARNING: {len(prop)} line(s) have proportional (not measured) word timings; see docs/TTS_PROVIDERS.md")
-    if not (lo <= total <= hi):
+    if not (lo <= total <= hi) and not args.any_length:
         log(f"ERROR: total duration {total:.2f}s outside target range {lo}-{hi}s. Edit narration/min_duration or pass --target-duration.")
         return 3
     # dialogue: absolute line timings (captions + lip sync) and the cast's character specs
