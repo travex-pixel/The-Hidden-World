@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SR = 48000
-VERSION = "f1"
+VERSION = "f2"
 MODEL = "sherpa-onnx-nemo-ctc-en-conformer-medium"
 FRAME = 0.04            # CTC frame (10 ms features, 4x subsampling)
 CTC_DELAY = 0.11        # CTC emits a word's first piece ~110 ms after its acoustic onset (median over 14 hand-labelled words)
@@ -295,6 +295,39 @@ def snap_onset(t: float, env, hop: float, win: float = 0.12) -> float:
     return (i0 + lo + int(above[0])) * hop
 
 
+FRIC = ("f", "s", "sh", "th", "z", "v", "ce", "ci", "cy", "ps", "ph", "x")
+
+
+def hf_ratio(x, hop=0.005):
+    """Per 5 ms frame: share of the energy above 2.5 kHz (fricative noise is high; vowels, nasals and silence are low)."""
+    import numpy as np
+    h = int(hop * SR)
+    n = len(x) // h
+    if n < 2:
+        return np.zeros(max(n, 1))
+    fr = x[: n * h].reshape(n, h) * np.hanning(h).astype(np.float32)
+    P = np.abs(np.fft.rfft(fr, axis=1)) ** 2
+    k = int(2500 / (SR / h))
+    lvl = 10 * np.log10(P.sum(1) + 1e-12)
+    r = P[:, k:].sum(1) / (P.sum(1) + 1e-12)
+    return np.where(lvl > lvl.max() - 50, r, 0.0)
+
+
+def fricative_start(t: float, hf, hop: float, lo: float, thr: float = 0.45, back: float = 0.25) -> float:
+    """A word spelled with a fricative onset: CTC fires on the vowel, so walk back over the noise run that ends at t."""
+    i = int(round(t / hop))
+    i = min(i, len(hf) - 1)
+    j = i
+    while j > i - 6 and j > 0 and hf[j] < thr:          # the run must reach to within 30 ms of t
+        j -= 1
+    if hf[j] < thr:
+        return t
+    floor = max(int(lo / hop), int((t - back) / hop), 0)
+    while j - 1 >= floor and hf[j - 1] >= thr:
+        j -= 1
+    return min(t, j * hop)
+
+
 def align_words(text: str, al: "Aligner", x, start: float, end: float) -> tuple[list[dict] | None, float]:
     """Caption words of one beat timed on its clip -> absolute times; (None, conf) when the audio does not fit the text."""
     ws = split_words(text)
@@ -333,11 +366,14 @@ def align_words(text: str, al: "Aligner", x, start: float, end: float) -> tuple[
             en[k] = t
         i = j
     env, hop = onset_env(x)
+    hf = hf_ratio(x, hop)
     out = []
     for i, w in enumerate(ws):
         s = max(0.0, min(st[i], dur - MIN_WORD))
         if i == 0 or pause_after(ws[i - 1]) >= 0.9 or (out and s - out[-1]["e"] > 0.06):
             s = snap_onset(s, env, hop)                  # after a pause the level rise is the true onset
+        elif norm(w).startswith(FRIC):
+            s = fricative_start(s, hf, hop, out[-1]["s"] + MIN_WORD)
         out.append({"w": w, "s": s, "e": en[i]})
     for i, o in enumerate(out):                         # monotonic, no overlap, minimum length
         if i:

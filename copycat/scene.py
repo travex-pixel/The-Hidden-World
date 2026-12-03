@@ -842,6 +842,10 @@ class PlateLayer:
                                               interpolation=cv2.INTER_AREA if sp < 1 else cv2.INTER_CUBIC))
         if a is not None:
             a = np.clip(cv2.resize(a, (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_AREA if sp < 1 else cv2.INTER_CUBIC), 0, 1)
+        if spec.get("fade"):                                       # soft top edge [y0, y1] (fractions of the plate height)
+            y = (np.arange(rgb.shape[0], dtype=np.float32) / rgb.shape[0])[:, None]
+            f = smooth(float(spec["fade"][0]), float(spec["fade"][1]), y) * np.ones((1, rgb.shape[1]), np.float32)
+            a = f if a is None else a * f
         if spec.get("blur"):
             rgb = cv2.GaussianBlur(rgb, (0, 0), float(spec["blur"]) * sp / cover * H / 1080.0)
         rgb = grade_ops(rgb, spec.get("grade"))

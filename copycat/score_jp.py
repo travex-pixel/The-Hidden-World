@@ -163,27 +163,35 @@ def _string_note(kind: str, m: int, vlayer: int, var: int, dur: float, bend: tup
     rng = np.random.default_rng([m, vlayer, var, len(kind), int(dur * 100)])
     f = hz(m); n = int(dur * SR); vel = (vlayer + 1) / 8.0
     P = int(SR / f)
+
+    def pluck(beta: float, bright: float) -> np.ndarray:
+        """Triangular displacement plucked at `beta` of the string (harmonics ~1/n^2, notches at multiples of 1/beta)
+        plus a little noise lowpassed at `bright` x f0 (harder pluck = brighter)."""
+        tri = np.interp(np.arange(P), [0, beta * P, P], [0.0, 1.0, 0.0])
+        tri = np.diff(np.concatenate([[0.0], tri])) * P * 0.5            # force (velocity) injection of that shape
+        nz = _filt(rng.uniform(-1, 1, 4 * P), "lp", min(f * bright, 14000), 2)[2 * P:3 * P]
+        e = tri / (np.abs(tri).max() + 1e-9) + 0.35 * nz / (np.abs(nz).max() + 1e-9)
+        return e - e.mean()
+
     noise = rng.uniform(-1, 1, P)
     if kind == "koto":            # silk/tetron string, ivory tsume near the bridge: bright attack, warm sustain
-        exc = sg.lfilter([1 - (0.55 - 0.35 * vel)], [1, -(0.55 - 0.35 * vel)], noise)
-        exc = exc - np.roll(exc, max(1, int(0.13 * P)))           # pluck position ~1/8 of the string
+        exc = pluck(0.13, 6 + 22 * vel)
         t60 = float(np.clip(4.2 * (196.0 / f) ** 0.45, 1.6, 6.0))
         y = _ks(f, n, exc, t60, 0.085)
         k = int(0.004 * SR); tm = _t(k)
-        y[:k] += D.hp(rng.standard_normal(k), 2500) * np.exp(-tm / 0.0009) * 0.25 * vel   # nail click
+        y[:k] += D.hp(rng.standard_normal(k), 2500) * np.exp(-tm / 0.0009) * 0.12 * vel   # nail click
         y[: int(0.05 * SR)] += np.sin(2 * np.pi * f * 2 * _t(int(0.05 * SR))) * np.exp(-_t(int(0.05 * SR)) / 0.012) * 0.15 * vel
     elif kind == "shamisen":      # three-string lute, skin body, big bachi: snap + buzz (sawari), short sustain
-        exc = sg.lfilter([1 - (0.3 - 0.25 * vel)], [1, -(0.3 - 0.25 * vel)], noise)
-        exc = exc - np.roll(exc, max(1, int(0.07 * P)))
+        exc = pluck(0.09, 8 + 26 * vel)
         t60 = float(np.clip(1.5 * (165.0 / f) ** 0.35, 0.55, 1.9))
-        y = _ks(f, n, exc, t60, 0.045)
+        y = _ks(f, n, exc, t60, 0.075)
         pk = np.max(np.abs(y[: int(0.1 * SR)])) + 1e-9
         c = 0.42 * pk
         buzz = y - np.clip(y, -c, c)                               # sawari: the string grazes the neck on its peaks
-        buzz = _filt(buzz, "hp", 1100) * np.exp(-_t(n) / 0.55)
-        y = y + 0.9 * buzz
+        buzz = _filt(_filt(buzz, "hp", 900), "lp", 4500) * np.exp(-_t(n) / 0.45)
+        y = y + 0.5 * buzz
         k = int(0.06 * SR); tm = _t(k)
-        slap = _filt(rng.standard_normal(k), "bp", [300, 3800]) * np.exp(-tm / 0.006)    # bachi on the skin
+        slap = _filt(rng.standard_normal(k), "bp", [300, 3000]) * np.exp(-tm / 0.005)    # bachi on the skin
         thump = np.sin(2 * np.pi * np.cumsum(170 + 120 * np.exp(-tm / 0.01)) / SR) * np.exp(-tm / 0.018)
         y[:k] += (0.35 * slap + 0.45 * thump) * vel * pk
     else:                         # low "cello" pizz / generic
@@ -393,7 +401,7 @@ def wind(dur: float, vel: float, rng) -> np.ndarray:
 DRUMS = {   # f0, tension pitch drop (fraction, time const), modes (ratio, decay s, amp), stick lowpass, stick level, length
     "odaiko": (44.0, 0.5, 0.07, [(1, 1.9, 1.0), (1.47, 0.9, .45), (1.98, 0.55, .32), (2.42, 0.38, .2), (2.93, 0.28, .12), (3.51, 0.2, .07)], 900, 0.30, 3.2),
     "nagado": (86.0, 0.32, 0.05, [(1, 0.72, 1.0), (1.52, 0.34, .5), (2.0, 0.24, .34), (2.45, 0.17, .24), (2.92, 0.12, .14), (3.4, 0.08, .09)], 2400, 0.45, 1.7),
-    "shime":  (360.0, 0.10, 0.012, [(1, 0.12, 1.0), (1.59, 0.07, .55), (2.14, 0.05, .4), (2.65, 0.035, .25)], 6500, 0.75, 0.4),
+    "shime":  (360.0, 0.10, 0.012, [(1, 0.12, 1.0), (1.59, 0.07, .55), (2.14, 0.05, .4), (2.65, 0.035, .25)], 4200, 0.6, 0.4),
 }
 
 
@@ -906,10 +914,10 @@ PLANS = {"shakuhachi_mist": _plan_shakuhachi_mist, "koto_grief": _plan_koto_grie
 MIX = {   # part -> (gain dB, pan, reverb send dB relative to the part, None = dry); gains balanced by measured active level
     "shakuhachi_mist": {"drone": (1.0, 0, None), "sho": (-0.2, 0, -6), "wind": (9.2, 0, -12), "shaku": (-1.0, 0.08, -5), "koto": (10.5, -0.3, -8), "rin": (-12, 0.3, -6)},
     "koto_grief": {"strings": (-15.9, 0, -7), "cello": (-20.9, 0.1, -10), "koto": (-7.1, -0.25, -10), "koto_mel": (-2.5, 0.15, -8), "rin": (-19.3, 0.35, -5)},
-    "shamisen_chase": {"sham": (-3.0, -0.1, -14), "sham2": (-4.4, 0.35, -12), "shime": (-16.4, 0.3, -14), "nagado": (-16.4, -0.05, -12), "odaiko": (-7.4, 0, -12), "kara": (-8.9, -0.35, -14), "hyoshigi": (-10.7, 0.2, -9), "fue": (-21.5, 0.15, -8), "strings": (-18.8, 0, -12)},
+    "shamisen_chase": {"sham": (-3.0, -0.1, -14), "sham2": (-4.4, 0.35, -12), "shime": (-16.4, 0.3, -14), "nagado": (-19.4, -0.05, -12), "odaiko": (-7.4, 0, -12), "kara": (-8.9, -0.35, -14), "hyoshigi": (-10.7, 0.2, -9), "fue": (-21.5, 0.15, -8), "strings": (-22.8, 0, -12)},
     "taiko_war": {"nagado1": (-4.0, -0.35, -11), "nagado2": (-6.9, 0.4, -11), "nagado3": (-8.9, 0.05, -10), "odaiko": (1.4, 0, -11), "shime": (-7.2, -0.55, -14), "kara": (-1.7, 0.55, -12), "low_str": (-4.5, 0, -14), "brass": (-4.4, 0, -9), "choir": (-8.5, 0, -6), "fue": (-15.8, 0.1, -7)},
     "temple_dread": {"drone": (-2.9, 0, None), "cluster": (-6.6, 0, -9), "bell": (0.7, -0.15, -4), "moku": (1.1, 0.3, -6), "chant": (-6.9, -0.2, -2), "shaku": (-5.0, 0.1, -4), "heart": (-4.4, 0, -12), "odaiko": (2.2, 0, -8), "sho": (-6.6, 0, -5)},
-    "festival_triumph": {"nagado": (0.8, -0.25, -12), "nagado2": (1.8, 0.4, -12), "odaiko": (10.1, 0, -12), "shime": (-0.4, 0.4, -14), "kane": (-1.7, -0.45, -12), "sham": (9.2, -0.3, -14), "fue": (-5.0, 0.1, -9), "shaku": (-2.9, 0.1, -8), "brass": (2.9, 0, -10), "strings": (0.1, 0, -10), "choir": (3.7, 0, -7)},
+    "festival_triumph": {"nagado": (0.8, -0.25, -12), "nagado2": (1.8, 0.4, -12), "odaiko": (6.1, 0, -12), "shime": (-0.4, 0.4, -14), "kane": (-1.7, -0.45, -12), "sham": (9.2, -0.3, -14), "fue": (-5.0, 0.1, -9), "shaku": (-2.9, 0.1, -8), "brass": (2.9, 0, -10), "strings": (0.1, 0, -10), "choir": (3.7, 0, -7)},
 }
 
 
@@ -1040,6 +1048,7 @@ def render_cue(cue: str, dur: float, seed: int = 0) -> np.ndarray:
     wet = reverb(send, CUES[cue]["rt"], seed=7 + len(cue))
     y = dry + wet * 2.2
     y = _filt(y, "hp", 30, 2)
+    y = D.biquad(y, "lowshelf", 100, -3.0, 0.7).astype(np.float64)    # sub weight that K-weighting does not see
     y = _peak(y, 3200, -1.5, 0.7)                                    # keep the 2-4 kHz region clear for the voices
     _string_note.cache_clear()
     return y.astype(np.float32)
