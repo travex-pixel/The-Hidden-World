@@ -68,6 +68,11 @@ def fetch() -> Path:
 def _tts(lexicon: str):
     if lexicon not in _TTS:
         import sherpa_onnx
+        from importlib.metadata import version
+        if int(version("sherpa-onnx").split(".")[0]) >= 2:
+            # 2.x drops every word that is not in the lexicon ("smugglers", "arrested", "comments") without failing;
+            # found 3 Dec 2026 when a rebuilt container installed 2.0.3 and Reels came out 1-2 s short. See requirements.txt.
+            raise RuntimeError("sherpa-onnx 2.x skips out-of-lexicon words in Kokoro narration; pip install 'sherpa-onnx==1.13.8'")
         fetch()
         cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
             kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=str(KOKORO / "model.onnx"), voices=str(KOKORO / "voices.bin"),
