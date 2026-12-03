@@ -1,0 +1,319 @@
+{
+ "_note": "naruto-1000y-p3-s1: scene-builder hero shots (copycat/scene.py). Every scene is an edit of real frames: cut-outs of real stills over real backgrounds.",
+ "scenes": [
+  {
+   "id": "sc_0001",
+   "name": "six_pain_above_leaf",
+   "note": "The six Paths of Pain on high ground above the Leaf (real line-up nr_2503 over the real Leaf panorama nr_0914)",
+   "subjects": [
+    "pain",
+    "konoha"
+   ],
+   "mood": [
+    "ominous"
+   ],
+   "time": "day",
+   "location": "village_day",
+   "shotType": "wide",
+   "bg": {
+    "asset": "nr_0914",
+    "crop": [
+     0,
+     0,
+     1,
+     0.7
+    ],
+    "z": 9,
+    "blur": 2.0,
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "layers": [
+    {
+     "asset": "nr_2503",
+     "matte": {
+      "method": "isnet",
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true,
+      "cut": [
+       [
+        [
+         0.665,
+         0.1
+        ],
+        [
+         0.74,
+         0.1
+        ],
+        [
+         0.74,
+         0.175
+        ],
+        [
+         0.728,
+         0.19
+        ],
+        [
+         0.726,
+         0.245
+        ],
+        [
+         0.7,
+         0.262
+        ],
+        [
+         0.672,
+         0.27
+        ],
+        [
+         0.665,
+         0.25
+        ]
+       ]
+      ]
+     },
+     "x": 0.36,
+     "y": 1.0,
+     "h": 0.66,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.35,
+      "exp": -0.15
+     },
+     "rim": {
+      "k": 0.8,
+      "width": 5
+     },
+     "wrap": 0.4
+    }
+   ],
+   "light": {
+    "dir": [
+     0.5,
+     -1
+    ],
+    "color": [
+     1.0,
+     0.9,
+     0.75
+    ],
+    "k": 0.8
+   },
+   "atmosphere": {
+    "rays": {
+     "at": [
+      0.62,
+      -0.05
+     ],
+     "z": 6,
+     "k": 0.45,
+     "count": 12,
+     "spread": [
+      40,
+      140
+     ],
+     "sweep": 1.2
+    },
+    "dust": {
+     "count": 30
+    }
+   },
+   "grade": {
+    "preset": "dusk",
+    "k": 0.5
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.8
+   }
+  },
+  {
+   "id": "sc_0002",
+   "name": "itachi_sasuke_home_sunset",
+   "note": "Itachi and Sasuke walk side by side through the Leaf at sunset (real Itachi nr_2400 and Shippuden Sasuke nr_2644 over the real Leaf hospital at dusk nr_2678)",
+   "subjects": [
+    "itachi",
+    "sasuke",
+    "konoha"
+   ],
+   "mood": [
+    "emotional",
+    "triumphant"
+   ],
+   "time": "dusk",
+   "location": "village_day",
+   "shotType": "medium",
+   "bg": {
+    "asset": "nr_2678",
+    "z": 7,
+    "blur": 1.6,
+    "focus": [
+     0.5,
+     0.45
+    ]
+   },
+   "layers": [
+    {
+     "asset": "nr_2400",
+     "matte": {
+      "method": "isnet",
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "x": 0.35,
+     "y": 1.04,
+     "h": 0.88,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.3
+     },
+     "rim": {
+      "k": 0.7,
+      "width": 4
+     },
+     "wrap": 0.35,
+     "soften": 0.5
+    },
+    {
+     "asset": "nr_2644",
+     "matte": {
+      "method": "grabcut",
+      "hint_sure": false,
+      "box": [
+       0.55,
+       0.0,
+       0.92,
+       0.96
+      ],
+      "cut": [
+       [
+        [
+         0.625,
+         0.26
+        ],
+        [
+         0.66,
+         0.26
+        ],
+        [
+         0.66,
+         0.31
+        ],
+        [
+         0.63,
+         0.33
+        ]
+       ],
+       [
+        [
+         0.615,
+         0.52
+        ],
+        [
+         0.635,
+         0.5
+        ],
+        [
+         0.64,
+         0.62
+        ],
+        [
+         0.62,
+         0.64
+        ]
+       ],
+       [
+        [
+         0.655,
+         0.64
+        ],
+        [
+         0.69,
+         0.64
+        ],
+        [
+         0.69,
+         0.72
+        ],
+        [
+         0.66,
+         0.72
+        ]
+       ]
+      ],
+      "largest": true
+     },
+     "x": 0.65,
+     "y": 1.34,
+     "h": 1.14,
+     "z": 0.95,
+     "grade": {
+      "match": 0.3
+     },
+     "rim": {
+      "k": 0.7,
+      "width": 4
+     },
+     "wrap": 0.35,
+     "sharpen": 0.8
+    }
+   ],
+   "light": {
+    "dir": [
+     -1,
+     -0.35
+    ],
+    "color": [
+     1.0,
+     0.72,
+     0.42
+    ],
+    "k": 0.75
+   },
+   "atmosphere": {
+    "rays": {
+     "at": [
+      0.02,
+      0.05
+     ],
+     "z": 6,
+     "k": 0.4,
+     "count": 10,
+     "spread": [
+      -30,
+      40
+     ],
+     "sweep": 0.8,
+     "color": [
+      1.0,
+      0.8,
+      0.55
+     ]
+    },
+    "dust": {
+     "count": 24
+    }
+   },
+   "grade": {
+    "preset": "sunset",
+    "k": 0.8
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.7
+   }
+  }
+ ]
+}

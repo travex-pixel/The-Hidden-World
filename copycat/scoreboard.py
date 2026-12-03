@@ -913,6 +913,8 @@ class ScoreboardPainter:
         arr[..., 3] *= a
         cx = pose["x"] + pose["pw"] * pose["scale"] * r / 2
         y = pose["y"] + PH * pose["scale"] * r + 16 * r - (1 - k_in) * 30 * r
+        if self.tl.progress:                                     # below the progress bar
+            y += (BAR_Y + BAR_H) * pose["scale"] * r
         x0, y0 = int(cx - bw / 2), int(y)
         X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + bw, self.W), min(y0 + bh, self.H)
         if X1 <= X0 or Y1 <= Y0:

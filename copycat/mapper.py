@@ -1176,7 +1176,89 @@ def violations(shots):
     return bad
 
 
+def lock_check(shots, lock_shots=8, min_gap=45.0, cap=None, exempt_beats=()):
+    """The picture lock exactly as qa_verify.provenance applies it, stills AND duo panels: an asset may not come back within
+    `lock_shots` shots or `min_gap` s (unless both shots are exempt: a still's `lock_exempt`, or a shot whose beat is in
+    `exempt_beats` = the expanded `_config.gap_exempt`), and no asset may be used more than `cap` times.
+    -> (violations [{asset, shot, prev_shot_idx, gap_shots, gap_s, duo}], over_cap [asset ids], uses {asset: n})."""
+    ex = set(exempt_beats or ())
+    last, uses, viol = {}, {}, []
+
+    def exempt(sh):
+        return bool(sh.get("lock_exempt")) or sh.get("beat_id") in ex
+    for k, s in enumerate(shots):
+        if s.get("type") == "duo":
+            aids = [pn["asset_id"] for pn in s.get("panels") or []]
+        elif s.get("type") in ("card", "clone_grid", "insert"):
+            continue
+        else:
+            aids = [s["asset_id"]] if s.get("asset_id") else []
+        for aid in aids:
+            uses[aid] = uses.get(aid, 0) + 1
+            if aid in last:
+                pk, pt = last[aid]
+                if pk != k and (k - pk < lock_shots or s["start"] - pt < min_gap) and not (exempt(s) and exempt(shots[pk])):
+                    viol.append(dict(asset=aid, shot=s["id"], prev_shot_idx=pk, gap_shots=k - pk, gap_s=round(s["start"] - pt, 1),
+                                     duo=s.get("type") == "duo" or shots[pk].get("type") == "duo"))
+            last[aid] = (k, s["start"])
+    return viol, sorted(a for a, n in uses.items() if cap and n > cap), uses
+
+
+PUNCH_CAP_S = 2.75                 # beast scripts: impact_punch_zoom drift rate of a 3 s shot (apply_punch_cap)
 SCOREBOARD_TOP_INSET = 73          # clone-grid page margin reserved for the compact scoreboard badge (see scoreboard.py)
+
+
+def flash_forward_spans(script, timing):
+    """[[t0, t1], ...]: runs of consecutive beats with "flash_forward": true, from the first beat's start to the start of the beat after
+    the run (its pause included); [] when the script has none."""
+    tb = {b["id"]: b for b in timing["beats"]}
+    flat = [b for ch in script["chapters"] for b in ch["beats"]]
+    spans, cur = [], None
+    for i, b in enumerate(flat):
+        if b.get("flash_forward"):
+            if cur is None:
+                cur = [float(tb[b["id"]]["start"]), None]
+            cur[1] = float(tb[flat[i + 1]["id"]]["start"]) if i + 1 < len(flat) else float(timing["duration"])
+        elif cur is not None:
+            spans.append([round(cur[0], 3), round(cur[1], 3)])
+            cur = None
+    if cur is not None:
+        spans.append([round(cur[0], 3), round(cur[1], 3)])
+    return spans
+
+
+END_SCENE_DEFAULT = {"layout": "side", "darken": 0.62, "ramp": 1.2, "push": 1.6}
+
+
+def end_scene_shots(shots, script, cfg):
+    """Beats with "end_scene": true (the last 3-5 beats of a film): their shots become ONE held shot - the first of them, extended to
+    the end, slow push (cam_amp `push`), carrying `end_scene` {layout, darken, ramp} for the compositor (vfx.end_scene).  Captions stay
+    in their band; the two end-screen rectangles (vfx.END_RECTS) are left clean.  `_config.end_scene` overrides the defaults."""
+    ids = [b["id"] for ch in script["chapters"] for b in ch["beats"] if b.get("end_scene")]
+    if not ids:
+        return shots
+    es = dict(END_SCENE_DEFAULT, **(cfg.get("end_scene") or {}))
+    idx = [k for k, s in enumerate(shots) if s.get("beat_id") in set(ids)]
+    if not idx:
+        return shots
+    k0 = idx[0]
+    held = dict(shots[k0])
+    held["end"] = shots[-1]["end"]
+    if held.get("type") == "still":
+        held["camera"] = "slow_push_in"
+        held["cam_amp"] = float(es.get("push", 1.6))
+        held.pop("punch_cap_s", None)
+    held["end_scene"] = {k: es[k] for k in ("layout", "darken", "ramp")}
+    return shots[:k0] + [held]
+
+
+def apply_punch_cap(shots, cap_s):
+    """impact_punch_zoom shots longer than the cap get `punch_cap_s` (compositor.camera_path: the slow drift after the punch keeps the
+    rate of a cap_s-long shot instead of stretching 0.03 zoom over the whole shot, which read as frozen video at the end)."""
+    for s in shots:
+        if s.get("camera") == "impact_punch_zoom" and s["end"] - s["start"] > cap_s + 0.25:
+            s["punch_cap_s"] = float(cap_s)
+    return shots
 
 
 def scoreboard_block(script, timing, cfg):
@@ -1192,11 +1274,16 @@ def scoreboard_block(script, timing, cfg):
                 continue
             ex = exported.get(b["id"])
             t = float(ex["time"]) if ex and ex.get("time") is not None else float(tb[b["id"]]["start"])
+            flip = b["counter"].get("flip")
             if sbc.get("align") == "landing":      # the exported time is the landing click: start the roll / slide so the drums LAND on it
-                from .scoreboard import TICK_ROLL, SLIDE_S
+                from .scoreboard import TICK_ROLL, SLIDE_S, FLIP_MID
                 first = not events and sbc.get("start_years") is None
-                t = t - (SLIDE_S if first else TICK_ROLL) + float(sbc.get("land_offset_s", 0.0))
-            events.append(dict(t=round(t, 3), years=b["counter"]["years"], beat=b["id"]))
+                lead = SLIDE_S if first else (FLIP_MID if flip else TICK_ROLL)     # a flip turns edge-on (swaps faces) on the click
+                t = t - lead + float(sbc.get("land_offset_s", 0.0))
+            ev = dict(t=round(t, 3), years=b["counter"]["years"], beat=b["id"])
+            if flip:                                # Counter 2.0: the badge turns over to a new label / mode / style
+                ev["flip"] = dict(flip)
+            events.append(ev)
     if not events and not sbc:
         return None
     sy = sbc.get("start_years")
@@ -1206,9 +1293,18 @@ def scoreboard_block(script, timing, cfg):
     if mb is not None and mb not in {e["beat"] for e in events}:
         raise ValueError(f"_config.scoreboard.moment_beat {mb!r} is not a beat with a \"counter\" in script.json")
     blk = dict(start_years=sy, events=sorted(events, key=lambda e: e["t"]))
-    for k in ("label", "moment_text", "moment_years", "moment_beat", "gold_from_start"):
+    for k in ("label", "moment_text", "moment_years", "moment_beat", "gold_from_start", "mode", "style", "progress"):
         if k in sbc:
             blk[k] = sbc[k]
+    pv = sbc.get("preview")
+    spans = flash_forward_spans(script, timing)
+    if pv is not None and spans:                # the badge shows the future value during the flash-forward beats
+        pv = dict(pv) if isinstance(pv, dict) else {"years": pv}
+        if not isinstance(pv.get("years"), (int, float)) or isinstance(pv.get("years"), bool):
+            raise ValueError(f"_config.scoreboard.preview needs a number (got {pv.get('years')!r})")
+        if sy is None:
+            raise ValueError("_config.scoreboard.preview needs a start_years (the value it snaps back to)")
+        blk["preview"] = dict(pv, spans=spans)
     if sbc.get("align") == "landing" and sbc.get("align_moment"):     # the moment's longer roll lands on its click too
         from .scoreboard import Timeline, TICK_ROLL, MOMENT_ROLL
         m = Timeline(blk).moment
@@ -1320,8 +1416,16 @@ def run(pid, estimate=False, write=True):
         if shots[i_].get("asset_id"):
             shots[i_]["lock_exempt"] = True
     shots = finish_shots(shots, slots, overrides)
+    beast = bool(script.get("beast"))
+    cap_s = cfg.get("punch_cap_s", PUNCH_CAP_S if beast else None)
+    if cap_s:
+        shots = apply_punch_cap(shots, float(cap_s))
+    shots = end_scene_shots(shots, script, cfg)
     edit = dict(id=pid, width=1920, height=1080, fps=30, duration=timing["duration"], shots=shots,
                 captions=build_captions(script, timing))
+    ffs = flash_forward_spans(script, timing)
+    if ffs:                                                         # cold-open flash-forward: the compositor's "future" look
+        edit["flash_forward"] = ffs
     sbk = scoreboard_block(script, timing, cfg)
     if sbk:
         edit["scoreboard"] = sbk
@@ -1329,7 +1433,25 @@ def run(pid, estimate=False, write=True):
         edit["fade"] = {"in": float(cfg.get("fade_in_s", 0.4)), "out": float(cfg.get("fade_out_s", 0.0))}
     if write:
         (proj / "edit.json").write_text(json.dumps(edit, indent=1))
+    if any(s_.get("type") == "duo" for s_ in shots):               # duo panels against the lock / cap, the same rule as qa_verify
+        lviol, over, _u = lock_check(shots, int(cfg.get("lock_shots") or 8), float(cfg.get("lock_seconds", 45)) if wl else 45.0,
+                                     int((cfg.get("wl") or {}).get("reuse_cap", 4)) if wl else None, ex_beats)
+        for v_ in [v_ for v_ in lviol if v_["duo"]]:
+            msg = (f"duo lock: {v_['asset']} on {v_['shot']} comes back {v_['gap_shots']} shots / {v_['gap_s']} s after shot "
+                   f"#{v_['prev_shot_idx']} ({shots[v_['prev_shot_idx']]['id']})")
+            warnings.append(msg)
+            print(f"WARNING [mapper] {msg}")
+        duo_over = sorted({a_ for a_ in over if any(a_ in [p_["asset_id"] for p_ in s_.get("panels") or []] for s_ in shots if s_.get("type") == "duo")})
+        for a_ in duo_over:
+            warnings.append(f"duo cap: {a_} is used more than the reuse cap")
+            print(f"WARNING [mapper] duo cap: {a_} is used more than the reuse cap")
+        P["_duo_lock"] = dict(violations=[v_ for v_ in lviol if v_["duo"]], over_cap=duo_over)
+    else:
+        P["_duo_lock"] = None
     rep = report(slots, shots, assign, by_id, A, script, vault_n, len(assets), missing, warnings, notes, timing)
+    if P.get("_duo_lock"):
+        rep["duo_lock_violations"] = len(P["_duo_lock"]["violations"]) + len(P["_duo_lock"]["over_cap"])
+        rep["duo_lock_detail"] = (P["_duo_lock"]["violations"] + [{"over_cap": a_} for a_ in P["_duo_lock"]["over_cap"]])[:10]
     if write:
         out = ROOT / "build/copycat" / pid
         out.mkdir(parents=True, exist_ok=True)
@@ -1453,7 +1575,7 @@ def main(argv=None):
     print(f"weak: {len(rep['weak_matches'])}  unmatched: {len(rep['unmatched_cuts'])}")
     for u in rep["unmatched_cuts"][:15]:
         print("  UNMATCHED", u)
-    return 1 if rep["unmatched_cuts"] or rep["repetition_violations"] else 0
+    return 1 if rep["unmatched_cuts"] or rep["repetition_violations"] or rep.get("duo_lock_violations") else 0
 
 
 if __name__ == "__main__":

@@ -180,6 +180,109 @@ class MangekyoPattern(unittest.TestCase):
         self.assertTrue(b["caption"].endswith("[edit: Sharingan in his left eye]"))
 
 
+class Dimming(unittest.TestCase):
+    """eye key `dim` (Part 3, the Izanagi price): 0 = unchanged Sharingan, 1 = blind white-grey iris."""
+    STEPS = (0.0, 0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
+
+    def setUp(self):
+        self.im = synth_eye()
+        h, w = self.im.shape[:2]
+        yy, xx = np.mgrid[0:h, 0:w]
+        self.d = np.sqrt(((xx + 0.5 - 120) / 22) ** 2 + ((yy + 0.5 - 90) / 26) ** 2)
+        self.outs = {s: se.render_eye(self.im, dict(EYE, dim=s), seed=7)[0] for s in self.STEPS}
+
+    def stats(self, out):
+        f = out[self.d < 0.9].astype(float)
+        return dict(chroma=float((f[:, 0] - (f[:, 1] + f[:, 2]) / 2).mean()), lum=float(f.mean()), ink=float((f.max(1) < 60).mean()), sd=float(f.mean(1).std()))
+
+    def test_default_unchanged(self):
+        base, _ = se.render_eye(self.im, EYE, seed=7)
+        self.assertTrue(np.array_equal(base, self.outs[0.0]), "dim 0 is the plain Sharingan, byte for byte")
+        self.assertTrue(np.array_equal(base, se.render_eye(self.im, dict(EYE, dim=None), seed=7)[0]))
+        e = dict(src="nr_0001", id="ns_9990", eye=EYE)
+        self.assertEqual(se._seed(e), se._seed(dict(e, eye=dict(EYE, dim=0.6))), "a dim series shares its base's grain")
+
+    def test_deterministic(self):
+        for s in (0.4, 1.0):
+            self.assertTrue(np.array_equal(self.outs[s], se.render_eye(self.im, dict(EYE, dim=s), seed=7)[0]))
+
+    def test_monotonic_loss_of_light(self):
+        st = [self.stats(self.outs[s]) for s in self.STEPS]
+        for a, b in zip(st, st[1:]):
+            if a["chroma"] > 10:
+                self.assertLess(b["chroma"], a["chroma"] - 5, "the red light falls at every step")
+            else:
+                self.assertLessEqual(b["chroma"], a["chroma"] + 1)
+            self.assertLessEqual(b["ink"], a["ink"] + 0.02, "the pattern never gets stronger")
+        bright = [float(np.percentile(self.outs[s][self.d < 0.9].max(-1), 75)) for s in (0.0, 0.2, 0.4, 0.6)]
+        self.assertTrue(all(b < a - 3 for a, b in zip(bright, bright[1:])), f"the eye gets darker through 0.6 {bright}")
+        self.assertLess(st[3]["ink"], st[0]["ink"], "pattern thinner by 0.6")
+        self.assertGreater(st[2]["chroma"], 40, "0.4 still reads as a red Sharingan")
+
+    def test_blind_eye_is_blank_and_pale(self):
+        s = self.stats(self.outs[1.0])
+        self.assertLess(abs(s["chroma"]), 8, "no red left")
+        self.assertGreater(s["lum"], 190, "pale white-grey")
+        self.assertLess(s["sd"], 12, "no pattern, no pupil")
+        self.assertEqual(s["ink"], 0.0)
+
+    def test_stays_inside_the_eye(self):
+        sclera = (self.im[..., 0] > 240) & (self.im[..., 2] > 245) & (self.d > 1.4)
+        lash = self.im[..., 0] == 20
+        for s in self.STEPS:
+            out = self.outs[s]
+            changed = np.abs(out.astype(int) - self.im.astype(int)).sum(-1) > 12
+            self.assertEqual(int((changed & (self.d > 1.32)).sum()), 0)
+            self.assertTrue(np.array_equal(out[sclera | lash], self.im[sclera | lash]))
+
+    def test_vault_entry_and_series(self):
+        src = dict(id="nr_0001", caption="Naruto.", tags={"subjects": []})
+        a = se.vault_entry(dict(id="ns_9996", src="nr_0001", eye=dict(EYE, dim=0.6), dim_of="ns_9995"), src, self.im)
+        self.assertEqual((a["eye_dim"], a["dim_of"]), (0.6, "ns_9995"))
+        self.assertIn("dimmed 60 %", a["caption"])
+        b = se.vault_entry(dict(id="ns_9994", src="nr_0001", eye=dict(EYE, dim=1.0)), src, self.im)
+        self.assertIn("blind", b["caption"])
+        c = se.vault_entry(dict(id="ns_9993", src="nr_0001", eye=EYE), src, self.im)
+        self.assertNotIn("eye_dim", c)
+
+
+class Specs(unittest.TestCase):
+    def test_every_spec_has_unique_ids_and_valid_entries(self):
+        import json, pathlib
+        seen = set()
+        paths = sorted(pathlib.Path(se.ROOT).glob(se.SPECS_GLOB))
+        self.assertGreaterEqual(len(paths), 1)
+        for p in paths:
+            d = json.loads(p.read_text())
+            for e in d["frames"]:
+                self.assertNotIn(e["id"], seen, f"{e['id']} twice across the specs")
+                seen.add(e["id"])
+                kind = se.edit_kind(e)
+                self.assertTrue(e["id"].startswith(se.EDITS[kind][0]) and e["src"].startswith("nr_"))
+                for q in se.entry_eyes(e, required=False):
+                    self.assertTrue(0 < q["cx"] < 1 and 0 < q["cy"] < 1 and q["r"] > 1 and 0 <= se.eye_dim(q) <= 1)
+                if e.get("dim_of"):
+                    base = next(x for x in d["frames"] if x["id"] == e["dim_of"])
+                    self.assertEqual(base["src"], e["src"])
+        self.assertLessEqual(se.all_spec_ids(), seen | {x["id"] for x in se.load_spec()["frames"]})
+
+    def test_resolve_spec(self):
+        self.assertEqual(se.resolve_spec("naruto-sharingan-p3-s1"), se.ROOT / "copycat/projects/naruto-sharingan-p3-s1/sharingan_frames.json")
+
+
+class Clones(unittest.TestCase):
+    def test_patch_moves_eye_and_stays_local(self):
+        im = np.full((120, 200, 3), 210, np.uint8)
+        yy, xx = np.mgrid[0:120, 0:200]
+        im[(xx - 40) ** 2 + (yy - 60) ** 2 < 64] = (200, 20, 30)           # a red eye at (40, 60)
+        cl = [{"from": [40 / 200, 60 / 120], "r": 16, "to": [150 / 200, 60 / 120], "rot": 30}]
+        a, b = se.apply_clones(im, cl), se.apply_clones(im, cl)
+        self.assertTrue(np.array_equal(a, b))
+        self.assertGreater(int(a[60, 150, 0]) - int(a[60, 150, 2]), 120, "red eye pasted at the target")
+        far = np.hypot(xx - 150, yy - 60) > 17
+        self.assertTrue(np.array_equal(a[far], im[far]))
+
+
 class EyesPower(unittest.TestCase):
     W, H = 640, 360
 

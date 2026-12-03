@@ -377,6 +377,26 @@ the eye repainted.  Spec: `copycat/projects/naruto-sharingan-s1/sharingan_frames
   `build [ids] [--out DIR]`, `catalogue` (-> `eye_review/catalogue.jpg`: every usable entry, full frame + eye zoom, labelled with its pattern), `sheet [ids] [--name sheet --per 6]` -> `build/copycat/naruto-sharingan/eye_review/<name>_NN.jpg` (per row: before zoom / after zoom / 100 % nearest-neighbour
   crop / full frame before / after), `detect nr_XXXX [--out png]` (blue blob candidates), `snap ids` (experimental: fit centre / radius to the detected iris), `list`.
   Measure an eye by viewing a zoomed crop with a coordinate grid, always check the sheet at 100 % and full frame; drop a frame whose result is not convincing.
+* **Several specs (Part 3).** Global `--spec FILE|PROJECT` (before or after the subcommand; default the Part 1-2 spec): Part 3's is
+  `copycat/projects/naruto-sharingan-p3-s1/sharingan_frames.json` (`python -m copycat.sharingan_edit --spec naruto-sharingan-p3-s1 build`). A spec key
+  `id_start` sets where new ids start (Part 3: `ns_0201`); new ids skip every id of every `copycat/projects/*/sharingan_frames.json` and the vault, and
+  `build` with any spec keeps the vault entries of all specs (only entries in no spec are dropped), so the Part 1-2 frames are never touched.
+* **`dim`** (eye key, 0..1, default 0; Part 3's Izanagi price, one thousandth of the eye's light per use). 0 / absent = the plain edit, byte-identical
+  (every existing `ns_` frame rebuilds unchanged); the seed ignores `dim`, so a series shares its base's grain. As it rises the eye loses light: the red ramp
+  desaturates and darkens (through about 0.6 the eye reads darker and duller, as the narration says), the tomoe / ring / pupil are blurred, thinned (raised
+  threshold) and faded, the ink greys, a milky white-grey film spreads from the iris edge inward with an irregular front (shaded by the source's broad light, so
+  lids still shade it), the highlight dulls, `glow` fades; at 1.0 the iris is a blank pale white-grey disc with a faint grey outline, no pattern and no pupil
+  (Danzo's spent eyes). Schedule in `dim_curves()`; steps `DIM_STEPS` 0.2 / 0.4 / 0.6 / 0.8 / 0.95 / 1.0 (editors map the count to the nearest step:
+  1,000 -> 0, 760 -> 0.2, 400 -> 0.6, 100 -> 0.8, 1 -> 0.95, 0 -> 1.0). A series is one entry per step with `dim_of: <base id>` (same src + eye, `dim` set):
+  `series ns_0201 [--steps ..]` creates / updates them (dim 0 is the base itself); `dimsheet [bases] [--name dim]` -> `eye_review/<name>_NN.jpg` (per base a
+  row of eye zooms and a row of full frames, dim 0 -> 1; reads the built images). Vault entry: `eye_dim`, `dim_of`, caption `[edit: Sharingan in his left
+  eye, dimmed 60 % (Izanagi)]` or, at 1.0, `[edit: his left eye blind, a blank white-grey iris (Izanagi spent)]`. `add ... --dim 0.6` sets it on one entry.
+* **Edit kinds.** Entry key `edit` (default `sharingan_left`): `danzo_arm_sharingan` = Danzo's arm, id prefix `da_`, subjects `+ danzo` (vocabulary key), caption
+  `[edit: ten open Sharingan in Danzo's right arm]`. Its `clones: [{"from": [x, y], "r": px, "to": [x, y], "scale", "rot"}]` copies whole eye patches
+  (eye + skin folds) of the same frame to new places (`apply_clones`: rotated / scaled, skin tone matched, soft round edge where the darker of patch and
+  target wins so the target's folds run on); `eye` / `eyes` are optional there. `da_0001` = nr_2359 with five upper-arm eyes added to its five forearm eyes.
+* `catalogue --out PATH` labels each tile with its dim; Part 3: `--spec naruto-sharingan-p3-s1 catalogue --out build/copycat/naruto-sharingan/p3_eye_catalogue.jpg`
+  (base frames as tiles, then one strip of eye zooms per dim series). Library: `copycat/projects/naruto-sharingan-p3-s1/eye_library.md`.
 
 ## 19. `eyes` and `eye_open` power kinds (`vfx.py`)
 * `{"kind": "eyes", "src_pts": [[x, y], ..] | "at_pts" | "auto": N, "region": [x0,y0,x1,y1], "avoid": [[cx,cy,rx,ry]], "r": 5 (px at 1080p), "stagger": 2.5 s, "t", "flicker": .35,

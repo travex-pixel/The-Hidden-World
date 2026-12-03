@@ -74,7 +74,26 @@ def domain_gate(domain, franchise=None):
     return check
 
 
-def provenance(edit, vault, franchise=None, wl=None, lock_shots=8, cap=None, min_gap=45.0):
+def gap_exempt_beats(pid, cfgq):
+    """The beat ids of `_config.gap_exempt` ranges ("b035..b038"), expanded in script order (the mapper's rule)."""
+    ge = (cfgq or {}).get("gap_exempt") or []
+    if not ge:
+        return set()
+    try:
+        sc = json.loads((ROOT / f"copycat/projects/{pid}/script.json").read_text())
+    except (OSError, ValueError):
+        return set()
+    order = [b["id"] for c in sc["chapters"] for b in c["beats"]]
+    out = set()
+    for r in ge:
+        a, _, b = r.partition("..")
+        if a in order and (not b or b in order):
+            i0, i1 = order.index(a), order.index(b) if b else order.index(a)
+            out.update(order[min(i0, i1):max(i0, i1) + 1])
+    return out
+
+
+def provenance(edit, vault, franchise=None, wl=None, lock_shots=8, cap=None, min_gap=45.0, exempt_beats=()):
     vidx = {a["id"]: a for a in (vault or {}).get("assets", [])}
     shots = edit["shots"]
     gate = domain_gate(edit.get("domain") or (vault or {}).get("domain") or "anime_black_clover", franchise)
@@ -119,7 +138,10 @@ def provenance(edit, vault, franchise=None, wl=None, lock_shots=8, cap=None, min
                     nonwl.append(f"{s['id']}:{aid}")
                 if aid in last:
                     pk, pt = last[aid]
-                    if (k - pk < lock_shots or s["start"] - pt < min_gap) and pk != k:
+                    ex_ = set(exempt_beats or ())       # the same exemptions as stills: both shots lock_exempt / in gap_exempt beats
+                    both = ((s.get("lock_exempt") or s.get("beat_id") in ex_) and
+                            (shots[pk].get("lock_exempt") or shots[pk].get("beat_id") in ex_))
+                    if (k - pk < lock_shots or s["start"] - pt < min_gap) and pk != k and not both:
                         viol.append(dict(asset=aid, shot=s["id"], prev_shot_idx=pk, gap_shots=k - pk, gap_s=round(s["start"] - pt, 1)))
                 last[aid] = (k, s["start"])
             continue
@@ -157,7 +179,9 @@ def provenance(edit, vault, franchise=None, wl=None, lock_shots=8, cap=None, min
             rt["real" if a.get("source") in REAL_SOURCES else "generated"] += d
         if aid in last:
             pk, pt = last[aid]
-            if (k - pk < lock_shots or s["start"] - pt < min_gap) and not (s.get("lock_exempt") and shots[pk].get("lock_exempt")):
+            ex_ = set(exempt_beats or ())
+            if (k - pk < lock_shots or s["start"] - pt < min_gap) and not ((s.get("lock_exempt") or s.get("beat_id") in ex_) and
+                                                                           (shots[pk].get("lock_exempt") or shots[pk].get("beat_id") in ex_)):
                 viol.append(dict(asset=aid, shot=s["id"], prev_shot_idx=pk, gap_shots=k - pk, gap_s=round(s["start"] - pt, 1)))
         last[aid] = (k, s["start"])
     tot = sum(s["end"] - s["start"] for s in shots) or 1
@@ -409,7 +433,8 @@ def run(pid, video=None, edit_path=None, vault_path=None):
     cfgq = ovr.get("_config", {}) if wl is not None else {}
     cap = int((cfgq.get("wl") or {}).get("reuse_cap", 4)) if wl is not None else None
     rep = dict(project=pid, video=str(video),
-               provenance=provenance(edit, vault, fr_id, wl, int(cfgq.get("lock_shots") or 8), cap, float(cfgq.get("lock_seconds", 45)) if wl is not None else 45.0),
+               provenance=provenance(edit, vault, fr_id, wl, int(cfgq.get("lock_shots") or 8), cap, float(cfgq.get("lock_seconds", 45)) if wl is not None else 45.0,
+                                 gap_exempt_beats(pid, cfgq)),
                vault_found=bool(vault))
     rep["format"] = dict(width=vs["width"], height=vs["height"], fps=fps, codec=vs["codec_name"], pix_fmt=vs["pix_fmt"],
                          video_dur=vdur, audio_dur=adur, audio_codec=as_ and as_["codec_name"])
@@ -512,7 +537,8 @@ def plan(pid, edit_path=None, vault_path=None):
     ovr = load_json(ROOT / f"copycat/projects/{pid}/shot_overrides.json") or {}
     cfgq = ovr.get("_config", {}) if wl is not None else {}
     cap = int((cfgq.get("wl") or {}).get("reuse_cap", 4)) if wl is not None else None
-    P = provenance(edit, vault, fr_id, wl, int(cfgq.get("lock_shots") or 8), cap, float(cfgq.get("lock_seconds", 45)) if wl is not None else 45.0)
+    P = provenance(edit, vault, fr_id, wl, int(cfgq.get("lock_shots") or 8), cap, float(cfgq.get("lock_seconds", 45)) if wl is not None else 45.0,
+                                 gap_exempt_beats(pid, cfgq))
     gates = []
 
     def gate(name, ok, val, hard=True):

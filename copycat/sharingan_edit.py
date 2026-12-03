@@ -46,7 +46,7 @@ ID_PREFIX = "ns_"
 QUALITY = 94
 SPECS_GLOB = "copycat/projects/*/sharingan_frames.json"   # every film's spec: ids are unique across them, build keeps the others' entries
 EDITS = {"sharingan_left": ("ns_", ("naruto", "naruto_sharingan")),      # entry key "edit" -> (id prefix, subjects added)
-         "danzo_arm_sharingan": ("da_", ("danzo", "danzo_arm"))}
+         "danzo_arm_sharingan": ("da_", ("danzo",))}
 PATTERNS = ("tomoe", "mangekyo_shisui")         # eye["pattern"]; tomoe is the default (entries without the key)
 MK_FLOOR = 0.3                                   # Mangekyo red ramp starts here (0..1 of the ramp): mostly black pattern needs brighter red gaps
 
@@ -332,9 +332,9 @@ def dim_curves(dim):
     has crept in to), film opacity, highlight weight.  dim 0 = the plain Sharingan; 1 = blank pale iris, no pattern."""
     return dict(sat=1.0 - 0.85 * dim ** 1.3,
                 ink=(1.0 - dim) ** 0.3,
-                front=1.0 - 1.1 * dim ** 1.6,
-                film=0.42 + 0.3 * dim ** 2 + 0.28 * dim ** 10,
-                veil=0.25 * dim + 0.75 * dim ** 8,
+                front=1.0 - 1.1 * dim ** 2.2,
+                film=0.35 + 0.2 * dim ** 2 + 0.45 * dim ** 8,
+                veil=0.1 * dim + 0.9 * dim ** 8,
                 hl=0.9 * (1.0 - 0.55 * dim))
 
 
@@ -342,7 +342,7 @@ def _dim_red(red, dim):
     c = dim_curves(dim)
     lum = (red * np.array([0.299, 0.587, 0.114], np.float32)).sum(-1, keepdims=True)
     grey = lum + (red - lum) * c["sat"]
-    return grey * (1.0 - 0.3 * dim) + 12.0 * dim                # it loses light: duller and darker (the film brings the pale)
+    return grey * (1.0 - 0.5 * dim) + 10.0 * dim                # it loses light: duller and darker (the film brings the pale)
 
 
 def _dim_ink(ink, dim, r_eff):
@@ -439,12 +439,20 @@ def render_eye(rgb, eye, seed=0):
     return res, info
 
 
-def entry_eyes(entry):
+def entry_eyes(entry, required=True):
     """the eyes of a spec entry: `eye` (one dict) and / or `eyes` (a list, one left eye per visible clone)."""
     out = ([entry["eye"]] if entry.get("eye") else []) + list(entry.get("eyes") or [])
-    if not out:
+    if not out and required and not entry.get("clones"):
         raise ValueError(f"{entry.get('id')}: no eye")
     return out
+
+
+def focus_eyes(entry):
+    """eyes for sheets / labels: the entry's eyes, or (a clone-only entry such as Danzo's arm) a pseudo-eye on each pasted patch."""
+    eyes_ = entry_eyes(entry, required=False)
+    if eyes_:
+        return eyes_
+    return [dict(cx=c["to"][0], cy=c["to"][1], r=round(float(c["r"]) * float(c.get("scale", 1.0)) * 0.45, 1)) for c in entry.get("clones") or []]
 
 
 def _seed(entry, k=0):
@@ -509,10 +517,49 @@ def source_path(src):
     return IMG_DIR / f"{src}.jpg"
 
 
+def apply_clones(im, clones):
+    """copy whole eye patches (eye + the skin folds around it) of the SAME frame to new places: Danzo's arm.  Each clone =
+    {"from": [x, y] (fractions), "r": patch radius px, "to": [x, y], "scale", "rot" deg}.  The patch is rotated / scaled, its skin tone
+    shifted to the target's (median of the bright skin pixels), and laid in with a soft round edge; in the soft edge the darker of patch and
+    target wins, so the target's own folds run into the pasted ones instead of being cut.  Deterministic."""
+    out = im.astype(np.float32).copy()
+    H, W = im.shape[:2]
+    for c in clones:
+        r = float(c["r"])
+        sc = float(c.get("scale", 1.0))
+        fx, fy = c["from"][0] * W, c["from"][1] * H
+        tx, ty = c["to"][0] * W, c["to"][1] * H
+        R = int(math.ceil(r * sc)) + 3
+        M = cv2.getRotationMatrix2D((fx, fy), float(c.get("rot", 0.0)), sc)
+        M[0, 2] += tx - fx
+        M[1, 2] += ty - fy
+        x0, y0, x1, y1 = int(max(0, tx - R)), int(max(0, ty - R)), int(min(W, tx + R + 1)), int(min(H, ty + R + 1))
+        M[0, 2] -= x0
+        M[1, 2] -= y0
+        patch = cv2.warpAffine(im, M, (x1 - x0, y1 - y0), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+        tgt = out[y0:y1, x0:x1]
+        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+        d = np.sqrt((xx + 0.5 - tx) ** 2 + (yy + 0.5 - ty) ** 2) / (r * sc)
+        a = 1 - _smooth(d, 0.62, 1.0)
+        def skin(x):                                    # plain skin: bright, not red, not a fold line
+            v, sat = x.max(-1), x.max(-1) - x.min(-1)
+            return (d < 1.0) & (v > 0.8 * np.percentile(v[d < 1.0], 90)) & (sat < 60)
+        sp, st = skin(patch), skin(tgt)
+        if sp.sum() > 8 and st.sum() > 8:
+            patch = patch + (np.median(tgt[st], 0) - np.median(patch[sp], 0))[None, None, :]
+        blend = patch * a[..., None] + tgt * (1 - a[..., None])
+        edge = ((a > 0) & (a < 1))[..., None]
+        out[y0:y1, x0:x1] = np.where(edge, np.minimum(blend, np.minimum(tgt, patch) * 0.5 + blend * 0.5), blend)
+    return np.clip(out + 0.5, 0, 255).astype(np.uint8)
+
+
 def build_entry(entry):
     im = np.asarray(Image.open(source_path(entry["src"])).convert("RGB"))
     out, info = im, None
-    for k, eye in enumerate(entry_eyes(entry)):
+    if entry.get("clones"):
+        out = apply_clones(im, entry["clones"])
+        info = dict(mode="clone", frac=0, sigma=0, grain=0, dim=0)
+    for k, eye in enumerate(entry_eyes(entry, required=False)):
         out, inf = render_eye(out, eye, _seed(entry, k))
         info = info or inf
     return im, out, info
@@ -536,8 +583,8 @@ def vault_entry(entry, src_asset, out_img):
         a["dhash"] = imgutil.dhash(Image.fromarray(out_img))
     except Exception:
         pass
-    pats = sorted({pattern_name(q) for q in entry_eyes(entry)})
-    dim = max(eye_dim(q) for q in entry_eyes(entry))
+    pats = sorted({pattern_name(q) for q in focus_eyes(entry)})
+    dim = max(eye_dim(q) for q in focus_eyes(entry))
     what = "Mangekyo Sharingan (Shisui's four-bladed pinwheel)" if pats == ["mangekyo_shisui"] else "Sharingan"
     if kind == "danzo_arm_sharingan":
         tail = " [edit: ten open Sharingan in Danzo's right arm]"
@@ -579,7 +626,7 @@ def build(ids=None, out_dir=None):
         Image.fromarray(out).save(p, quality=QUALITY, subsampling=0)
         new[e["id"]] = vault_entry(e, by_id[e["src"]], out)
         n += 1
-        print(f"{e['id']} <- {e['src']}  r={entry_eyes(e)[0]['r']} dim={info.get('dim', 0)} mode={info['mode']} frac={info['frac']} sigma={info['sigma']} grain={info['grain']}")
+        print(f"{e['id']} <- {e['src']}  r={focus_eyes(e)[0]['r']} dim={info.get('dim', 0)} mode={info['mode']} frac={info['frac']} sigma={info['sigma']} grain={info['grain']}")
     if out_dir or not new:
         return n
     wanted = all_spec_ids()                          # every film's spec: building one film never drops another's entries
@@ -611,7 +658,7 @@ def _label(img, text):
 
 def review_row(entry, before, after, tile=300):
     H, W = before.shape[:2]
-    eyes_ = entry_eyes(entry)
+    eyes_ = focus_eyes(entry)
     e = max(eyes_, key=lambda q: q["r"])
     cx, cy = e["cx"] * W, e["cy"] * H
     half = int(max(e["r"], e.get("ry") or 0) * 3.2 + 8)
@@ -676,15 +723,15 @@ def catalogue(out=None, cols=4, fw=256, ez=128):
     """one labelled tile per USABLE entry (no `unusable` key): full frame + eye zoom, label id / pattern / r; Mangekyo first.  Reads the
     built images (run `build` first)."""
     spec = load_spec()
-    es = [e for e in spec["frames"] if not e.get("unusable") and (IMG_DIR / f"{e['id']}.jpg").exists()]
-    es.sort(key=lambda e: (pattern_name(entry_eyes(e)[0]) != "mangekyo_shisui", e["id"]))
+    es = [e for e in spec["frames"] if not e.get("unusable") and not e.get("dim_of") and (IMG_DIR / f"{e['id']}.jpg").exists()]
+    es.sort(key=lambda e: (pattern_name(focus_eyes(e)[0]) != "mangekyo_shisui", e["id"]))
     fh = fw * 9 // 16
     tw, th = fw + ez + 2, max(fh, ez) + 18
     tiles = []
     for e in es:
         im = np.asarray(Image.open(IMG_DIR / f"{e['id']}.jpg").convert("RGB"))
         H, W = im.shape[:2]
-        q = max(entry_eyes(e), key=lambda x: x["r"])
+        q = max(focus_eyes(e), key=lambda x: x["r"])
         t = np.full((th, tw, 3), 24, np.uint8)
         s = min(fw / W, fh / H)
         f = cv2.resize(im, (int(W * s), int(H * s)), interpolation=cv2.INTER_AREA)
@@ -695,7 +742,8 @@ def catalogue(out=None, cols=4, fw=256, ez=128):
         z = cv2.resize(im[y0:y0 + 2 * half, x0:x0 + 2 * half], (ez, ez), interpolation=cv2.INTER_AREA)
         t[18:18 + ez, fw + 2:fw + 2 + ez] = z
         mk = pattern_name(q) == "mangekyo_shisui"
-        lab = f"{e['id']}  {'MANGEKYO' if mk else 'tomoe'}  r{q['r']:g}  <- {e['src']}"
+        kind = "DANZO ARM" if edit_kind(e) == "danzo_arm_sharingan" else "MANGEKYO" if mk else "tomoe"
+        lab = f"{e['id']}  {kind}  r{q['r']:g}  <- {e['src']}" + (f"  dim {eye_dim(q):g}" if eye_dim(q) > 0 else "")
         cv2.putText(t, lab, (4, 13), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (120, 200, 255) if mk else (255, 230, 120), 1, cv2.LINE_AA)
         tiles.append(t)
     if not tiles:
@@ -705,6 +753,38 @@ def catalogue(out=None, cols=4, fw=256, ez=128):
     for k, t in enumerate(tiles):
         r, c = divmod(k, cols)
         sh[r * (th + 3):r * (th + 3) + th, c * (tw + 3):c * (tw + 3) + tw] = t
+    strips = []                                       # dim series: one strip of eye zooms (dim 0 -> 1) per base
+    by_id = {e["id"]: e for e in spec["frames"]}
+    for b, steps in sorted(dim_series(spec).items()):
+        q = by_id[b]["eye"]
+        cells = []
+        for dv, eid in sorted(steps.items()):
+            if not (IMG_DIR / f"{eid}.jpg").exists():
+                continue
+            im = np.asarray(Image.open(IMG_DIR / f"{eid}.jpg").convert("RGB"))
+            H, W = im.shape[:2]
+            half = int(max(q["r"], q.get("ry") or 0) * 2.2 + 6)
+            x0 = int(np.clip(q["cx"] * W - half, 0, max(W - 2 * half, 0)))
+            y0 = int(np.clip(q["cy"] * H - half, 0, max(H - 2 * half, 0)))
+            z = np.full((ez + 16, ez, 3), 24, np.uint8)
+            z[16:] = cv2.resize(im[y0:y0 + 2 * half, x0:x0 + 2 * half], (ez, ez), interpolation=cv2.INTER_AREA)
+            cv2.putText(z, f"{eid} {dv:g}", (2, 12), cv2.FONT_HERSHEY_SIMPLEX, 0.36, (255, 230, 120), 1, cv2.LINE_AA)
+            cells.append(np.pad(z, ((0, 0), (0, 2), (0, 0))))
+        if cells:
+            strips.append(np.hstack(cells))
+    if strips:
+        per = max(1, sh.shape[1] // (strips[0].shape[1] + 8))
+        rows_ = []
+        for i in range(0, len(strips), per):
+            ch = strips[i:i + per]
+            row = np.zeros((ch[0].shape[0] + 4, sh.shape[1], 3), np.uint8)
+            x = 0
+            for st in ch:
+                w = min(st.shape[1], sh.shape[1] - x)
+                row[:st.shape[0], x:x + w] = st[:, :w]
+                x += st.shape[1] + 8
+            rows_.append(row)
+        sh = np.vstack([sh, np.full((6, sh.shape[1], 3), 60, np.uint8)] + rows_)
     p = Path(out) if out else REVIEW / "catalogue.jpg"
     p.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(sh).save(p, quality=80)
@@ -954,8 +1034,8 @@ def main(argv=None):
         save_spec(spec)
     p.set_defaults(fn=_snap)
     p = sp.add_parser("list")
-    p.set_defaults(fn=lambda a: [print(e["id"], e["src"], edit_kind(e), len(entry_eyes(e)), "eye(s) r=%s" % entry_eyes(e)[0]["r"], pattern_name(entry_eyes(e)[0]),
-                                       "dim=%g" % eye_dim(entry_eyes(e)[0]), e.get("note", "")) for e in load_spec()["frames"]])
+    p.set_defaults(fn=lambda a: [print(e["id"], e["src"], edit_kind(e), len(focus_eyes(e)), "eye(s) r=%s" % focus_eyes(e)[0]["r"], pattern_name(focus_eyes(e)[0]),
+                                       "dim=%g" % eye_dim(focus_eyes(e)[0]), e.get("note", "")) for e in load_spec()["frames"]])
     p = sp.add_parser("series", help="dim series (Izanagi) of base entries: one new entry per step, dim 0 = the base itself")
     p.add_argument("ids", nargs="+")
     p.add_argument("--steps", help="comma list (default %s)" % ",".join(f"{x:g}" for x in DIM_STEPS))

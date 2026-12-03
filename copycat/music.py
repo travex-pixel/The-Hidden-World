@@ -8,12 +8,16 @@ iruka_warm, archive_hushed, bell_test_taut, kurama_cavernous.
 Layers: low saw/triangle drones, slow detuned pads (low-passed, slow attack), felt-piano/koto plucks on chord
 tones, taiko/sub hits on bar lines, formant "choir" pad for the grand cue, long dark reverb.
 Neighbouring cues are crossfaded (equal power, XFADE_S) around each section boundary.
+
+Part 3 ("beast" scripts) score: the cues in copycat/score_jp.py (shakuhachi_mist, koto_grief, shamisen_chase, taiko_war,
+temple_dread, festival_triumph, silence) are rendered there and levelled by K-weighted loudness; every cue above renders
+exactly as before.
 """
 from __future__ import annotations
 import math
 import numpy as np
 from scipy import signal as sg
-from copycat import sfx as D
+from copycat import sfx as D, score_jp as JP
 from copycat.sfx import SR
 
 XFADE_S = 2.0
@@ -163,6 +167,8 @@ def _place(buf: np.ndarray, x: np.ndarray, at: float):
 def render_cue(cue: str, dur: float, seed: int = 0) -> np.ndarray:
     """Dry+reverb stereo bed of exactly `dur` seconds for one cue."""
     cue = ALIASES.get(cue, cue)
+    if cue in JP.CUES:
+        return JP.render_cue(cue, dur, seed)
     if cue not in CUES:
         cue = "dark_mystery"
     c = CUES[cue]
@@ -262,8 +268,11 @@ def render_score(sections: list[dict], total: float, seed: int = 0, xfade: float
         full = render_cue(s["cue"], pre + dur + post, seed + i)
         bed = full[int(round(pre * SR)): int(round(pre * SR)) + int(round(dur * SR))]
         # normalise each cue to the same loudness so cues sit consistently
-        rms = math.sqrt(float((bed ** 2).mean())) + 1e-9
-        bed = bed * (D.db(target_rms_db) / rms)
+        if s["cue"] in JP.CUES:
+            bed = JP.normalise(bed, s["cue"], target_rms_db)
+        else:
+            rms = math.sqrt(float((bed ** 2).mean())) + 1e-9
+            bed = bed * (D.db(target_rms_db) / rms)
         env = np.ones(len(bed), np.float32)
         nin = min(int(xfade * SR), len(bed)) if i > 0 else int(fade_in_s * SR)
         ramp = np.linspace(0, np.pi / 2, nin)

@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SR = 48000
-VERSION = "w3"
+VERSION = "w4"
 MODEL = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
 ASR_LEAD = 0.0          # measured bias of Parakeet token times vs hand-checked onsets is absorbed by the onset snap below
 MIN_WORD = 0.08
@@ -179,14 +179,45 @@ def transcribe(rec, x) -> list[tuple[str, float, float]]:
     return out
 
 
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def spell_number(n: int) -> str:
+    """3600 -> 'three thousand six hundred' (what the caption usually says where the transcript has digits)."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+    for div, name in ((10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand"), (100, "hundred")):
+        if n >= div:
+            return spell_number(n // div) + " " + name + ("" if n % div == 0 else " " + spell_number(n % div))
+    return str(n)
+
+
 def letter_times(tokens) -> tuple[str, list[float]]:
-    """Normalised transcript letters and one time per letter (spread over the token's duration)."""
+    """Normalised transcript letters and one time per letter (spread over the token's duration); a number the
+    recogniser wrote in digits is spelled out over the span of its tokens."""
     s, t = [], []
-    for tok, ts, d in tokens:
+    k = 0
+    while k < len(tokens):
+        tok, ts, d = tokens[k]
+        if norm(tok).isdigit():                           # gather the whole number (digits may span tokens, "3,600")
+            j, digits, te = k, "", ts + d
+            while j < len(tokens) and (norm(tokens[j][0]).isdigit() or tokens[j][0] == ",") and (j == k or not tokens[j][0].startswith(" ")):
+                digits += norm(tokens[j][0])
+                te = tokens[j][1] + tokens[j][2]
+                j += 1
+            ls = norm(spell_number(int(digits))) if len(digits) < 10 else digits
+            for i, c in enumerate(ls):
+                s.append(c)
+                t.append(ts + (te - ts) * i / max(1, len(ls)))
+            k = j
+            continue
         ls = norm(tok)
         for i, c in enumerate(ls):
             s.append(c)
             t.append(ts + d * i / max(1, len(ls)))
+        k += 1
     return "".join(s), t
 
 
@@ -309,7 +340,7 @@ def build(pid: str, estimate_only: bool = False, force: bool = False, log=print)
         clip = None if estimate_only else find_clip(b, rows.get(b["id"]))
         key = beat_key(b, clip)
         o = old.get(b["id"])
-        if o and o.get("key") == key and (o["method"] == "asr" or clip is None or estimate_only or recognizer() is None):
+        if o and o.get("key") == key and (o["method"] == "asr" or "match" in o or clip is None or estimate_only or recognizer() is None):
             beats.append(o)
             n_cached += 1
             n_asr += o["method"] == "asr"

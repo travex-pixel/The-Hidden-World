@@ -70,7 +70,7 @@ def ease_io(p: float) -> float:
 CAMERAS = ("slow_push_in", "slow_pull_out", "pan_lr", "pan_rl", "drift_up", "impact_punch_zoom")
 
 
-def camera_path(name, i, n, fps, seed=0, amp=1.0):
+def camera_path(name, i, n, fps, seed=0, amp=1.0, cap=None):
     """Return dict(z, px, py, sx, sy): zoom, pan progress offsets in [-.5,.5] (x: right+, y: down+),
     and shake in 1080p pixels. Frame i of n; p runs exactly 0..1 across the shot."""
     if name not in CAMERAS:
@@ -94,7 +94,8 @@ def camera_path(name, i, n, fps, seed=0, amp=1.0):
         if t < 0.25:
             z = 1.0 + 0.15 * (1 - math.exp(-t / 0.055)) / (1 - math.exp(-0.25 / 0.055))
         else:
-            z = 1.15 + 0.03 * ease_io((t - 0.25) / max(D - 0.25, 1e-3))
+            z = (1.15 + 0.03 * (t - 0.25) / cap if cap and D - 0.25 > cap    # punch_cap_s: keep a short shot's drift rate (no freeze)
+                 else 1.15 + 0.03 * ease_io((t - 0.25) / max(D - 0.25, 1e-3)))
         if t < 0.35:
             amp = 9.0 * (1 - t / 0.35) ** 1.5
             rg = np.random.default_rng(seed + i * 7919)
@@ -396,6 +397,7 @@ class StillScene:
         self.focus = tuple(shot.get("focus") or (0.5, 0.4))
         self.base_zoom = float((shot.get("crop") or {}).get("zoom", 1.0))
         self.cam_amp = float(shot.get("cam_amp", 1.0))
+        self.cam_cap = shot.get("punch_cap_s")
         self.grade_name = shot.get("grade") if shot.get("grade") in GRADES else None
         self.gvig = grade_vignette(W, H, self.grade_name) if self.grade_name else None
         src = load_rgb(shot["_abs_path"])
@@ -428,7 +430,7 @@ class StillScene:
 
     def _frame_fill(self, i, n):
         W, H, r = self.W, self.H, self.r
-        cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp)
+        cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp, self.cam_cap)
         sh = (cam["sx"] * r / W, cam["sy"] * r / H)
         l, t, ww, wh = fill_window(self.src_aspect, W / H, self.focus, cam, self.cam, sh, self.base_zoom)
         iw, ih = self.img.size
@@ -486,7 +488,7 @@ class StillScene:
 
     def _frame_depth(self, i, n):
         W, H, r = self.W, self.H, self.r
-        cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp)
+        cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp, self.cam_cap)
         e = ease_io(i / max(n - 1, 1))
         z = cam["z"]
         if self.cam in ("pan_lr", "pan_rl"):
@@ -666,6 +668,8 @@ def shot_hash(job):
     h.update(json.dumps([job["caps"], job["f0"], job["f1"], job["total"], job["W"], job["H"], job["fps"],
                          job["prev"] if shot.get("transition_in") == "dissolve" else None],
                         sort_keys=True, default=str).encode())
+    if job.get("ff"):
+        h.update(repr(job["ff"]).encode())
     if job.get("sb"):
         from .scoreboard import signature
         h.update(repr((signature(job["sb"], job["f0"] / job["fps"], job["f1"] / job["fps"]), badge_mode(shot), badge_mode(job.get("prev")))).encode())
@@ -749,6 +753,10 @@ def render_segment(job):
     caps = job["caps"]
     is_card = shot.get("type") == "card"
     scene = make_scene(shot, W, H, fps, g["vig"])
+    if shot.get("end_scene") or job.get("ff"):                # Part 3: end-scene darkening / flash-forward look (vfx.py)
+        from .vfx import EndSceneWrap, FlashForwardScene
+        scene = EndSceneWrap(scene, shot["end_scene"], fps) if shot.get("end_scene") else scene
+        scene = FlashForwardScene(scene, job["ff"], f0, fps) if job.get("ff") else scene
     sb = scoreboard_painter(g, W, H, job.get("sb"))
     sb_modes = (badge_mode(prev), badge_mode(shot)) if prev else (badge_mode(shot), badge_mode(shot))
     fade_in, fade_out = job.get("fade_in", FADE_IN_F), job.get("fade_out", FADE_OUT_F)
@@ -822,6 +830,8 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
                  fade_out=int(round(float(fade["out"]) * fps)) if "out" in fade else FADE_OUT_F)
     if edit.get("scoreboard"):
         extra["sb"] = edit["scoreboard"]
+    if edit.get("flash_forward"):
+        extra["ff"] = edit["flash_forward"]
     jobs = []
     for k, s in enumerate(shots):
         s = dict(s)
@@ -912,6 +922,19 @@ def count_frames(path):
     return int(r.stdout.strip().split(",")[0])
 
 
+MUX_LIMITER = "volume=-0.5dB,alimiter=limit=0.79:attack=1:release=40:level=disabled"
+
+
+def mux_audio_filter(pid):
+    """Audio filter of the final mux.  Projects whose script has "beast" or "registers" (Part 2 onwards) get a peak limiter before the
+    AAC encode (the encode overshot true peak on some Part 2 segments); older projects keep the plain -0.5 dB."""
+    try:
+        sc = json.loads((ROOT / f"copycat/projects/{pid}/script.json").read_text())
+    except (OSError, ValueError):
+        return "volume=-0.5dB"
+    return MUX_LIMITER if (sc.get("beast") or sc.get("registers")) else "volume=-0.5dB"
+
+
 def mux(pid, picture, fps=30, captions=True):
     audio = ROOT / f"build/copycat/{pid}/audio/master.wav"
     if not audio.exists():
@@ -929,7 +952,7 @@ def mux(pid, picture, fps=30, captions=True):
                 "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
     else:
         cmd += ["-c:v", "copy"]
-    cmd += ["-map", "0:v:0", "-map", "1:a:0", "-af", "volume=-0.5dB", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
+    cmd += ["-map", "0:v:0", "-map", "1:a:0", "-af", mux_audio_filter(pid), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
     print(f"[compositor] muxed {out}  video={vd:.3f}s audio={ad:.3f}s", flush=True)
     return out
