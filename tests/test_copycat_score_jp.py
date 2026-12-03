@@ -141,3 +141,11 @@ def test_beast_flag_and_deeper_register_ducks():
     d = dict((r, x[2]) for r, x in zip(("whisper", "low"), SD.duck_dips([{"id": "w", "start": 1, "end": 2}, {"id": "l", "start": 3, "end": 4}],
                                                                          {"w": "whisper", "l": "low"})))
     assert d == {"whisper": 9.0, "low": 5.0}
+
+
+def test_flip_at_an_unchanged_value_still_gets_its_event():
+    beats = [{"id": "a", "start": 0.0, "end": 1.0, "counter": {"years": 1000}, "sfx": []},
+             {"id": "f", "start": 2.0, "end": 3.0, "counter": {"years": 1000, "flip": {"label": "X"}}, "sfx": []},
+             {"id": "r", "start": 4.0, "end": 5.0, "counter": {"years": 1000}, "sfx": []}]
+    ev = SFX.plan_events(beats, [], odo={"moment": None, "start": 0})
+    assert [e["beat"] for e in ev if e["name"] == "odometer_roll"] == ["a", "f"]

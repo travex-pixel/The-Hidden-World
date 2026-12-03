@@ -518,7 +518,7 @@ def plan_events(beats: list[dict], card_starts: list[float], stamp_offset: float
             big = b.get("id") is not None and b.get("id") == odo.get("moment")
             repeated = cur is not None and abs(yrs - float(cur)) < 1e-9
             cur = yrs
-            if repeated and not big:
+            if repeated and not big and not b["counter"].get("flip"):     # Part 3: a flip is an event even at the same value
                 continue
         land_in = ODO_BIG_LAND_S if big else ODO_LAND_S
         land = b["end"] + (float(odo.get("moment_after", ODO_AFTER_S)) if (big and odo) else ODO_AFTER_S)   # beast: room for the hush

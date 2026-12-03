@@ -685,3 +685,90 @@ Every result is an EDIT of real frames and says so in its vault entry.
 * **Method that works**: pick sources whose light and line weight already agree; scale so heads and shoulders agree with the people next to
   them; put a figure's cut edge at the frame edge (or under fog); `match` .3-.45 + the global grade does most of the matching; `wrap` and
   `rim` from the background's light direction hide the seam; LOOK at the still at full size and at a 100 % crop of every edge.
+
+## 30. Part 3 score and sound design (`copycat/score_jp.py`, `copycat/sound_design.py`)
+**Score.** Seven chapter `music` keys (also `music_changes`), rendered by `score_jp.render_cue` through `music.render_score` (sections,
+pre-roll, equal-power crossfades exactly as before; `silence` crossfades out / in like a cue).  Every pre-Part 3 cue renders bit-identically
+(tests hold the hashes taken before the change).  Any Naruto script may name them (`script_tools` and `beast` accept them); the sound design
+below runs only for `"beast": true`.
+
+| cue | mode (tonic) | tempo | what plays |
+|---|---|---|---|
+| `shakuhachi_mist` | in-sen (D: D Eb G A C) | free, 60 | shakuhachi phrases with long *ma* between them, wind, D-A / C-G / G-D drone, sho clusters, a low koto pluck per phrase |
+| `koto_grief` | miyako-bushi (A: A Bb D E F) | 66 | koto arpeggios in 8ths, soft strings + cello (A5, Dm, Bb, Asus4); from bar 9 a koto melody with oshide bends and tremolo, rin |
+| `shamisen_chase` | in-sen (E: E F A B D) | 152 | shamisen 16th ostinato (melody on even 16ths, open-string pedal on odd, suri slides, riff a step up in bars 5-6), second shamisen an octave up on alternate phrases, shime 16ths (3-3-2), nagado from bar 3, odaiko + hyoshigi every 8 bars, taiko fill bar 8, low string drone, fue line from phrase 3 |
+| `taiko_war` | miyako-bushi (D: D Eb G A Bb) | 84 | three nagado players (call, answer, 16th rolls), odaiko every 2 bars, shime 8ths, kara; low string 8ths; brass swells (D5, Eb, Gm, Dsus); choir + fue cry from bar 9 |
+| `temple_dread` | miyako-bushi (D) | 48 | bonsho every 3 bars, D1/D2 drone + a beating Eb cluster, mokugyo, distant chant (D2 / A2), breathy shakuhachi fragments with falls and muraiki, heartbeat taiko, sho |
+| `festival_triumph` | yo (G: G A C D E) | 126 | matsuri taiko (don don doko don), odaiko, shime 16ths, atarigane chan-chiki, shamisen strum, brass / strings; after a 2-bar intro a shinobue hero melody (8-bar periods), shakuhachi an octave down on the second period, choir on the peaks |
+| `silence` | | | nothing |
+
+* **Instruments** (numpy / scipy only; nothing sampled, so no licence): Karplus-Strong strings (5-tap Lagrange-tuned loop, triangular pluck at
+  1/8 (koto) / 1/11 (shamisen), velocity brightness, body-resonance IR, oshide / suri bends between neighbouring mode tones, shamisen sawari
+  buzz); flutes (harmonics + band breath + pitch-synchronous air, chiff, meri scoop, delayed yuri vibrato, muraiki burst); membrane drums
+  (6 modes, tension pitch drop, stick, shell; heads tuned to the cue's tonic or fifth, `drum_pitch`); bonsho / rin bells (inharmonic beating
+  doublets); hyoshigi, kara, mokugyo, atarigane; PolyBLEP strings, brass (brightness follows the swell) and formant choir / chant; sho; wind.
+  A convolution hall (`hall_ir`: wooden-hall early reflections + band-dependent RT60, 1.9-6 s per cue).  Cue master: HP 30 Hz, low shelf
+  -3 dB at 100 Hz, -1.5 dB at 3.2 kHz.  Every written note is in the cue's mode (`plan_cue` + `melodic_notes`; tested over seeds).
+* **Level**: each section is normalised by K-weighted (BS.1770) loudness to `REF_K_DB` + the cue's `trim_db` instead of RMS, so drum cues
+  and flute cues sit at equal loudness; it lands about where the old cues sat for `duck_curve`.  Deterministic: seed = project seed + section
+  index, as before.  Cost: about 0.13 x real time, 1.5 GB peak for a 5-minute section.
+* **Review**: `build/copycat/part3/music_demo/` (each cue 50 s at -16 LUFS, `sound_design_hits.mp3`, `demo_after.mp3` / `demo_before.mp3` =
+  Part 2 segment 1 beats b042-b057 rebuilt from the clip cache with the new / old sound, `score_reel.mp3` + `score_reel_index.txt`).
+
+**Sound design** (`"beast": true` only; `audio_drama.run` keeps every other script on the old path):
+* **Counter events** = the rows timing.json exports as `counters` (section 24: `kind` tick | flip | moment, `time` = landing).  tick: a 1.0 s
+  riser (accelerating shime roll + rising air + reversed rin) ending on the landing, then a tuned nagado + soft odaiko + bell shimmer.  flip:
+  the same + a hyoshigi clack (the kabuki reveal cue) and a swish.  moment: a 1.2 s riser that stops 0.5 s before the landing, 0.5 s of hush
+  (music -32 dB, nothing else), then the big hit (odaiko, three nagado, bonsho, sub drop, long shimmer, hall).  For beast scripts the moment
+  lands `MOMENT_AFTER_S` = 0.6 s after its line (was 0.25; `sfx.plan_events` `odo["moment_after"]`) so the hush is speech-free; the export
+  follows.  A flip with an unchanged value still gets its event.  The odometer roll and the card boom are not played (still planned, so
+  timing.json is unchanged in shape).
+* **Beat `"music_hit"`**: `drop` = the music is cut (40 ms fade) from the beat's start to its end and comes back over 0.35 s; `slam` = an
+  odaiko hit on the beat's start.  **Cards**: a whoosh peaking on the card + a soft odaiko.
+* **Speech**: risers and hit tails duck 9 dB under dialogue; music ducks a further 9 dB under whisper and 5 dB under low lines (registers.py:
+  6 / 3), and under every line the music's sub (< 120 Hz) and presence band (1.5-4.5 kHz) step down 4 dB (whisper 6 / 7, low 5 / 5.5;
+  zero-phase band split, untouched outside speech).  Masters unchanged: -14 LUFS, TP < -1.5 dBTP.  Demo measurements: -13.9 LUFS,
+  TP -1.8 dBTP, LRA 3.9, music -19.4 dB under speech (old chain on the same beats: -17.6), every band of the music >= 19 dB under the
+  speech while it plays.
+
+## 31. Kinetic captions (opt-in: `_config.captions: "kinetic"`; `copycat/words.py`, `copycat/captions_kinetic.py`)
+Phone-first captions: the line being spoken in short pages, the spoken word lit.  **Opt-in**: the mapper copies `_config.captions == "kinetic"`
+into `edit.json` as `"caption_style": "kinetic"`; without that key the compositor draws the classic `CaptionPainter` blocks exactly as
+before (same caps, same pixels, same segment hashes; tested).  Re-run the mapper (or add the key) to switch a project over.
+
+* **Word timing** `python -m copycat.words <project> [--estimate] [--force]` -> `build/copycat/<id>/audio/words.json`
+  `{project, version, aligner, duration, methods{align, estimate}, beats:[{id, speaker, start, end, method, key, conf?, words:[{w, start, end}]}]}`
+  (caption words = the beat's `text` split on spaces, punctuation kept; times on the master timeline).  Per beat, the clip the audio engine
+  placed (the `*_48k_*.npz` beside the Fish MP3 of `episode1_beats.json`, matched by its `dry` length = end - start) is force-aligned to the
+  caption text: NeMo Conformer-CTC medium (int8 ONNX, 40 ms frames, onnxruntime, Kaldi fbank), Viterbi over the text's BPE pieces (numbers
+  spelled out); starts moved 110 ms earlier (CTC fires late); after a punctuation pause a start snaps to the level rise out of the gap; a word
+  spelled with a fricative (f, s, sh, th, z, v, soft c) walks back over its noise.  No clip / no aligner / audio that does not fit the text
+  (forced score < -1.2 nats per frame under free decoding): syllable-weighted estimate inside the beat (pauses after punctuation).
+  Deterministic; cached per beat (key = version, text, start, end: an aligned beat stays aligned after the Fish cache is cleaned).  About
+  75 s per segment on 4 cores, then about 1 s.  The aligner lives outside git in `build/asr/` (`sherpa-onnx-nemo-ctc-en-conformer-medium/`
+  model.int8.onnx + tokens.txt from the GitHub release k2-fsa/sherpa-onnx `asr-models`, 68 MB; `pylib/` = `pip install --target
+  build/asr/pylib kaldi-native-fbank`); `COPYCAT_ASR_DIR` overrides.  **Run it before the Fish cache is cleaned** (clips are its input).
+  Measured on `naruto-1000y-p2-s1` against hand-labelled acoustic onsets (spectrogram): 9 held-out words in connected speech, mean
+  absolute error 33 ms, max 85 ms, bias -33 ms (early); 14 tuning words 19 ms.  Raw CTC was 115 ms late; Parakeet-TDT token times 56 ms
+  MAE with 270 ms misses (both rejected).
+* **Pages** (`kinetic_caps(edit)`): words.json of the edit's project when its beats span the captions, else each caption estimated.  Pages
+  never cross a beat; a sentence end always closes a page, a comma closes one of 2+ words, a pause > 0.45 s closes one; longer clauses
+  are cut into near-equal pages of <= 4 (max 6) words; a lone word joins its neighbour.  A page opens 0.12 s before its first word and
+  holds 0.35 s after its last, or until the next page when that comes within 0.6 s (hand-over, never a blank frame or an overlap); a page
+  start within 0.2 s before a picture cut moves onto the cut.  Each page is a caption dict `{start, end, text, speaker, kin:{words:[{w, t, e,
+  pop}], hl, col, cont, prev_sp, v, code}}` (`code` = this module's hash, so kinetic segments re-render when the painter changes).
+* **Look** (1080p px, scaled): Anton caps 96 px (cap height 84 px = 16 px on a 360 px-wide phone), 9 px dark outline, offset drop shadow +
+  soft dark halo, white text; the lit word (from 60 ms before its onset, 2-frame cross-fade, so it never flickers) in the speaker's colour
+  lifted to a readable lightness, warm yellow (255, 212, 58) for the narrator and pale speaker colours.  CAPS words (2+ letters) pop to 1.30x
+  and the first word of a sentence ending in "!" to 1.20x (75 ms rise, settle 1.08x, back to 1.0 when the next word lights); the line
+  re-centres so a popping word pushes its neighbours.  One line up to 74 % of the width (almost every page); longer pages two balanced lines
+  at 0.80x (smaller if needed to stay in the band).  Speaker label (Bebas 54 px, speaker colour) above the line for non-narrator pages,
+  steady across consecutive pages of one speaker.  Pages enter with a 4-frame scale-in (fade only after a silence), fade out over 5 frames
+  only before a silence.  No plate on paper inserts (the outline carries it).
+* **Safe zones** (tested on every page, pops at their peak): the words stay in the band y >= 780 px, everything above 94 % of the height
+  (progress bar), clear of the scoreboard badge and of both end-scene layouts' rectangles (`vfx.END_RECTS`, the label included).
+* **Compositor hook** (8 lines): `build_jobs` swaps the caption list when `edit["caption_style"] == "kinetic"`; `CaptionPainter.draw` hands a
+  page with `kin` to `captions_kinetic.painter(W, H)`; `draw_plate` skips it.
+* **Review**: `python -m copycat.captions_kinetic review <project> START END [--stills t1,t2] [--out DIR]` renders that window of the edit
+  with kinetic captions (sound: master.wav, else the joined release containing the project, else the dialogue clips) ->
+  `DIR/review.mp4` + full-size and 640x360 stills (default DIR `build/copycat/part3/captions_test/`).
