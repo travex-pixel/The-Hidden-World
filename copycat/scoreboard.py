@@ -82,6 +82,18 @@ FLASH_FRAMES, FLASH_PEAK = 6, 0.30
 COMPACT_BLEND_FRAMES = 9
 HALF = 10                          # symbol index of the "1/2" cell on the units drum
 
+# Counter 2.0 (Part 3, CONTRACT section 23): flip / count-down, styles, progress bar, flash-forward preview
+FLIP_S, FLIP_MID = 1.15, 0.40      # the badge flip: edge-on (face swap) at FLIP_MID, new face lands with an overshoot by FLIP_S
+SWAP_S, SWAP_MID = 0.55, 0.20      # quick face swap (preview in / out when the style changes)
+FF_ROLL, SNAP_ROLL = 0.60, 0.45    # preview: every drum spins forward into the future value / back to the real one
+FLIP_POP = 0.22
+BAR_Y, BAR_H, BAR_INSET = 9, 7, 8  # progress bar under the plate (design px): gap, height, side inset
+BLOOD = dict(fill=((132, 12, 20), (70, 4, 10)), tile=(30, 2, 6), key=(255, 240, 238), dig=((255, 255, 255), (255, 206, 206)),
+             label=(255, 232, 230), glow=(255, 34, 34), spark=(255, 74, 60), ring=(255, 120, 110), banner_fill=(46, 0, 6),
+             banner_edge=(255, 70, 64), banner_text=(255, 244, 240), flashplate=(255, 236, 236), bar=((255, 110, 100), (210, 16, 28)))
+GOLD_BAR = ((255, 232, 140), (238, 150, 24))
+STYLES = (None, "gold", "blood")
+
 
 def sstep(x):
     x = min(max(x, 0.0), 1.0)
@@ -146,9 +158,11 @@ def layout_k(e, tau):
     plate width slides the drums over LAYOUT_S (as always); one that widens the plate waits for the new leading drum, which starts
     last (per-drum stagger), and grows with its fade-in, so the plate never shows an empty slot."""
     n_old, n_new = n_digits(e["old"]), n_digits(e["years"])
+    if n_new < n_old:                                   # a count-down drops a drum: the rest close up once it has faded
+        return sstep((tau - e["roll"] * 0.7) / LAYOUT_S)
     if plate_width(n_old) == plate_width(n_new):
         return sstep(tau / LAYOUT_S)
-    stag = STAGGER * (1.6 if e["kind"] == "moment" else 1.0)
+    stag = STAGGER * {"moment": 1.6, "ff_in": 0.5, "ff_out": 0.4}.get(e["kind"], 1.0)
     t0 = max(0.0, stag * (max(n_old, n_new) - 1) - GROW_LEAD)
     return sstep((tau - t0) / GROW_S)
 
@@ -163,26 +177,82 @@ class Timeline:
         self.moment_years = spec.get("moment_years", 1000)       # None: no number milestone
         self.moment_beat = spec.get("moment_beat")               # the moment is this counter beat (an event), whatever its value
         self.label = spec.get("label", "YEARS TRAINED")
+        self.mode = spec.get("mode", "up")                       # "down": a count-down (the moment is reached from ABOVE)
+        self.style = spec.get("style")                           # None = the orange -> gold badge; "gold"; "blood" (IZANAGI LEFT)
+        self.progress = spec.get("progress")                     # {"from": a, "to": b}: thin bar under the plate
         self.moment_text = spec.get("moment_text", f"{fmt_years(self.moment_years)} YEARS" if self.moment_years is not None else "")
-        raw = sorted(({"t": float(e["t"]), "years": float(e["years"]), "beat": e.get("beat")} for e in spec.get("events") or []),
-                     key=lambda e: e["t"])
+        raw = sorted(({"t": float(e["t"]), "years": float(e["years"]), "beat": e.get("beat"), "flip": e.get("flip")}
+                      for e in spec.get("events") or []), key=lambda e: e["t"])
         by_number = self.moment_beat is None and self.moment_years is not None
-        reached = bool(by_number and self.start is not None and self.start >= self.moment_years)
+        down = self.mode == "down"
+        reached = bool(by_number and self.start is not None and (self.start <= self.moment_years if down else self.start >= self.moment_years))
         cur, self.events, moment_done = self.start, [], reached
+        label, style, mode = self.label, self.style, self.mode
         for e in raw:
+            flip = e.pop("flip", None)
             beat_moment = (self.moment_beat is not None and not moment_done and cur is not None and e["beat"] == self.moment_beat)
-            if cur is not None and abs(e["years"] - cur) < 1e-9 and not beat_moment:
+            if cur is not None and abs(e["years"] - cur) < 1e-9 and not beat_moment and not flip:
                 continue                                        # a repeated value is not a tick (an event moment still plays)
             kind = "first" if cur is None else "tick"
-            if beat_moment or (by_number and cur is not None and not moment_done and e["years"] >= self.moment_years > cur):
+            if flip and cur is not None:
+                kind = "flip"
+            elif beat_moment or (by_number and cur is not None and not moment_done and
+                                 ((e["years"] <= self.moment_years < cur) if mode == "down" else (e["years"] >= self.moment_years > cur))):
                 kind, moment_done = "moment", True
-            self.events.append(dict(e, old=cur, kind=kind, idx=len(self.events),
-                                    roll=0.0 if kind == "first" else (MOMENT_ROLL if kind == "moment" else TICK_ROLL)))
-            cur = e["years"]
+            nl, ns, nm = label, style, mode
+            if flip:
+                nm = flip.get("mode", mode)
+                nl = flip.get("label", label)
+                ns = flip.get("style", "blood" if nm == "down" else style)
+            roll = {"first": 0.0, "moment": MOMENT_ROLL, "flip": FLIP_S}.get(kind, TICK_ROLL)
+            self.events.append(dict(e, old=cur, kind=kind, idx=len(self.events), roll=roll,
+                                    dir=-1 if (cur is not None and e["years"] < cur) else 1,
+                                    label=nl, style=ns, old_label=label, old_style=style))
+            cur, label, style, mode = e["years"], nl, ns, nm
+        self._preview(spec.get("preview"))
         self.moment = next((e for e in self.events if e["kind"] == "moment"), None)
         self.first_t = self.events[0]["t"] if self.events and self.start is None else None
         gfs = spec.get("gold_from_start")                       # explicit: Part 2 films start where Part 1 ended (gold)
         self.gold_from_start = reached if gfs is None else bool(gfs)
+        if self.style == "gold":
+            self.gold_from_start = True
+
+    def _preview(self, pv):
+        """Flash-forward preview: during each span [t0, t1) the badge shows the FUTURE value (and label / style), entering with every
+        drum spinning forward (``ff_in``) and leaving with a quick reverse roll to the real value (``ff_out``).  Real counter events
+        inside a span are folded into its ``ff_out``.  The preview never counts as the moment."""
+        if not pv or not pv.get("spans") or self.start is None:
+            return
+        real, out = self.events, []
+        spans = sorted((float(a), float(b)) for a, b in pv["spans"] if float(b) > float(a))
+
+        def real_at(t):                                      # (value, label, style) of the real badge just before t
+            v, lab, sty = self.start, self.label, self.style
+            for e in real:
+                if e["t"] < t - 1e-9:
+                    v, lab, sty = e["years"], e["label"], e["style"]
+            return v, lab, sty
+        k = 0
+        for t0, t1 in spans:
+            while k < len(real) and real[k]["t"] < t0 - 1e-9:
+                out.append(real[k])
+                k += 1
+            while k < len(real) and real[k]["t"] < t1 - 1e-9:
+                k += 1                                          # folded into the snap back
+            v0, l0, s0 = real_at(t0)
+            pl, ps = pv.get("label", l0), pv.get("style", s0)
+            py = float(pv["years"])
+            swap = (pl, ps) != (l0, s0)
+            out.append(dict(t=t0, years=py, beat=None, old=v0, kind="ff_in", roll=SWAP_S if swap else FF_ROLL, dir=1, swap=swap,
+                            label=pl, style=ps, old_label=l0, old_style=s0))
+            v1, l1, s1 = real_at(t1)
+            swap = (pl, ps) != (l1, s1)
+            out.append(dict(t=t1, years=v1, beat=None, old=py, kind="ff_out", roll=SWAP_S if swap else SNAP_ROLL, dir=-1, swap=swap,
+                            label=l1, style=s1, old_label=pl, old_style=ps))
+        out += real[k:]
+        for i, e in enumerate(out):
+            e["idx"] = i
+        self.events = out
 
     @property
     def active(self):
@@ -201,18 +271,40 @@ class Timeline:
     def landing(self):
         return None if not self.moment else self.moment["t"] + MOMENT_ROLL
 
+    def bar_frac(self, st):
+        """Progress-bar fill (0..1) in state st, eased with the drums on a tick; None without a `progress` spec."""
+        pr = self.progress
+        if not pr:
+            return None
+        a, b = float(pr["from"]), float(pr["to"])
+
+        def f(v):
+            return 0.0 if v is None else min(max((float(v) - a) / max(b - a, 1e-9), 0.0), 1.0)
+        e, tau = st["event"], st["tau"]
+        if e is None or tau is None or e["old"] is None or e["kind"] == "first":
+            return f(st["value"])
+        return f(e["old"]) + (f(e["years"]) - f(e["old"])) * ease_out(tau / max(e["roll"], 1e-3))
+
     def state(self, t):
         """dict: visible, value (settled / target), old, tau (s since the last event), event, slide (0..1 while sliding in),
         gold (0..1), hold (0..1, the moment's big pose), flash frames since landing."""
         e = self.current(t)
         st = dict(visible=True, event=e, tau=None, old=None, value=self.start, slide=None, gold=1.0 if self.gold_from_start else 0.0,
-                  hold=0.0, since_landing=None)
+                  hold=0.0, since_landing=None, label=self.label, style=self.style, face=None)
         if e is None:
             if self.start is None:
                 st["visible"] = False
             return st
         st["tau"] = t - e["t"]
         st["value"], st["old"] = e["years"], e["old"]
+        st["label"], st["style"] = e.get("label", self.label), e.get("style", self.style)
+        if e["kind"] == "flip" or e.get("swap"):                # face swap: the old face until edge-on, then the new one
+            mid = FLIP_MID if e["kind"] == "flip" else SWAP_MID
+            if st["tau"] < mid:
+                st["value"], st["label"], st["style"] = e["old"], e["old_label"], e["old_style"]
+                st["face"] = ("old", st["tau"] / mid)
+            elif st["tau"] < e["roll"]:
+                st["face"] = ("new", (st["tau"] - mid) / (e["roll"] - mid))
         if e["kind"] == "first":
             st["slide"] = st["tau"] / SLIDE_S
         if self.moment is not None:
@@ -313,6 +405,18 @@ def _plate_parts(K, px, w):
     return o
 
 
+def _blood_fill(P):
+    """Blood-red plate fill (IZANAGI LEFT style), cached on the plate sprites."""
+    if getattr(P, "_blood", None) is None:
+        ph, pw = P.fill_rgb.shape[:2]
+        yy = np.linspace(0, 1, ph, dtype=np.float32)[:, None, None]
+        top, bot = (np.asarray(c, np.float32) for c in BLOOD["fill"])
+        f = (top * (1 - yy) + bot * yy) * np.ones((1, pw, 1), np.float32)
+        f[:max(1, int(round(ph * 0.03)))] += 30
+        P._blood = np.clip(f, 0, 255)
+    return P._blood
+
+
 class _Sprites:
     """Everything static, rendered once per output size at S_HI x the 1080p design px (a wider plate for 5+ digits on demand)."""
 
@@ -385,6 +489,7 @@ class _Sprites:
 
 
 _SPR = {}
+_EDGE = {}
 
 
 def sprites(H, label):
@@ -416,6 +521,7 @@ class ScoreboardPainter:
         self.tl = Timeline(spec)
         self.spr = sprites(H, self.tl.label)
         self._last = None
+        self._bars = {}
 
     # ---- column model -------------------------------------------------------------------------------------------
     def _columns(self, st, t):
@@ -424,15 +530,16 @@ class ScoreboardPainter:
         new = symbols(st["value"]) if st["value"] is not None else {0: 0}
         old = symbols(e["old"]) if (e and e["old"] is not None) else None
         n_new = max(new) + 1
-        if e is None or tau is None or e["kind"] == "first" or tau >= e["roll"] + 0.4 or old is None:
+        if (e is None or tau is None or e["kind"] in ("first", "flip") or e.get("swap") or tau >= e["roll"] + 0.4 or old is None):
             lay, w = layout_x(n_new)
             cols = [(k, float(new[k]), 1.0, 0.0, 11 if (k == 0 and new[0] == HALF) else 10) for k in sorted(new)]
             return cols, lay, w, (1.0 if n_new > 3 else 0.0)
         n_old = max(old) + 1
         n = max(n_old, n_new)
         roll = e["roll"]
-        moment = e["kind"] == "moment"
-        stag = STAGGER * (1.6 if moment else 1.0)
+        moment = e["kind"] in ("moment", "ff_in", "ff_out")        # every drum spins (the moment; a jump to / from the future)
+        sgn = -1 if e.get("dir", 1) < 0 else 1                      # a count-down rolls the drums the other way
+        stag = STAGGER * {"moment": 1.6, "ff_in": 0.5, "ff_out": 0.4}.get(e["kind"], 1.0)
         dur = max(roll - stag * (n - 1), 0.25)
         lay_o, w_o = layout_x(n_old)
         lay_n, w_n = layout_x(n_new)
@@ -444,26 +551,31 @@ class ScoreboardPainter:
         cols = []
         for k in range(n):
             L = 11 if (k == 0 and HALF in (old.get(0), new.get(0))) else 10
-            a, b = old.get(k), new.get(k, old.get(k))
+            gone = k not in new                                  # a leading drum that a count-down drops (1,000 -> 999)
+            a, b = old.get(k), (0 if gone else new[k])
             fresh = a is None
             a0 = 0 if fresh else a
-            d = (b - a0) % L
+            d = (b - a0) % L if sgn > 0 else -((a0 - b) % L)
             if k == 0:
-                T = d + L * (3 if moment else 2)                 # the units drum always spins; the others only when they change
+                T = d + sgn * L * (3 if moment else 2)           # the units drum always spins; the others only when they change
             elif d == 0 and not fresh and not moment:            # (in the moment every drum spins, even one that lands where it was)
                 T = 0
             else:
-                T = d + L * (2 if moment else 1)
+                T = d + sgn * L * (2 if moment else 1)
             p = (tau - stag * k) / dur
             pos = a0 + T * ease_out(p)
-            speed = T * 3 * (1 - p) ** 2 / dur if 0 < p < 1 else 0.0
+            speed = abs(T) * 3 * (1 - p) ** 2 / dur if 0 < p < 1 else 0.0
             if p >= 1:
                 pos = float(b)
                 q = (tau - stag * k - dur) / 0.30
                 if T and q < 1:                                 # small mechanical settle
-                    pos += 0.06 * math.sin(q * 9.0) * (1 - q) ** 2
-            cols.append((k, pos % L, sstep(p * 2.2) if fresh else 1.0, speed, L))
-        ca = 0.0 if n_new <= 3 else (1.0 if n_old > 3 else sstep((tau - roll * 0.6) / 0.4))
+                    pos += sgn * 0.06 * math.sin(q * 9.0) * (1 - q) ** 2
+            alpha = sstep(p * 2.2) if fresh else ((1.0 - sstep((p - 0.25) * 2.5)) if gone else 1.0)
+            cols.append((k, pos % L, alpha, speed, L))
+        if n_new <= 3:
+            ca = 0.0 if n_old <= 3 else 1.0 - sstep((tau - roll * 0.5) / 0.4)
+        else:
+            ca = 1.0 if n_old > 3 else sstep((tau - roll * 0.6) / 0.4)
         return cols, lay, w, ca
 
     # ---- badge canvas -------------------------------------------------------------------------------------------
@@ -473,25 +585,31 @@ class ScoreboardPainter:
         cv_rgb = np.zeros((P.ch, P.cw, 3), np.float32)
         cv_a = np.zeros((P.ch, P.cw), np.float32)
         gold, glow = fx["gold"], fx["glow"]
+        blood = st.get("style") == "blood"
         # shadow
         cv_a[:] = P.shadow
         # plate
-        _paste(cv_rgb, cv_a, P.fill_a, P.fill_rgb, P.ox, P.oy)
+        _paste(cv_rgb, cv_a, P.fill_a, _blood_fill(P) if blood else P.fill_rgb, P.ox, P.oy)
         # tiles + digits
         cols, lay, nw, comma_a = self._columns(st, t)
         K = S.K
         cx = P.ox + P.pw / 2
         ty = P.oy + S.px(TILE_Y)
-        dig_top = np.array(_lerp(CREAM[0], GOLD_DIG[0], gold), np.float32)
-        dig_bot = np.array(_lerp(CREAM[1], GOLD_DIG[1], gold), np.float32)
+        if blood:
+            dig_top, dig_bot = (np.array(c, np.float32) for c in BLOOD["dig"])
+        else:
+            dig_top = np.array(_lerp(CREAM[0], GOLD_DIG[0], gold), np.float32)
+            dig_bot = np.array(_lerp(CREAM[1], GOLD_DIG[1], gold), np.float32)
         warm = np.array((255, 176, 86), np.float32)
         gk = np.linspace(0, 1, S.th, dtype=np.float32)[:, None, None]
         grad = dig_top * (1 - gk) + dig_bot * gk
-        grad = grad * (1 - 0.35 * glow * (1 - gold)) + warm * 0.35 * glow * (1 - gold)
+        if not blood:
+            grad = grad * (1 - 0.35 * glow * (1 - gold)) + warm * 0.35 * glow * (1 - gold)
+        tile_rgb = BLOOD["tile"] if blood else (4, 4, 7)
         for k, pos, alpha, speed, L in cols:
             kx = lay[("d", k)] * K
             x0 = int(round(cx + kx - S.tw / 2))
-            _paste(cv_rgb, cv_a, S.tile, (4, 4, 7), x0, ty, 0.72 * alpha)
+            _paste(cv_rgb, cv_a, S.tile, tile_rgb, x0, ty, 0.72 * alpha)
             o = int(round(pos * S.pitch + (S.pitch - S.th) / 2))
             strip = S.strips[L]
             win = strip[o:o + S.th]
@@ -506,11 +624,11 @@ class ScoreboardPainter:
         if comma_a > 0.01 and ("c",) in lay:
             _paste(cv_rgb, cv_a, S.comma, tuple(dig_bot), int(round(cx + lay[("c",)] * K - S.px(COMMA_W) / 2)), ty, comma_a)
         # label (moment: crossfades nothing - the banner carries the text)
-        lab = S.label_mask(self.tl.label, width=None if P is S else P.pw)
-        lcol = _lerp(LABEL_RGB, LABEL_GOLD, gold)
+        lab = S.label_mask(st.get("label") or self.tl.label, width=None if P is S else P.pw)
+        lcol = BLOOD["label"] if blood else _lerp(LABEL_RGB, LABEL_GOLD, gold)
         _paste(cv_rgb, cv_a, lab, tuple(lcol), P.ox, P.oy + S.px(LABEL_Y - 3), 0.96)
         # keylines
-        kcol = _lerp(ORANGE, GOLD, gold)
+        kcol = BLOOD["key"] if blood else _lerp(ORANGE, GOLD, gold)
         kcol = _lerp(kcol, (255, 236, 190), 0.55 * fx["flashplate"])
         _paste(cv_rgb, cv_a, P.keyline, tuple(kcol), P.ox, P.oy, min(1.0, 0.92 + 0.08 * glow))
         _paste(cv_rgb, cv_a, P.inner, tuple(kcol), P.ox, P.oy, 0.16 + 0.18 * glow + 0.3 * fx["flashplate"])
@@ -521,8 +639,43 @@ class ScoreboardPainter:
             _paste(cv_rgb, cv_a, band, (255, 244, 220), P.ox, P.oy)
         # plate flash (moment landing): fill the plate with warm white
         if fx["flashplate"] > 0:
-            _paste(cv_rgb, cv_a, P.plate_mask, (255, 226, 150), P.ox, P.oy, 0.55 * fx["flashplate"])
+            _paste(cv_rgb, cv_a, P.plate_mask, BLOOD["flashplate"] if blood else (255, 226, 150), P.ox, P.oy, 0.55 * fx["flashplate"])
+        if fx.get("bar") is not None and fx.get("bar_a", 0) > 0.01:
+            self._bar(cv_rgb, cv_a, P, fx["bar"], fx["bar_a"], blood, gold, glow)
         return cv_rgb, cv_a
+
+    def _bar(self, cv_rgb, cv_a, P, frac, a, blood, gold, glow):
+        """Progress bar under the plate: dark rounded track, gradient fill to `frac`, a bright head and faint tenth marks."""
+        S = self.spr
+        K = S.K
+        key = ("bar", P.pw)
+        if key not in self._bars:
+            bw, bh = P.pw - 2 * S.px(BAR_INSET), max(4, S.px(BAR_H))
+            track = np.asarray(_rr(bw, bh, bh // 2), np.float32) / 255
+            outer = np.asarray(_rr(bw + 2 * S.px(2), bh + 2 * S.px(2), bh // 2 + S.px(2)), np.float32) / 255
+            self._bars[key] = (bw, bh, track, outer)
+        bw, bh, track, outer = self._bars[key]
+        x0, y0 = P.ox + S.px(BAR_INSET), P.oy + P.ph + S.px(BAR_Y)
+        _paste(cv_rgb, cv_a, outer, (6, 4, 6), x0 - S.px(2), y0 - S.px(2), 0.78 * a)
+        _paste(cv_rgb, cv_a, track, (40, 30, 34) if blood else (38, 33, 28), x0, y0, 0.95 * a)
+        fill_w = max(frac * bw, float(bh))                       # never less than a dot: the bar reads as a bar at 0 %
+        if True:
+            xs = np.arange(bw, dtype=np.float32)[None, :]
+            cover = np.clip(fill_w - xs, 0, 1)
+            m = track * cover
+            c0, c1 = BLOOD["bar"] if blood else GOLD_BAR
+            if not blood and gold < 1:
+                c0, c1 = _lerp((255, 196, 120), c0, gold), _lerp((255, 122, 26), c1, gold)
+            gx = (xs / max(bw - 1, 1))[..., None]
+            col = np.asarray(c1, np.float32) * (1 - gx) + np.asarray(c0, np.float32) * gx
+            col = np.broadcast_to(col, (bh, bw, 3)).copy()
+            col[: max(1, bh // 3)] = np.minimum(col[: max(1, bh // 3)] + 40, 255)      # top highlight
+            _paste(cv_rgb, cv_a, m, col, x0, y0, a)
+            head = np.exp(-((xs - fill_w) / (3.0 * K)) ** 2) * track * min(1.0, 0.55 + 0.6 * glow)
+            _paste(cv_rgb, cv_a, head, (255, 250, 236), x0, y0, a)
+        for q in range(1, 10):                                   # faint tenth marks over the track
+            xq = x0 + int(round(q * bw / 10))
+            _paste(cv_rgb, cv_a, np.full((bh, max(1, S.px(1))), 0.35, np.float32), (0, 0, 0), xq, y0, a)
 
     # ---- effects state ------------------------------------------------------------------------------------------
     @staticmethod
@@ -551,6 +704,7 @@ class ScoreboardPainter:
         alpha = 1.0
         flashplate = 0.0
         x_off = 0.0
+        sx, bump = 1.0, 0.0
         if tau is not None and e is not None:
             if e["kind"] == "first":
                 sl = st["slide"]
@@ -571,7 +725,22 @@ class ScoreboardPainter:
                 pop = 0.0
                 hold = 0.0
                 glow = 0.45 + 0.4 * min(1.0, tau / MOMENT_ROLL)
-        scale = s_c * (1 + POP_AMT * pop + HOLD_AMT * hold)
+            if e["kind"] == "flip" or e.get("swap"):        # the badge turns over: squash to edge-on, swap faces, land with an overshoot
+                big = e["kind"] == "flip"
+                mid = FLIP_MID if big else SWAP_MID
+                face = st.get("face")
+                if face is not None:
+                    side, u = face
+                    sx = math.cos(math.pi / 2 * min(1.0, u) ** 1.6) if side == "old" else ease_out_back(u, 1.7)
+                pop = 0.0
+                hold = sstep((tau - mid) / 0.3) * (1 - sstep((tau - HOLD_END - mid) / HOLD_FALL)) if big else 0.0
+                bump = math.sin(math.pi * min(1.0, tau / e["roll"])) * (FLIP_POP if big else 0.07)
+                glow = (max(0.0, 1 - (tau - mid) / 1.2) * (1.0 if big else 0.55)) if tau >= mid else 0.25 * tau / mid
+                if big and mid <= tau < mid + 0.5:
+                    flashplate = 0.7 * (1 - (tau - mid) / 0.5)
+                if mid + 0.05 < tau < mid + 0.8:
+                    sheen, sheen_a = (tau - mid - 0.05) / 0.75, 0.55 if big else 0.3
+        scale = s_c * (1 + POP_AMT * pop + HOLD_AMT * hold + bump)
         gold = st["gold"]
         glow_b = 0.10 + 0.06 * math.sin(2 * math.pi * t / 3.4)        # breathing
         if st["hold"] > 0 or st["since_landing"] is not None:
@@ -593,7 +762,7 @@ class ScoreboardPainter:
             x = x_c * (1 - h) + hx * h
             y = y_c * (1 - h) + hy * h
         return dict(scale=scale, x=x + x_off, y=y, pw=pw, alpha=alpha, glow=max(glow, 0.0), glow_b=glow_b, gold=gold,
-                    flashplate=flashplate, sheen=sheen, sheen_a=sheen_a, hold=h)
+                    flashplate=flashplate, sheen=sheen, sheen_a=sheen_a, hold=h, sx=max(0.0, sx))
 
     # ---- frame level effects ------------------------------------------------------------------------------------
     @staticmethod
@@ -620,12 +789,18 @@ class ScoreboardPainter:
         e, tau = st["event"], st["tau"]
         if e is None or tau is None or e["kind"] == "first":
             return
+        if e["kind"] in ("ff_in", "ff_out"):
+            return
         moment = e["kind"] == "moment"
         sources = [(tau, e["idx"], 13, (255, 168, 60), 1.0)]
         if moment and st["since_landing"] is not None:
             sources = [(tau, e["idx"], 14, (255, 190, 90), 0.8), (st["since_landing"], e["idx"] + 99, 70, (255, 214, 96), 1.5)]
         elif moment:
             sources = [(tau, e["idx"], 20, (255, 190, 90), 0.9)]
+        if e["kind"] == "flip":
+            sources = [(tau - FLIP_MID, e["idx"], 34, (255, 190, 90), 1.2)]
+        if e.get("style") == "blood":
+            sources = [(a, b, c, BLOOD["spark"], d) for a, b, c, _col, d in sources]
         r = self.r
         pw = pose["pw"]
         cx = pose["x"] + pw * pose["scale"] * r / 2
@@ -661,6 +836,22 @@ class ScoreboardPainter:
             layer = cv2.add(layer, cv2.GaussianBlur(layer, (0, 0), 2.2 * r))
             self._add(frame, layer, x0, y0)
 
+    def _flip_pulse(self, frame, u, col):
+        """Frame-edge colour pulse when the flipped face lands (u = s after the edge-on instant): 0.8 s, edges only."""
+        if not (0 <= u < 0.8):
+            return
+        a = 0.40 * math.exp(-u / 0.26) * sstep(u / 0.05)
+        key = ("edge", self.W, self.H)
+        if key not in _EDGE:
+            q = 8
+            yy, xx = np.mgrid[0:self.H // q, 0:self.W // q].astype(np.float32)
+            d = np.hypot((xx / (self.W / q) - 0.5) * 1.6, (yy / (self.H / q) - 0.5) * 1.6 * 0.95)
+            m = np.clip((d - 0.55) / 0.55, 0, 1) ** 1.5
+            _EDGE.clear()
+            _EDGE[key] = cv2.resize(m.astype(np.float32), (self.W, self.H), interpolation=cv2.INTER_LINEAR)[..., None]
+        m = _EDGE[key] * a
+        frame[:] = np.clip(frame.astype(np.float32) * (1 - m) + np.asarray(col, np.float32) * m, 0, 255).astype(np.uint8)
+
     def _rings(self, frame, st, pose):
         sl = st["since_landing"]
         if sl is None or sl > 1.3 or st["event"] is None or st["event"]["kind"] != "moment" and st["event"]["t"] < self.tl.moment["t"]:
@@ -679,7 +870,7 @@ class ScoreboardPainter:
                 continue
             rad = ease_out(p) * maxr * r
             a = (1 - p) ** 1.6
-            col = tuple(int(v * a) for v in (_lerp(GOLD, (255, 250, 230), 0.4)))
+            col = tuple(int(v * a) for v in (_lerp(BLOOD["ring"] if st.get("style") == "blood" else GOLD, (255, 250, 230), 0.4)))
             cv2.circle(layer, (R, R), int(rad), col, max(1, int(round(thick * (1 - 0.6 * p) * r))), cv2.LINE_AA)
             any_ = True
         if any_:
@@ -711,10 +902,12 @@ class ScoreboardPainter:
         bw, bh = int(tw + 2 * padx), int(40 * r * 1.05 + 2 * pady)
         im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
-        d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=int(9 * r), fill=(18, 14, 8, 225), outline=GOLD + (255,), width=max(2, int(2 * r)))
+        blood = st.get("style") == "blood"
+        d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=int(9 * r), fill=(BLOOD["banner_fill"] if blood else (18, 14, 8)) + (225,),
+                            outline=(BLOOD["banner_edge"] if blood else GOLD) + (255,), width=max(2, int(2 * r)))
         x = padx
         for c in text:
-            d.text((x, bh / 2 + 1.5 * r), c, font=f, fill=(255, 226, 120, 255), anchor="lm")
+            d.text((x, bh / 2 + 1.5 * r), c, font=f, fill=(BLOOD["banner_text"] if blood else (255, 226, 120)) + (255,), anchor="lm")
             x += f.getlength(c) + track
         arr = np.asarray(im, np.float32)
         arr[..., 3] *= a
@@ -750,25 +943,39 @@ class ScoreboardPainter:
             tm = t - self.tl.moment["t"]
             if -0.2 < tm < MOMENT_ROLL + MOMENT_HOLD_S + MOMENT_RETURN_S:
                 h = 1.0
-        pose = self._pose(st, t, compact * (1 - min(1.0, st["hold"] * 1.4)))
+        ce = compact * (1 - min(1.0, st["hold"] * 1.4))
+        pose = self._pose(st, t, ce)
         pose["gold"] = st["gold"]
         if pose["alpha"] <= 0.003:
             return frame
+        blood = st.get("style") == "blood"
+        sx = pose.get("sx", 1.0)
         # soft glow under the badge: breathing + event pulse (+ big gold bloom in the moment)
-        warm = _lerp(ORANGE, GOLD, st["gold"])
-        self._glow(frame, pose, warm, pose["glow_b"] * 0.55 + pose["glow"] * 0.62)
+        warm = BLOOD["glow"] if blood else _lerp(ORANGE, GOLD, st["gold"])
+        self._glow(frame, pose, warm, (pose["glow_b"] * 0.55 + pose["glow"] * 0.62) * min(1.0, sx))
         if st["hold"] > 0.05:
             self._glow(frame, dict(pose, scale=pose["scale"] * 1.35, x=pose["x"] - pose["pw"] * pose["scale"] * self.r * 0.175,
-                                   y=pose["y"] - PH * pose["scale"] * self.r * 0.175), GOLD, 0.35 * min(1.0, st["hold"]))
-        cv_rgb, cv_a = self._canvas(st, t, dict(gold=st["gold"], glow=max(pose["glow"], 0.0), flashplate=pose["flashplate"],
-                                                sheen=pose["sheen"], sheen_a=pose["sheen_a"], pw=pose["pw"]))
+                                   y=pose["y"] - PH * pose["scale"] * self.r * 0.175), BLOOD["glow"] if blood else GOLD,
+                       0.35 * min(1.0, st["hold"]))
+        fx_ = dict(gold=st["gold"], glow=max(pose["glow"], 0.0), flashplate=pose["flashplate"], sheen=pose["sheen"],
+                   sheen_a=pose["sheen_a"], pw=pose["pw"])
+        if self.tl.progress:
+            fx_.update(bar=self.tl.bar_frac(st), bar_a=1.0 - min(1.0, ce * 1.6))
+        cv_rgb, cv_a = self._canvas(st, t, fx_)
         S = self.spr
         f = pose["scale"] * self.r / S.K
         prem = np.dstack([cv_rgb * cv_a[..., None], cv_a])
         interp = cv2.INTER_AREA if f < 1 else cv2.INTER_LINEAR
-        small = cv2.resize(prem, None, fx=f, fy=f, interpolation=interp)
         mx = MARGIN * pose["scale"] * self.r
-        x0, y0 = int(round(pose["x"] - mx)), int(round(pose["y"] - mx))
+        if abs(sx - 1.0) < 1e-6:
+            small = cv2.resize(prem, None, fx=f, fy=f, interpolation=interp)
+            x0, y0 = int(round(pose["x"] - mx)), int(round(pose["y"] - mx))
+        else:                                                           # flip: squashed about the plate's centre line
+            wq = max(1, int(round(prem.shape[1] * f * sx)))
+            small = cv2.resize(prem, (wq, max(1, int(round(prem.shape[0] * f)))), interpolation=cv2.INTER_AREA)
+            small[..., :3] *= 0.45 + 0.55 * min(1.0, sx)                  # the face darkens as it turns edge-on
+            cxo = pose["x"] + pose["pw"] * pose["scale"] * self.r / 2
+            x0, y0 = int(round(cxo - wq / 2)), int(round(pose["y"] - mx))
         hh, ww = small.shape[:2]
         X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + ww, self.W), min(y0 + hh, self.H)
         if X1 > X0 and Y1 > Y0:
@@ -777,6 +984,8 @@ class ScoreboardPainter:
             roi = frame[Y0:Y1, X0:X1].astype(np.float32)
             frame[Y0:Y1, X0:X1] = np.clip(roi * (1 - a) + sub[..., :3] * pose["alpha"], 0, 255).astype(np.uint8)
         self._sparks(frame, st, pose, t)
+        if e is not None and e["kind"] == "flip" and st["tau"] is not None:
+            self._flip_pulse(frame, st["tau"] - FLIP_MID, BLOOD["glow"] if e.get("style") == "blood" else GOLD)
         if self.tl.moment is not None and st["since_landing"] is not None:
             self._rings(frame, st, pose)
             self._banner(frame, st, pose, t)
@@ -792,8 +1001,11 @@ def signature(spec, t0, t1):
     """Hashable description of everything in the scoreboard that can change the pixels of frames in [t0, t1] (the compositor's cache key)."""
     tl = Timeline(spec)
     ev = [(round(e["t"], 3), e["years"], e["kind"]) for e in tl.events if e["t"] <= t1 + 0.1]
-    return (tl.start, tl.label, tl.moment_text, tl.moment_years, tuple(ev[-3:]), len(ev),
-            round(tl.moment["t"], 3) if tl.moment and tl.moment["t"] <= t1 + 0.1 else None, tl.moment_beat, tl.gold_from_start)
+    sig = (tl.start, tl.label, tl.moment_text, tl.moment_years, tuple(ev[-3:]), len(ev),
+           round(tl.moment["t"], 3) if tl.moment and tl.moment["t"] <= t1 + 0.1 else None, tl.moment_beat, tl.gold_from_start)
+    if any(k in (spec or {}) for k in ("mode", "style", "progress", "preview")) or any(e.get("flip") for e in (spec or {}).get("events") or []):
+        sig += (tl.mode, tl.style, repr(tl.progress), tuple((e.get("label"), e.get("style")) for e in tl.events if e["t"] <= t1 + 0.1)[-3:])
+    return sig
 
 
 def timeline_from_spec(spec):
@@ -820,6 +1032,26 @@ SCENARIOS = {
                                label="JUTSU COPIED"),
                      events=[(0.8, 1240), (2.4, 1480), (4.0, 1512)],
                      stills=[("00_start_gold_1000", 0.4), ("01_moment_roll", 4.9), ("02_hold_banner", 6.4)], dur=9.0, ext="jpg", crf=20),
+    # 100,000 YEARS (Part 3): gold 10,000 + progress bar, a flash-forward preview of 100,000, ticks, 99,999 -> 100,000 (a sixth drum)
+    "100k": dict(spec=dict(start_years=10000, gold_from_start=True, moment_years=100000, moment_text="100,000 YEARS", label="YEARS TRAINED",
+                           progress={"from": 10000, "to": 100000}, preview=dict(years=100000, spans=[[0.8, 3.0]])),
+                 events=[(3.6, 10110), (5.2, 91000), (6.6, 99999), (8.0, 100000)],
+                 stills=[("00_start_10000_bar", 0.4), ("01_ff_in_roll", 1.05), ("02_preview_100000", 2.2), ("03_snap_back", 3.15),
+                         ("04_back_10000", 3.45), ("05_tick_10110_roll", 3.95), ("06_10110", 4.9), ("07_99999", 7.6),
+                         ("08_moment_new_drum", 8.75), ("09_landing", 9.55), ("10_hold_banner", 10.6), ("11_100000_corner", 12.6),
+                         ("12_compact_100000", 12.6, 1.0)], dur=13.0, ext="jpg", crf=20),
+    # 1,000 IZANAGI (Part 3): JUTSU COPIED 3,400 gold, a preview of "1" IZANAGI LEFT, the FLIP 3,600 -> IZANAGI LEFT 1,000, counting down,
+    # the "1 LEFT" moment (moment_beat), 0
+    "izanagi": dict(spec=dict(start_years=3400, gold_from_start=True, moment_years=None, moment_beat="b6", moment_text="1 LEFT",
+                              label="JUTSU COPIED", preview=dict(years=1, label="IZANAGI LEFT", style="blood", spans=[[0.6, 2.4]])),
+                    events=[(3.0, 3600), (4.6, 1000, {"label": "IZANAGI LEFT", "mode": "down"}), (6.6, 999), (7.8, 400), (9.0, 300),
+                            (10.2, 10), (11.4, 1), (16.2, 0)],
+                    stills=[("00_jutsu_3400", 0.3), ("01_preview_swap", 0.72), ("02_preview_1_left", 1.5), ("03_swap_back", 2.55),
+                            ("04_tick_3600_roll", 3.35), ("05_flip_squash", 4.85), ("06_flip_edge_new", 5.12), ("07_flip_landed", 5.45),
+                            ("08_izanagi_1000", 6.3), ("09_tick_1000_999_roll", 7.05), ("10_999", 7.6), ("11_down_400_300_roll", 9.35),
+                            ("12_300", 10.0), ("13_moment_roll_10_1", 11.9), ("14_landing", 12.95), ("15_hold_1_left", 13.9),
+                            ("16_return", 15.3), ("17_tick_0_roll", 16.45), ("18_zero", 17.3), ("19_compact_300", 10.0, 1.0)],
+                    dur=17.6, ext="jpg", crf=20),
 }
 
 
@@ -842,7 +1074,11 @@ def run_test(out, W=1920, H=1080, fps=30, frames=None, label=None, moment_text=N
     b = str(root / "assets/cache/naruto/images/nr_0950.jpg")
     dur = sc_["dur"]
     scenes = _test_scene(a, b, W, H, fps, dur)
-    spec = dict(sc_["spec"], events=[dict(t=t, years=y, beat=f"b{i}") for i, (t, y) in enumerate(sc_["events"])])
+    spec = dict(sc_["spec"], events=[dict(t=ev[0], years=ev[1], beat=f"b{i}", **({"flip": ev[2]} if len(ev) > 2 else {}))
+                                      for i, ev in enumerate(sc_["events"])])
+    pv = spec.get("preview")
+    if pv:                                                   # the compositor's flash-forward look over the preview spans
+        from .vfx import flash_forward
     for k_, v_ in (("label", label), ("moment_text", moment_text), ("start_years", start)):
         if v_ is not None:
             spec[k_] = v_
@@ -853,8 +1089,10 @@ def run_test(out, W=1920, H=1080, fps=30, frames=None, label=None, moment_text=N
         t = f / fps
         s, sc = scenes[0] if t < scenes[1][0]["start"] else scenes[1]
         n = int(round((s["end"] - s["start"]) * fps))
-        fr = sc.frame(f - int(round(s["start"] * fps)), n)
-        return pt.draw(np.ascontiguousarray(fr), t, compact)
+        fr = np.ascontiguousarray(sc.frame(f - int(round(s["start"] * fps)), n))
+        if pv:
+            fr = flash_forward(fr, t, pv["spans"])
+        return pt.draw(fr, t, compact)
     for still in sc_["stills"]:
         name, t, compact = (still + (0.0,))[:3]
         f = min(int(round(t * fps)), total - 1)
@@ -878,14 +1116,18 @@ def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="copycat.scoreboard")
     ap.add_argument("cmd", choices=["test"])
-    ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "build/copycat/scoreboard_test"))
+    ap.add_argument("--out", help="default build/copycat/scoreboard_test (part1), build/copycat/part3/scoreboard_test (100k, izanagi)")
     ap.add_argument("--scenario", choices=sorted(SCENARIOS), default="part1",
-                    help="part1 = the 0 -> 1,000 film; 10000 = 10,000 YEARS (Part 2); mangekyo = 1,000 SHARINGAN Part 2 (event moment)")
+                    help="part1 = the 0 -> 1,000 film; 10000 = 10,000 YEARS (Part 2); mangekyo = 1,000 SHARINGAN Part 2 (event moment); "
+                         "100k = 100,000 YEARS (Part 3: bar, preview, six digits); izanagi = 1,000 IZANAGI (Part 3: flip, count-down, 1 LEFT, 0)")
     ap.add_argument("--stills-only", action="store_true")
     ap.add_argument("--label")
     ap.add_argument("--moment-text")
     ap.add_argument("--start", type=float)
     a = ap.parse_args(argv)
+    if not a.out:
+        sub = f"part3/scoreboard_test/{a.scenario}" if a.scenario in ("100k", "izanagi") else "scoreboard_test"
+        a.out = str(Path(__file__).resolve().parent.parent / "build/copycat" / sub)
     run_test(a.out, frames=a.stills_only, label=a.label, moment_text=a.moment_text, start=a.start, scenario=a.scenario)
     return 0
 

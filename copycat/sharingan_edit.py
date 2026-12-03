@@ -44,6 +44,9 @@ EDIT_NAME = "sharingan_left"
 SUBJECT = "naruto_sharingan"
 ID_PREFIX = "ns_"
 QUALITY = 94
+SPECS_GLOB = "copycat/projects/*/sharingan_frames.json"   # every film's spec: ids are unique across them, build keeps the others' entries
+EDITS = {"sharingan_left": ("ns_", ("naruto", "naruto_sharingan")),      # entry key "edit" -> (id prefix, subjects added)
+         "danzo_arm_sharingan": ("da_", ("danzo", "danzo_arm"))}
 PATTERNS = ("tomoe", "mangekyo_shisui")         # eye["pattern"]; tomoe is the default (entries without the key)
 MK_FLOOR = 0.3                                   # Mangekyo red ramp starts here (0..1 of the ramp): mostly black pattern needs brighter red gaps
 
@@ -51,6 +54,10 @@ MK_FLOOR = 0.3                                   # Mangekyo red ramp starts here
 RAMP_T = np.array([0.0, 0.35, 0.7, 1.0])
 RAMP_RGB = np.array([[80, 2, 10], [185, 12, 24], [226, 30, 32], [246, 62, 52]], np.float32)
 INK = np.array([12, 0, 6], np.float32)
+# dimming (eye key ``dim`` 0..1, the Izanagi price): the red greys, pattern thins / blurs / fades, a milky film creeps in from the rim
+INK_DIM = np.array([70, 62, 66], np.float32)                 # pattern ink colour at dim 1 (it has faded out by then)
+FILM = np.array([224, 226, 231], np.float32)                 # the milky film (a blind eye's pale white-grey), shaded by the source
+DIM_STEPS = (0.2, 0.4, 0.6, 0.8, 0.95, 1.0)                  # the Part 3 series (count 760 / 400 / ... / 1 / 0 -> nearest step)
 
 
 # --------------------------------------------------------------------------------------------------------- geometry
@@ -316,6 +323,53 @@ def ramp(t):
     return out
 
 
+def eye_dim(eye):
+    return float(np.clip(float(eye.get("dim") or 0.0), 0.0, 1.0))
+
+
+def dim_curves(dim):
+    """the dimming schedule (all monotonic in dim): red saturation kept, pattern opacity, film front (normalised iris radius the film
+    has crept in to), film opacity, highlight weight.  dim 0 = the plain Sharingan; 1 = blank pale iris, no pattern."""
+    return dict(sat=1.0 - 0.85 * dim ** 1.3,
+                ink=(1.0 - dim) ** 0.3,
+                front=1.0 - 1.1 * dim ** 1.6,
+                film=0.42 + 0.3 * dim ** 2 + 0.28 * dim ** 10,
+                veil=0.25 * dim + 0.75 * dim ** 8,
+                hl=0.9 * (1.0 - 0.55 * dim))
+
+
+def _dim_red(red, dim):
+    c = dim_curves(dim)
+    lum = (red * np.array([0.299, 0.587, 0.114], np.float32)).sum(-1, keepdims=True)
+    grey = lum + (red - lum) * c["sat"]
+    return grey * (1.0 - 0.3 * dim) + 12.0 * dim                # it loses light: duller and darker (the film brings the pale)
+
+
+def _dim_ink(ink, dim, r_eff):
+    """thinner (only the cores survive a raised threshold), blurrier and fainter pattern."""
+    ink = cv2.GaussianBlur(ink, (0, 0), dim * max(0.5, 0.06 * r_eff))
+    ink = _smooth(ink, 0.25 * dim, 1.0)
+    return ink * dim_curves(dim)["ink"]
+
+
+def _dim_film(out, m, line, d, tn, dim, seed, rx, ry):
+    """milky film spreading from the iris edge inward (irregular front), shaded by the source luminance; at dim 1 it covers the whole iris
+    and only a faint grey outline is left."""
+    c = dim_curves(dim)
+    rng = np.random.default_rng(seed + 7919)
+    nz = cv2.GaussianBlur(rng.normal(0, 1, d.shape).astype(np.float32), (0, 0), max(1.2, 0.3 * max(rx, ry)))
+    nz /= float(nz.std()) + 1e-6
+    w = 0.12 + 0.2 * dim
+    front = _smooth(d + 0.06 * nz, c["front"] - w, c["front"] + w)
+    cov = np.maximum(front, c["veil"]) * c["film"]
+    shade = cv2.GaussianBlur(np.clip(tn, 0, 1).astype(np.float32), (0, 0), max(1.0, 0.35 * max(rx, ry)))   # broad shading only: no pupil ghost
+    film = FILM * (0.72 + 0.34 * shade)[..., None]
+    a = (np.clip(cov, 0, 1) * m * (1 - 0.85 * line))[..., None]
+    out = out * (1 - a) + film * a
+    edge = (_smooth(d, 0.80, 0.93) * (1 - _smooth(d, 0.98, 1.08)) * m * (1 - line) * 0.3 * dim ** 3)[..., None]
+    return out * (1 - edge) + np.array([128, 130, 138], np.float32) * edge
+
+
 def render_eye(rgb, eye, seed=0):
     """rgb uint8 HxWx3 (source frame) -> (out uint8, info).  `eye` = {cx, cy (fractions), r (px), ry, rot, tomoe, glow, spin, hue, mask}."""
     H, W = rgb.shape[:2]
@@ -347,8 +401,11 @@ def render_eye(rgb, eye, seed=0):
         fl = MK_FLOOR * (1 - _smooth(d, 0.84, 0.98))    # the painted rim keeps its own dark tone); its inner red ring sits on the dark pupil: lift it
         t = np.maximum(t + fl * (1 - t), 0.7 * up)
     red = ramp(t)
+    dim = eye_dim(eye)
+    if dim > 0:
+        red = _dim_red(red, dim)
     hl = cv2.GaussianBlur(hl, (0, 0), 0.7) if max(rx, ry) >= 8 else hl
-    mr = (m * (1 - 0.9 * hl) * (1 - 0.85 * line))[..., None]
+    mr = (m * (1 - (dim_curves(dim)["hl"] if dim > 0 else 0.9) * hl) * (1 - 0.85 * line))[..., None]
     out = f * (1 - mr) + red * mr
     # painted pattern: blur to the source softness, clipped by the iris mask
     gray = cv2.cvtColor(rgb[max(0, int(cy - reach * 2.2)):int(cy + reach * 2.2) + 1, max(0, int(cx - reach * 2.2)):int(cx + reach * 2.2) + 1], cv2.COLOR_RGB2GRAY)
@@ -356,8 +413,10 @@ def render_eye(rgb, eye, seed=0):
     extra = math.sqrt(max(sig_src ** 2 - 0.45 ** 2, 0.0))
     if extra > 0.15:
         ink = cv2.GaussianBlur(ink, (0, 0), extra)
+    if dim > 0:
+        ink = _dim_ink(ink, dim, math.sqrt(rx * ry))
     cover = ink * m * (1 - 0.85 * hl) * (1 - line)
-    out = out * (1 - cover[..., None]) + INK * cover[..., None]
+    out = out * (1 - cover[..., None]) + (INK if dim <= 0 else INK * (1 - dim) + INK_DIM * dim) * cover[..., None]
     # grain / softness of the source on the painted area
     gs = grain_std(gray, gray.shape[1] / 2, gray.shape[0] / 2, reach * 2.0)
     if gs > 0.25:
@@ -365,7 +424,9 @@ def render_eye(rgb, eye, seed=0):
         nz = rng.normal(0, gs, Y.shape).astype(np.float32)
         nz = cv2.GaussianBlur(nz, (0, 0), 0.5) * 1.6
         out += nz[..., None] * np.clip(cover + 0.6 * m * 0.0, 0, 1)[..., None]
-    glow = float(eye.get("glow", 0.0))
+    if dim > 0:
+        out = _dim_film(out, m, line, d, tn, dim, seed, rx, ry)
+    glow = float(eye.get("glow", 0.0)) * (1.0 - dim)
     if glow > 0:
         core = np.clip(m * 1.0, 0, 1)
         halo = cv2.GaussianBlur(core, (0, 0), max(rx, ry) * 0.55)
@@ -374,7 +435,7 @@ def render_eye(rgb, eye, seed=0):
         out = 255 - (255 - np.clip(out, 0, 255)) * (255 - np.clip(add, 0, 255)) / 255.0
     res = rgb.copy()
     res[y0:y1, x0:x1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
-    info.update(sigma=round(sig_src, 2), grain=round(gs, 2), px=[x0, y0, x1, y1], mask_px=int((m > 0.5).sum()))
+    info.update(sigma=round(sig_src, 2), grain=round(gs, 2), px=[x0, y0, x1, y1], mask_px=int((m > 0.5).sum()), dim=dim)
     return res, info
 
 
@@ -387,10 +448,36 @@ def entry_eyes(entry):
 
 
 def _seed(entry, k=0):
-    return int(hashlib.sha1(json.dumps([entry["src"], entry_eyes(entry)[k], k], sort_keys=True).encode()).hexdigest()[:8], 16)
+    eye = {q: v for q, v in entry_eyes(entry)[k].items() if q != "dim"}      # a dim series shares its base frame's grain
+    return int(hashlib.sha1(json.dumps([entry["src"], eye, k], sort_keys=True).encode()).hexdigest()[:8], 16)
 
 
 # --------------------------------------------------------------------------------------------------------- spec / vault
+def resolve_spec(x):
+    """--spec value: a path, or a project id (copycat/projects/<id>/sharingan_frames.json)."""
+    p = Path(x)
+    if p.suffix == ".json":
+        return p if p.is_absolute() else (ROOT / p if not p.exists() else p.resolve())
+    return ROOT / "copycat/projects" / x / "sharingan_frames.json"
+
+
+def all_spec_ids():
+    """ids of every film's spec (and the current one): build keeps their vault entries, new ids never collide."""
+    ids = set()
+    for p in set(ROOT.glob(SPECS_GLOB)) | {SPEC}:
+        if p.exists():
+            d = json.loads(p.read_text())
+            ids |= {e["id"] for e in (d["frames"] if isinstance(d, dict) else d)}
+    return ids
+
+
+def edit_kind(entry):
+    k = entry.get("edit") or EDIT_NAME
+    if k not in EDITS:
+        raise ValueError(f"{entry.get('id')}: unknown edit {k!r} (one of {', '.join(EDITS)})")
+    return k
+
+
 def load_spec():
     if not SPEC.exists():
         return {"_note": "Sharingan left-eye edits (copycat/sharingan_edit.py)", "frames": []}
@@ -405,12 +492,17 @@ def save_spec(d):
     SPEC.write_text(json.dumps(d, indent=1) + "\n")
 
 
-def next_id(spec):
-    used = {e["id"] for e in spec["frames"]}
-    n = 1
-    while f"{ID_PREFIX}{n:04d}" in used:
+def next_id(spec, prefix=ID_PREFIX, start=None):
+    """first free id >= the spec's `id_start` (Part 3 starts at 201), unique across every film's spec and the vault."""
+    used = {e["id"] for e in spec["frames"]} | all_spec_ids()
+    try:
+        used |= {a["id"] for a in json.loads(VAULT.read_text())["assets"] if a["id"].startswith(prefix)}
+    except (OSError, ValueError, KeyError):
+        pass
+    n = int(start or spec.get("id_start", 1))
+    while f"{prefix}{n:04d}" in used:
         n += 1
-    return f"{ID_PREFIX}{n:04d}"
+    return f"{prefix}{n:04d}"
 
 
 def source_path(src):
@@ -431,10 +523,11 @@ def vault_entry(entry, src_asset, out_img):
     a["id"] = entry["id"]
     a["path"] = f"assets/cache/naruto/images/{entry['id']}.jpg"
     a["derived_from"] = entry["src"]
-    a["edit"] = EDIT_NAME
+    kind = edit_kind(entry)
+    a["edit"] = kind
     tags = a.setdefault("tags", {})
     subs = list(tags.get("subjects") or [])
-    for s in ("naruto", SUBJECT):
+    for s in EDITS[kind][1]:
         if s not in subs:
             subs.append(s)
     tags["subjects"] = subs
@@ -444,10 +537,23 @@ def vault_entry(entry, src_asset, out_img):
     except Exception:
         pass
     pats = sorted({pattern_name(q) for q in entry_eyes(entry)})
+    dim = max(eye_dim(q) for q in entry_eyes(entry))
     what = "Mangekyo Sharingan (Shisui's four-bladed pinwheel)" if pats == ["mangekyo_shisui"] else "Sharingan"
-    a["caption"] = (a.get("caption") or "").rstrip() + (f" [edit: {what} in his left eye]" if a.get("caption") else "")
+    if kind == "danzo_arm_sharingan":
+        tail = " [edit: ten open Sharingan in Danzo's right arm]"
+    elif dim >= 1.0:
+        tail = " [edit: his left eye blind, a blank white-grey iris (Izanagi spent)]"
+    elif dim > 0:
+        tail = f" [edit: {what} in his left eye, dimmed {round(dim * 100)} % (Izanagi)]"
+    else:
+        tail = f" [edit: {what} in his left eye]"
+    a["caption"] = (a.get("caption") or "").rstrip() + (tail if a.get("caption") else "")
     if pats != ["tomoe"]:
         a["eye_pattern"] = pats[0] if len(pats) == 1 else pats
+    if dim > 0:
+        a["eye_dim"] = dim
+    if entry.get("dim_of"):
+        a["dim_of"] = entry["dim_of"]
     if entry.get("note"):
         a["edit_note"] = entry["note"]
     if entry.get("unusable"):
@@ -473,14 +579,14 @@ def build(ids=None, out_dir=None):
         Image.fromarray(out).save(p, quality=QUALITY, subsampling=0)
         new[e["id"]] = vault_entry(e, by_id[e["src"]], out)
         n += 1
-        print(f"{e['id']} <- {e['src']}  r={e['eye']['r']} mode={info['mode']} frac={info['frac']} sigma={info['sigma']} grain={info['grain']}")
+        print(f"{e['id']} <- {e['src']}  r={entry_eyes(e)[0]['r']} dim={info.get('dim', 0)} mode={info['mode']} frac={info['frac']} sigma={info['sigma']} grain={info['grain']}")
     if out_dir or not new:
         return n
-    wanted = {e["id"] for e in spec["frames"]}
+    wanted = all_spec_ids()                          # every film's spec: building one film never drops another's entries
     vault = json.loads(VAULT.read_text())            # re-read right before the write: other tools (the harvester) edit this file too
     assets = []
     for a in vault["assets"]:
-        if a["id"].startswith(ID_PREFIX) and a.get("edit") == EDIT_NAME:
+        if a.get("edit") in EDITS and a["id"].startswith(EDITS[a["edit"]][0]):
             if a["id"] in new:
                 assets.append(new.pop(a["id"]))
             elif a["id"] in wanted:
@@ -492,7 +598,7 @@ def build(ids=None, out_dir=None):
     tmp = VAULT.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(vault, indent=1))
     tmp.replace(VAULT)                               # atomic swap
-    print(f"built {n} frames; vault now has {sum(1 for a in assets if a.get('edit') == EDIT_NAME)} derived entries")
+    print(f"built {n} frames; vault now has {sum(1 for a in assets if a.get('edit') in EDITS)} derived entries")
     return n
 
 
@@ -684,7 +790,7 @@ def cmd_add(a):
         sys.exit("--cx, --cy and --r are required (or --like ns_XXXX to copy an entry's eye)")
     else:
         eye = dict(cx=a.cx, cy=a.cy, r=a.r)
-    for k in ("ry", "rot", "glow", "spin"):
+    for k in ("ry", "rot", "glow", "spin", "dim"):
         v = getattr(a, k)
         if v is not None:
             eye[k] = v
@@ -698,7 +804,7 @@ def cmd_add(a):
         else:
             eye["pattern"] = a.pattern
     eye.setdefault("glow", 0.0)
-    old = next((e for e in spec["frames"] if e["src"] == a.src and not a.new), None)
+    old = next((e for e in spec["frames"] if e["src"] == a.src and not a.new and not e.get("dim_of") and edit_kind(e) == EDIT_NAME), None)
     if old:
         old["eye"] = eye
         if a.note:
@@ -712,9 +818,87 @@ def cmd_add(a):
     print("next: python -m copycat.sharingan_edit build", eid, "&& python -m copycat.sharingan_edit sheet", eid)
 
 
+def cmd_series(a):
+    """dim series of base entries: one entry per step (same source and eye, `dim` set, `dim_of` = the base); re-running updates them."""
+    spec = load_spec()
+    steps = [float(x) for x in a.steps.split(",")] if a.steps else list(DIM_STEPS)
+    for bid in a.ids:
+        base = next((e for e in spec["frames"] if e["id"] == bid), None)
+        if not base or base.get("dim_of"):
+            sys.exit(f"{bid}: no base entry in {SPEC}")
+        for st in steps:
+            if st <= 0:
+                continue                                  # dim 0 is the base frame itself
+            eye = dict(base["eye"], dim=round(st, 3))
+            old = next((e for e in spec["frames"] if e.get("dim_of") == bid and eye_dim(e["eye"]) == round(st, 3)), None)
+            if old:
+                old["eye"] = eye
+                eid = old["id"]
+            else:
+                eid = next_id(spec, start=a.start)
+                spec["frames"].append(dict(src=base["src"], id=eid, eye=eye, dim_of=bid,
+                                           note=f"dim {st:g} of {bid}" + (f": {base['note']}" if base.get("note") else "")))
+            print(bid, "dim", st, "->", eid)
+    save_spec(spec)
+
+
+def dim_series(spec=None):
+    """{base id: {dim: id}} (dim 0.0 = the base) for every base that has a dim series."""
+    spec = spec or load_spec()
+    out = {}
+    for e in spec["frames"]:
+        if e.get("dim_of"):
+            out.setdefault(e["dim_of"], {0.0: e["dim_of"]})[eye_dim(e["eye"])] = e["id"]
+    return out
+
+
+def dimsheet(ids=None, name="dim", per=4, tile=176):
+    """per base: one row of eye zooms (dim 0 .. 1) above one row of full frames, labelled; reads the BUILT images."""
+    spec = load_spec()
+    series = dim_series(spec)
+    by_id = {e["id"]: e for e in spec["frames"]}
+    bases = [b for b in series if not ids or b in ids]
+    REVIEW.mkdir(parents=True, exist_ok=True)
+    blocks = []
+    for b in bases:
+        steps = sorted(series[b].items())
+        q = by_id[b]["eye"]
+        zs, fs = [], []
+        for dv, eid in steps:
+            im = np.asarray(Image.open(IMG_DIR / f"{eid}.jpg").convert("RGB"))
+            H, W = im.shape[:2]
+            half = int(max(q["r"], q.get("ry") or 0) * 2.4 + 6)
+            x0 = int(np.clip(q["cx"] * W - half, 0, max(W - 2 * half, 0)))
+            y0 = int(np.clip(q["cy"] * H - half, 0, max(H - 2 * half, 0)))
+            z = cv2.resize(im[y0:y0 + 2 * half, x0:x0 + 2 * half], (tile, tile), interpolation=cv2.INTER_CUBIC)
+            zs.append(_label(z.copy(), f"{eid} {dv:g}"))
+            f = cv2.resize(im, (tile, int(tile * H / W)), interpolation=cv2.INTER_AREA)
+            fs.append(f)
+        fh = max(f.shape[0] for f in fs)
+        fs = [np.pad(f, ((0, fh - f.shape[0]), (0, 0), (0, 0))) for f in fs]
+        sep = lambda r: np.hstack([np.pad(c, ((0, 0), (0, 2), (0, 0))) for c in r])
+        blocks.append(np.vstack([sep(zs), sep(fs), np.zeros((4, len(zs) * (tile + 2), 3), np.uint8)]))
+    outs = []
+    for i in range(0, len(blocks), per):
+        ch = blocks[i:i + per]
+        w = max(x.shape[1] for x in ch)
+        sh = np.vstack([np.pad(x, ((0, 0), (0, w - x.shape[1]), (0, 0))) for x in ch])
+        p = REVIEW / f"{name}_{i // per + 1:02d}.jpg"
+        Image.fromarray(sh).save(p, quality=82)
+        outs.append(p)
+    print("dim sheets ->", REVIEW, len(outs))
+    return outs
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="copycat.sharingan_edit")
+    global SPEC
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--spec", default=argparse.SUPPRESS,
+                        help="spec file or project id (default copycat/projects/naruto-sharingan-s1/sharingan_frames.json; Part 3: naruto-sharingan-p3-s1)")
+    ap = argparse.ArgumentParser(prog="copycat.sharingan_edit", parents=[common])
     sp = ap.add_subparsers(dest="cmd", required=True)
+    _add = sp.add_parser
+    sp.add_parser = lambda *x, **k: _add(*x, parents=[common], **k)
     p = sp.add_parser("add")
     p.add_argument("src")
     p.add_argument("--cx", type=float, help="eye centre x as a fraction of the source image (required unless --like)")
@@ -727,6 +911,7 @@ def main(argv=None):
     p.add_argument("--like", help="copy the eye measurements of this spec entry (same source); use with --new for a second pattern")
     p.add_argument("--glow", type=float)
     p.add_argument("--spin", type=float)
+    p.add_argument("--dim", type=float, help="0..1: the Izanagi dimming (0 = full Sharingan, 1 = blind white-grey iris)")
     p.add_argument("--mask", choices=["ellipse", "blue"], help="force the iris classification (default: blue, ellipse fallback when too little blue)")
     p.add_argument("--note")
     p.add_argument("--new", action="store_true", help="a second edit of the same source (different eye / crop)")
@@ -769,9 +954,21 @@ def main(argv=None):
         save_spec(spec)
     p.set_defaults(fn=_snap)
     p = sp.add_parser("list")
-    p.set_defaults(fn=lambda a: [print(e["id"], e["src"], len(entry_eyes(e)), "eye(s) r=%s" % entry_eyes(e)[0]["r"], pattern_name(entry_eyes(e)[0]), e.get("note", ""))
-                                 for e in load_spec()["frames"]])
+    p.set_defaults(fn=lambda a: [print(e["id"], e["src"], edit_kind(e), len(entry_eyes(e)), "eye(s) r=%s" % entry_eyes(e)[0]["r"], pattern_name(entry_eyes(e)[0]),
+                                       "dim=%g" % eye_dim(entry_eyes(e)[0]), e.get("note", "")) for e in load_spec()["frames"]])
+    p = sp.add_parser("series", help="dim series (Izanagi) of base entries: one new entry per step, dim 0 = the base itself")
+    p.add_argument("ids", nargs="+")
+    p.add_argument("--steps", help="comma list (default %s)" % ",".join(f"{x:g}" for x in DIM_STEPS))
+    p.add_argument("--start", type=int, help="first id number to try for new entries")
+    p.set_defaults(fn=cmd_series)
+    p = sp.add_parser("dimsheet", help="eye_review/<name>_NN.jpg: per base, the dim steps side by side (zoom + full frame); build first")
+    p.add_argument("ids", nargs="*")
+    p.add_argument("--name", default="dim")
+    p.add_argument("--per", type=int, default=4)
+    p.set_defaults(fn=lambda a: dimsheet(set(a.ids) or None, a.name, a.per))
     a = ap.parse_args(argv)
+    if getattr(a, "spec", None):
+        SPEC = resolve_spec(a.spec)
     a.fn(a)
 
 

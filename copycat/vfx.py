@@ -428,11 +428,14 @@ def grade_vignette(W, H, name):
 #   seal          r (0.26) rings (3) glyphs (14) draw (s it takes to be inked, 1.1) color ("ink" | "gold" | "blue") spin (deg/s, 7)
 #   eyes          src_pts [[x, y]..] (source fractions) | auto N + region [x0,y0,x1,y1] | at_pts (output fractions)  r (px at 1080p, 5) stagger (s, 2.5) flicker (0..1, .35) glow (0..1, .8)
 #   eye_open      src_at / at, r (px at 1080p, 34), dur (0.5 s): one red flare + ring pulse for the instant the eye opens
+#   izanagi       t, dur (grey phase, 0.1-0.2 s = 3-6 frames, default 0.17), k: the shot REWINDS (jumps in and pulls back out, drains to
+#                 grey with an upward scan / ripple band), flashes white for 2 frames and snaps back to full colour
+#   dim           v (0..1) [v1: ramp to v1 over the shot], t, dur: a gentle frame-wide vignette that darkens with v (the eye dimming)
 #
 # Every treatment is clear of the caption zone (y > ~72 % of the height) and of the scoreboard badge (top-left corner),
 # never leaves the frame static (it always moves) and is deterministic from (shot id, kind).
 # ==================================================================================================================
-POWER_KINDS = ("rasengan", "impact", "surge", "memory", "seal", "eyes", "eye_open")
+POWER_KINDS = ("rasengan", "impact", "surge", "memory", "seal", "eyes", "eye_open", "izanagi", "dim")
 _PM: dict = {}
 
 
@@ -1029,7 +1032,191 @@ class EyeOpen(_Fx):
         return fr
 
 
-_FX = {"rasengan": Rasengan, "impact": Impact, "surge": Surge, "memory": Memory, "seal": Seal, "eyes": Eyes, "eye_open": EyeOpen}
+def _radial(W, H, q=8, cy=0.47):
+    """Cached (H, W, 1) float radial distance 0 (centre) .. ~1 (corners)."""
+    key = ("rad", W, H, cy)
+    if key not in _PM:
+        yy, xx = np.mgrid[0:H // q, 0:W // q].astype(np.float32)
+        d = np.hypot((xx / (W / q) - 0.5) * 2, (yy / (H / q) - cy) * 2 * 0.92) / math.sqrt(2)
+        _PM[key] = cv2.resize(np.clip(d, 0, 1.2).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+    return _PM[key]
+
+
+def _grey(f32, k, tint=(0.94, 1.0, 1.08)):
+    """Blend float RGB toward its (tinted) luminance by k (0..1 or an (H, W, 1) array)."""
+    lum = (0.299 * f32[..., 0] + 0.587 * f32[..., 1] + 0.114 * f32[..., 2])[..., None]
+    return f32 * (1 - k) + lum * np.asarray(tint, np.float32) * k
+
+
+class Izanagi(_Fx):
+    """Izanagi: reality rewrites itself.  On frame 0 the picture jumps IN (z 1.10) and pulls straight back out (the rewind) while it drains
+    to cold grey and an upward scan band ripples the rows; then 2 frames of white flash and the colour snaps back with a tiny settle punch."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.G = int(min(6, max(3, round(float(self.spec.get("dur", 0.17)) * self.fps))))     # grey / scan frames
+        self.dur = None
+
+    def apply(self, fr, t, i, n, src_map=None):
+        f = int(round((t - self.t0) * self.fps))
+        G, k = self.G, min(1.5, self.k)
+        if f < 0 or f > G + 6:
+            return fr
+        H, W, r = self.H, self.W, self.r
+        cx, cy = self.centre(src_map)
+        if f < G:                                                   # rewind: zoom back out + grey + scan ripple
+            u = f / max(G - 1, 1)
+            z = 1.0 + 0.10 * k * (1 - u) ** 1.5
+            out = _zoom_about(fr, cx, cy, z)
+            band_c = H * (1.05 - 1.2 * u)                           # the scan band travels UP (time running backwards)
+            bh = 0.20 * H
+            y = np.arange(H, dtype=np.float32)
+            bm = np.exp(-((y - band_c) / bh) ** 2)
+            dx = (np.sin(y / (17.0 * r) + f * 1.9) * 16.0 * r * k * bm + np.sin(y / (5.0 * r) + f) * 3.0 * r * k * bm)
+            mx = np.tile(np.arange(W, dtype=np.float32)[None, :], (H, 1)) - dx[:, None]
+            my = np.tile(y[:, None], (1, W))
+            out = cv2.remap(out, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            f32 = out.astype(np.float32)
+            g = min(1.0, (f + 1) / 2.0) * min(1.0, 0.85 * k)
+            f32 = _grey(f32, g, (0.92, 0.98, 1.10))
+            f32 = f32 * (1 + 0.22 * bm[:, None, None] * k) + 26 * bm[:, None, None] * k        # the band glows a little
+            lines = (np.sin(y * 0.9 + f * 7.0) > 0.985).astype(np.float32) * 0.35 * k          # thin tracking lines
+            f32 = f32 + 255 * lines[:, None, None] * bm[:, None, None]
+            fr[:] = np.clip(f32, 0, 255).astype(np.uint8)
+        elif f < G + 2:                                             # the flash: white, colour back underneath
+            a = (0.78, 0.36)[f - G] * min(1.0, 0.6 + 0.4 * k)
+            solid = np.full_like(fr, 255)
+            cv2.addWeighted(fr, 1 - a, solid, a, 0, dst=fr)
+        else:                                                       # snap back to full colour with a small settle
+            z = 1.0 + 0.025 * k * math.exp(-(f - G - 2) / 1.4)
+            fr[:] = _zoom_about(fr, cx, cy, z)
+        return fr
+
+
+class Dim(_Fx):
+    """The eye dimming: a gentle frame-wide vignette that darkens (and slightly cools / desaturates) with v in 0..1."""
+
+    def apply(self, fr, t, i, n, src_map=None):
+        tt = self.local(t, n / self.fps)
+        if tt is None:
+            return fr
+        v0 = float(self.spec.get("v", 0.3))
+        v1 = float(self.spec.get("v1", v0))
+        D = float(self.dur) if self.dur is not None else max(n / self.fps - self.t0, 1e-3)
+        v = min(1.0, max(0.0, (v0 + (v1 - v0) * min(1.0, tt / D)) * self.k))
+        if v <= 0.002:
+            return fr
+        m = _radial(self.W, self.H)
+        mul = 1.0 - v * (0.10 + 0.62 * np.clip(m - 0.25, 0, 1) ** 1.3)
+        f32 = _grey(fr.astype(np.float32), 0.22 * v * np.clip(m, 0, 1), (0.95, 1.0, 1.06)) * mul
+        fr[:] = np.clip(f32, 0, 255).astype(np.uint8)
+        return fr
+
+
+_FX = {"rasengan": Rasengan, "impact": Impact, "surge": Surge, "memory": Memory, "seal": Seal, "eyes": Eyes, "eye_open": EyeOpen,
+       "izanagi": Izanagi, "dim": Dim}
+
+
+# ==================================================================================================================
+# FLASH-FORWARD treatment (Part 3 cold opens: beats with "flash_forward": true)
+#   edit.json "flash_forward": [[t0, t1], ...]  -> the whole picture reads as "the future": cold silver bleach that grows toward the
+#   edges, a soft lifted haze in the corners, a faint projector flicker, and a 4-frame white skip at each end of a span.
+# ==================================================================================================================
+FF_RAMP = 0.18
+
+
+def flash_forward_k(t, spans):
+    """(strength 0..1, skip flash 0..1) of the flash-forward look at time t (s)."""
+    k, skip = 0.0, 0.0
+    for a, b in spans or ():
+        if a - 0.2 <= t <= b + 0.2:
+            k = max(k, float(_sm((t - a) / FF_RAMP + 0.5) * _sm((b - t) / FF_RAMP + 0.5)))
+            for edge in (a, b):
+                fi = (t - edge) * 30.0
+                if -0.5 <= fi < 4:
+                    skip = max(skip, 0.26 * (1 - max(fi, 0) / 4))
+    return k, skip
+
+
+def flash_forward(fr, t, spans):
+    k, skip = flash_forward_k(t, spans)
+    if k <= 0.002 and skip <= 0.002:
+        return fr
+    H, W = fr.shape[:2]
+    m = np.clip(_radial(W, H), 0, 1)
+    f32 = fr.astype(np.float32)
+    if k > 0.002:
+        f32 = _grey(f32, k * (0.30 + 0.58 * m), (0.90, 0.99, 1.13))
+        f32 = f32 * (1 - 0.10 * k) + (34 * m ** 2 + 6) * k                         # washed, lifted corners
+        f32 *= 1.0 + 0.025 * k * math.sin(t * 2 * math.pi * 11.3) * math.sin(t * 2 * math.pi * 3.1)
+    if skip > 0.002:
+        f32 = f32 * (1 - skip) + 255 * skip
+    fr[:] = np.clip(f32, 0, 255).astype(np.uint8)
+    return fr
+
+
+class FlashForwardScene:
+    """Wraps a scene: frame i of the shot gets the flash-forward look at its absolute time (f0 + i) / fps."""
+
+    def __init__(self, scene, spans, f0, fps):
+        self.scene, self.spans, self.f0, self.fps = scene, spans, f0, fps
+
+    def frame(self, i, n):
+        return flash_forward(self.scene.frame(i, n), (self.f0 + i) / self.fps, self.spans)
+
+
+# ==================================================================================================================
+# END SCENE (Part 3 segment 4: beats with "end_scene": true -> one held shot with shots[].end_scene)
+#   The last frame of the story held with a slow push; a dark gradient grows in over `ramp` s and leaves two 16:9 rectangles
+#   (YouTube end-screen video elements) clean: nothing of ours is drawn inside them (captions sit below, the badge above-left).
+# ==================================================================================================================
+END_RECTS = {                                       # 1080p design px (x0, y0, x1, y1): 640 x 360 thumbnails
+    "side": ((230, 384, 870, 744), (1050, 384, 1690, 744)),
+    "right": ((1250, 120, 1810, 435), (1250, 462, 1810, 777)),
+}
+
+
+def end_rects(spec, W=1920, H=1080):
+    r = H / 1080.0
+    return [tuple(int(round(v * r)) for v in rc) for rc in END_RECTS[(spec or {}).get("layout", "side")]]
+
+
+def end_scene(fr, tt, spec, guides=False):
+    """Darken frame fr in place for the end scene, tt s after it starts."""
+    spec = spec or {}
+    H, W = fr.shape[:2]
+    lay = spec.get("layout", "side")
+    k = float(_sm(tt / float(spec.get("ramp", 1.2)))) * float(spec.get("darken", 0.62))
+    if k > 0.002:
+        key = ("end", W, H, lay)
+        if key not in _PM:
+            q = 4
+            yy, xx = np.mgrid[0:H // q, 0:W // q].astype(np.float32)
+            u, v = xx / (W / q), yy / (H / q)
+            g = _sm((v - 0.18) / 0.45) if lay == "side" else _sm((u - 0.42) / 0.30)
+            g = 0.35 + 0.65 * g
+            for x0, y0, x1, y1 in END_RECTS[lay]:                    # a little extra depth behind each card
+                dx = np.maximum(np.maximum(x0 / 1920 - u, u - x1 / 1920), 0)
+                dy = np.maximum(np.maximum(y0 / 1080 - v, v - y1 / 1080), 0)
+                g = np.maximum(g, 0.92 * np.exp(-(np.hypot(dx * 1.78, dy) / 0.05) ** 2))
+            _PM[key] = cv2.resize(np.clip(g, 0, 1).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+        f32 = fr.astype(np.float32)
+        f32 = _grey(f32, 0.25 * k * _PM[key], (0.96, 0.98, 1.04)) * (1 - k * _PM[key])
+        fr[:] = np.clip(f32, 0, 255).astype(np.uint8)
+    if guides:                                                       # review only: outline the end-screen rectangles
+        for x0, y0, x1, y1 in end_rects(spec, W, H):
+            cv2.rectangle(fr, (x0, y0), (x1, y1), (120, 200, 255), max(1, int(2 * H / 1080)), cv2.LINE_AA)
+    return fr
+
+
+class EndSceneWrap:
+    """Wraps the end-scene shot's scene: the end-scene darkening on every frame (tt = i / fps)."""
+
+    def __init__(self, scene, spec, fps):
+        self.scene, self.spec, self.fps = scene, spec, fps
+
+    def frame(self, i, n):
+        return end_scene(self.scene.frame(i, n), i / self.fps, self.spec)
 
 
 def normalize_power(spec):
