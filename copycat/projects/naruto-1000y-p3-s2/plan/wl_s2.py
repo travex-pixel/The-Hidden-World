@@ -16,9 +16,9 @@ T = """
 2744|rain_village|day|konan|neutral|medium|1|Konan's paper shikigami swarm
 2994|rain_village|night|konan|neutral|medium|1|a storm of paper over a dark sky
 2748|rain_village|day|konan|neutral|medium|1|Konan with paper wings on the pipes
-2826|forest|day|konan|cold|medium|1|Konan in a cloak among green trees|face=konan:0.6,0.35
+2826|forest|day|konan|cold|medium|1|Konan in a cloak among green trees|face=konan:0.45,0.36
 3012|rain_village|interior|konan|cold|medium|1|Konan in a dark room|face=konan:0.5,0.4
-2804|village_day|day|konan|cold|closeup|1|Konan close, a paper-bound ninja at left|face=konan:0.7,0.4
+2804|village_day|day|konan|cold|closeup|1|Konan close, a paper-bound ninja at left|face=konan:0.52,0.45
 2742|object|day|konan|neutral|closeup|1|a paper flower in Konan's hands
 2679|forest|day|pain,konan|neutral|wide|0|the six Paths and Konan walking in a forest
 2489|rain_village|day|pain,konan|cold|medium|1|the Deva Path on a tower (crop to Pain)|face=pain:0.73,0.3

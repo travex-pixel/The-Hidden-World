@@ -588,6 +588,26 @@
     "cuts": [
      {
       "k": "real",
+      "b": "b200",
+      "f": [
+       0,
+       0.6
+      ]
+     },
+     {
+      "k": "real",
+      "b": "b200",
+      "f": [
+       0.6,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "cuts": [
+     {
+      "k": "real",
       "b": "b203",
       "f": [
        0,
@@ -715,14 +735,14 @@
    "b117": 2,
    "b119": 2,
    "b122": 3,
-   "b126": 2,
+   "b126": 1,
    "b130": 2,
    "b132": 2,
    "b142": 0,
    "b144": 0,
    "b147": 2,
    "b149": 1,
-   "b150": 2,
+   "b150": 1,
    "b151": 2,
    "b153": 0,
    "b155": 2,
@@ -743,7 +763,6 @@
    "b189": 1,
    "b197": 0,
    "b199": 1,
-   "b200": 1,
    "b005": 1,
    "b006": 1,
    "b009": 2,
@@ -770,6 +789,8 @@
    "b165": 1,
    "b170": 3,
    "b198": 3,
+   "b200": 2,
+   "b201": 1,
    "b203": 2,
    "b204": 1,
    "b001": 1,
@@ -868,7 +889,6 @@
    "b194": 1,
    "b195": 1,
    "b196": 1,
-   "b201": 1,
    "b202": 1
   }
  },
@@ -1262,11 +1282,11 @@
   ]
  },
  "b015#0": {
-  "asset_id": "nr_2781",
+  "asset_id": "nr_0792",
   "crop": {
-   "x": 0.5,
-   "y": 0.2,
-   "zoom": 1.2
+   "x": 0.0,
+   "y": 0.5,
+   "zoom": 1.0
   },
   "layout": "fill_force",
   "power": [
@@ -1676,11 +1696,11 @@
    "big": 0,
    "react": 0.33,
    "a": {
-    "asset_id": "nr_3020",
+    "asset_id": "nr_1183",
     "crop": {
-     "x": 0.72,
-     "y": 0.45,
-     "zoom": 1.6
+     "x": 0.5,
+     "y": 0.38,
+     "zoom": 1.1
     },
     "speaker": "NARUTO"
    },
@@ -1689,7 +1709,7 @@
     "crop": {
      "x": 0.55,
      "y": 0.4,
-     "zoom": 1.3
+     "zoom": 1.0
     },
     "speaker": "KAKASHI"
    }
@@ -1732,11 +1752,11 @@
   "layout": "fill_force"
  },
  "b045#0": {
-  "asset_id": "nr_1477",
+  "asset_id": "nr_3016",
   "crop": {
-   "x": 0.5,
-   "y": 0.308,
-   "zoom": 1.6
+   "x": 0.0,
+   "y": 0.0,
+   "zoom": 1.0
   },
   "layout": "fill_force",
   "power": {
@@ -1770,19 +1790,19 @@
  "b047#0": {
   "asset_id": "nr_2423",
   "crop": {
-   "x": 1.0,
-   "y": 0.5,
-   "zoom": 1.6
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.0
   },
   "layout": "fill_force",
   "cam_amp": 0.45
  },
  "b048#0": {
-  "asset_id": "nr_2963",
+  "asset_id": "nr_2803",
   "crop": {
    "x": 0.5,
-   "y": 0.175,
-   "zoom": 1.6
+   "y": 0.5,
+   "zoom": 1.1
   },
   "layout": "fill_force"
  },
@@ -1876,7 +1896,8 @@
      "y": 0.4,
      "zoom": 1.6
     },
-    "speaker": "CLONE"
+    "speaker": "CLONE",
+    "grade": "night"
    }
   }
  },
@@ -1935,9 +1956,9 @@
  "b057#0": {
   "asset_id": "nr_2496",
   "crop": {
-   "x": 0.767,
-   "y": 0.1,
-   "zoom": 1.6
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.1
   },
   "layout": "fill_force",
   "power": {
@@ -1962,45 +1983,45 @@
   "asset_id": "nr_0195",
   "crop": {
    "x": 1.0,
-   "y": 0.45,
-   "zoom": 1.6
+   "y": 0.21,
+   "zoom": 1.5
   },
   "layout": "fill_force",
   "grade": "mist"
  },
  "b060#0": {
   "duo": {
-   "variant": "side",
+   "variant": "inset",
    "big": 0,
    "react": 0.4,
    "a": {
+    "asset_id": "nr_1163",
+    "crop": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.0
+    },
+    "speaker": "JIRAIYA",
+    "grade": "mist"
+   },
+   "b": {
     "asset_id": "nr_2463",
     "crop": {
      "x": 0.5,
      "y": 0.42,
-     "zoom": 1.5
+     "zoom": 1.2
     },
     "speaker": "CLONE",
     "grade": "night"
-   },
-   "b": {
-    "asset_id": "nr_1163",
-    "crop": {
-     "x": 0.5,
-     "y": 0.42,
-     "zoom": 1.4
-    },
-    "speaker": "JIRAIYA",
-    "grade": "mist"
    }
   }
  },
  "b063#0": {
-  "asset_id": "nr_3000",
+  "asset_id": "nr_0574",
   "crop": {
    "x": 0.5,
-   "y": 0.204,
-   "zoom": 1.5
+   "y": 0.02,
+   "zoom": 1.2
   },
   "layout": "fill_force",
   "grade": "mist"
@@ -2226,9 +2247,9 @@
  "b077#0": {
   "asset_id": "nr_0574",
   "crop": {
-   "x": 0.5,
-   "y": 0.153,
-   "zoom": 1.3
+   "x": 0.367,
+   "y": 0.1,
+   "zoom": 1.6
   },
   "layout": "fill_force",
   "grade": "mist",
@@ -2258,17 +2279,17 @@
     "crop": {
      "x": 0.5,
      "y": 0.35,
-     "zoom": 1.9
+     "zoom": 1.2
     },
     "speaker": "CLONE",
     "grade": "night"
    },
    "b": {
-    "asset_id": "nr_3000",
+    "asset_id": "nr_0195",
     "crop": {
-     "x": 0.55,
-     "y": 0.35,
-     "zoom": 2.0
+     "x": 0.68,
+     "y": 0.3,
+     "zoom": 1.3
     },
     "speaker": "JIRAIYA",
     "grade": "mist"
@@ -2450,9 +2471,9 @@
   }
  },
  "b089#0": {
-  "asset_id": "nr_2752",
+  "asset_id": "nr_2745",
   "crop": {
-   "x": 0.0,
+   "x": 0.5,
    "y": 0.0,
    "zoom": 1.0
   },
@@ -2527,15 +2548,15 @@
  },
  "b092#0": {
   "duo": {
-   "variant": "side",
+   "variant": "inset",
    "big": 0,
    "react": 0.45,
    "a": {
     "asset_id": "nr_2512",
     "crop": {
      "x": 0.5,
-     "y": 0.4,
-     "zoom": 1.4
+     "y": 0.42,
+     "zoom": 1.05
     },
     "speaker": "PAIN",
     "grade": "night"
@@ -2544,8 +2565,8 @@
     "asset_id": "nr_1163",
     "crop": {
      "x": 0.5,
-     "y": 0.4,
-     "zoom": 1.6
+     "y": 0.42,
+     "zoom": 1.1
     },
     "speaker": "JIRAIYA",
     "grade": "night"
@@ -2838,6 +2859,7 @@
    "zoom": 1.5
   },
   "layout": "fill_force",
+  "grade": null,
   "power": {
    "kind": "memory",
    "times": [
@@ -2989,7 +3011,7 @@
   "cam_amp": 0.6
  },
  "b116#0": {
-  "asset_id": "nr_0806",
+  "asset_id": "nr_0546",
   "crop": {
    "x": 0.5,
    "y": 0.5,
@@ -3012,11 +3034,11 @@
   ]
  },
  "b116#1": {
-  "asset_id": "nr_0546",
+  "asset_id": "nr_0560",
   "crop": {
    "x": 0.5,
    "y": 0.5,
-   "zoom": 1.15
+   "zoom": 1.1
   },
   "layout": "fill_force",
   "power": {
@@ -3073,7 +3095,7 @@
   }
  },
  "b119#0": {
-  "asset_id": "nr_0685",
+  "asset_id": "nr_0669",
   "crop": {
    "x": 0.5,
    "y": 0.5,
@@ -3248,15 +3270,6 @@
   },
   "layout": "fill_force"
  },
- "b126#1": {
-  "asset_id": "nr_2524",
-  "crop": {
-   "x": 0.5,
-   "y": 0.5,
-   "zoom": 1.2
-  },
-  "layout": "fill_force"
- },
  "b127#0": {
   "asset_id": "nr_2534",
   "crop": {
@@ -3306,11 +3319,11 @@
   }
  },
  "b130#0": {
-  "asset_id": "nr_2561",
+  "asset_id": "nr_2838",
   "crop": {
-   "x": 0.5,
-   "y": 0.5,
-   "zoom": 1.1
+   "x": 0.717,
+   "y": 0.717,
+   "zoom": 1.3
   },
   "layout": "fill_force",
   "power": {
@@ -3322,11 +3335,11 @@
   }
  },
  "b130#1": {
-  "asset_id": "nr_2802",
+  "asset_id": "nr_2648",
   "crop": {
-   "x": 0.5,
-   "y": 0.2,
-   "zoom": 1.2
+   "x": 0.0,
+   "y": 0.4,
+   "zoom": 1.6
   },
   "layout": "fill_force"
  },
@@ -3436,11 +3449,11 @@
     "speaker": "FUKASAKU"
    },
    "b": {
-    "asset_id": "nr_3034",
+    "asset_id": "nr_3022",
     "crop": {
      "x": 0.5,
      "y": 0.42,
-     "zoom": 1.35
+     "zoom": 1.0
     }
    }
   }
@@ -3500,7 +3513,7 @@
     "crop": {
      "x": 0.5,
      "y": 0.4,
-     "zoom": 1.5
+     "zoom": 1.0
     },
     "speaker": "JIRAIYA",
     "grade": "interior_lamp"
@@ -3510,7 +3523,7 @@
     "crop": {
      "x": 0.5,
      "y": 0.45,
-     "zoom": 1.3
+     "zoom": 1.0
     },
     "speaker": "NARUTO"
    }
@@ -3518,15 +3531,15 @@
  },
  "b143#0": {
   "duo": {
-   "variant": "side",
+   "variant": "inset",
    "big": 0,
    "react": 0.4,
    "a": {
     "asset_id": "nr_1163",
     "crop": {
      "x": 0.5,
-     "y": 0.38,
-     "zoom": 1.25
+     "y": 0.45,
+     "zoom": 1.0
     },
     "speaker": "JIRAIYA",
     "grade": "interior_lamp"
@@ -3536,7 +3549,7 @@
     "crop": {
      "x": 0.5,
      "y": 0.45,
-     "zoom": 1.2
+     "zoom": 1.1
     },
     "speaker": "FUKASAKU"
    }
@@ -3568,15 +3581,15 @@
     "crop": {
      "x": 0.5,
      "y": 0.4,
-     "zoom": 1.25
+     "zoom": 1.1
     },
     "speaker": "JIRAIYA"
    },
    "b": {
     "asset_id": "nr_3016",
     "crop": {
-     "x": 0.4,
-     "y": 0.45,
+     "x": 0.72,
+     "y": 0.7,
      "zoom": 1.3
     }
    }
@@ -3642,15 +3655,6 @@
   },
   "layout": "fill_force"
  },
- "b150#1": {
-  "asset_id": "nr_2849",
-  "crop": {
-   "x": 0.5,
-   "y": 0.0,
-   "zoom": 1.1
-  },
-  "layout": "fill_force"
- },
  "b151#0": {
   "asset_id": "nr_1485",
   "crop": {
@@ -3662,10 +3666,10 @@
   "grade": "interior_lamp"
  },
  "b151#1": {
-  "asset_id": "nr_2848",
+  "asset_id": "nr_2851",
   "crop": {
    "x": 0.5,
-   "y": 0.0,
+   "y": 0.45,
    "zoom": 1.1
   },
   "layout": "fill_force",
@@ -3701,13 +3705,14 @@
   }
  },
  "b154#0": {
-  "asset_id": "nr_2685",
+  "asset_id": "nr_1163",
   "crop": {
-   "x": 0.1,
-   "y": 0.4,
-   "zoom": 1.6
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.15
   },
   "layout": "fill_force",
+  "grade": "interior_lamp",
   "power": {
    "kind": "impact",
    "t": 2.6,
@@ -3770,9 +3775,9 @@
  "b158#0": {
   "asset_id": "nr_2349",
   "crop": {
-   "x": 0.055,
-   "y": 0.35,
-   "zoom": 1.5
+   "x": 1.0,
+   "y": 0.5,
+   "zoom": 1.6
   },
   "layout": "fill_force"
  },
@@ -3811,11 +3816,11 @@
   }
  },
  "b162#0": {
-  "asset_id": "nr_2148",
+  "asset_id": "nr_1054",
   "crop": {
    "x": 0.5,
    "y": 0.5,
-   "zoom": 1.05
+   "zoom": 1.1
   },
   "layout": "fill_force"
  },
@@ -4009,9 +4014,9 @@
  "b169#0": {
   "asset_id": "nr_2919",
   "crop": {
-   "x": 0.237,
-   "y": 0.287,
-   "zoom": 1.6
+   "x": 1.0,
+   "y": 0.743,
+   "zoom": 1.7
   },
   "layout": "fill_force",
   "power": {
@@ -4129,11 +4134,11 @@
   ]
  },
  "b175#0": {
-  "asset_id": "nr_2838",
+  "asset_id": "nr_2802",
   "crop": {
    "x": 0.5,
-   "y": 0.0,
-   "zoom": 1.1
+   "y": 0.2,
+   "zoom": 1.2
   },
   "layout": "fill_force"
  },
@@ -4152,7 +4157,7 @@
     "crop": {
      "x": 0.5,
      "y": 0.4,
-     "zoom": 1.35
+     "zoom": 1.0
     },
     "speaker": "SAKURA"
    },
@@ -4161,7 +4166,7 @@
     "crop": {
      "x": 0.5,
      "y": 0.4,
-     "zoom": 1.5
+     "zoom": 1.0
     },
     "speaker": "TSUNADE"
    }
@@ -4242,9 +4247,9 @@
  "b182#0": {
   "asset_id": "nr_0382",
   "crop": {
-   "x": 0.5,
-   "y": 0.45,
-   "zoom": 1.1
+   "x": 0.0,
+   "y": 0.228,
+   "zoom": 1.6
   },
   "layout": "fill_force"
  },
@@ -4352,6 +4357,7 @@
    "zoom": 1.4
   },
   "layout": "fill_force",
+  "grade": null,
   "power": {
    "kind": "memory",
    "times": [
@@ -4378,6 +4384,7 @@
    "zoom": 1.1
   },
   "layout": "fill_force",
+  "grade": null,
   "power": {
    "kind": "memory",
    "times": [
@@ -4400,8 +4407,8 @@
   "asset_id": "nr_1477",
   "crop": {
    "x": 0.5,
-   "y": 0.322,
-   "zoom": 1.9
+   "y": 0.295,
+   "zoom": 2.3
   },
   "layout": "fill_force",
   "grade": "night"
@@ -4451,7 +4458,7 @@
   "layout": "fill_force"
  },
  "b198#1": {
-  "asset_id": "nr_1898",
+  "asset_id": "nr_2238",
   "crop": {
    "x": 0.5,
    "y": 0.5,
@@ -4460,11 +4467,11 @@
   "layout": "fill_force"
  },
  "b198#2": {
-  "asset_id": "nr_3022",
+  "asset_id": "nr_2444",
   "crop": {
    "x": 0.5,
-   "y": 0.153,
-   "zoom": 1.3
+   "y": 0.5,
+   "zoom": 1.1
   },
   "layout": "fill_force",
   "grade": "night",
@@ -4499,6 +4506,16 @@
    "x": 0.0,
    "y": 0.0,
    "zoom": 1.0
+  },
+  "layout": "fill_force",
+  "cam_amp": 0.3
+ },
+ "b200#1": {
+  "asset_id": "nr_3029",
+  "crop": {
+   "x": 0.5,
+   "y": 0.0,
+   "zoom": 1.15
   },
   "layout": "fill_force",
   "cam_amp": 0.3
