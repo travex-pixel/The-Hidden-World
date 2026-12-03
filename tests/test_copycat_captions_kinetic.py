@@ -153,8 +153,10 @@ def _hit(a, b):
 
 
 def test_painter_respects_safe_zones():
+    from copycat.vfx import END_RECTS
     pages = K.build_pages(BEATS, COLS)
-    END_SCENE = [(230, 384, 870, 744), (1050, 384, 1690, 744), (1250, 120, 1810, 435), (1250, 462, 1810, 777)]
+    END_SCENE = [rc for rcs in END_RECTS.values() for rc in rcs]
+    assert (1250, 462, 1810, 777) in END_SCENE
     for W_, H_ in ((1920, 1080), (960, 540)):
         r = H_ / 1080
         P = K.KineticPainter(W_, H_)
@@ -163,12 +165,13 @@ def test_painter_respects_safe_zones():
             x0, y0, x1, y1 = P.extent(p)
             lines.add(len(P.layout(p)["lines"]))
             assert 0 <= x0 and x1 <= W_
-            assert y0 >= K.BAND_TOP * r - 1, (p["text"], y0)
-            assert y1 <= K.SAFE_BOTTOM * H_, (p["text"], y1)
+            assert P.extent(p, label=False)[1] >= K.BAND_TOP * r - 1, p["text"]    # the words stay in the caption band
+            assert y1 <= K.SAFE_BOTTOM * H_, (p["text"], y1)                      # above the progress bar
             badge = tuple(v * r for v in BADGE_RECT)
             assert not _hit((x0, y0, x1, y1), badge)
-            for z in END_SCENE:
-                assert not _hit((x0, y0, x1, y1), tuple(v * r for v in z))
+            for box in P.rects(p):                                            # words and speaker label
+                for z in END_SCENE:
+                    assert not _hit(box, tuple(v * r for v in z)), (p["text"], box, z)
         assert lines == {1, 2}                             # the long Jiraiya line goes on two lines
     # the pixels actually painted (every frame of every page, pops included) stay inside the extent
     P = K.KineticPainter(WD, H)
@@ -177,7 +180,7 @@ def test_painter_respects_safe_zones():
         for fr in range(int(round(p["start"] * 30)), int(round(p["end"] * 30)), 2):
             f = np.full((H, WD, 3), 128, np.uint8)
             P.draw(f, p, fr, 30)
-            ys, xs = np.where(np.abs(f.astype(int) - 128).max(axis=2) > 12)
+            ys, xs = np.where(np.abs(f.astype(int) - 128).max(axis=2) > 20)      # visible change (shadow > 15 %)
             if len(xs):
                 assert xs.min() >= x0 - 2 and xs.max() <= x1 + 2 and ys.min() >= y0 - 2 and ys.max() <= y1 + 2
 

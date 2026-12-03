@@ -302,12 +302,22 @@ class KineticPainter:
         if len(res["lines"]) > 1:
             for ps in (TWO_LINE_SCALE, 0.74, 0.68, 0.62):
                 res = self._layout(cap, ps)
-                if self._extent(cap, res)[1] >= BAND_TOP * self.r:
+                if self.fits(cap, res):
                     break
         if len(self._lay) > 256:
             self._lay.clear()
         self._lay[key] = res
         return res
+
+    def fits(self, cap: dict, L: dict) -> bool:
+        """The words stay in the band (top >= BAND_TOP, bottom <= SAFE_BOTTOM) and nothing (label included) reaches an
+        end-scene rectangle (vfx.END_RECTS, both layouts)."""
+        from .vfx import END_RECTS
+        r = self.r
+        boxes = self._rects(cap, L)
+        if boxes[0][1] < BAND_TOP * r or max(b[3] for b in boxes) > SAFE_BOTTOM * self.H:
+            return False
+        return not any(_overlap(b, tuple(v * r for v in rc)) for b in boxes for rcs in END_RECTS.values() for rc in rcs)
 
     def _layout(self, cap: dict, two_line_scale: float) -> dict:
         kin = cap["kin"]
@@ -335,7 +345,7 @@ class KineticPainter:
             lines = [list(range(best[1])), list(range(best[1], len(texts)))]
         lh = LINE_H * SIZE * r * ps
         cap_h = (f.getbbox("H")[3] - f.getbbox("H")[1])
-        y_last = BOTTOM * H - (font(FONT, SIZE * r).getbbox("H")[3] - font(FONT, SIZE * r).getbbox("H")[1]) / 2   # centre of the last line's caps
+        y_last = BOTTOM * H - cap_h / 2               # centre of the last line's caps (its bottom on BOTTOM)
         pos = [None] * len(texts)
         for li, ln in enumerate(lines):
             lw = sum(wid[i] for i in ln) + sp * (len(ln) - 1)
@@ -429,11 +439,23 @@ class KineticPainter:
             spr = self.sprite(L["texts"][k], s * sc * L["ps"])
             self._blend(frame, spr, cx, cy, tuple(white * (1 - h) + hl * h), alpha)
 
-    def extent(self, cap: dict) -> tuple:
-        """Largest rectangle (x0, y0, x1, y1) the page can ever paint (peak pop, outline, shadow, label)."""
-        return self._extent(cap, self.layout(cap))
+    def extent(self, cap: dict, label: bool = True) -> tuple:
+        """Largest rectangle (x0, y0, x1, y1) the page can ever paint (peak pop, outline, shadow; label unless label=False)."""
+        return self._extent(cap, self.layout(cap), label)
 
-    def _extent(self, cap: dict, L: dict) -> tuple:
+    def rects(self, cap: dict) -> list:
+        """[words box, label box (characters only)]: what the page can paint, as separate boxes."""
+        return self._rects(cap, self.layout(cap))
+
+    def _rects(self, cap: dict, L: dict) -> list:
+        out = [self._extent(cap, L, label=False)]
+        if cap["speaker"] != "NARRATOR":
+            spr = self.sprite(cap["speaker"].replace("_", " "), 1.0, label=True)
+            ink = _ink_box(spr)
+            out.append((L["cx"] - spr.ox + ink[0], L["label_y"] - spr.oy + ink[1], L["cx"] - spr.ox + ink[2], L["label_y"] - spr.oy + ink[3]))
+        return out
+
+    def _extent(self, cap: dict, L: dict, label: bool = True) -> tuple:
         xs0, ys0, xs1, ys1 = [], [], [], []
         sc = [(POP_CAPS if w["pop"] == "caps" else POP_SHOUT) if w["pop"] else 1.0 for w in cap["kin"]["words"]]
         xs = {}
@@ -449,12 +471,16 @@ class KineticPainter:
             ink = _ink_box(spr)
             xs0.append(cx - spr.ox + ink[0]); ys0.append(cy - spr.oy + ink[1])
             xs1.append(cx - spr.ox + ink[2]); ys1.append(cy - spr.oy + ink[3])
-        if cap["speaker"] != "NARRATOR":
+        if label and cap["speaker"] != "NARRATOR":
             spr = self.sprite(cap["speaker"].replace("_", " "), 1.0, label=True)
             ink = _ink_box(spr)
             xs0.append(L["cx"] - spr.ox + ink[0]); ys0.append(L["label_y"] - spr.oy + ink[1])
             xs1.append(L["cx"] - spr.ox + ink[2]); ys1.append(L["label_y"] - spr.oy + ink[3])
         return min(xs0), min(ys0), max(xs1), max(ys1)
+
+
+def _overlap(a, b) -> bool:
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
 def _ink_box(spr: _Sprite, thr: float = 0.04, shadow_thr: float = 0.12):
