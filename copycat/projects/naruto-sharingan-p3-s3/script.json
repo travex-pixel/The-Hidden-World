@@ -83,7 +83,7 @@
           "id": "b001",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "The old man has carried one secret for seven years. Tonight he sets it on the table, and it nearly breaks him.",
+          "text": "The Third Hokage has carried one secret for seven years. Tonight he sets it on the table, and it nearly breaks him.",
           "direction": "[softly]",
           "emotion": "softly",
           "pause_class": "turn",
@@ -1363,7 +1363,7 @@
           "id": "b044",
           "speaker": "ITACHI",
           "register": "low",
-          "text": "You copied Izanagi from Danzo. You watched him die ten times, and you learned it.",
+          "text": "Danzo is dead, and you walked out of my fire. You copied Izanagi from him.",
           "direction": "[serious]",
           "emotion": "serious",
           "pause_class": "banter",
@@ -1466,7 +1466,7 @@
           "id": "b048",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "Itachi's eyes pass over all of them once, slowly, and stop.",
+          "text": "Itachi's eyes pass over every one of them once, slowly, and stop.",
           "direction": "[softly]",
           "emotion": "softly",
           "pause_class": "turn",
@@ -2850,7 +2850,7 @@
           "cue": "temple_dread"
         },
         {
-          "beat": "b139",
+          "beat": "b140",
           "cue": "koto_grief"
         }
       ],
@@ -3541,8 +3541,33 @@
         {
           "id": "b123",
           "speaker": "ITACHI",
+          "register": "whisper",
+          "text": "Teaching him.",
+          "direction": "[whispering]",
+          "emotion": "whispering",
+          "pause_class": "banter",
+          "pause_after_ms": 190,
+          "visuals": [
+            {
+              "subjects": [
+                "itachi"
+              ],
+              "location": null,
+              "mood": "ominous",
+              "shot": "closeup",
+              "query": "Itachi's calm profile, one eye grey",
+              "non_canon": false
+            }
+          ],
+          "camera": "pan_lr",
+          "vfx": [],
+          "sfx": []
+        },
+        {
+          "id": "b124",
+          "speaker": "ITACHI",
           "register": "low",
-          "text": "Teaching him. Then listen while you turn, Naruto. Under five hundred, your eye loses its colours. Under three hundred, faces. Under one hundred, shapes.",
+          "text": "Listen while you turn, Naruto. Under five hundred, your eye loses its colours. Under three hundred, faces. Under one hundred, shapes.",
           "direction": "[serious]",
           "emotion": "serious",
           "pause_class": "banter",
@@ -3559,12 +3584,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b124",
+          "id": "b125",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "At zero it is white. And Shisui is gone from this world for good.",
@@ -3585,14 +3610,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b125",
+          "id": "b126",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "One more turn. Four hundred and sixty. The colour drains out of his left eye mid-turn, and the red fist goes grey.",
@@ -3625,7 +3650,7 @@
           ]
         },
         {
-          "id": "b126",
+          "id": "b127",
           "speaker": "KURAMA",
           "register": "low",
           "text": "The colours are gone, brat. I can feel your eye going cold.",
@@ -3646,12 +3671,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b127",
+          "id": "b128",
           "speaker": "NARUTO",
           "register": "break",
           "text": "How do I get OUT?!",
@@ -3671,12 +3696,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b128",
+          "id": "b129",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "Izanami ends when you stop running from what is true.",
@@ -3698,12 +3723,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b129",
+          "id": "b130",
           "speaker": "ITACHI",
           "register": "low",
           "text": "You keep dying so that you never have to say it.",
@@ -3723,12 +3748,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b130",
+          "id": "b131",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Because if I say it, he breaks! His whole life breaks in half! Dying's EASIER!",
@@ -3749,12 +3774,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b131",
+          "id": "b132",
           "speaker": "ITACHI",
           "register": "low",
           "text": "Yes. It is always easier. That is how I ended up here.",
@@ -3775,12 +3800,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b132",
+          "id": "b133",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "And one day you will have one left. And you will spend that on him too.",
@@ -3801,12 +3826,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b133",
+          "id": "b134",
           "speaker": "NARUTO",
           "register": "level",
           "text": "Yeah. Probably.",
@@ -3826,12 +3851,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b134",
+          "id": "b135",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Itachi almost smiles. In seven years nobody has seen him do that, and Naruto sees it with one grey eye.",
@@ -3851,12 +3876,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b135",
+          "id": "b136",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "The fist starts down again, slower this time. Naruto stands in the dust and keeps his hands at his sides.",
@@ -3876,12 +3901,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b136",
+          "id": "b137",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "He turns his back on the giant and looks across the dust at Sasuke instead.",
@@ -3902,12 +3927,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b137",
+          "id": "b138",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "The hall stops. The fist stops. The circle cracks open, and he's standing in the real dust with the real Sasuke three steps away.",
@@ -3930,7 +3955,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [
             "impact_flash"
           ],
@@ -3939,7 +3964,7 @@
           ]
         },
         {
-          "id": "b138",
+          "id": "b139",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "Good. Now say it.",
@@ -3959,12 +3984,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b139",
+          "id": "b140",
           "speaker": "NARUTO",
           "register": "low",
           "text": "Sasuke. Listen to me. Just this once, okay? Listen.",
@@ -3984,12 +4009,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b140",
+          "id": "b141",
           "speaker": "NARUTO",
           "register": "level",
           "text": "Seven years ago your clan was gonna take the village. Your dad led it.",
@@ -4010,12 +4035,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b141",
+          "id": "b142",
           "speaker": "SASUKE",
           "register": "shout",
           "text": "Shut UP, Naruto!",
@@ -4035,12 +4060,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b142",
+          "id": "b143",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Danzo gave the order. Kill them all! And they gave it to Itachi, and he was THIRTEEN!",
@@ -4061,12 +4086,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b143",
+          "id": "b144",
           "speaker": "SASUKE",
           "register": "break",
           "text": "You're lying. You're LYING.",
@@ -4086,12 +4111,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b144",
+          "id": "b145",
           "speaker": "NARUTO",
           "register": "break",
           "text": "He did it so you'd live! He made you hate him so you'd get strong! He came here today so you could kill him and go home a HERO!",
@@ -4121,12 +4146,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b145",
+          "id": "b146",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Every word lands. Sasuke's hands start to shake. He looks past Naruto, at his brother, and waits for Itachi to laugh.",
@@ -4147,12 +4172,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b146",
+          "id": "b147",
           "speaker": "SASUKE",
           "register": "whisper",
           "text": "Itachi. Is it true?",
@@ -4172,14 +4197,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b147",
+          "id": "b148",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Itachi has one red eye left and one grey one, and for a second both of them look tired.",
@@ -4199,12 +4224,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b148",
+          "id": "b149",
           "speaker": "ITACHI",
           "register": "low",
           "text": "He is lying, little brother. I killed them to test my power. Nothing more.",
@@ -4225,7 +4250,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "bass_drop"
@@ -4241,17 +4266,17 @@
       "music": "taiko_war",
       "music_changes": [
         {
-          "beat": "b163",
+          "beat": "b164",
           "cue": "koto_grief"
         },
         {
-          "beat": "b196",
+          "beat": "b197",
           "cue": "temple_dread"
         }
       ],
       "beats": [
         {
-          "id": "b149",
+          "id": "b150",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Sasuke looks up through the broken roof. His fireballs have been heating the clouds all morning. Now they're black, and full of lightning.",
@@ -4271,14 +4296,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "riser"
           ]
         },
         {
-          "id": "b150",
+          "id": "b151",
           "speaker": "NARUTO",
           "register": "whisper",
           "text": "Sasuke. Don't.",
@@ -4298,12 +4323,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b151",
+          "id": "b152",
           "speaker": "SASUKE",
           "register": "shout",
           "text": "Then die a LIAR!",
@@ -4323,12 +4348,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b152",
+          "id": "b153",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Sasuke brings his hand down. Kirin. A dragon made of lightning comes out of the storm, straight at his brother.",
@@ -4369,7 +4394,7 @@
           ]
         },
         {
-          "id": "b153",
+          "id": "b154",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Itachi doesn't raise his shield. He closes his one good eye and waits, the way he has waited for seven years.",
@@ -4389,12 +4414,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b154",
+          "id": "b155",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "In the show, this fight is the last thing Itachi Uchiha ever does.",
@@ -4415,12 +4440,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b155",
+          "id": "b156",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Not TODAY!",
@@ -4440,12 +4465,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b156",
+          "id": "b157",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "One more seal. Itachi is standing in the rain at the edge of the hall, and the lightning finds Naruto instead.",
@@ -4466,7 +4491,7 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [
             "impact_flash"
           ],
@@ -4476,7 +4501,7 @@
           ]
         },
         {
-          "id": "b157",
+          "id": "b158",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "A dragon doesn't strike once. It keeps striking as long as the storm lasts, and this storm lasts sixty deaths.",
@@ -4496,14 +4521,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [
             "impact_flash"
           ],
           "sfx": []
         },
         {
-          "id": "b158",
+          "id": "b159",
           "speaker": "SASUKE",
           "register": "break",
           "text": "NARUTO! No!",
@@ -4523,12 +4548,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b159",
+          "id": "b160",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Four hundred. The light fades, and Naruto lies in a black crater, right where Itachi Uchiha was supposed to die.",
@@ -4559,7 +4584,7 @@
           ]
         },
         {
-          "id": "b160",
+          "id": "b161",
           "speaker": "SASUKE",
           "register": "whisper",
           "text": "He took it. He took it for YOU.",
@@ -4579,12 +4604,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b161",
+          "id": "b162",
           "speaker": "ITACHI",
           "register": "break",
           "text": "Why? I am the man who killed his family. Why would you die for me?",
@@ -4604,12 +4629,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b162",
+          "id": "b163",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Ha. Somebody had to die for YOU for once.",
@@ -4630,12 +4655,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b163",
+          "id": "b164",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Itachi reaches for him, and coughs. Then he can't stop coughing. Red runs through his fingers and into the rain.",
@@ -4656,14 +4681,14 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": [
             "heartbeat"
           ]
         },
         {
-          "id": "b164",
+          "id": "b165",
           "speaker": "SASUKE",
           "register": "whisper",
           "text": "Itachi? What's wrong with you?",
@@ -4683,12 +4708,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b165",
+          "id": "b166",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "He's been sick for years. Medicine kept him on his feet long enough for this one fight. He planned it to be his last.",
@@ -4710,12 +4735,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b166",
+          "id": "b167",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "I was always going to die today, Sasuke. I only wanted it to be useful.",
@@ -4735,12 +4760,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b167",
+          "id": "b168",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "No. No, no, no! Swap with me! I'll take it! IZANAGI!",
@@ -4761,12 +4786,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b168",
+          "id": "b169",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Nothing happens. There's no blow to swap into, no blade, no fire. Just a sick man running out of time.",
@@ -4787,12 +4812,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b169",
+          "id": "b170",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Come ON! Take it! Take it from HIM!",
@@ -4812,12 +4837,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b170",
+          "id": "b171",
           "speaker": "KURAMA",
           "register": "whisper",
           "text": "It is not a wound, brat. It is time. No eye in this world can dream away time.",
@@ -4839,12 +4864,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b171",
+          "id": "b172",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Itachi's knees fold. Sasuke is there before he hits the stone, catching his brother with both arms, and he doesn't know why he moved.",
@@ -4865,14 +4890,14 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": [
             "whoosh"
           ]
         },
         {
-          "id": "b172",
+          "id": "b173",
           "speaker": "SASUKE",
           "register": "break",
           "text": "Itachi. ITACHI. Get up. You don't get to die like this.",
@@ -4892,12 +4917,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b173",
+          "id": "b174",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "Everything he told you is true. I am sorry I made you carry my lie.",
@@ -4919,12 +4944,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b174",
+          "id": "b175",
           "speaker": "SASUKE",
           "register": "break",
           "text": "Seven years. I hated you for seven YEARS.",
@@ -4944,12 +4969,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b175",
+          "id": "b176",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "I know. You did it well.",
@@ -4969,12 +4994,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b176",
+          "id": "b177",
           "speaker": "SASUKE",
           "register": "break",
           "text": "Why didn't you just TELL me?!",
@@ -4994,12 +5019,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b177",
+          "id": "b178",
           "speaker": "ITACHI",
           "register": "low",
           "text": "Because you would have tried to stop me. And died with them.",
@@ -5019,15 +5044,15 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b178",
+          "id": "b179",
           "speaker": "NARRATOR",
           "register": "low",
-          "text": "Itachi turns his grey eye toward Naruto, kneeling beside them in the rain.",
+          "text": "Itachi turns his head toward Naruto, kneeling beside them in the rain, and finds him with one eye.",
           "direction": "[softly]",
           "emotion": "softly",
           "pause_class": "turn",
@@ -5045,12 +5070,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b179",
+          "id": "b180",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "Shisui was my brother in everything but blood. Sasuke is my brother. That makes you family, Naruto.",
@@ -5071,12 +5096,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b180",
+          "id": "b181",
           "speaker": "NARUTO",
           "register": "break",
           "text": "Then stay! Stay and be family! Please!",
@@ -5096,12 +5121,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b181",
+          "id": "b182",
           "speaker": "ITACHI",
           "register": "low",
           "text": "Look after him. He will not make it easy.",
@@ -5121,12 +5146,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b182",
+          "id": "b183",
           "speaker": "SASUKE",
           "register": "break",
           "text": "Hah. I'm right here, you know.",
@@ -5146,12 +5171,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b183",
+          "id": "b184",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Itachi lifts two shaking fingers. He taps his little brother on the forehead, the way he did when Sasuke was small and begged him to stay home.",
@@ -5183,12 +5208,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b184",
+          "id": "b185",
           "speaker": "ITACHI",
           "register": "whisper",
           "text": "Forgive me, Sasuke. This is the last time.",
@@ -5210,12 +5235,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b185",
+          "id": "b186",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "His hand slides down Sasuke's face, and falls. Itachi Uchiha dies in the rain, in his brother's arms, and not by his brother's hand.",
@@ -5238,14 +5263,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "bell"
           ]
         },
         {
-          "id": "b186",
+          "id": "b187",
           "speaker": "SASUKE",
           "register": "break",
           "text": "No. No. Brother. BROTHER!",
@@ -5265,12 +5290,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b187",
+          "id": "b188",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Rain falls through the broken roof onto two brothers and one friend, and for a long moment, nobody moves.",
@@ -5291,14 +5316,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "wind"
           ]
         },
         {
-          "id": "b188",
+          "id": "b189",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Sasuke's three tomoe start to spin, faster and faster, until they run together into a new shape. A black pinwheel all his own.",
@@ -5329,7 +5354,7 @@
           ]
         },
         {
-          "id": "b189",
+          "id": "b190",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "His Mangekyo Sharingan. It wakes in grief, not in hate, with his brother still warm against his chest.",
@@ -5349,12 +5374,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b190",
+          "id": "b191",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Across the hall, Naruto's grey eye sees the new shape, and deep inside him the old fox goes still.",
@@ -5375,12 +5400,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b191",
+          "id": "b192",
           "speaker": "NARUTO",
           "register": "whisper",
           "text": "Sasuke. I'm sorry. I'm so sorry.",
@@ -5400,12 +5425,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b192",
+          "id": "b193",
           "speaker": "SASUKE",
           "register": "low",
           "text": "You died for him. Sixty times. For HIM.",
@@ -5425,12 +5450,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b193",
+          "id": "b194",
           "speaker": "NARUTO",
           "register": "level",
           "text": "He's your brother. Guess that makes him mine too.",
@@ -5450,12 +5475,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b194",
+          "id": "b195",
           "speaker": "SASUKE",
           "register": "whisper",
           "text": "Thank you, Naruto.",
@@ -5476,12 +5501,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b195",
+          "id": "b196",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "Naruto puts one hand on his friend's shoulder in the rain, and leaves it there.",
@@ -5502,12 +5527,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b196",
+          "id": "b197",
           "speaker": "NARRATOR",
           "register": "level",
           "text": "Then the air in the middle of the hall starts to turn. A slow spiral, the size of a man, out of nothing at all.",
@@ -5527,14 +5552,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": [
             "riser"
           ]
         },
         {
-          "id": "b197",
+          "id": "b198",
           "speaker": "KURAMA",
           "register": "whisper",
           "text": "Brat. I know that chakra. Get up.",
@@ -5555,12 +5580,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b198",
+          "id": "b199",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "A man steps out of it. Black cloak, red clouds, an orange mask with one hole, and one red eye behind it.",
@@ -5581,14 +5606,14 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": [
             "bass_drop"
           ]
         },
         {
-          "id": "b199",
+          "id": "b200",
           "speaker": "SASUKE",
           "register": "shout",
           "text": "Who are you?! Get AWAY from him!",
@@ -5608,12 +5633,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b200",
+          "id": "b201",
           "speaker": "MASKED_MAN",
           "register": "low",
           "text": "I stood beside your brother on the night your clan died, Sasuke. I helped him.",
@@ -5635,12 +5660,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b201",
+          "id": "b202",
           "speaker": "SASUKE",
           "register": "shout",
           "text": "You were THERE?!",
@@ -5660,12 +5685,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_push_in",
+          "camera": "pan_lr",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b202",
+          "id": "b203",
           "speaker": "NARRATOR",
           "register": "drive",
           "text": "Naruto tries to stand. His legs won't hold him. Four hundred left, one grey eye, and nothing in his hands.",
@@ -5685,12 +5710,12 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_lr",
+          "camera": "slow_pull_out",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b203",
+          "id": "b204",
           "speaker": "NARUTO",
           "register": "shout",
           "text": "Don't you TOUCH them!",
@@ -5710,12 +5735,12 @@
               "non_canon": false
             }
           ],
-          "camera": "slow_pull_out",
+          "camera": "drift_up",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b204",
+          "id": "b205",
           "speaker": "NARRATOR",
           "register": "low",
           "text": "The man in the mask looks at Itachi's body. At Sasuke's new eyes. At the grey one in Naruto's face, and the jar in Naruto's pocket.",
@@ -5745,12 +5770,12 @@
               "non_canon": false
             }
           ],
-          "camera": "drift_up",
+          "camera": "pan_rl",
           "vfx": [],
           "sfx": []
         },
         {
-          "id": "b205",
+          "id": "b206",
           "speaker": "MASKED_MAN",
           "register": "low",
           "text": "Itachi's eyes. Shisui's eyes. All in one family now. I will take them all.",
@@ -5773,7 +5798,7 @@
               "non_canon": false
             }
           ],
-          "camera": "pan_rl",
+          "camera": "slow_push_in",
           "vfx": [],
           "sfx": [
             "bass_drop"

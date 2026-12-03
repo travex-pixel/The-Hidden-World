@@ -352,7 +352,7 @@ def _dim_ink(ink, dim, r_eff):
     return ink * dim_curves(dim)["ink"]
 
 
-def _dim_film(out, m, line, d, tn, dim, seed, rx, ry):
+def _dim_film(out, m, line, d, tn, dim, seed, rx, ry, src=None):
     """milky film spreading from the iris edge inward (irregular front), shaded by the source luminance; at dim 1 it covers the whole iris
     and only a faint grey outline is left."""
     c = dim_curves(dim)
@@ -364,6 +364,12 @@ def _dim_film(out, m, line, d, tn, dim, seed, rx, ry):
     cov = np.maximum(front, c["veil"]) * c["film"]
     shade = cv2.GaussianBlur(np.clip(tn, 0, 1).astype(np.float32), (0, 0), max(1.0, 0.35 * max(rx, ry)))   # broad shading only: no pupil ghost
     film = FILM * (0.72 + 0.34 * shade)[..., None]
+    if src is not None:                               # never brighter than the eye-white of this frame (dark / graded frames stay dark)
+        v, sat = src.max(-1), src.max(-1) - src.min(-1)
+        white = (d > 1.05) & (d < 1.9) & (sat < 40)
+        if white.sum() > 12:
+            film = film * float(np.clip(np.percentile(v[white], 90) / 236.0, 0.55, 1.0))
+    line = line * _smooth(d, 0.9, 1.02)                # inside the iris the film covers the source's own dark outline too (no ragged ring)
     a = (np.clip(cov, 0, 1) * m * (1 - 0.85 * line))[..., None]
     out = out * (1 - a) + film * a
     edge = (_smooth(d, 0.80, 0.93) * (1 - _smooth(d, 0.98, 1.08)) * m * (1 - line) * 0.3 * dim ** 3)[..., None]
@@ -425,7 +431,7 @@ def render_eye(rgb, eye, seed=0):
         nz = cv2.GaussianBlur(nz, (0, 0), 0.5) * 1.6
         out += nz[..., None] * np.clip(cover + 0.6 * m * 0.0, 0, 1)[..., None]
     if dim > 0:
-        out = _dim_film(out, m, line, d, tn, dim, seed, rx, ry)
+        out = _dim_film(out, m, line, d, tn, dim, seed, rx, ry, f)
     glow = float(eye.get("glow", 0.0)) * (1.0 - dim)
     if glow > 0:
         core = np.clip(m * 1.0, 0, 1)

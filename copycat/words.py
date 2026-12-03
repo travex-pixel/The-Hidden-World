@@ -130,53 +130,123 @@ def load_clip(f: Path):
     return z["x"][: int(z["dry"])].astype(np.float32)
 
 
-# --------------------------------------------------------------------------- aligner
+# --------------------------------------------------------------------------- aligner (CTC forced alignment)
 def asr_dir() -> Path:
     return Path(os.environ.get("COPYCAT_ASR_DIR") or ROOT / "build/asr")
 
 
-_REC = {}
+_AL = {}
 
 
-def recognizer():
-    """sherpa-onnx Parakeet-TDT recognizer, or None when the model / library is not installed."""
-    if "r" in _REC:
-        return _REC["r"]
+class Aligner:
+    """NeMo Conformer-CTC medium (int8 ONNX, 40 ms frames) run with onnxruntime; Kaldi fbank features as sherpa-onnx computes
+    them; Viterbi forced alignment of the caption's BPE pieces (greedy longest match over the model's vocabulary)."""
+
+    def __init__(self, m: Path):
+        import onnxruntime as ort
+        import kaldi_native_fbank as knf
+        self.knf = knf
+        self.voc = {}
+        for line in (m / "tokens.txt").read_text(encoding="utf-8").splitlines():
+            sym, idx = line.rsplit(" ", 1)
+            self.voc[sym] = int(idx)
+        self.blank = self.voc.get("<blk>", len(self.voc) - 1)
+        so = ort.SessionOptions()
+        so.intra_op_num_threads = 4
+        self.sess = ort.InferenceSession(str(m / "model.int8.onnx"), so, providers=["CPUExecutionProvider"])
+
+    def logprobs(self, x48):
+        import numpy as np
+        from scipy.signal import resample_poly
+        y = resample_poly(x48, 1, 3).astype(np.float32)
+        o = self.knf.FbankOptions()
+        o.frame_opts.dither = 0
+        o.frame_opts.snip_edges = False
+        o.frame_opts.samp_freq = 16000
+        o.mel_opts.num_bins = 80
+        fb = self.knf.OnlineFbank(o)
+        fb.accept_waveform(16000, (y * 32768).tolist())
+        fb.input_finished()
+        F = np.stack([fb.get_frame(i) for i in range(fb.num_frames_ready)])
+        F = ((F - F.mean(0, keepdims=True)) / (F.std(0, keepdims=True) + 1e-5)).T[None].astype(np.float32)
+        ins = self.sess.get_inputs()
+        return self.sess.run(None, {ins[0].name: F, ins[1].name: np.array([F.shape[2]], np.int64)})[0][0]
+
+    def pieces(self, word: str) -> list[int]:
+        """BPE ids of one caption word (lower case, digits spelled out, other symbols dropped)."""
+        out = []
+        n = re.sub(r"[^a-z0-9' ]", " ", word.lower().replace("\u2019", "'"))
+        parts = []
+        for p in n.split():
+            parts += spell_number(int(p)).split() if p.isdigit() and len(p) < 10 else [p]
+        for p in parts:
+            s = "\u2581" + p
+            while s:
+                for k in range(len(s), 0, -1):
+                    if s[:k] in self.voc:
+                        out.append(self.voc[s[:k]])
+                        s = s[k:]
+                        break
+                else:
+                    s = s[1:]
+        return out
+
+    def force(self, lp, toks: list[list[int]]):
+        """Viterbi CTC alignment -> ({word: first frame}, {word: last frame}, score per frame vs free decoding)."""
+        import numpy as np
+        seq = [t for ts in toks for t in ts]
+        owner = [i for i, ts in enumerate(toks) for _ in ts]
+        S = [self.blank]
+        for t in seq:
+            S += [t, self.blank]
+        T, N = lp.shape[0], len(S)
+        if T < len(seq) + 1:
+            return None
+        NEG = -1e9
+        em = lp[:, S]
+        skip = np.array([s % 2 == 1 and s >= 2 and S[s] != S[s - 2] for s in range(N)])
+        D = np.full(N, NEG)
+        D[0] = em[0, 0]
+        D[1] = em[0, 1]
+        back = np.zeros((T, N), np.int8)
+        for t in range(1, T):
+            p1 = np.concatenate([[NEG], D[:-1]])
+            p2 = np.where(skip, np.concatenate([[NEG, NEG], D[:-2]]), NEG)
+            st = np.stack([D, p1, p2])
+            k = st.argmax(0)
+            back[t] = k
+            D = st[k, np.arange(N)] + em[t]
+        s = N - 1 if D[N - 1] >= D[N - 2] else N - 2
+        score = float(D[s])
+        path = [0] * T
+        for t in range(T - 1, -1, -1):
+            path[t] = s
+            s -= int(back[t, s])
+        first, last = {}, {}
+        for t, s in enumerate(path):
+            if s % 2 == 1:
+                o = owner[s // 2]
+                first.setdefault(o, t)
+                last[o] = t
+        return first, last, (score - float(lp.max(1).sum())) / T
+
+
+def aligner():
+    """The forced aligner, or None when the model / feature library is not installed (words are then estimated)."""
+    if "a" in _AL:
+        return _AL["a"]
     d = asr_dir()
     m = d / MODEL
-    rec = None
-    if (m / "encoder.int8.onnx").exists():
-        if str(d / "pylib") not in sys.path and (d / "pylib").exists():
+    al = None
+    if (m / "model.int8.onnx").exists():
+        if (d / "pylib").exists() and str(d / "pylib") not in sys.path:
             sys.path.append(str(d / "pylib"))
         try:
-            import sherpa_onnx as so
-            rec = so.OfflineRecognizer.from_transducer(encoder=str(m / "encoder.int8.onnx"), decoder=str(m / "decoder.int8.onnx"),
-                                                       joiner=str(m / "joiner.int8.onnx"), tokens=str(m / "tokens.txt"),
-                                                       num_threads=4, model_type="nemo_transducer")
+            al = Aligner(m)
         except Exception as e:                            # noqa: BLE001 - any failure means "estimate"
-            print(f"[words] aligner unavailable ({e.__class__.__name__}): estimating", file=sys.stderr)
-            rec = None
-    _REC["r"] = rec
-    return rec
-
-
-def transcribe(rec, x) -> list[tuple[str, float, float]]:
-    """-> [(token, t, dur)] for a 48 kHz mono clip."""
-    from scipy.signal import resample_poly
-    import numpy as np
-    y = resample_poly(x, 1, 3).astype(np.float32)
-    y = np.concatenate([np.zeros(1600, np.float32), y, np.zeros(4800, np.float32)])   # 0.1 s lead pad: first word is not clipped
-    s = rec.create_stream()
-    s.accept_waveform(16000, y)
-    rec.decode_stream(s)
-    r = s.result
-    durs = list(getattr(r, "durations", None) or [])
-    ts = list(r.timestamps)
-    out = []
-    for k, tok in enumerate(r.tokens):
-        d = durs[k] if k < len(durs) else ((ts[k + 1] - ts[k]) if k + 1 < len(ts) else 0.08)
-        out.append((tok, float(ts[k]) - 0.1, float(d)))
-    return out
+            print(f"[words] aligner unavailable ({e.__class__.__name__}: {e}): estimating", file=sys.stderr)
+    _AL["a"] = al
+    return al
 
 
 _TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -192,33 +262,6 @@ def spell_number(n: int) -> str:
         if n >= div:
             return spell_number(n // div) + " " + name + ("" if n % div == 0 else " " + spell_number(n % div))
     return str(n)
-
-
-def letter_times(tokens) -> tuple[str, list[float]]:
-    """Normalised transcript letters and one time per letter (spread over the token's duration); a number the
-    recogniser wrote in digits is spelled out over the span of its tokens."""
-    s, t = [], []
-    k = 0
-    while k < len(tokens):
-        tok, ts, d = tokens[k]
-        if norm(tok).isdigit():                           # gather the whole number (digits may span tokens, "3,600")
-            j, digits, te = k, "", ts + d
-            while j < len(tokens) and (norm(tokens[j][0]).isdigit() or tokens[j][0] == ",") and (j == k or not tokens[j][0].startswith(" ")):
-                digits += norm(tokens[j][0])
-                te = tokens[j][1] + tokens[j][2]
-                j += 1
-            ls = norm(spell_number(int(digits))) if len(digits) < 10 else digits
-            for i, c in enumerate(ls):
-                s.append(c)
-                t.append(ts + (te - ts) * i / max(1, len(ls)))
-            k = j
-            continue
-        ls = norm(tok)
-        for i, c in enumerate(ls):
-            s.append(c)
-            t.append(ts + d * i / max(1, len(ls)))
-        k += 1
-    return "".join(s), t
 
 
 def onset_env(x, hop=0.005):
@@ -250,38 +293,27 @@ def snap_onset(t: float, env, hop: float, win: float = 0.12) -> float:
     return (i0 + lo + int(above[0])) * hop
 
 
-def align_words(text: str, tokens, start: float, end: float, x=None) -> tuple[list[dict] | None, float]:
-    """Caption words timed from ASR tokens (clip-relative) -> absolute times; None when the transcript does not match."""
+def align_words(text: str, al: "Aligner", x, start: float, end: float) -> tuple[list[dict] | None, float]:
+    """Caption words of one beat timed on its clip -> absolute times; (None, conf) when the audio does not fit the text."""
     ws = split_words(text)
-    if not ws or not tokens:
+    if not ws:
         return None, 0.0
-    cap = "".join(norm(w) for w in ws)
-    owner = [i for i, w in enumerate(ws) for _ in norm(w)]
-    hyp, ht = letter_times(tokens)
-    sm = difflib.SequenceMatcher(None, cap, hyp, autojunk=False)
-    got = {}
-    for a, b, n in sm.get_matching_blocks():
-        for k in range(n):
-            got[a + k] = ht[b + k]
-    ratio = len(got) / max(1, len(cap))
-    if ratio < MIN_MATCH:
-        return None, ratio
+    toks = [al.pieces(w) for w in ws]
+    lp = al.logprobs(x)
+    r = al.force(lp, toks)
+    if r is None:
+        return None, -99.0
+    first, last, conf = r
+    if conf < MIN_CONF:
+        return None, conf
     dur = end - start
     st, en = [None] * len(ws), [None] * len(ws)
-    first = 0
-    for i, w in enumerate(ws):
-        n = len(norm(w))
-        idx = [first + k for k in range(n) if first + k in got]
-        if idx and idx[0] - first <= 2:                  # the word's first letters were heard: anchored
-            st[i] = got[idx[0]] - 0.06 * (idx[0] - first)
-            en[i] = got[idx[-1]] + 0.08
-        first += n
-    env = hop = None
-    if x is not None:
-        env, hop = onset_env(x)
-    # fill unanchored words by syllable weight between anchors
+    for i in range(len(ws)):
+        if i in first:
+            st[i] = max(0.0, first[i] * FRAME - CTC_DELAY)
+            en[i] = (last[i] + 1) * FRAME - CTC_DELAY + 0.06
     i = 0
-    while i < len(ws):
+    while i < len(ws):                                   # words without letters ("--"): placed by syllable weight between neighbours
         if st[i] is not None:
             i += 1
             continue
@@ -292,26 +324,25 @@ def align_words(text: str, tokens, start: float, end: float, x=None) -> tuple[li
         b = st[j] if j < len(ws) else dur
         a = min(a, b)
         sy = [syllables(ws[k]) for k in range(i, j)]
-        tot = sum(sy)
         t = a
-        for k, s in zip(range(i, j), sy):
+        for k, s_ in zip(range(i, j), sy):
             st[k] = t
-            t += (b - a) * s / tot
+            t += (b - a) * s_ / sum(sy)
             en[k] = t
         i = j
+    env, hop = onset_env(x)
     out = []
     for i, w in enumerate(ws):
         s = max(0.0, min(st[i], dur - MIN_WORD))
-        if env is not None and (i == 0 or (out and s - (out[-1]["e"]) > 0.06) or pause_after(ws[i - 1]) >= 0.9):
-            s = snap_onset(s, env, hop)
+        if i == 0 or pause_after(ws[i - 1]) >= 0.9 or (out and s - out[-1]["e"] > 0.06):
+            s = snap_onset(s, env, hop)                  # after a pause the level rise is the true onset
         out.append({"w": w, "s": s, "e": en[i]})
     for i, o in enumerate(out):                         # monotonic, no overlap, minimum length
         if i:
             o["s"] = max(o["s"], out[i - 1]["s"] + MIN_WORD)
         nxt = out[i + 1]["s"] if i + 1 < len(out) else dur
         o["e"] = min(max(o["e"], o["s"] + MIN_WORD), max(nxt, o["s"] + MIN_WORD))
-    out[-1]["e"] = max(out[-1]["e"], min(dur, out[-1]["s"] + MIN_WORD))
-    return [{"w": o["w"], "start": round(start + o["s"], 3), "end": round(start + min(o["e"], dur), 3)} for o in out], ratio
+    return [{"w": o["w"], "start": round(start + min(o["s"], dur), 3), "end": round(start + min(o["e"], dur), 3)} for o in out], conf
 
 
 # --------------------------------------------------------------------------- driver

@@ -38,6 +38,9 @@ NARUTO_SPEAKER_SUBJECTS = {
     "SASUKE": {"sasuke", "team7"}, "SAKURA": {"sakura", "team7"}, "KURAMA": {"kurama", "seal_cage"},
 }
 NARUTO_MUSIC = {"clone_comedy", "iruka_warm", "archive_hushed", "bell_test_taut", "kurama_cavernous"}
+# Part 3 score (copycat/score_jp.py; CONTRACT section 23): any Naruto script may name these; "music_hit" on a beat is drop | slam
+JP_MUSIC = {"shakuhachi_mist", "koto_grief", "shamisen_chase", "taiko_war", "temple_dread", "festival_triumph", "silence"}
+MUSIC_HITS = {"drop", "slam"}
 STAMP_MAX_NOTE = 60
 PAUSE_CLASSES = {"banter": 190, "turn": 300, "reveal": 650}
 DIRECTION = re.compile(r"\[[^\[\]()]+\](\s?\[[^\[\]()]+\])?")
@@ -91,7 +94,7 @@ def validate(s):
         if r not in cast:
             errs.append(f"{r} missing from cast")
     stamps = 0
-    music = MUSIC | (NARUTO_MUSIC if P["id"] != _fr.DEFAULT else set())
+    music = MUSIC | (NARUTO_MUSIC | JP_MUSIC if P["id"] != _fr.DEFAULT else set())
     for c in s["chapters"]:
         if c["music"] not in music:
             errs.append(f"{c['id']}: bad music {c['music']}")
@@ -110,6 +113,8 @@ def validate(s):
                 errs.append(f"{bid}: speaker {b['speaker']} not in cast")
             if not b["text"].strip():
                 errs.append(f"{bid}: empty text")
+            if "music_hit" in b and b["music_hit"] not in MUSIC_HITS:
+                errs.append(f"{bid}: bad music_hit {b['music_hit']!r} (drop | slam)")
             txt = b["text"]
             if BAD_PUNCT.search(txt) and not (b["speaker"] != "NARRATOR" and txt.count("\u2014") == 1
                                                and CUT_OFF.search(txt) and not BAD_PUNCT.search(txt[:-1])):
