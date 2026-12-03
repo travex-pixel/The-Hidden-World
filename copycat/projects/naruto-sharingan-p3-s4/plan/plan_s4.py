@@ -165,7 +165,7 @@ CUTS("b006", [0, .5, 1], S("1425", .38, .45, 1.5, N), S("2885", .32, .3, 1.6, No
 CUTS("b007", [0, .4, 1], S("2773", .5, .5, 1.1, N, camera="slow_push_in"), E("ns_0321", 2.4, None, power=PRICE("ns_0321", 0.6)))
 B("b008", S("3101", .73, .4, 1.7, None, camera="slow_push_in", power=RAY(0.3)))
 B("b009", NS("ns_0228", 1.45, N))
-CUTS("b010", [0, .42, 1], S("0808", .5, .4, 1.35, N), S("da_0001", .5, .45, 1.15, None, power=MEM(0.2)))
+CUTS("b010", [0, .42, 1], S("0808", .5, .4, 1.35, N), S("2358", .5, .45, 1.2, None, power=MEM(0.2)))
 B("b011", AL(MK_EYE[2:] + MK_EYE[:2], strict=True, camera="slow_push_in"))
 CUTS("b012", [0, .45, 1], S("2692", .3, .45, 1.4, None, power=MEM(0.2)), S("0767", .5, .45, 1.2, None, camera="slow_push_in"))
 CUTS("b013", [0, .45, 1], S("0919", .5, .45, 1.15, None, camera="slow_push_in", power=[MEM(0.2), RAY(0.6)]), S("0598", .5, .45, 1.2, None))
@@ -274,7 +274,7 @@ CUTS("b094", [0, .5, 1], AL(SM), AL(SF))
 CUTS("b095", [0, .5, 1], AL(MK_STAND, camera="slow_pull_out"), S("0627", .5, .45, 1.15, N))
 G("b096", ("real", 0, .22, AL(CL, power=SPD(0.0))), ("real", .22, .42, S("1238", .5, .5, 1.15, N, power=IMP(0.0, hue="blue"))),
   ("g9", .42, .8), ("real", .8, 1, NA(N8, 1.4, N, pw=lambda a: [IZE(a, 0.2), IMP(0.3)])))
-CUTS("b097", [0, .5, 1], AL(KUR), AL(KUR, camera="slow_push_in", power=DIM(0.0, 0.5, v1=0.35, dur=2.0)))
+CUTS("b097", [0, .5, 1], S("3025", .5, .45, 1.15, None, camera="slow_push_in"), AL(KUR, camera="slow_push_in", power=DIM(0.0, 0.5, v1=0.35, dur=2.0)))
 B("b098", NA(N8))
 CUTS("b099", [0, .45, 1], AL(SF), NA(N8, 2.4, None, eye=True, pw=lambda a: PRICE(a, 0.6, 0.25, 0.5)))
 D("b100#0", "side", ("2785", .5, .42, 1.4, "SASUKE", N), DP("ns_0340", 1.5, None, N), react=0.5)
@@ -293,7 +293,7 @@ CUTS("b108", [0, .55, 1], AL(MK_EYE, camera="slow_push_in", power=CHR(0.5, k=5))
 CUTS("b109", [0, .5, 1], S("3085", .5, .45, 1.1, None, camera="slow_push_in"), AL(MK_STAND))
 CUTS("b110", [0, .5, 1], AL(MK_STAND), NA(N8, 2.3, None, eye=True, pw=lambda a: RAY(0.4)))
 B("b111", S("sc_0003", .42, .22, 2.3, None, camera="slow_push_in", power=RAY(0.4)))
-CUTS("b112", [0, .5, 1], S("2918", .5, .42, 1.3, None, power=MEM(0.3)), NA(N8, 2.4, N, eye=True, pw=lambda a: PRICE(a, 0.5, 0.25, 0.55)))
+CUTS("b112", [0, .5, 1], S("0168", .5, .45, 1.2, None, power=MEM(0.3)), NA(N8, 2.4, N, eye=True, pw=lambda a: PRICE(a, 0.5, 0.25, 0.55)))
 B("b113", NA(N8, camera="slow_push_in"))
 CUTS("b114", [0, .55, 1], AL(MK_STAND), S("2784", .5, .45, 1.25, N))
 CUTS("b115", [0, .5, 1], S("0627", .5, .45, 1.25, N), AL(MK_STAND, power=CHR(0.3, k=6)))
@@ -306,8 +306,8 @@ CUTS("b121", [0, .25, .5, .75, 1], S("2673", .5, .5, 1.2, N, power=[SPD(0.0), SH
      AL(MK_THRU, power=[CHR(0.0, k=8), IMP(0.1)]), NA(N8, 2.0, N, eye=True, pw=lambda a: IZE(a, 0.2)))
 CUTS("b122", [0, .45, 1], NA(N8, 1.4, M), NA(N8, 2.0, M, eye=True, pw=lambda a: [DIM(0.3, 0.3, v1=0.7, dur=2.5)]))
 B("b123", AL(CL, power=SHK(0.0, k=8)))
-CUTS("b124", [0, .33, .66, 1], S("3008", .4, .5, 1.2, None), S("1735", .72, .4, 1.6, N), S("1803", .5, .42, 1.3, N))
-CUTS("b125", [0, .6, 1], NA(N8), S("0022", .5, .45, 1.2, None, power=MEM(0.1)))
+CUTS("b124", [0, .33, .66, 1], S("3008", .4, .5, 1.2, None), S("1735", .72, .4, 1.6, N), S("2665", .5, .42, 1.3, N))
+CUTS("b125", [0, .6, 1], NA(N8), S("0023", .5, .45, 1.2, None, power=MEM(0.1)))
 G("b126", ("real", 0, .25, AL(CL, power=SPD(0.0))), ("g9", .25, .65),
   ("real", .65, .82, S("0345", .5, .5, 1.15, N, power=SPD(0.0))), ("real", .82, 1, S("0660", .5, .5, 1.2, N, power=IMP(0.0))))
 CUTS("b127", [0, .5, 1], AL(CL, power=SHK(0.0, k=8)), AL(CL, power=IMP(0.0)))
@@ -342,10 +342,10 @@ CUTS("b145", [0, .55, 1], S("3101", .995, .321, 1.8, None, pan=True, power=CHR(0
      S("0808", .5, .4, 1.3, N, pan=True, power=SHK(0.1, k=6)))
 B("b146", S("ns_0311", .76, .4, 1.3, None, pan=True, cam_amp=0.18))
 CUTS("b147", [0, .5, 1], S("da_0001", .117, .117, 1.15, None, pan=True, power=MEM(0.2)), S("2680", .5, .292, 1.3, None, pan=True, power=MEM(0.2)))
-CUTS("b148", [0, .45, 1], S("2358", .5, .45, 1.2, None, power=[MEM(0.2), DIM(0.0, 1.0, v1=0.4, dur=2.0)]),
+CUTS("b148", [0, .45, 1], S("2901", .5, .45, 1.2, None, power=[MEM(0.2), DIM(0.0, 1.0, v1=0.4, dur=2.0)]),
      NS("ns_0259", 1.5, N, camera="slow_push_in"))
 CUTS("b149", [0, .55, 1], AL(MK_EYE[1:], camera="slow_push_in"), AL(SM))
-B("b150", AL(KUR, camera="slow_push_in"))
+B("b150", S("2375", .5, .45, 1.2, None, camera="slow_push_in"))
 D("b151#0", "side", DP("ns_0311", 1.4, "NARUTO", N), ("2787", .5, .4, 1.35, None), react=0.5)
 D("b152#0", "side", ("2912", .25, .42, 1.7, "SASUKE", N), DP("ns_0259", 1.45, None, N), react=0.5)
 B("b153", S("2533", .65, .45, 1.6, N))
@@ -376,14 +376,14 @@ CUTS("b172", [0, .45, 1], S("2784", .5, .45, 1.2, N), S("2533", .65, .45, 1.3, N
 B("b173", S("sc_0262", .5, .5, 1.0, None))
 B("b174", S("sc_0263", .5, .45, 1.05, None, camera="slow_push_in"))
 B("b175", S("3009", .5, .45, 1.3, None, camera="slow_push_in"))
-B("b176", S("0719", .5, .45, 1.15, M))
+B("b176", S("0540", .5, .5, 1.1, M, camera="pan_lr"))
 B("b177", S("sc_0264", .5, .45, 1.05, None))
-D("b178#0", "side", ("2912", .25, .42, 1.7, "SASUKE", M), ("1338", .5, .42, 1.3, None, M), react=0.5)
+D("b178#0", "side", ("2912", .25, .42, 1.7, "SASUKE", M), ("1803", .5, .42, 1.3, None, M), react=0.5)
 CUTS("b179", [0, .5, 1], S("0376", .5, .42, 1.3, M), S("2775", .5, .42, 1.3, M))
-B("b180", S("1803", .5, .42, 1.25, M))
+B("b180", S("0719", .45, .42, 1.4, M, camera="slow_pull_out"))
 CUTS("b181", [0, .45, 1], S("2621", .5, .45, 1.1, None, power=MEM(0.2)), S("sc_0265", .5, .5, 1.05, None, power=GOLD(2.0, glow=0.5)))
 B("b182", S("1170", .5, .42, 1.2, M, power=SHK(0.0, k=4)))
-D("b183#0", "side", ("sc_0263", .5, .42, 1.3, "SASUKE"), ("1735", .72, .4, 1.6, None, M), react=0.5)
+D("b183#0", "side", ("sc_0263", .5, .42, 1.3, "SASUKE"), ("2666", .5, .42, 1.4, None, M), react=0.5)
 B("b184", S("2649", .5, .42, 1.25, None, camera="slow_push_in"))
 CUTS("b185", [0, .5, 1], S("2433", .5, .42, 1.3, None), S("2648", .62, .45, 1.5, None))
 B("b186", S("2424", .5, .42, 1.3, None, camera="slow_push_in", power=RAY(0.5)))
@@ -407,6 +407,60 @@ CUTS("b201", [0, .45, 1], S("2678", .5, .5, 1.1, None), E("ns_0306", 2.5, None, 
 B("b202", S("sc_0266", .45, .5, 1.05, None, camera="slow_push_in"))
 B("b203", S("sc_0261", .5, .5, 1.0, None, camera="slow_push_in"))
 B("b204", S("2921", .773, .35, 2.2, None, camera="slow_push_in"))
+
+# ============================================================== THIN: fewer, longer shots (Part 2 standard ~4 s a shot)
+# beat -> indices of the pieces to keep (a removed piece is covered by the kept piece before it, so tick cuts stay where they are)
+KEEP = {"b164": [0, 1], "b136": [1], "b122": [1], "b095": [0], "b029": [1], "b003": [0], "b004": [1], "b006": [1], "b012": [1], "b013": [0, 1], "b016": [1, 2], "b017": [0], "b018": [2], "b023": [1],
+        "b025": [0], "b026": [0], "b028": [1], "b031": [1], "b032": [0, 2], "b033": [0, 1], "b035": [0, 1], "b036": [0],
+        "b039": [1, 2], "b040": [0, 2], "b044": [0], "b045": [1], "b047": [0], "b048": [0, 1], "b051": [0], "b054": [0],
+        "b055": [0, 1], "b057": [0, 2], "b060": [0, 2], "b061": [0], "b062": [1], "b066": [0, 2, 3], "b067": [0], "b069": [0],
+        "b071": [0, 1, 2, 3], "b074": [0, 2], "b076": [0, 1, 3], "b081": [0, 2], "b082": [0], "b086": [0, 2, 4], "b089": [0],
+        "b093": [1], "b094": [0], "b096": [0, 1, 2, 3], "b097": [0], "b102": [0], "b103": [0], "b105": [1], "b106": [0, 1, 2, 4],
+        "b108": [0], "b109": [1], "b110": [1], "b114": [0], "b115": [1], "b120": [0], "b121": [0, 1, 2, 3], "b124": [0, 1, 2],
+        "b125": [1], "b126": [1, 2, 3], "b127": [0], "b129": [0, 2], "b133": [1, 2], "b141": [0], "b149": [0], "b155": [0],
+        "b159": [0, 2], "b161": [1], "b162": [1], "b165": [0], "b166": [0, 1], "b168": [1], "b172": [1], "b179": [0],
+        "b185": [0, 1], "b187": [1], "b189": [0, 1], "b199": [0, 1]}
+
+
+def _thin(b, keep):
+    runs = [r for r in C["grid_plan"] if all(e["b"] == b for e in r["cuts"])]
+    if runs:
+        run = runs[0]
+        cuts = run["cuts"]
+        fr = [(e.get("f") or [0, 1]) for e in cuts]
+        kept = sorted(keep)
+        new, shots = [], {}
+        for n, k in enumerate(kept):
+            f0 = 0.0 if n == 0 else fr[k][0]
+            f1 = fr[kept[n + 1]][0] if n + 1 < len(kept) else 1.0
+            e = dict(cuts[k])
+            e.pop("f", None)
+            if (f0, f1) != (0.0, 1.0):
+                e["f"] = [round(f0, 4), round(f1, 4)]
+            new.append(e)
+            if e["k"] == "real":
+                shots[n] = OV[f"{b}#{k}"]
+        for k in range(len(cuts)):
+            OV.pop(f"{b}#{k}", None)
+        if len(new) == 1 and new[0]["k"] == "real":
+            C["grid_plan"].remove(run)
+            OV[f"{b}#0"] = shots[0]
+            C["cut_n"][b] = 1
+            return
+        run["cuts"] = new
+        for n, sh in shots.items():
+            OV[f"{b}#{n}"] = sh
+        C["cut_n"][b] = max(1, len(shots))
+    else:
+        n = C["cut_n"].get(b, 1)
+        sh = [OV.pop(f"{b}#{k}") for k in range(n)]
+        for m, k in enumerate(sorted(keep)):
+            OV[f"{b}#{m}"] = sh[k]
+        C["cut_n"][b] = len(keep)
+
+
+for _b, _k in KEEP.items():
+    _thin(_b, _k)
 
 # ============================================================== allocate the A(..) shots
 _EXR = []
