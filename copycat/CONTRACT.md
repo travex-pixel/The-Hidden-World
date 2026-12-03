@@ -630,3 +630,58 @@ chapter ids (by position).
   s2-s4 `{"start_years": 990 | 760 | 400, "label": "IZANAGI LEFT", "mode": "down", "style": "blood", "moment_years": null, "moment_text": "1 LEFT"}`,
   s4 `"moment_beat": "TODO"` (the owner sets the value-1 beat; the mapper and the audio build stop until then).
 * `fade_in_s` 0.4 on s1, 0 elsewhere; `fade_out_s` 0 everywhere (s4 ends on its end scene, `_config.end_scene` `{"layout": "side", ...}`).
+
+## 29. Scene builder: real characters staged on real backgrounds (`copycat/scene.py`, `copycat/vfx_motion.py`)
+The hero shots no frame shows (Sasuke over Naruto in the rain, a hundred thousand clones, the brothers walking home) are built from REAL
+frames: characters cut out of real stills, scaled, graded, lit and placed over a real background with weather and a parallax camera.
+Every result is an EDIT of real frames and says so in its vault entry.
+* **Matting** (`get_matte(asset, spec)`): `method` `isnet` (rembg `isnet-anime`, models from GitHub releases into `~/.rembg`; the model sees
+  `box` [x0, y0, x1, y1] (source fractions, padded 4 %)), `grabcut` (OpenCV GrabCut seeded by the model's soft matte (`hint_sure: false` = no
+  sure-foreground from the model) + `keep` / `sure` / `cut` polygons: the route for figures the model is unsure of or that touch same-coloured
+  scenery), `poly` (hand polygon only: the thumbnails' route, used automatically when rembg is missing), `full`.  Clean-up: `lo` / `hi`
+  levels, `keep` (`keep_blur` px at 1080 rows), `add`, `cut`, `seed` / `largest` (one connected figure), `fill` (small holes), `erode`
+  (sub-pixel), `feather`; colour decontamination (`defringe`: edge pixels take the colour of the nearest solid foreground = the line art,
+  so no halo of the old background survives).  Cache: raw model output per (asset, box) `assets/cache/naruto/mattes/raw/`, final matte per
+  spec `assets/cache/naruto/mattes/<asset>_<hash>.png` (git-ignored; quantised to 8 bits before use so cold and warm builds are identical).
+  `python -m copycat.scene matte nr_XXXX [--box ..] [--method ..]` previews one over a checkerboard.
+* **Spec** `copycat/projects/<film>/scenes.json` (`{"scenes": [...]}`; ids `sc_NNNN` unique across films and the vault): `bg` (asset, `crop`,
+  `z` 8, `blur`, `grade`, `focus`, `zoom`, `offset`), `layers` (default type `cutout`: asset, `matte`, `x` / `y` anchor in output fractions,
+  `h` (cut-out height / frame) or `scale`, `anchor` feet | center | [ax, ay], `flip`, `rot`, `z` (1 = subject plane; parallax g = 1/z),
+  `grade` {exp, contrast, sat, tint, lift, gamma, `match` 0..1 = pull the Lab mean / contrast toward the background under it}, `line` auto | px
+  (keep the stroke weight when scaled down), `soften` / `sharpen` (match the line softness of the other sources), `rim` (bool or
+  {k, width, color}: light on the matte edge facing `light.dir`), `wrap` (light wrap: background colour bleeds into the edge, the seam
+  killer), `shadow` {k, w, h, cast [dx, sy], cast_k, blur, color} (contact ellipse at the feet + optional cast silhouette); other types
+  `plate` (a full frame / ground strip: `top` = full-width plate whose top edge sits at that y, `fade` [y0, y1] soft top edge, `matte`),
+  `crowd`, `inset`, `rain`, `mist`, `rays`), `light` {dir (the side light comes FROM), color, k}, `fog` {color, density, z0}
+  (atmospheric perspective by depth), `atmosphere` {rain {z, k, density, angle, speed, length, splash, ground}, mist {z, k, y0, y1,
+  drift, color}, rays {at, z, k, count, spread, sweep, color}, embers, dust, bloom}, `grade` (`rain` | `sunset` | `dusk` | `night` |
+  `overcast` | `none` or {preset, k, exp, sat, tint, ...}: applied to the whole composite through a dithered 64^3 LUT), `camera`
+  {move push_in | pull_out | pan_lr | pan_rl | drift_up | push_lr | push_rl | fractal | static, amp, shake [{t, k, dur}], z0 / target /
+  hold (fractal)}, `still_t` (move position of the vault still, 0.5), `subjects`, `mood`, `time`, `location`, `shotType`, `note`.
+* **Crowd** (`type: "crowd"`): `sources` (cut-outs), `count`, ground plane `horizon` / `near_y` / `near_h` / `depth` [d0, d1] (depth sampled
+  so the ground fills evenly; size and feet height follow 1/d), `x_range`, `region` (polygon the feet must fall in: a hill), `flip`,
+  `tint_var` (brightness only), `fog` (haze toward the horizon), `z_near`, `carpet` (figures under N px are baked once into one band),
+  `hero` {x, y, h} (one chosen member, the fractal zoom's anchor), `seed`.  Every figure gets its own parallax.
+* **Fractal zoom-out** (the 100,000 moment): `camera {"move": "fractal", "z0": 16, "target": [x, y], "hold": .12}` zooms log-linearly from
+  z0 on `target` to the full frame (no parallax: one continuous zoom); an `inset` layer (a real close-up, `rect` [cx, cy, w, h] in scene
+  coordinates over the hero's face, `fade` [z_lo, z_hi], `feather`) carries the first beat: one face -> the hero clone -> the crowd -> the horizon.
+* **CLI**: `python -m copycat.scene add <film> <name> --bg nr_XXXX` (skeleton), `build [film | sc_ids] [--out DIR] [--clips] [--seconds 5]
+  [--no-vault]` (still at 1920x1080; with `--out` nothing touches the vault; `--clips` = H.264 parallax clips), `sheet` (still + background +
+  mattes on a checkerboard), `matte`.  Review files: `build/copycat/part3/scenes_test/`.
+* **Vault**: `build` without `--out` writes `assets/cache/naruto/images/sc_NNNN.jpg` and an ADDITIVE vault entry (re-read right before an
+  atomic write; only `sc_*` entries with `edit: "scene_composite"` are added / replaced, anything else under that id is refused):
+  `kind anime_still`, `source local`, `derived_from` [every source id], `edit: "scene_composite"`, `edit_note`, `caption` ending
+  `[edit: composite of real frames nr_..; scene builder]`, `scene` {spec, id}, tags from the spec.  Like `ns_` frames they are ignored by
+  `mapper.load_assets` outside whitelist mode; whitelist / pin them like any frame.  Rebuild after editing a spec (the segment cache keys on
+  the still's mtime).
+* **Compositor hook** (`compositor.make_scene`): a still shot whose `asset_id` starts with `sc_` renders the layer stack (`SceneShot`: the
+  scene's own camera; the shot's `camera` only when the scene has none; `scene_camera` {..} overrides; `cam_amp` multiplies; shot `vfx`,
+  `grade`, `power` work as on any still).  `camera: "parallax"` on an ORDINARY still: automatic `isnet` matte of the main figure
+  (largest component) over the frame with that figure inpainted (`assets/cache/naruto/mattes/*_bg.jpg`), subject z 1 against background
+  z 4, `push_lr` move (`parallax_move` picks another).  Neither path changes any existing shot.
+* **Motion polish** (`vfx_motion.py`, registered into `vfx.Power`; opt-in): `shake` {t, dur .45, k 16 px, rot .5}, `speed_burst` {t, dur .7,
+  at / src_at, count 110, r0 .16} (radial lines + zoom blur), `chroma` {t, dur .35, k 9 px} (chromatic split), `ray_sweep` {t, dur 1.6,
+  at / src_at, from / to deg, width, rays, color, k}.  Camera shake inside a scene: `camera.shake`.
+* **Method that works**: pick sources whose light and line weight already agree; scale so heads and shoulders agree with the people next to
+  them; put a figure's cut edge at the frame edge (or under fog); `match` .3-.45 + the global grade does most of the matching; `wrap` and
+  `rim` from the background's light direction hide the seam; LOOK at the still at full size and at a 100 % crop of every edge.

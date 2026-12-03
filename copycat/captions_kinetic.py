@@ -443,9 +443,9 @@ class KineticPainter:
         return min(xs0), min(ys0), max(xs1), max(ys1)
 
 
-def _ink_box(spr: _Sprite, thr: float = 0.04):
-    a = np.maximum(spr.shadow[..., 0], spr.line[..., 0])
-    ys, xs = np.where(a > thr)
+def _ink_box(spr: _Sprite, thr: float = 0.04, shadow_thr: float = 0.12):
+    """Box of what can be seen: outline / fill above thr, the soft shadow + halo where it darkens more than shadow_thr."""
+    ys, xs = np.where((spr.line[..., 0] > thr) | (spr.shadow[..., 0] > shadow_thr))
     return (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1) if len(xs) else (0, 0, 0, 0)
 
 
