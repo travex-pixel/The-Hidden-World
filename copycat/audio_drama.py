@@ -14,6 +14,7 @@ from scipy import ndimage
 
 from copycat import sfx as SFX, music as MUSIC, voicecast as VC, fish_audio as FA, audio_profile as AP, franchise as FR, delivery as DL
 from copycat import registers as RG
+from copycat import sound_design as SD
 from copycat.pronunciation import build_spoken, apply_anime_pronunciation_map
 from copycat.sfx import SR
 
@@ -523,8 +524,9 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     if regs_on:
         prof = RG.profile(prof)
     odo = odometer_config(project, script)
+    beast = SD.enabled(script)            # Part 3 score + sound design: only scripts with top-level "beast": true (CONTRACT 24)
     if odo is not None:
-        prof = {**prof, "odo": odo}
+        prof = {**prof, "odo": {**odo, "moment_after": SD.MOMENT_AFTER_S} if beast else odo}
     chapters = script["chapters"]
     if only_chapter:
         chapters = [c for c in chapters if c["id"] == only_chapter]
@@ -595,17 +597,24 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     if len(mus) < N:
         mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
     ev = SFX.plan_events(tl["beats"], [c["start"] for c in tl["cards"]], prof["stamp_offset_s"], odo=prof.get("odo"))
-    dips = [(e["landing"] - 0.5, e["landing"] + 2.4, 8.0) for e in ev if e["name"] == "odometer_roll" and e.get("big")]
+    dips = [(e["landing"] - 0.5, e["landing"] + 2.4, 8.0) for e in ev if e["name"] == "odometer_roll" and e.get("big")] if not beast else []
     if regs_on:                       # music steps further back under whispers and low lines
-        dips += RG.duck_dips(tl["beats"], reg_of)
+        dips += RG.duck_dips(tl["beats"], reg_of) if not beast else SD.duck_dips(tl["beats"], reg_of)
     curve = duck_curve(tl, total, below_db=prof["music_below_speech_db"], hold_tail=prof["join_safe"], dips=dips)
     gain = 10 ** (np.interp(np.arange(N) / SR, np.arange(len(curve)) / 100.0, curve) / 20.0)
+    if beast:                         # drops, the hush before the moment, and the speech band / sub cleared under every line
+        hits = {b["id"]: b["music_hit"] for c in chapters for b in c["beats"] if b.get("music_hit")}
+        sd_ev, gates = SD.plan(tl["beats"], ev, [c["start"] for c in tl["cards"]], hits)
+        gain = gain * SD.music_gain(gates, total)[:N]
+        mus = SD.spectral_duck(mus, tl["beats"], reg_of)
     mus = (mus * gain[:, None]).astype(np.float32)
     music_s = time.time() - t1
 
-    sfx_bus = SFX.render_bus(ev, total, speech_peak, seed=sum(map(ord, project)), speech=speech_intervals(tl))[:N]
+    sfx_bus = SFX.render_bus(ev if not beast else SD.strip(ev), total, speech_peak, seed=sum(map(ord, project)), speech=speech_intervals(tl))[:N]
     if len(sfx_bus) < N:
         sfx_bus = np.pad(sfx_bus, ((0, N - len(sfx_bus)), (0, 0)))
+    if beast:
+        sfx_bus = sfx_bus + SD.render(sd_ev, total, speech_peak, seed=sum(map(ord, project)), speech=speech_intervals(tl))[:N]
     if prof["join_safe"]:       # segments are concatenated: ambience/sfx/music reach silence at the very end, no cut-off tail, no click
         nf = int(prof["end_fade_s"] * SR)
         env = np.ones(N, np.float32)

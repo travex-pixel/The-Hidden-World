@@ -112,7 +112,7 @@ def configure(fr_id: str, script: dict, cfg: dict, pid: str):
              time_by_chapter={}, time_by_beat={}, merge_short_s=0.0, crowd_penalty=0.0, trust_mode=False,
              wl=None, wl_cfg=None, extra_inserts={}, cold_avg=0.0, merge_cross_s=0.0, merge_max_s=8.0, avg_by_chapter={}, max_shot=MAX_SHOT, split_bias=1.0, cold_max_shot=MAX_SHOT_COLD,
              grid_plan=[], gap_exempt=[], strict_reuse=False, lock_shots=None, holds={}, cut_n={}, near_dup_crops=False)
-    P["near_dup_crops"] = bool(cfg.get("near_dup_crops", bool(script.get("beast"))))    # Part 3: same picture at two sizes (neardup.py)
+    P["near_dup_crops"] = cfg.get("near_dup_crops", "auto" if script.get("beast") else False)   # Part 3: same picture, two sizes (neardup.py)
     if fr_id == "naruto":
         P.update(scarce={"kushina", "minato", "tobirama", "kurama", "danzo", "enma", "rin", "obito", "young_kakashi", "orochimaru", "jiraiya", "ibiki", "anko"},
                  young={"young_kakashi": "kakashi"}, atmos=set(), atmos2=set(), nonchar=NARUTO_NONCHAR, speaker_subjects=NARUTO_SPEAKERS,
@@ -563,7 +563,8 @@ class Assigner:
         hs = {a["id"]: int(a["dhash"], 16) for a in assets if a.get("dhash")}
         self.near = {aid: [b for b, hb in hs.items() if b != aid and bin(h ^ hb).count("1") <= NEAR_DUP]
                      for aid, h in hs.items()}
-        if P.get("near_dup_crops"):                     # the same picture at another size / crop (dHash misses those)
+        ndc = P.get("near_dup_crops")
+        if ndc is True or (ndc == "auto" and P["wl"] is not None):   # the same picture at another size / crop (dHash misses those)
             from . import neardup
             for aid, same in neardup.pairs(assets).items():
                 if same:
@@ -1426,8 +1427,8 @@ def run(pid, estimate=False, write=True):
     cap_s = cfg.get("punch_cap_s", PUNCH_CAP_S if beast else None)
     if cap_s:
         shots = apply_punch_cap(shots, float(cap_s))
-    shots = end_scene_shots(shots, script, cfg)
-    edit = dict(id=pid, width=1920, height=1080, fps=30, duration=timing["duration"], shots=shots,
+    final = end_scene_shots(shots, script, cfg)                   # (the report below still reads the slot-aligned `shots`)
+    edit = dict(id=pid, width=1920, height=1080, fps=30, duration=timing["duration"], shots=final,
                 captions=build_captions(script, timing))
     ffs = flash_forward_spans(script, timing)
     if ffs:                                                         # cold-open flash-forward: the compositor's "future" look
@@ -1439,15 +1440,15 @@ def run(pid, estimate=False, write=True):
         edit["fade"] = {"in": float(cfg.get("fade_in_s", 0.4)), "out": float(cfg.get("fade_out_s", 0.0))}
     if write:
         (proj / "edit.json").write_text(json.dumps(edit, indent=1))
-    if any(s_.get("type") == "duo" for s_ in shots):               # duo panels against the lock / cap, the same rule as qa_verify
-        lviol, over, _u = lock_check(shots, int(cfg.get("lock_shots") or 8), float(cfg.get("lock_seconds", 45)) if wl else 45.0,
+    if any(s_.get("type") == "duo" for s_ in final):               # duo panels against the lock / cap, the same rule as qa_verify
+        lviol, over, _u = lock_check(final, int(cfg.get("lock_shots") or 8), float(cfg.get("lock_seconds", 45)) if wl else 45.0,
                                      int((cfg.get("wl") or {}).get("reuse_cap", 4)) if wl else None, ex_beats)
         for v_ in [v_ for v_ in lviol if v_["duo"]]:
             msg = (f"duo lock: {v_['asset']} on {v_['shot']} comes back {v_['gap_shots']} shots / {v_['gap_s']} s after shot "
-                   f"#{v_['prev_shot_idx']} ({shots[v_['prev_shot_idx']]['id']})")
+                   f"#{v_['prev_shot_idx']} ({final[v_['prev_shot_idx']]['id']})")
             warnings.append(msg)
             print(f"WARNING [mapper] {msg}")
-        duo_over = sorted({a_ for a_ in over if any(a_ in [p_["asset_id"] for p_ in s_.get("panels") or []] for s_ in shots if s_.get("type") == "duo")})
+        duo_over = sorted({a_ for a_ in over if any(a_ in [p_["asset_id"] for p_ in s_.get("panels") or []] for s_ in final if s_.get("type") == "duo")})
         for a_ in duo_over:
             warnings.append(f"duo cap: {a_} is used more than the reuse cap")
             print(f"WARNING [mapper] duo cap: {a_} is used more than the reuse cap")

@@ -77,6 +77,9 @@
   "NAGATO": {
    "description": "The man in the tower. Weak, rasping, formal; a broken idealist, honest to the end."
   },
+  "FUKASAKU": {
+   "description": "The old toad sage. Small, creaky, warm, a little cheeky."
+  },
   "SHIKAMARU": {
    "description": "Lazy genius of the Nara clan. Bored voice, sharp mind."
   },
@@ -128,7 +131,8 @@
      "sfx": [
       "page_flutter"
      ],
-     "spike": "turn"
+     "spike": "turn",
+     "loop_close": "listening"
     },
     {
      "id": "b002",
@@ -269,7 +273,7 @@
      "id": "b007",
      "speaker": "NARUTO",
      "register": "shout",
-     "text": "Then every wall gets ME. And this time, no one in the Leaf dies. Not ONE!",
+     "text": "Then I'll be on every wall. Every door. Every STEP!",
      "direction": "[shouting]",
      "emotion": "shouting",
      "pause_class": "turn",
@@ -289,8 +293,7 @@
      "camera": "impact_punch_zoom",
      "vfx": [],
      "sfx": [],
-     "spike": "quote",
-     "loop_open": "zero"
+     "spike": "quote"
     },
     {
      "id": "b008",
@@ -651,7 +654,7 @@
      "id": "b021",
      "speaker": "JIRAIYA",
      "register": "level",
-     "text": "Kid. Why is there one of you under my hospital bed?",
+     "text": "A kunai over my bed and a you under it. Now the nurses won't come near me.",
      "direction": "[serious]",
      "emotion": "serious",
      "pause_class": "banter",
@@ -676,7 +679,7 @@
      "id": "b022",
      "speaker": "CLONE",
      "register": "drive",
-     "text": "In case you need to leave in a hurry, Pervy Sage!",
+     "text": "That's the idea, Pervy Sage!",
      "direction": "[excited]",
      "emotion": "excited",
      "pause_class": "banter",
@@ -749,6 +752,31 @@
     },
     {
      "id": "b025",
+     "speaker": "TSUNADE",
+     "register": "level",
+     "text": "Every bed. Fine. But if one of you touches my sake, it pops.",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "tsunade"
+       ],
+       "location": "hospital",
+       "mood": "comedy",
+       "shot": "closeup",
+       "query": "Tsunade narrowing her eyes, finger raised",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b026",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "One man doesn't laugh. Every night the Third Hokage walks the streets with his pipe, counting the kunai door by door.",
@@ -779,14 +807,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b026",
+     "id": "b027",
      "speaker": "HIRUZEN",
      "register": "low",
      "text": "Every door. Every family. Naruto, what are these for?",
@@ -806,12 +834,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b027",
+     "id": "b028",
      "speaker": "NARUTO",
      "register": "level",
      "text": "I watched him in the Rain. He throws whole streets. When he comes, I want every person here one second from a hill outside the walls.",
@@ -832,12 +860,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b028",
+     "id": "b029",
      "speaker": "HIRUZEN",
      "register": "whisper",
      "text": "Fifteen years ago, on the night the fox came, I counted our dead until sunrise.",
@@ -868,16 +896,16 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [],
      "spike": "reveal"
     },
     {
-     "id": "b029",
+     "id": "b030",
      "speaker": "NARUTO",
      "register": "low",
-     "text": "Not this time. This time you count them, and the number's zero.",
+     "text": "Not this time. This time you count them, and the number's ZERO.",
      "direction": "[softly]",
      "emotion": "softly",
      "pause_class": "turn",
@@ -891,31 +919,6 @@
        "mood": "emotional",
        "shot": "closeup",
        "query": "Naruto smiling softly, determined",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_rl",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b030",
-     "speaker": "HIRUZEN",
-     "register": "level",
-     "text": "Then I will hold you to it.",
-     "direction": "[serious]",
-     "emotion": "serious",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "hiruzen"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "medium",
-       "query": "the Third Hokage nodding slowly",
        "non_canon": false
       }
      ],
@@ -1242,6 +1245,56 @@
     },
     {
      "id": "b043",
+     "speaker": "SASUKE",
+     "register": "level",
+     "text": "Tch. There's one of you on my roof. It hums.",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "sasuke"
+       ],
+       "location": "uchiha_district",
+       "mood": "comedy",
+       "shot": "medium",
+       "query": "Sasuke looking up at a rooftop, annoyed",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b044",
+     "speaker": "NARUTO",
+     "register": "shout",
+     "text": "It's GUARDING you! Humming's free!",
+     "direction": "[shouting]",
+     "emotion": "shouting",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": null,
+       "mood": "comedy",
+       "shot": "closeup",
+       "query": "Naruto grinning with a thumbs up",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b045",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Far outside the walls, a paper butterfly drifts back through a window and unfolds in Konan's hand.",
@@ -1261,14 +1314,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "page_flutter"
      ]
     },
     {
-     "id": "b044",
+     "id": "b046",
      "speaker": "KONAN",
      "register": "low",
      "text": "Every door has a kunai and a clone. They are waiting for us.",
@@ -1288,15 +1341,15 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b045",
+     "id": "b047",
      "speaker": "PAIN",
      "register": "low",
-     "text": "Let them wait. Every day they wait, they learn fear.",
+     "text": "Let them wait. Every day they wait, they learn FEAR.",
      "direction": "[serious]",
      "emotion": "serious",
      "pause_class": "turn",
@@ -1313,13 +1366,13 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b046",
+     "id": "b048",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "A little girl teaches hers cat's cradle. By day fifty, Teuchi leaves a bowl of ramen on his step every night, for his door.",
@@ -1340,12 +1393,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b047",
+     "id": "b049",
      "speaker": "CLONE",
      "register": "break",
      "text": "He made me ramen. Boss, he made ME ramen.",
@@ -1366,13 +1419,13 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b048",
+     "id": "b050",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "Fifty-nine days of nothing. On the sixtieth morning, a clone on the east wall opens its eyes.",
@@ -1393,14 +1446,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b049",
+     "id": "b051",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Sage Mode feels them first. Six chakras, all of them the same chakra, landing inside the walls at once.",
@@ -1420,14 +1473,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b050",
+     "id": "b052",
      "speaker": "CLONE",
      "register": "whisper",
      "text": "Boss. They're here. Six of them. Inside the walls.",
@@ -1447,7 +1500,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [],
      "spike": "reveal"
@@ -1462,7 +1515,7 @@
    "music": "taiko_war",
    "beats": [
     {
-     "id": "b051",
+     "id": "b053",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Six bodies drop into six streets. Orange hair, black cloaks, iron rods through their faces, and the same ringed eyes in every head.",
@@ -1492,7 +1545,7 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "bass_drop"
@@ -1501,7 +1554,7 @@
      "loop_close": "when"
     },
     {
-     "id": "b052",
+     "id": "b054",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "On a roof over the main street, the Deva Path looks down. A kunai in every doorframe. A clone on every step.",
@@ -1521,12 +1574,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b053",
+     "id": "b055",
      "speaker": "PAIN",
      "register": "low",
      "text": "So this is where the Leaf listens. Nine-Tails. Come out, and this village may keep its walls.",
@@ -1546,12 +1599,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b054",
+     "id": "b056",
      "speaker": "NARUTO",
      "register": "shout",
      "text": "I'm right HERE! And you're not touching one single DOOR!",
@@ -1572,7 +1625,7 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "wind"
@@ -1580,7 +1633,7 @@
      "spike": "quote"
     },
     {
-     "id": "b055",
+     "id": "b057",
      "speaker": "PAIN",
      "register": "low",
      "text": "Then I will take them from you, one at a time.",
@@ -1600,12 +1653,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b056",
+     "id": "b058",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "The Animal Path slams its palm to the street, and a dog the size of a house bursts out of the smoke.",
@@ -1633,7 +1686,7 @@
      "spike": "fight"
     },
     {
-     "id": "b057",
+     "id": "b059",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Behind it, a giant rhino. Behind that, a centipede as long as the whole street.",
@@ -1653,12 +1706,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b058",
+     "id": "b060",
      "speaker": "NARUTO",
      "register": "drive",
      "text": "Don't touch that dog! Hit it once, you get two dogs. Hit those, you get FOUR!",
@@ -1679,12 +1732,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b059",
+     "id": "b061",
      "speaker": "CLONE",
      "register": "shout",
      "text": "Nobody hit the DOG!",
@@ -1704,13 +1757,13 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b060",
+     "id": "b062",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "One clone walks right up and lays a hand on its paw. A yellow flash, and the dog is gone. Then the rhino. Then the centipede.",
@@ -1740,7 +1793,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "whoosh"
@@ -1748,37 +1801,10 @@
      "spike": "turn"
     },
     {
-     "id": "b061",
-     "speaker": "NARRATOR",
-     "register": "low",
-     "text": "Three days north, all three wake up on an empty mountain, next to a kunai Naruto buried there years ago.",
-     "direction": "[softly]",
-     "emotion": "softly",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "forest"
-       ],
-       "location": "forest",
-       "mood": "comedy",
-       "shot": "wide",
-       "query": "a lonely mountain top under clouds",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": [
-      "wind"
-     ]
-    },
-    {
-     "id": "b062",
+     "id": "b063",
      "speaker": "PAIN",
      "register": "low",
-     "text": "The Yellow Flash's jutsu. So the son has it too.",
+     "text": "Three summons, gone in one blink. Clever boy.",
      "direction": "[serious]",
      "emotion": "serious",
      "pause_class": "banter",
@@ -1795,15 +1821,15 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b063",
+     "id": "b064",
      "speaker": "NARUTO",
      "register": "shout",
-     "text": "That's right! My DAD's jutsu!",
+     "text": "Want them BACK? They're on a mountain, three days north!",
      "direction": "[shouting]",
      "emotion": "shouting",
      "pause_class": "turn",
@@ -1820,12 +1846,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b064",
+     "id": "b065",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Four clones pin the Animal Path and pull the black rods out of its body. It drops.",
@@ -1846,12 +1872,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b065",
+     "id": "b066",
      "speaker": "KAKASHI",
      "register": "low",
      "text": "Minato-sensei sent the fox out of the village that way. I never thought I'd see it again.",
@@ -1871,12 +1897,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b066",
+     "id": "b067",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "By seven in the morning, five thousand clones have popped under teeth and horns and falling walls. Each one sat forty-two days in a doorway.",
@@ -1896,14 +1922,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b067",
+     "id": "b068",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "All of those days come home at once. Fourteen thousand years.",
@@ -1923,7 +1949,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "bass_drop"
@@ -1934,7 +1960,7 @@
      "spike": "tick"
     },
     {
-     "id": "b068",
+     "id": "b069",
      "speaker": "KURAMA",
      "register": "break",
      "text": "Gnh. Five thousand down, brat. FIFTEEN to go.",
@@ -1954,14 +1980,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b069",
+     "id": "b070",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "Every empty door gets a fresh clone before the smoke clears. No family is open for longer than a breath.",
@@ -1982,12 +2008,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b070",
+     "id": "b071",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Across the street, the Naraka Path is dragging the Animal Path's body away.",
@@ -2007,12 +2033,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b071",
+     "id": "b072",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "A giant head rises out of the ground at its back, with purple fire in its mouth.",
@@ -2032,7 +2058,7 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "chain_rattle"
@@ -2040,7 +2066,7 @@
      "spike": "reveal"
     },
     {
-     "id": "b072",
+     "id": "b073",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "The King of Hell. It swallows broken bodies and spits them out whole. While it works, no Path stays down.",
@@ -2060,12 +2086,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b073",
+     "id": "b074",
      "speaker": "HIRUZEN",
      "register": "shout",
      "text": "Enma! Its JAW!",
@@ -2091,7 +2117,7 @@
      "sfx": []
     },
     {
-     "id": "b074",
+     "id": "b075",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "The Monkey King becomes a black staff in the old man's hands and stretches, straight into the giant mouth, wedged between its teeth.",
@@ -2112,7 +2138,7 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "sword_ring"
@@ -2120,7 +2146,7 @@
      "spike": "fight"
     },
     {
-     "id": "b075",
+     "id": "b076",
      "speaker": "HIRUZEN",
      "register": "break",
      "text": "Ha ha ha! Seventy years old, and the Professor still has a trick or two!",
@@ -2140,13 +2166,13 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b076",
+     "id": "b077",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "A clone slides under the stuck jaw and pulls the Naraka Path's rods. The head sinks away, still chewing the staff.",
@@ -2167,12 +2193,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b077",
+     "id": "b078",
      "speaker": "TSUNADE",
      "register": "shout",
      "text": "Old man! You're supposed to be in BED!",
@@ -2192,12 +2218,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b078",
+     "id": "b079",
      "speaker": "HIRUZEN",
      "register": "level",
      "text": "And miss this? Not for any bed in the Leaf.",
@@ -2217,12 +2243,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b079",
+     "id": "b080",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "Outside the walls, hidden in a tree, the man who moves the six bodies coughs blood onto paper.",
@@ -2242,12 +2268,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b080",
+     "id": "b081",
      "speaker": "KONAN",
      "register": "whisper",
      "text": "Nagato. Two of them are down.",
@@ -2267,12 +2293,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b081",
+     "id": "b082",
      "speaker": "NAGATO",
      "register": "low",
      "text": "I know. I feel every one.",
@@ -2292,12 +2318,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b082",
+     "id": "b083",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "On the west side, jonin throw fire and lightning at the Preta Path.",
@@ -2317,7 +2343,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "riser"
@@ -2325,7 +2351,7 @@
      "spike": "fight"
     },
     {
-     "id": "b083",
+     "id": "b084",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "It opens its hands, drinks every jutsu they throw, and keeps walking.",
@@ -2345,12 +2371,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b084",
+     "id": "b085",
      "speaker": "SAKURA",
      "register": "shout",
      "text": "It's EATING our jutsu! Naruto, what do we do?!",
@@ -2370,12 +2396,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b085",
+     "id": "b086",
      "speaker": "NARUTO",
      "register": "low",
      "text": "Feed it.",
@@ -2395,13 +2421,13 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b086",
+     "id": "b087",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Ten clones in Sage Mode walk up and grab its wrists. It drinks their chakra the way it drinks everything. Nature energy and all.",
@@ -2422,12 +2448,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b087",
+     "id": "b088",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "Nature energy is poison to a body that was never trained for it. Its fingers go grey. Then its arms. Then its face.",
@@ -2448,12 +2474,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b088",
+     "id": "b089",
      "speaker": "SAKURA",
      "register": "shout",
      "text": "It's STONE?! Fine! I'll take it from here!",
@@ -2473,12 +2499,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b089",
+     "id": "b090",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "One punch from Tsunade's student, and the Preta Path is a pile of gravel with two iron rods sticking out.",
@@ -2509,7 +2535,7 @@
      "spike": "fight"
     },
     {
-     "id": "b090",
+     "id": "b091",
      "speaker": "TSUNADE",
      "register": "low",
      "text": "That's my student.",
@@ -2529,12 +2555,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b091",
+     "id": "b092",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "The Human Path reads souls. One hand on your head, and it learns everything you know.",
@@ -2554,12 +2580,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b092",
+     "id": "b093",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "It wants the Leaf's plan. So it grabs the nearest clone by the face and rips its soul halfway out.",
@@ -2580,14 +2606,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b093",
+     "id": "b094",
      "speaker": "PAIN",
      "register": "level",
      "text": "One blue door. A family of four. A grumpy cat. And ramen. Only ramen.",
@@ -2617,13 +2643,13 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [],
      "spike": "reveal"
     },
     {
-     "id": "b094",
+     "id": "b095",
      "speaker": "NARUTO",
      "register": "drive",
      "text": "Every clone knows ONE door! Read all twenty thousand of us, and you still know nothing!",
@@ -2643,12 +2669,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b095",
+     "id": "b096",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "The clone pops in its hand. Smoke in its face. And out of the smoke comes a hand full of lightning.",
@@ -2669,14 +2695,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b096",
+     "id": "b097",
      "speaker": "SASUKE",
      "register": "shout",
      "text": "CHIDORI!",
@@ -2705,7 +2731,7 @@
      "spike": "fight"
     },
     {
-     "id": "b097",
+     "id": "b098",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "The blade cuts both rods out of the Human Path's back. It folds into the street and stays there.",
@@ -2725,12 +2751,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b098",
+     "id": "b099",
      "speaker": "SASUKE",
      "register": "low",
      "text": "Tch. You read the wrong Naruto.",
@@ -2750,13 +2776,13 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b099",
+     "id": "b100",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "The fifth body is a weapon. The Asura Path's arms open into rockets, and it fires every one of them at the hospital.",
@@ -2786,7 +2812,7 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [
       "riser"
@@ -2794,7 +2820,7 @@
      "spike": "fight"
     },
     {
-     "id": "b100",
+     "id": "b101",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Kakashi is already there. His Sharingan spins, and rocket after rocket vanishes into a twist of air.",
@@ -2814,14 +2840,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b101",
+     "id": "b102",
      "speaker": "KAKASHI",
      "register": "break",
      "text": "Maa. That's. That's all the chakra I've got.",
@@ -2841,12 +2867,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b102",
+     "id": "b103",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "He drops to one knee. The Asura Path stands over him, and a blade slides out of its wrist.",
@@ -2867,14 +2893,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b103",
+     "id": "b104",
      "speaker": "SAKURA",
      "register": "shout",
      "text": "KAKASHI-SENSEI!",
@@ -2894,12 +2920,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b104",
+     "id": "b105",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "In the show, this is the fight where Kakashi Hatake dies, out of chakra, in the rubble of his own village.",
@@ -2919,13 +2945,13 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [],
      "music_hit": "drop"
     },
     {
-     "id": "b105",
+     "id": "b106",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "The blade comes down on empty stone. A yellow flash, and Kakashi is gone.",
@@ -2946,7 +2972,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "whoosh"
@@ -2954,7 +2980,7 @@
      "spike": "averted"
     },
     {
-     "id": "b106",
+     "id": "b107",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "He lands on a hill outside the walls, next to a clone holding his book.",
@@ -2974,12 +3000,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b107",
+     "id": "b108",
      "speaker": "KAKASHI",
      "register": "break",
      "text": "Ha. Huh. I'm alive. I was pretty sure I wasn't going to be.",
@@ -2999,16 +3025,16 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b108",
+     "id": "b109",
      "speaker": "NARRATOR",
      "register": "drive",
-     "text": "Back in the street, two hundred clones pile onto the Asura Path, and one of them pulls the rods.",
+     "text": "Back in the street, two hundred clones pile onto the Asura Path, and Sakura pulls its rods. Two point eight seconds.",
      "direction": "[excited]",
      "emotion": "excited",
      "pause_class": "turn",
@@ -3025,12 +3051,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b109",
+     "id": "b110",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Another five thousand clones gone, another five thousand doors refilled.",
@@ -3050,12 +3076,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b110",
+     "id": "b111",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Fourteen and a half thousand years now, and Naruto hasn't thrown a single punch.",
@@ -3075,7 +3101,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "bass_drop"
@@ -3086,7 +3112,7 @@
      "spike": "tick"
     },
     {
-     "id": "b111",
+     "id": "b112",
      "speaker": "KURAMA",
      "register": "break",
      "text": "TEN thousand, brat! My head is splitting!",
@@ -3106,12 +3132,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b112",
+     "id": "b113",
      "speaker": "NARUTO",
      "register": "drive",
      "text": "Five down, Kurama! One to go!",
@@ -3131,12 +3157,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b113",
+     "id": "b114",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "On the roof above the main street, the sixth body hasn't moved since it landed.",
@@ -3156,14 +3182,64 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b114",
+     "id": "b115",
+     "speaker": "HIRUZEN",
+     "register": "low",
+     "text": "That one has not moved once. Naruto, why is it waiting?",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "hiruzen"
+       ],
+       "location": null,
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "the Third Hokage looking up at a rooftop, uneasy",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b116",
+     "speaker": "NARUTO",
+     "register": "whisper",
+     "text": "Because it's the one that pushes, old man.",
+     "direction": "[whispering]",
+     "emotion": "whispering",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": "hokage_monument",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "Naruto's Sage eyes fixed on the rooftop",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b117",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "If you're still here at fourteen and a half thousand years, you know what to do. Because the next minute is the reason he trained.",
@@ -3184,12 +3260,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b115",
+     "id": "b118",
      "speaker": "PAIN",
      "register": "low",
      "text": "You answered five of my bodies, Uzumaki. Answer this one.",
@@ -3209,7 +3285,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "riser"
@@ -3226,7 +3302,7 @@
    "music": "temple_dread",
    "beats": [
     {
-     "id": "b116",
+     "id": "b119",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "The Deva Path climbs until it's a black speck over the center of the Leaf. Then it stops, and spreads its arms.",
@@ -3246,14 +3322,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b117",
+     "id": "b120",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "The birds go quiet. Down in the streets, the dust stops moving.",
@@ -3273,12 +3349,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b118",
+     "id": "b121",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "Every clone in Sage Mode feels it at the same moment. The sky is pressing down.",
@@ -3298,14 +3374,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b119",
+     "id": "b122",
      "speaker": "NARUTO",
      "register": "whisper",
      "text": "Kurama. What's THAT?",
@@ -3325,12 +3401,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b120",
+     "id": "b123",
      "speaker": "PAIN",
      "register": "low",
      "text": "Feel pain. Contemplate pain. Accept pain. Know pain.",
@@ -3350,13 +3426,13 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b121",
+     "id": "b124",
      "speaker": "KURAMA",
      "register": "shout",
      "text": "Brat! That is not a push! That is the whole SKY!",
@@ -3376,12 +3452,37 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b122",
+     "id": "b125",
+     "speaker": "JIRAIYA",
+     "register": "low",
+     "text": "Kid. That's the push from the Rain. Only a thousand times bigger.",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "jiraiya"
+       ],
+       "location": "hospital",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "Jiraiya at a hospital window, looking up, grim",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b126",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "No one gives an order. Twenty thousand clones feel the sky drop an inch, and twenty thousand clones move at once.",
@@ -3401,13 +3502,13 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [],
      "spike": "turn"
     },
     {
-     "id": "b123",
+     "id": "b127",
      "speaker": "CLONE",
      "register": "shout",
      "text": "Grab a hand! Everybody, grab a hand! NOW!",
@@ -3427,12 +3528,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b124",
+     "id": "b128",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Twenty thousand hands reach out. A baker's wrist. A sleeping baby.",
@@ -3453,14 +3554,14 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": [
       "riser"
      ]
     },
     {
-     "id": "b125",
+     "id": "b129",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Iruka's sleeve, with thirty-one kids holding hands in a line behind him.",
@@ -3481,12 +3582,37 @@
        "non_canon": false
       }
      ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b130",
+     "speaker": "IRUKA",
+     "register": "shout",
+     "text": "Hold hands! Everybody hold hands! Nobody let GO!",
+     "direction": "[shouting]",
+     "emotion": "shouting",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "iruka"
+       ],
+       "location": "academy",
+       "mood": "action",
+       "shot": "closeup",
+       "query": "Iruka shouting to a line of children",
+       "non_canon": false
+      }
+     ],
      "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b126",
+     "id": "b131",
      "speaker": "TSUNADE",
      "register": "shout",
      "text": "Not before my patients!",
@@ -3511,7 +3637,7 @@
      "sfx": []
     },
     {
-     "id": "b127",
+     "id": "b132",
      "speaker": "CLONE",
      "register": "drive",
      "text": "They're out! You're the LAST one, Granny!",
@@ -3537,7 +3663,7 @@
      "sfx": []
     },
     {
-     "id": "b128",
+     "id": "b133",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Jiraiya in his hospital bed, bed and all. Teuchi, holding a bowl of ramen for his door.",
@@ -3573,7 +3699,7 @@
      "sfx": []
     },
     {
-     "id": "b129",
+     "id": "b134",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Sasuke, already reaching for his clone before it can reach him.",
@@ -3598,7 +3724,7 @@
      "sfx": []
     },
     {
-     "id": "b130",
+     "id": "b135",
      "speaker": "JIRAIYA",
      "register": "shout",
      "text": "Hey! I'm still IN the bed!",
@@ -3623,7 +3749,7 @@
      "sfx": []
     },
     {
-     "id": "b131",
+     "id": "b136",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Twenty thousand yellow flashes, every one in the same second.",
@@ -3651,7 +3777,7 @@
      ]
     },
     {
-     "id": "b132",
+     "id": "b137",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "The streets of the Leaf are empty before the sound of the first one fades.",
@@ -3678,7 +3804,32 @@
      "music_hit": "drop"
     },
     {
-     "id": "b133",
+     "id": "b138",
+     "speaker": "NARRATOR",
+     "register": "low",
+     "text": "From that high up, Pain sees roofs, not people. He never sees them go.",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "pain"
+       ],
+       "location": null,
+       "mood": "ominous",
+       "shot": "medium",
+       "query": "Pain high above the village, eyes closed, arms spread",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b139",
      "speaker": "PAIN",
      "register": "level",
      "text": "Almighty Push.",
@@ -3698,13 +3849,13 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [],
      "music_hit": "slam"
     },
     {
-     "id": "b134",
+     "id": "b140",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Then the sky comes down. Every house, every street, every tree in the Leaf blows outward in one ring of white light.",
@@ -3735,7 +3886,7 @@
      "spike": "fight"
     },
     {
-     "id": "b135",
+     "id": "b141",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "When the dust settles, there's no village. There's a crater so wide you can't see across it.",
@@ -3755,14 +3906,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "wind"
      ]
     },
     {
-     "id": "b136",
+     "id": "b142",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Only the stone faces of the Hokage still stand on the cliff, looking down at nothing.",
@@ -3782,12 +3933,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b137",
+     "id": "b143",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Down in the crater, the clones who stayed to pin the fallen Paths pop all at once. Their days come home in one hit. Fifteen thousand years.",
@@ -3807,7 +3958,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [
       "dust"
      ],
@@ -3820,7 +3971,7 @@
      "spike": "tick"
     },
     {
-     "id": "b138",
+     "id": "b144",
      "speaker": "KURAMA",
      "register": "break",
      "text": "Brat. I cannot. I cannot HOLD it!",
@@ -3840,14 +3991,14 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "heartbeat"
      ]
     },
     {
-     "id": "b139",
+     "id": "b145",
      "speaker": "NARUTO",
      "register": "break",
      "text": "Hold on, Kurama! Just a little longer! Please!",
@@ -3867,12 +4018,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b140",
+     "id": "b146",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "Then nothing. No wind. No birds. Twenty thousand people on the hills around a hole in the ground, and not one of them says a word.",
@@ -3892,562 +4043,12 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b141",
-     "speaker": "NARRATOR",
-     "register": "level",
-     "text": "On the northern hill, the Third Hokage climbs onto a rock where everyone can see him, and raises his hand.",
-     "direction": "",
-     "emotion": "level",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "hiruzen"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "medium",
-       "query": "the Third Hokage raising his hand, serious",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b142",
-     "speaker": "HIRUZEN",
-     "register": "level",
-     "text": "Roll call. Every family. Every class. Every bed. Count your people.",
-     "direction": "[serious]",
-     "emotion": "serious",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "hiruzen"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "the Third Hokage giving an order, stern",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_pull_out",
-     "vfx": [],
-     "sfx": [],
-     "spike": "turn"
-    },
-    {
-     "id": "b143",
-     "speaker": "NARRATOR",
-     "register": "low",
-     "text": "The count runs over the hills in a wave of names. Clan heads count clans. Mothers count children. Jonin count their teams.",
-     "direction": "[softly]",
-     "emotion": "softly",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "villagers",
-        "genin_crowd"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "wide",
-       "query": "groups of villagers and ninja gathered together",
-       "non_canon": false
-      }
-     ],
-     "camera": "drift_up",
-     "vfx": [],
-     "sfx": [
-      "crowd_murmur"
-     ]
-    },
-    {
-     "id": "b144",
-     "speaker": "SHIKAMARU",
-     "register": "level",
-     "text": "Nara clan, all here. Akimichi, all here. What a drag.",
-     "direction": "",
-     "emotion": "level",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "shikamaru"
-       ],
-       "location": null,
-       "mood": "comedy",
-       "shot": "medium",
-       "query": "Shikamaru sighing, hands in pockets",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_rl",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b145",
-     "speaker": "IRUKA",
-     "register": "break",
-     "text": "Twenty-nine. Thirty. Thirty-one. ALL of them! All thirty-one!",
-     "direction": "[crying]",
-     "emotion": "crying",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "iruka"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "Iruka crying with relief, children around him",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b146",
-     "speaker": "TSUNADE",
-     "register": "drive",
-     "text": "Hospital! Two hundred and twelve beds. Two hundred and twelve breathing!",
-     "direction": "[excited]",
-     "emotion": "excited",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "tsunade"
-       ],
-       "location": null,
-       "mood": "triumphant",
-       "shot": "medium",
-       "query": "Tsunade standing among patients, fierce",
-       "non_canon": false
-      }
-     ],
      "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
      "id": "b147",
-     "speaker": "NARRATOR",
-     "register": "low",
-     "text": "At the edge of the crowd, Teuchi is still holding the bowl, with his daughter Ayame hanging on to his sleeve.",
-     "direction": "[softly]",
-     "emotion": "softly",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "teuchi"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "medium",
-       "query": "Teuchi with his daughter, quiet",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_pull_out",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b148",
-     "speaker": "KAKASHI",
-     "register": "level",
-     "text": "Team Seven. Sakura. Sasuke.",
-     "direction": "[serious]",
-     "emotion": "serious",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "kakashi",
-        "team7"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "medium",
-       "query": "Kakashi looking at his team",
-       "non_canon": false
-      }
-     ],
-     "camera": "drift_up",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b149",
-     "speaker": "SAKURA",
-     "register": "break",
-     "text": "Here! I'm here, sensei!",
-     "direction": "[crying]",
-     "emotion": "crying",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "sakura"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "Sakura with tears in her eyes",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_rl",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b150",
-     "speaker": "SASUKE",
-     "register": "low",
-     "text": "Here. Where's the idiot?",
-     "direction": "[serious]",
-     "emotion": "serious",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "sasuke"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "Sasuke looking toward the crater",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b151",
-     "speaker": "NARRATOR",
-     "register": "level",
-     "text": "The numbers come back to the northern hill one district at a time, until only one number is left.",
-     "direction": "",
-     "emotion": "level",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "hiruzen",
-        "anbu"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "medium",
-       "query": "ANBU kneeling before the Third Hokage",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b152",
-     "speaker": "HIRUZEN",
-     "register": "low",
-     "text": "And the dead? How many did we lose?",
-     "direction": "[softly]",
-     "emotion": "softly",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "hiruzen"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "the Third Hokage asking quietly, eyes shadowed",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_pull_out",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b153",
-     "speaker": "NARRATOR",
-     "register": "low",
-     "text": "The captain of the ANBU checks his list twice. Then he takes off his mask, so the old man can see his face.",
-     "direction": "[softly]",
-     "emotion": "softly",
-     "pause_class": "reveal",
-     "pause_after_ms": 650,
-     "visuals": [
-      {
-       "subjects": [
-        "anbu"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "an ANBU captain removing his mask",
-       "non_canon": false
-      }
-     ],
-     "camera": "drift_up",
-     "vfx": [],
-     "sfx": [],
-     "music_hit": "drop"
-    },
-    {
-     "id": "b154",
-     "speaker": "HIRUZEN",
-     "register": "break",
-     "text": "Zero. Not one. ZERO.",
-     "direction": "[crying]",
-     "emotion": "crying",
-     "pause_class": "reveal",
-     "pause_after_ms": 650,
-     "visuals": [
-      {
-       "subjects": [
-        "hiruzen"
-       ],
-       "location": "forest",
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "SCENE: the Third Hokage on a hilltop above the crater, tears running down his face",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_rl",
-     "vfx": [],
-     "sfx": [
-      "bell"
-     ],
-     "spike": "averted"
-    },
-    {
-     "id": "b155",
-     "speaker": "NARRATOR",
-     "register": "drive",
-     "text": "And the hills explode. Twenty thousand people screaming, crying, hugging strangers, throwing babies into the air over the hole where their homes used to be.",
-     "direction": "[excited]",
-     "emotion": "excited",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "villagers"
-       ],
-       "location": null,
-       "mood": "triumphant",
-       "shot": "wide",
-       "query": "Leaf villagers cheering and hugging",
-       "non_canon": false
-      },
-      {
-       "subjects": [
-        "villagers"
-       ],
-       "location": null,
-       "mood": "triumphant",
-       "shot": "wide",
-       "query": "a crowd throwing their arms up in joy",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": [
-      "crowd_murmur"
-     ],
-     "spike": "quote",
-     "music_hit": "slam"
-    },
-    {
-     "id": "b156",
-     "speaker": "JIRAIYA",
-     "register": "break",
-     "text": "Ha! HA! Minato, are you SEEING this?!",
-     "direction": "[laughing]",
-     "emotion": "laughing",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "jiraiya"
-       ],
-       "location": null,
-       "mood": "triumphant",
-       "shot": "closeup",
-       "query": "Jiraiya laughing with tears in his eyes",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b157",
-     "speaker": "KAKASHI",
-     "register": "whisper",
-     "text": "Sensei. Your boy did it.",
-     "direction": "[whispering]",
-     "emotion": "whispering",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "kakashi"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "Kakashi looking at the sky, eye soft",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_pull_out",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b158",
-     "speaker": "NARRATOR",
-     "register": "level",
-     "text": "In the show, this day kills Shizune, Kakashi and many more. Today the memorial stone doesn't get one new name.",
-     "direction": "[serious]",
-     "emotion": "serious",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "memorial_stone"
-       ],
-       "location": "memorial_stone",
-       "mood": "emotional",
-       "shot": "medium",
-       "query": "the memorial stone standing untouched",
-       "non_canon": false
-      }
-     ],
-     "camera": "drift_up",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b159",
-     "speaker": "NARRATOR",
-     "register": "low",
-     "text": "Down in the crater, alone in the smoke, Naruto hears twenty thousand people cheering, and his knees almost go.",
-     "direction": "[softly]",
-     "emotion": "softly",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "naruto",
-        "konoha_village"
-       ],
-       "location": "konoha_village",
-       "mood": "emotional",
-       "shot": "wide",
-       "query": "Naruto alone in the ruined crater",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_rl",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b160",
-     "speaker": "NARUTO",
-     "register": "break",
-     "text": "Zero. Kurama, you hear that? ZERO.",
-     "direction": "[crying]",
-     "emotion": "crying",
-     "pause_class": "banter",
-     "pause_after_ms": 190,
-     "visuals": [
-      {
-       "subjects": [
-        "naruto"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "Naruto laughing through tears",
-       "non_canon": false
-      }
-     ],
-     "camera": "slow_push_in",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b161",
-     "speaker": "KURAMA",
-     "register": "low",
-     "text": "I heard. Now look up, brat.",
-     "direction": "[serious]",
-     "emotion": "serious",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "kurama"
-       ],
-       "location": "seal_cage",
-       "mood": "ominous",
-       "shot": "closeup",
-       "query": "the Nine-Tails' eye narrowing",
-       "non_canon": false
-      }
-     ],
-     "camera": "pan_lr",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b162",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "The Deva Path drifts down into the crater and lands on the rubble.",
@@ -4474,7 +4075,7 @@
      ]
     },
     {
-     "id": "b163",
+     "id": "b148",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "It stares at the hills, at twenty thousand people who should be under it.",
@@ -4499,7 +4100,32 @@
      "sfx": []
     },
     {
-     "id": "b164",
+     "id": "b149",
+     "speaker": "SAKURA",
+     "register": "whisper",
+     "text": "Naruto's down there. Alone with it.",
+     "direction": "[whispering]",
+     "emotion": "whispering",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "sakura"
+       ],
+       "location": "forest",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Sakura on a hilltop staring down, frightened",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b150",
      "speaker": "PAIN",
      "register": "low",
      "text": "You emptied a village in one second.",
@@ -4519,12 +4145,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b165",
+     "id": "b151",
      "speaker": "NARUTO",
      "register": "shout",
      "text": "And your push needs five seconds before it can go again. I only need ONE.",
@@ -4544,40 +4170,13 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
-    }
-   ],
-   "music_changes": [
-    {
-     "beat": "b140",
-     "cue": "silence"
     },
     {
-     "beat": "b154",
-     "cue": "koto_grief"
-    },
-    {
-     "beat": "b155",
-     "cue": "festival_triumph"
-    },
-    {
-     "beat": "b162",
-     "cue": "temple_dread"
-    }
-   ]
-  },
-  {
-   "id": "ch4",
-   "numeral": "VIII",
-   "title": "The Man in the Tower",
-   "card_seconds": 3.2,
-   "music": "taiko_war",
-   "beats": [
-    {
-     "id": "b166",
+     "id": "b152",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "The Deva Path lifts a hand. Push. Naruto flies backwards into the crater wall, and starts counting. One.",
@@ -4598,7 +4197,7 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [
       "dust"
      ],
@@ -4608,7 +4207,32 @@
      "spike": "fight"
     },
     {
-     "id": "b167",
+     "id": "b153",
+     "speaker": "KURAMA",
+     "register": "low",
+     "text": "He has to wait five seconds. Count them, brat.",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "kurama"
+       ],
+       "location": "seal_cage",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "the Nine-Tails watching with narrowed eyes",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b154",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Two. A kunai leaves his hand. Three. He's standing where it lands, right behind Pain.",
@@ -4628,14 +4252,14 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "id": "b168",
+     "id": "b155",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Four. A Rasengan spins up in his palm, packed tight with nature energy.",
@@ -4655,12 +4279,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b169",
+     "id": "b156",
      "speaker": "NARUTO",
      "register": "shout",
      "text": "Sage Art! RASENGAN!",
@@ -4688,7 +4312,7 @@
      "sfx": []
     },
     {
-     "id": "b170",
+     "id": "b157",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "It hits the Deva Path in the one second it can't push. The last body of Pain goes into the rubble and stays there.",
@@ -4708,7 +4332,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [
       "bass_drop"
@@ -4716,7 +4340,607 @@
      "spike": "fight"
     },
     {
+     "id": "b158",
+     "speaker": "NARRATOR",
+     "register": "level",
+     "text": "On the northern hill, the Third Hokage climbs onto a rock where everyone can see him, and raises his hand.",
+     "direction": "",
+     "emotion": "level",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "hiruzen"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "medium",
+       "query": "the Third Hokage raising his hand, serious",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b159",
+     "speaker": "HIRUZEN",
+     "register": "level",
+     "text": "Roll call. Every family. Every class. Every bed. Count your people.",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "hiruzen"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "the Third Hokage giving an order, stern",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": [],
+     "spike": "turn"
+    },
+    {
+     "id": "b160",
+     "speaker": "NARRATOR",
+     "register": "low",
+     "text": "The count runs over the hills in a wave of names. Clan heads count clans. Mothers count children. Jonin count their teams.",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "villagers",
+        "genin_crowd"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "wide",
+       "query": "groups of villagers and ninja gathered together",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": [
+      "crowd_murmur"
+     ]
+    },
+    {
+     "id": "b161",
+     "speaker": "SHIKAMARU",
+     "register": "level",
+     "text": "Nara clan, all here. Akimichi, all here. What a drag.",
+     "direction": "",
+     "emotion": "level",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "shikamaru"
+       ],
+       "location": null,
+       "mood": "comedy",
+       "shot": "medium",
+       "query": "Shikamaru sighing, hands in pockets",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b162",
+     "speaker": "FUKASAKU",
+     "register": "level",
+     "text": "Shima's here. I'm here. And Jiraiya-boy's still in his bed!",
+     "direction": "",
+     "emotion": "level",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "fukasaku"
+       ],
+       "location": null,
+       "mood": "comedy",
+       "shot": "medium",
+       "query": "the old toad Fukasaku on a rock, waving",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_pull_out",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b163",
+     "speaker": "IRUKA",
+     "register": "break",
+     "text": "Twenty-nine. Thirty. Thirty-one. ALL of them! All thirty-one!",
+     "direction": "[crying]",
+     "emotion": "crying",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "iruka"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Iruka crying with relief, children around him",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b164",
+     "speaker": "TSUNADE",
+     "register": "drive",
+     "text": "Hospital! Two hundred and twelve beds. Two hundred and twelve breathing!",
+     "direction": "[excited]",
+     "emotion": "excited",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "tsunade"
+       ],
+       "location": null,
+       "mood": "triumphant",
+       "shot": "medium",
+       "query": "Tsunade standing among patients, fierce",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b165",
+     "speaker": "NARRATOR",
+     "register": "low",
+     "text": "At the edge of the crowd, Teuchi is still holding the bowl, with his daughter Ayame hanging on to his sleeve.",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "teuchi"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "medium",
+       "query": "Teuchi with his daughter, quiet",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b166",
+     "speaker": "KAKASHI",
+     "register": "level",
+     "text": "Team Seven. Sakura. Sasuke.",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "kakashi",
+        "team7"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "medium",
+       "query": "Kakashi looking at his team",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b167",
+     "speaker": "SAKURA",
+     "register": "break",
+     "text": "Here! I'm here, sensei!",
+     "direction": "[crying]",
+     "emotion": "crying",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "sakura"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Sakura with tears in her eyes",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_pull_out",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b168",
+     "speaker": "SASUKE",
+     "register": "low",
+     "text": "Here. Where's the idiot?",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "sasuke"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Sasuke looking toward the crater",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b169",
+     "speaker": "NARRATOR",
+     "register": "level",
+     "text": "The numbers come back to the northern hill one district at a time, until only one number is left.",
+     "direction": "",
+     "emotion": "level",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "hiruzen",
+        "anbu"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "medium",
+       "query": "ANBU kneeling before the Third Hokage",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b170",
+     "speaker": "HIRUZEN",
+     "register": "low",
+     "text": "And the dead? How many did we lose?",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "hiruzen"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "the Third Hokage asking quietly, eyes shadowed",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
      "id": "b171",
+     "speaker": "HIRUZEN",
+     "register": "whisper",
+     "text": "Please. Please.",
+     "direction": "[in a hushed whisper]",
+     "emotion": "in a hushed whisper",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "hiruzen"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "the Third Hokage closing his eyes",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b172",
+     "speaker": "NARRATOR",
+     "register": "low",
+     "text": "The captain of the ANBU checks his list twice. Then he takes off his mask, so the old man can see his face.",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "reveal",
+     "pause_after_ms": 650,
+     "visuals": [
+      {
+       "subjects": [
+        "anbu"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "an ANBU captain removing his mask",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_pull_out",
+     "vfx": [],
+     "sfx": [],
+     "music_hit": "drop"
+    },
+    {
+     "id": "b173",
+     "speaker": "HIRUZEN",
+     "register": "break",
+     "text": "Zero. Not one. ZERO.",
+     "direction": "[crying]",
+     "emotion": "crying",
+     "pause_class": "reveal",
+     "pause_after_ms": 650,
+     "visuals": [
+      {
+       "subjects": [
+        "hiruzen"
+       ],
+       "location": "forest",
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "SCENE: the Third Hokage on a hilltop above the crater, tears running down his face",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": [
+      "bell"
+     ],
+     "spike": "averted"
+    },
+    {
+     "id": "b174",
+     "speaker": "NARRATOR",
+     "register": "drive",
+     "text": "And the hills explode. Twenty thousand people screaming, crying, hugging strangers over the hole where their homes used to be.",
+     "direction": "[excited]",
+     "emotion": "excited",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "villagers"
+       ],
+       "location": null,
+       "mood": "triumphant",
+       "shot": "wide",
+       "query": "Leaf villagers cheering and hugging",
+       "non_canon": false
+      },
+      {
+       "subjects": [
+        "villagers"
+       ],
+       "location": null,
+       "mood": "triumphant",
+       "shot": "wide",
+       "query": "a crowd throwing their arms up in joy",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": [
+      "crowd_murmur"
+     ],
+     "spike": "quote",
+     "music_hit": "slam"
+    },
+    {
+     "id": "b175",
+     "speaker": "JIRAIYA",
+     "register": "break",
+     "text": "Ha! HA! Minato, are you SEEING this?!",
+     "direction": "[laughing]",
+     "emotion": "laughing",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "jiraiya"
+       ],
+       "location": null,
+       "mood": "triumphant",
+       "shot": "closeup",
+       "query": "Jiraiya laughing with tears in his eyes",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b176",
+     "speaker": "KAKASHI",
+     "register": "whisper",
+     "text": "Sensei. He brought every one of them home.",
+     "direction": "[whispering]",
+     "emotion": "whispering",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "kakashi"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Kakashi looking at the sky, eye soft",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_lr",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b177",
+     "speaker": "NARRATOR",
+     "register": "level",
+     "text": "In the show, this day kills Shizune, Kakashi and many more. Today the memorial stone doesn't get one new name.",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "memorial_stone"
+       ],
+       "location": "memorial_stone",
+       "mood": "emotional",
+       "shot": "medium",
+       "query": "the memorial stone standing untouched",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_pull_out",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b178",
+     "speaker": "NARRATOR",
+     "register": "low",
+     "text": "Down in the crater, Naruto hears the cheering, and his knees almost go.",
+     "direction": "[softly]",
+     "emotion": "softly",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto",
+        "konoha_village"
+       ],
+       "location": "konoha_village",
+       "mood": "emotional",
+       "shot": "wide",
+       "query": "Naruto alone in the ruined crater",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b179",
+     "speaker": "NARUTO",
+     "register": "break",
+     "text": "Zero. Kurama, you hear that? ZERO.",
+     "direction": "[crying]",
+     "emotion": "crying",
+     "pause_class": "banter",
+     "pause_after_ms": 190,
+     "visuals": [
+      {
+       "subjects": [
+        "naruto"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Naruto laughing through tears",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b180",
+     "speaker": "KURAMA",
+     "register": "low",
+     "text": "I heard. Now finish it, brat.",
+     "direction": "[serious]",
+     "emotion": "serious",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "kurama"
+       ],
+       "location": "seal_cage",
+       "mood": "ominous",
+       "shot": "closeup",
+       "query": "the Nine-Tails' eye narrowing",
+       "non_canon": false
+      }
+     ],
+     "camera": "slow_push_in",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b181",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Naruto pulls a black rod out of its shoulder and holds it in Sage Mode.",
@@ -4741,7 +4965,7 @@
      "sfx": []
     },
     {
-     "id": "b172",
+     "id": "b182",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "Chakra still runs through it, thin as a thread, from somewhere outside the crater.",
@@ -4766,14 +4990,14 @@
      "sfx": []
     },
     {
-     "id": "b173",
+     "id": "b183",
      "speaker": "NARUTO",
      "register": "low",
-     "text": "Six bodies, one signal. You don't beat six bodies. You find the one holding the strings.",
+     "text": "Six bodies. One signal. Found you, NAGATO.",
      "direction": "[serious]",
      "emotion": "serious",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
+     "pause_class": "reveal",
+     "pause_after_ms": 650,
      "visuals": [
       {
        "subjects": [
@@ -4791,9 +5015,67 @@
      "sfx": [],
      "spike": "reveal",
      "loop_close": "pain_secret"
+    }
+   ],
+   "music_changes": [
+    {
+     "beat": "b146",
+     "cue": "silence"
     },
     {
-     "id": "b174",
+     "beat": "b147",
+     "cue": "taiko_war"
+    },
+    {
+     "beat": "b173",
+     "cue": "koto_grief"
+    },
+    {
+     "beat": "b174",
+     "cue": "festival_triumph"
+    },
+    {
+     "beat": "b181",
+     "cue": "temple_dread"
+    }
+   ]
+  },
+  {
+   "id": "ch4",
+   "numeral": "VIII",
+   "title": "The Man in the Tower",
+   "card_seconds": 3.2,
+   "music": "shakuhachi_mist",
+   "beats": [
+    {
+     "id": "b184",
+     "speaker": "NARRATOR",
+     "register": "level",
+     "text": "He follows the thread out of the crater to a hill in the northeast, and a giant tree wrapped in paper.",
+     "direction": "",
+     "emotion": "level",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "forest"
+       ],
+       "location": "forest",
+       "mood": "ominous",
+       "shot": "wide",
+       "query": "a giant tree on a hill, wrapped in paper",
+       "non_canon": false
+      }
+     ],
+     "camera": "pan_rl",
+     "vfx": [],
+     "sfx": [
+      "wind"
+     ]
+    },
+    {
+     "id": "b185",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "On the hills, the door clones let go of the hands they're holding, and pop, all of them.",
@@ -4814,12 +5096,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b175",
+     "id": "b186",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "Forty-two days of waiting come home at once. Fifteen thousand eight hundred years.",
@@ -4839,7 +5121,7 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": [
       "bass_drop"
@@ -4850,7 +5132,7 @@
      "spike": "tick"
     },
     {
-     "id": "b176",
+     "id": "b187",
      "speaker": "KURAMA",
      "register": "break",
      "text": "Got it. All of it. That nearly broke me, brat. Do not ever ask me for more.",
@@ -4870,12 +5152,12 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b177",
+     "id": "b188",
      "speaker": "NARUTO",
      "register": "whisper",
      "text": "Thank you, Kurama.",
@@ -4895,42 +5177,15 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
+     "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b178",
-     "speaker": "NARRATOR",
-     "register": "level",
-     "text": "He follows the thread out of the crater to a hill in the northeast, and a giant tree wrapped in paper.",
-     "direction": "",
-     "emotion": "level",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "forest"
-       ],
-       "location": "forest",
-       "mood": "ominous",
-       "shot": "wide",
-       "query": "a giant tree on a hill, wrapped in paper",
-       "non_canon": false
-      }
-     ],
-     "camera": "drift_up",
-     "vfx": [],
-     "sfx": [
-      "wind"
-     ]
-    },
-    {
-     "id": "b179",
+     "id": "b189",
      "speaker": "NARRATOR",
      "register": "low",
-     "text": "The paper peels off the bark, stands up in front of him, and becomes a woman with a paper flower in her blue hair.",
+     "text": "The paper peels off the bark and folds itself into a woman in front of him. Konan.",
      "direction": "[softly]",
      "emotion": "softly",
      "pause_class": "turn",
@@ -4954,10 +5209,10 @@
      ]
     },
     {
-     "id": "b180",
+     "id": "b190",
      "speaker": "KONAN",
      "register": "low",
-     "text": "Turn back, Jiraiya-sensei's student. This far, and no further.",
+     "text": "Turn back, Jiraiya-sensei's student. This far, and no FURTHER.",
      "direction": "[serious]",
      "emotion": "serious",
      "pause_class": "turn",
@@ -4979,7 +5234,7 @@
      "sfx": []
     },
     {
-     "id": "b181",
+     "id": "b191",
      "speaker": "NARUTO",
      "register": "level",
      "text": "I'm not here to fight him. I'm here to talk to him. And I brought somebody.",
@@ -5004,10 +5259,10 @@
      "sfx": []
     },
     {
-     "id": "b182",
+     "id": "b192",
      "speaker": "NARRATOR",
      "register": "drive",
-     "text": "A yellow flash, and he's back from the northern hill with Jiraiya on his back, bandaged to the neck and grumbling about it.",
+     "text": "A yellow flash, and he's back from the northern hill with Jiraiya on his back, grumbling the whole way.",
      "direction": "[excited]",
      "emotion": "excited",
      "pause_class": "turn",
@@ -5033,7 +5288,7 @@
      "spike": "turn"
     },
     {
-     "id": "b183",
+     "id": "b193",
      "speaker": "JIRAIYA",
      "register": "whisper",
      "text": "Konan. Look at you. You grew up.",
@@ -5058,7 +5313,7 @@
      "sfx": []
     },
     {
-     "id": "b184",
+     "id": "b194",
      "speaker": "KONAN",
      "register": "break",
      "text": "Sensei. You were dead. I watched you fall.",
@@ -5083,7 +5338,7 @@
      "sfx": []
     },
     {
-     "id": "b185",
+     "id": "b195",
      "speaker": "NARRATOR",
      "register": "low",
      "text": "The paper falls away from the tree. In a hollow inside sits a man of bones and red hair.",
@@ -5112,7 +5367,7 @@
      "loop_open": "nagato"
     },
     {
-     "id": "b186",
+     "id": "b196",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "He's strapped into a machine, with black rods running out of his back.",
@@ -5137,7 +5392,7 @@
      "sfx": []
     },
     {
-     "id": "b187",
+     "id": "b197",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Nagato. The real Pain. The ringed eyes are his, and they're the only part of him that's still strong.",
@@ -5162,10 +5417,35 @@
      "sfx": []
     },
     {
-     "id": "b188",
+     "id": "b198",
+     "speaker": "NAGATO",
+     "register": "break",
+     "text": "Sensei. You're alive. You're REALLY alive.",
+     "direction": "[crying]",
+     "emotion": "crying",
+     "pause_class": "turn",
+     "pause_after_ms": 300,
+     "visuals": [
+      {
+       "subjects": [
+        "pain"
+       ],
+       "location": null,
+       "mood": "emotional",
+       "shot": "closeup",
+       "query": "Nagato's ringed eyes filling with tears",
+       "non_canon": false
+      }
+     ],
+     "camera": "drift_up",
+     "vfx": [],
+     "sfx": []
+    },
+    {
+     "id": "b199",
      "speaker": "NAGATO",
      "register": "low",
-     "text": "Jiraiya-sensei. And his student, who beat my six bodies without losing one of his people.",
+     "text": "And the student who beat my six bodies without losing one person.",
      "direction": "[serious]",
      "emotion": "serious",
      "pause_class": "turn",
@@ -5182,12 +5462,12 @@
        "non_canon": false
       }
      ],
-     "camera": "drift_up",
+     "camera": "pan_rl",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b189",
+     "id": "b200",
      "speaker": "NAGATO",
      "register": "level",
      "text": "Then answer me. I gave this world pain so it would learn peace. How else does it learn?",
@@ -5207,13 +5487,13 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_rl",
+     "camera": "slow_push_in",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b190",
+     "id": "b201",
      "speaker": "NARUTO",
      "register": "level",
      "text": "I've trained fifteen thousand years. Want to know what taught me the most?",
@@ -5233,15 +5513,15 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_push_in",
+     "camera": "pan_lr",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b191",
+     "id": "b202",
      "speaker": "NARUTO",
      "register": "low",
-     "text": "Somebody stayed. Iruka stayed. Pervy Sage stayed. My team stayed. Every time I got better, it's because somebody stayed.",
+     "text": "Somebody stayed. Iruka stayed. Pervy Sage stayed. My team stayed. Every time I got better, it's because somebody STAYED.",
      "direction": "[softly]",
      "emotion": "softly",
      "pause_class": "turn",
@@ -5269,16 +5549,16 @@
        "non_canon": false
       }
      ],
-     "camera": "pan_lr",
+     "camera": "slow_pull_out",
      "vfx": [],
      "sfx": [],
      "spike": "quote"
     },
     {
-     "id": "b192",
+     "id": "b203",
      "speaker": "JIRAIYA",
      "register": "break",
-     "text": "And I didn't. I left you three in the rain. I'm sorry, Nagato. I should've stayed.",
+     "text": "And I didn't. I left you three in the RAIN. I'm sorry, Nagato. I should've stayed.",
      "direction": "[crying]",
      "emotion": "crying",
      "pause_class": "turn",
@@ -5295,40 +5575,15 @@
        "non_canon": false
       }
      ],
-     "camera": "slow_pull_out",
-     "vfx": [],
-     "sfx": []
-    },
-    {
-     "id": "b193",
-     "speaker": "NAGATO",
-     "register": "break",
-     "text": "Sensei. You're alive. You're really alive.",
-     "direction": "[crying]",
-     "emotion": "crying",
-     "pause_class": "turn",
-     "pause_after_ms": 300,
-     "visuals": [
-      {
-       "subjects": [
-        "pain"
-       ],
-       "location": null,
-       "mood": "emotional",
-       "shot": "closeup",
-       "query": "Nagato's ringed eyes filling with tears",
-       "non_canon": false
-      }
-     ],
      "camera": "drift_up",
      "vfx": [],
      "sfx": []
     },
     {
-     "id": "b194",
+     "id": "b204",
      "speaker": "NARRATOR",
      "register": "low",
-     "text": "For a long time, Nagato just looks at him. Then at Konan. Then at the hills, where twenty thousand people are still cheering.",
+     "text": "For a long time, Nagato just looks at his teacher. Then at Konan. Then at the hills, where twenty thousand people are still cheering.",
      "direction": "[softly]",
      "emotion": "softly",
      "pause_class": "turn",
@@ -5350,7 +5605,7 @@
      "sfx": []
     },
     {
-     "id": "b195",
+     "id": "b205",
      "speaker": "NAGATO",
      "register": "whisper",
      "text": "I know one more jutsu. It trades my life for every life my Paths took.",
@@ -5375,10 +5630,10 @@
      "sfx": []
     },
     {
-     "id": "b196",
+     "id": "b206",
      "speaker": "NAGATO",
      "register": "low",
-     "text": "Today it has no one to bring back. You left me nothing to pay for.",
+     "text": "Today it has no one to bring back. You left me NOTHING to pay for.",
      "direction": "[softly]",
      "emotion": "softly",
      "pause_class": "turn",
@@ -5401,7 +5656,7 @@
      "spike": "quote"
     },
     {
-     "id": "b197",
+     "id": "b207",
      "speaker": "NARRATOR",
      "register": "drive",
      "text": "He reaches behind him and pulls the first rod out of his own back. Then the next.",
@@ -5429,7 +5684,7 @@
      "spike": "turn"
     },
     {
-     "id": "b198",
+     "id": "b208",
      "speaker": "NARRATOR",
      "register": "level",
      "text": "Down in the crater, six bodies go still, and this time they stay that way.",
@@ -5455,7 +5710,7 @@
      "loop_close": "zero"
     },
     {
-     "id": "b199",
+     "id": "b209",
      "speaker": "KONAN",
      "register": "break",
      "text": "Nagato! What are you doing?!",
@@ -5480,7 +5735,7 @@
      "sfx": []
     },
     {
-     "id": "b200",
+     "id": "b210",
      "speaker": "NAGATO",
      "register": "low",
      "text": "Staying. Long enough to see what his way builds.",
@@ -5507,7 +5762,7 @@
      "loop_close": "nagato"
     },
     {
-     "id": "b201",
+     "id": "b211",
      "speaker": "NAGATO",
      "register": "level",
      "text": "One more thing, Jiraiya-sensei's student. Akatsuki has another master. He wears a mask.",
@@ -5542,7 +5797,7 @@
      "sfx": []
     },
     {
-     "id": "b202",
+     "id": "b212",
      "speaker": "NAGATO",
      "register": "whisper",
      "text": "The man in the mask calls himself Madara. He is lying.",
@@ -5568,21 +5823,17 @@
       "bass_drop"
      ],
      "spike": "reveal",
-     "loop_open": "madara",
+     "loop_open": "madara_lie",
      "music_hit": "drop"
     }
    ],
    "music_changes": [
     {
-     "beat": "b178",
-     "cue": "shakuhachi_mist"
-    },
-    {
-     "beat": "b197",
+     "beat": "b207",
      "cue": "koto_grief"
     },
     {
-     "beat": "b201",
+     "beat": "b211",
      "cue": "temple_dread"
     }
    ]

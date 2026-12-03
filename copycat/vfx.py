@@ -1254,3 +1254,10 @@ class Power:
             (cx, cy), z = zoom
             fr = _zoom_about(fr, cx, cy, z)
         return fr
+
+
+# motion-polish kinds (copycat/vfx_motion.py: shake, speed_burst, chroma, ray_sweep) - opt-in like every kind above
+from . import vfx_motion as _vfx_motion  # noqa: E402
+
+_vfx_motion.register(_FX)
+POWER_KINDS = POWER_KINDS + _vfx_motion.KINDS

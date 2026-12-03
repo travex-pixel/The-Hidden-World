@@ -1,0 +1,113 @@
+{
+ "_config": {
+  "avg_shot_s": 5.6,
+  "split_bias": 1.35,
+  "max_shot": 11.0,
+  "merge_short_s": 5.0,
+  "merge_cross_s": 3.8,
+  "merge_max_s": 9.0,
+  "cold_avg": 4.3,
+  "lock_seconds": 20,
+  "era": "shippuden",
+  "crowd_penalty": 0.0,
+  "strict_reuse": true,
+  "lock_shots": 3,
+  "avoid_assets_from": [],
+  "grid_faces": "auto",
+  "avg_by_chapter": {
+   "ch1": 4.3,
+   "ch2": 4.3,
+   "ch3": 4.0,
+   "ch4": 4.4
+  },
+  "scoreboard": {
+   "start_years": 400,
+   "label": "IZANAGI LEFT",
+   "mode": "down",
+   "style": "blood",
+   "moment_years": null,
+   "moment_text": "1 LEFT",
+   "align": "landing",
+   "align_moment": true,
+   "moment_beat": "TODO"
+  },
+  "fade_in_s": 0.0,
+  "fade_out_s": 0.0,
+  "end_scene": {
+   "layout": "side",
+   "darken": 0.62,
+   "ramp": 1.2,
+   "push": 1.6
+  },
+  "wl": {
+   "reuse_cap": 5,
+   "min_gap_s": 20,
+   "speaker_fallback": {},
+   "extra_who": [
+    "itachi",
+    "kisame",
+    "orochimaru",
+    "kabuto",
+    "anbu",
+    "root",
+    "danzo",
+    "jiraiya",
+    "tsunade",
+    "shizune",
+    "elders",
+    "enma",
+    "shisui",
+    "neji",
+    "choji",
+    "kiba",
+    "shikamaru"
+   ],
+   "insert_bg": {},
+   "speaker_who": {
+    "KISAME": [
+     "kisame"
+    ],
+    "ITACHI": [
+     "itachi"
+    ],
+    "JIRAIYA": [
+     "jiraiya"
+    ],
+    "HIRUZEN": [
+     "hiruzen"
+    ],
+    "TSUNADE": [
+     "tsunade"
+    ],
+    "DANZO": [
+     "danzo"
+    ],
+    "SAKURA": [
+     "sakura"
+    ],
+    "CLONE": [
+     "naruto",
+     "naruto_clones"
+    ]
+   },
+   "mention": {
+    "tsunade": "\\btsunade\\b",
+    "jiraiya": "\\bjiraiya\\b",
+    "danzo": "\\bdanzo\\b",
+    "itachi": "\\bitachi\\b"
+   },
+   "no_grade_scenes": [
+    "seal_mindscape",
+    "parents_flashback",
+    "uchiha_flashback",
+    "hideout"
+   ],
+   "windows": {},
+   "chapters": {},
+   "grid_faces": "auto"
+  },
+  "grid_plan": [],
+  "extra_inserts": {},
+  "gap_exempt": []
+ }
+}

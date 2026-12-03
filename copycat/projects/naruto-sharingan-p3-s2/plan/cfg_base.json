@@ -1,0 +1,102 @@
+{
+ "_config": {
+  "avg_shot_s": 4.4,
+  "split_bias": 1.35,
+  "max_shot": 9.5,
+  "merge_short_s": 5.0,
+  "merge_cross_s": 3.8,
+  "merge_max_s": 9.0,
+  "cold_avg": 4.4,
+  "lock_seconds": 15,
+  "era": "shippuden",
+  "crowd_penalty": 0.0,
+  "strict_reuse": true,
+  "lock_shots": 3,
+  "avoid_assets_from": [],
+  "grid_faces": "auto",
+  "avg_by_chapter": {
+   "ch5": 4.4,
+   "ch6": 4.4,
+   "ch7": 4.2,
+   "ch8": 4.4
+  },
+  "scoreboard": {
+   "start_years": 990,
+   "label": "IZANAGI LEFT",
+   "mode": "down",
+   "style": "blood",
+   "moment_years": null,
+   "moment_text": "1 LEFT",
+   "align": "landing",
+   "align_moment": true
+  },
+  "fade_in_s": 0.0,
+  "fade_out_s": 0.0,
+  "wl": {
+   "reuse_cap": 5,
+   "min_gap_s": 15,
+   "speaker_fallback": {},
+   "extra_who": [
+    "tsunade",
+    "shizune",
+    "tonton",
+    "manda",
+    "gamabunta",
+    "katsuyu",
+    "elders",
+    "nawaki",
+    "minato",
+    "itachi",
+    "kabuto",
+    "orochimaru",
+    "jiraiya",
+    "danzo",
+    "root",
+    "neji",
+    "anko"
+   ],
+   "insert_bg": {},
+   "speaker_who": {
+    "TSUNADE": [
+     "tsunade"
+    ],
+    "CLONE": [
+     "naruto",
+     "naruto_clones"
+    ],
+    "HIRUZEN": [
+     "hiruzen"
+    ],
+    "JIRAIYA": [
+     "jiraiya"
+    ],
+    "KABUTO": [
+     "kabuto"
+    ],
+    "OROCHIMARU": [
+     "orochimaru"
+    ]
+   },
+   "mention": {
+    "tsunade": "\\b(tsunade|grandma)\\b",
+    "shizune": "\\bshizune\\b",
+    "tonton": "\\btonton\\b",
+    "manda": "\\bmanda\\b",
+    "gamabunta": "\\bgamabunta\\b",
+    "katsuyu": "\\bkatsuyu\\b"
+   },
+   "no_grade_scenes": [
+    "seal_mindscape",
+    "parents_flashback",
+    "uchiha_flashback",
+    "tsukuyomi"
+   ],
+   "windows": {},
+   "chapters": {},
+   "grid_faces": "auto"
+  },
+  "grid_plan": [],
+  "extra_inserts": {},
+  "gap_exempt": []
+ }
+}

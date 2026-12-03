@@ -892,7 +892,7 @@ class CrowdLayer:
         n = int(spec.get("count", 600))
         xr = spec.get("x_range", [-0.1, 1.1])
         region = spec.get("region")
-        reg_mask = poly_mask((H // 4, W // 4), region) if region else None
+        reg_mask = poly_mask((H // 4, W // 4), [region] if region and not isinstance(region[0][0], list) else region) if region else None
         slope = spec.get("slope")                                  # [[x, dy], ..] piecewise-linear ground lift (output fractions)
         # sample depth so that the ground is filled evenly (more figures far away): pdf ~ 1/d^... use u -> d
         items = []
@@ -918,7 +918,13 @@ class CrowdLayer:
             cut, hrel, flip_ok, g = srcs[k]
             hpx = nh / d * hrel * (1.0 + rng.normal(0, 0.05))
             items.append(dict(d=d, x=xc, y=yf, h=hpx, k=k, flip=bool(flip_ok and rng.random() < float(spec.get("flip", 0.5))),
-                              tint=rng.normal(0, float(spec.get("tint_var", 0.06)), 3), exp=rng.normal(0, 0.06)))
+                              tint=rng.normal(0, float(spec.get("tint_var", 0.06)), 1), exp=rng.normal(0, 0.06)))
+        hero = spec.get("hero")                                    # one chosen member at a fixed place (the fractal zoom starts on it)
+        if hero:
+            hy = float(hero["y"]) * H
+            dh = float(hero.get("d", 1.0))
+            items.append(dict(d=dh, x=float(hero["x"]) * W, y=hy, h=float(hero["h"]) * H, k=int(hero.get("src", 0)),
+                              flip=bool(hero.get("flip", False)), tint=np.zeros(1), exp=0.0, hero=True))
         items.sort(key=lambda it: -it["d"])                         # far first
         self.items = items
         # sprite cache per (source, flip, tint bucket); figures are drawn from mip levels
@@ -950,7 +956,7 @@ class CrowdLayer:
                     rgb = cv2.resize(rgb, (max(2, int(rgb.shape[1] * sp)), max(2, int(rgb.shape[0] * sp))), interpolation=cv2.INTER_AREA)
                     a = cv2.resize(a, (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_AREA)
                 rgb = grade_ops(rgb, g)
-                rgb = np.clip(rgb * (1 + np.array(tb, np.float32) * 0.03), 0, 1)
+                rgb = np.clip(rgb * (1 + float(tb[0]) * 0.03), 0, 1)            # brightness only: hue shifts look wrong on a cast
                 fk = haze * (fb / 9.0) ** 1.3
                 rgb = rgb * (1 - fk) + fogc * fk
                 if scene.light and spec.get("rim", True):
@@ -982,7 +988,7 @@ class CrowdLayer:
         spr.draw(out, _compose(C, self._item_M(it)))
 
     def _bake(self, items, W, H, need):
-        f = max(1.0, need)
+        f = min(max(1.0, need), 2.0)                               # far figures: 2x is plenty even under a fractal zoom
         Wb, Hb = int(W * f), int(H * f)
         S = np.array([[f, 0, 0], [0, f, 0]], np.float64)
         rgb = np.zeros((Hb, Wb, 3), np.float32)                  # premultiplied colour over black
@@ -1180,7 +1186,41 @@ class RaysLayer:
         out[:] = 1 - (1 - out) * (1 - g)
 
 
-LAYER_TYPES = {"cutout": CutoutLayer, "plate": PlateLayer, "crowd": CrowdLayer, "rain": RainLayer, "mist": MistLayer, "rays": RaysLayer}
+class InsetLayer:
+    """A real frame placed over a small rectangle of the scene (scene coordinates) that is only visible while the camera is
+    zoomed in on it: the first beat of a fractal zoom-out (one real face -> the crowd).  keys: asset, crop, rect [cx, cy, w, h]
+    (output fractions at zoom 1), fade [z_lo, z_hi] (invisible below z_lo, fully visible above z_hi), feather (.12), z."""
+
+    def __init__(self, spec, scene):
+        self.spec = spec
+        self.z = float(spec.get("z", 0.5))
+        W, H = scene.W, scene.H
+        rgb = load_rgb(spec.get("path") or spec["asset"]).astype(np.float32) / 255.0
+        h0, w0 = rgb.shape[:2]
+        X0, Y0, X1, Y1 = _box_px(spec.get("crop") or [0, 0, 1, 1], w0, h0)
+        rgb = np.ascontiguousarray(rgb[Y0:Y1, X0:X1])
+        h, w = rgb.shape[:2]
+        rgb = grade_ops(rgb, spec.get("grade"))
+        fe = float(spec.get("feather", 0.12))
+        yy = (np.arange(h, dtype=np.float32) / h)[:, None]
+        xx = (np.arange(w, dtype=np.float32) / w)[None, :]
+        a = smooth(0, fe, xx) * smooth(0, fe, 1 - xx) * smooth(0, fe, yy) * smooth(0, fe, 1 - yy)
+        self.sprite = Sprite(rgb, a.astype(np.float32))
+        cx, cy, rw, rh = spec["rect"]
+        k = rw * W / w
+        self.M0 = np.array([[k, 0, cx * W - w * k / 2], [0, k, cy * H - h * k / 2]], np.float64)
+        self.fade = spec.get("fade", [3.0, 5.0])
+
+    def draw(self, out, cam, scene, t):
+        z = cam["Z"]
+        al = float(smooth(self.fade[0], self.fade[1], z))
+        if al <= 0.002:
+            return
+        self.sprite.draw(out, _compose(scene.camera.matrix(cam, self.z), self.M0), alpha=al)
+
+
+LAYER_TYPES = {"cutout": CutoutLayer, "plate": PlateLayer, "crowd": CrowdLayer, "rain": RainLayer, "mist": MistLayer, "rays": RaysLayer,
+               "inset": InsetLayer}
 
 
 # ============================================================================================================ scene

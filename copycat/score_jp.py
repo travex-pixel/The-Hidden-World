@@ -569,7 +569,7 @@ def reverb(x: np.ndarray, rt: float, seed: int = 7) -> np.ndarray:
 
 def _motif(rng, sc: list[int], start: int, n: int, lo: int = 0, hi: int | None = None, leap: float = 0.08) -> list[int]:
     """Scale-index melody: mostly steps, a few leaps, kept in [lo, hi]."""
-    hi = len(sc) - 1 if hi is None else hi
+    hi = len(sc) - 1 if hi is None else min(hi, len(sc) - 1)
     idx = [int(np.clip(start, lo, hi))]
     for _ in range(n - 1):
         r = rng.random()
@@ -728,7 +728,7 @@ def _plan_shamisen_chase(dur, rng):
                     bend = (0.0, 0.05, float(100 * (m - sc[idx - 1])), None); m = sc[idx - 1]
             ev["sham"].append({"t": at + rng.normal(0, 0.003), "m": m, "vel": v * float(rng.uniform(0.9, 1.05)), "dur": 0.9, "bend": bend})
             if ph % 2 == 1 and k % 2 == 0:
-                ev["sham2"].append({"t": at + rng.normal(0, 0.004), "m": min(m + 12, 91), "vel": v * 0.6, "dur": 0.7, "bend": None})
+                ev["sham2"].append({"t": at + rng.normal(0, 0.004), "m": m + 12 if m + 12 <= 93 else m, "vel": v * 0.6, "dur": 0.7, "bend": None})
         # shime-daiko 16ths (from bar 1), accented 3-3-2
         for k in range(16):
             if b == 0 and k < 8: continue
@@ -1067,7 +1067,7 @@ def kweighted_db(x: np.ndarray) -> float:
     return 10 * math.log10(ms + 1e-20) - 0.691
 
 
-REF_K_DB = -24.0     # K-weighted level of an old cue normalised to -26 dBFS RMS (measured: -24 to -23.5)
+REF_K_DB = -25.5    # K-weighted level of the new cues at target_rms_db -26 (old cues measure -25.5 .. -23.8 there; the new score is denser)
 
 
 def normalise(bed: np.ndarray, cue: str, target_rms_db: float = -26.0) -> np.ndarray:

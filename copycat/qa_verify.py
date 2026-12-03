@@ -353,8 +353,9 @@ def pick_frames(edit, n=32):
         for e in Timeline(sb).events:
             if e["kind"] == "moment":
                 add(e["t"] + MOMENT_ROLL + 0.9, next((q for q in shots if q["start"] <= e["t"] + MOMENT_ROLL + 0.9 < q["end"]), shots[-1]))
-            elif e["kind"] == "tick":
-                add(e["t"] + 0.5, next((q for q in shots if q["start"] <= e["t"] + 0.5 < q["end"]), shots[-1]))
+            elif e["kind"] in ("tick", "flip"):          # a flip: just after its new face lands
+                dt = 0.5 if e["kind"] == "tick" else 0.75
+                add(e["t"] + dt, next((q for q in shots if q["start"] <= e["t"] + dt < q["end"]), shots[-1]))
     for kind, count in (("clone_grid", 2), ("insert", 2), ("duo", 2)):
         pool = [s for s in content if s.get("type") == kind and s["end"] - s["start"] > 2.0]
         for j in range(count):

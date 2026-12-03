@@ -1,0 +1,124 @@
+{
+ "_config": {
+  "avg_shot_s": 5.6,
+  "split_bias": 1.35,
+  "max_shot": 11.0,
+  "merge_short_s": 5.0,
+  "merge_cross_s": 3.8,
+  "merge_max_s": 9.0,
+  "cold_avg": 4.8,
+  "lock_seconds": 45,
+  "era": "shippuden",
+  "crowd_penalty": 0.0,
+  "strict_reuse": true,
+  "lock_shots": 4,
+  "avoid_assets_from": [],
+  "grid_faces": "auto",
+  "avg_by_chapter": {
+   "ch9": 4.6,
+   "ch10": 4.6,
+   "ch11": 4.6,
+   "ch12": 4.8
+  },
+  "scoreboard": {
+   "start_years": 15800,
+   "label": "YEARS TRAINED",
+   "style": "gold",
+   "gold_from_start": true,
+   "progress": {
+    "from": 10000,
+    "to": 100000
+   },
+   "moment_years": 100000,
+   "moment_text": "100,000 YEARS",
+   "align": "landing",
+   "align_moment": true
+  },
+  "fade_in_s": 0.0,
+  "fade_out_s": 0.0,
+  "wl": {
+   "reuse_cap": 5,
+   "min_gap_s": 45,
+   "speaker_fallback": {
+    "KABUTO": {
+     "who": [
+      "kabuto"
+     ],
+     "scenes": [
+      "exam_hall",
+      "object"
+     ],
+     "min_frames": 4,
+     "allow_empty": true
+    },
+    "IBIKI": {
+     "who": [
+      "ibiki"
+     ],
+     "scenes": [
+      "exam_hall",
+      "object"
+     ],
+     "min_frames": 3,
+     "allow_empty": true
+    }
+   },
+   "extra_who": [
+    "jiraiya",
+    "tsunade",
+    "orochimaru",
+    "kabuto",
+    "gaara",
+    "minato",
+    "fukasaku",
+    "shima",
+    "toads",
+    "pain",
+    "konan",
+    "killer_bee",
+    "kisame",
+    "temari",
+    "sand_ninja",
+    "kage",
+    "rain_orphans",
+    "yahiko",
+    "nagato",
+    "yamato",
+    "hinata",
+    "kiba"
+   ],
+   "insert_bg": {},
+   "speaker_who": {
+    "FUKASAKU": [
+     "fukasaku"
+    ],
+    "PAIN": [
+     "pain"
+    ],
+    "GAARA": [
+     "gaara"
+    ],
+    "JIRAIYA": [
+     "jiraiya"
+    ],
+    "CLONE": [
+     "naruto",
+     "naruto_clones"
+    ],
+    "KURAMA": [
+     "kurama"
+    ],
+    "SASUKE": [
+     "sasuke"
+    ]
+   },
+   "mention": {},
+   "windows": {},
+   "chapters": {},
+   "grid_faces": "auto"
+  },
+  "grid_plan": [],
+  "extra_inserts": {},
+  "gap_exempt": []
+ }
+}
