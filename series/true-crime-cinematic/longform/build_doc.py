@@ -102,7 +102,7 @@ def panel(c, k, total, act):
                     f'{AMBER if i == k else ("rgba(226,161,59,.45)" if i < k else "rgba(255,255,255,.16)")}"></span>' for i in range(1, total + 1))
     srcs = "".join(f"<div>{esc(s)}</div>" for s in c["sources"])
     return page(f'<div style="position:absolute;left:{REEL_X}px;top:0;width:{REEL_W}px;height:{H}px;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 0 70px 10px rgba(0,0,0,.6)"></div>'
-                f'<div style="position:absolute;left:790px;top:96px;width:930px;height:776px;padding:56px 60px;background:rgba(7,11,17,.66);'
+                f'<div style="position:absolute;left:790px;top:96px;width:930px;height:776px;padding:56px 60px;background:rgba(7,11,17,.82);'
                 f'border:1px solid rgba(255,255,255,.10);border-radius:12px">'
                 f'<div class="mono" style="font-size:25px;display:flex;justify-content:space-between"><span class="amber">ACT {esc(act["numeral"])} · {esc(act["name"])}</span>'
                 f'<span class="mid">CASE {k} / {total}</span></div>'
@@ -178,7 +178,7 @@ def card_segment(out, pieces, overlays, dur, bed, bed_ss, bed_gain, vo=None, vo_
 def reel_segment(out, c, panel_png):
     d = probe(c["mp4"])
     fc = (f"[0:v]fps={FPS},split[x][y];[x]scale=480:854,crop=480:270:0:250,boxblur=10:2,scale={W}:{H}:flags=bicubic,"
-          f"eq=brightness=-0.2:saturation=0.75[bg];[y]scale={REEL_W}:{H}:flags=lanczos[fg];[bg][fg]overlay={REEL_X}:0[v1];"
+          f"eq=saturation=0.7,lutyuv=y=val*0.5[bg];[y]scale={REEL_W}:{H}:flags=lanczos[fg];[bg][fg]overlay={REEL_X}:0[v1];"
           f"[v1][1:v]overlay=0:0,fade=t=in:d=0.2,fade=t=out:st={d - 0.25:.3f}:d=0.25,setsar=1[v];"
           f"[0:a]aresample=48000,afade=t=out:st={d - 0.3:.3f}:d=0.3,apad,atrim=0:{d:.3f}[a]")
     run(["ffmpeg", "-v", "error", "-y", "-i", c["mp4"], "-loop", "1", "-t", f"{d:.3f}", "-i", panel_png,
