@@ -48,7 +48,8 @@ def main():
     if not held.get("end_scene"):
         print("end_split: last shot has no end_scene (already split?)")
         return
-    if held.get("_split"):
+    if any("#end" in (s.get("key") or "") for s in shots):
+        print("end_split: already split")
         return
     t0, out = held["start"], []
     for k, (aid, u, v, z, t1, bid, spk) in enumerate(SHOTS):
