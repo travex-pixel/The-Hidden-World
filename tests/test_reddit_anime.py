@@ -191,3 +191,123 @@ def test_potato_frames_render_and_listeners_stay_closed():
     f = int((S["s06"]["audio_start"] + 0.5) * 30)                     # girl talking: boy and dad must be closed
     for pose, spk in (("boy_nervous", "boy"), ("dad_angry", "dad")):
         assert A.cues.state(spk, f) == CLOSED
+
+
+# ------------------------------------------------------------------------------------------- anim (limited-animation toolkit)
+
+from copycat.reddit_anime import anim as AN  # noqa: E402
+
+
+def test_blinks_deterministic_and_valid_states():
+    ts = [i / FPS for i in range(0, 30 * 30)]
+    a = [AN.blinks(t, seed=5) for t in ts]
+    b = [AN.blinks(t, seed=5) for t in ts]
+    assert a == b
+    assert set(a) <= {0, 1, 2}
+    assert 2 in a and 0 in a                                  # blinks happen, but the eyes are mostly open
+    assert a.count(0) > len(a) * 0.5
+    assert a != [AN.blinks(t, seed=6) for t in ts]            # a different seed gives a different schedule
+
+
+def test_accent_neutral_outside_window():
+    neutral = dict(sx=1.0, sy=1.0, dy=0.0, rot=0.0)
+    t0 = 2.0
+    for t in (0.0, t0 - 1.0, t0 + 1.0, t0 + 100.0):
+        assert AN.accent(t, t0) == neutral
+    inside = AN.accent(t0, t0)                                # the snap frame is not neutral
+    assert inside["sy"] > 1.0 and inside["dy"] < 0.0
+    assert AN.accent(t0 - 1.0 / FPS, t0)["sy"] < 1.0          # anticipation crouches
+
+
+def test_held_quantises_time():
+    for n in (2, 3):
+        step = n / FPS
+        for k in range(0, 20):
+            base = k * step
+            vals = {AN.held(base + j * 0.25 / FPS, n) for j in range(0, 4 * n)}   # all within one hold
+            assert len(vals) == 1
+            assert vals.pop() == pytest.approx(base)
+        assert AN.held(5 * step, n) > AN.held(4 * step, n)
+
+
+def test_tremble_stepped_and_bounded():
+    amp, every = 6.0, 3
+    for f in range(0, 60, every):
+        poses = {AN.tremble(f + j, amp, every=every, sd=2) for j in range(every)}
+        assert len(poses) == 1
+    for f in range(120):
+        dx, dy, rot = AN.tremble(f, amp, every=every)
+        assert abs(dx) <= amp and abs(dy) <= amp * 0.6 + 1e-9 and abs(rot) <= amp * 0.08 + 1e-9
+    assert AN.tremble(5, 0.0) == (0.0, 0.0, 0.0)
+    assert AN.tremble(5, amp, sd=1) == AN.tremble(5, amp, sd=1)
+
+
+# ------------------------------------------------------------------------------------------- mouth.articulate
+
+
+def _dipping_open_signal():
+    """1.2 s tone with a deep amplitude dip at frame 18, inside a long open run."""
+    x = tone(1.2, 0.5)
+    t = np.arange(len(x)) / SR
+    env = 1.0 - 0.97 * np.exp(-((t - 18.5 / FPS) / 0.012) ** 2)   # centred on frame 18
+    return (x * env).astype(np.float32)
+
+
+def test_articulate_length_and_state_alphabet():
+    x = _dipping_open_signal()
+    base = M.cues_from_audio(x, SR, FPS)
+    for lead in (0, 1, 2):
+        out = M.articulate(base, x, SR, FPS, lead=lead)
+        assert len(out) == len(base)
+        assert set(out) <= {CLOSED, HALF, WIDE}
+        assert out[-1] == CLOSED
+    # short clips are returned unchanged
+    assert M.articulate([2, 2, 2], x, SR, FPS) == [2, 2, 2]
+
+
+def test_articulate_dip_and_lead_shift():
+    x = _dipping_open_signal()
+    n = int(np.ceil(len(x) / SR * FPS))
+    open_run = [WIDE] * (n - 1) + [CLOSED]
+    s0 = M.articulate(open_run, x, SR, FPS, lead=0)
+    assert any(v == HALF for v in s0)                         # the syllable dip steps WIDE -> HALF for a frame
+    assert all(v in (HALF, WIDE) for v in s0[:-1])            # never closes mid-run
+    assert s0[0] == WIDE and s0[-1] == CLOSED
+    s1 = M.articulate(open_run, x, SR, FPS, lead=1)
+    assert len(s1) == len(s0)
+    assert s1[:-1] == s0[1:]                                  # cues move one frame earlier
+    assert s1[-1] == CLOSED                                   # last frame becomes CLOSED
+
+
+def test_articulate_lead_on_real_cues():
+    x = _dipping_open_signal()
+    base = M.cues_from_audio(x, SR, FPS)
+    s0 = M.articulate(base, x, SR, FPS, lead=0)
+    s1 = M.articulate(base, x, SR, FPS, lead=1)
+    assert s1[:-1] == s0[1:] and s1[-1] == CLOSED
+
+
+# ------------------------------------------------------------------------------------------- potato-001-v2 sound plan
+
+EP_V2 = Path(__file__).resolve().parents[1] / "reddit-anime" / "episodes" / "potato-001-v2"
+
+
+def test_potato_v2_sound_plan_times_in_range():
+    if not (EP_V2 / "generated" / "render_manifest.json").exists():
+        pytest.skip("potato-001-v2 kit not present")
+    from copycat.reddit_anime import audio as L
+    from copycat.reddit_anime.episode import Episode
+    from copycat.reddit_anime.scenes import potato_001_v2 as V2
+    ep = Episode("potato-001-v2")
+    man = json.loads((ep.gen / "render_manifest.json").read_text())
+    plan = V2.sound_plan(V2.Context(ep, man, None), L)
+    for k in ("sfx", "music", "rooms", "dead_air"):
+        assert k in plan and len(plan[k]) > 0
+    total = man["duration"]
+    for _x, at, _g, _p in plan["sfx"]:
+        assert 0.0 <= at <= total
+    for _name, a, b, _g, _fin in plan["music"]:
+        assert 0.0 <= a < b <= total
+    for key in ("rooms", "dead_air"):
+        for a, b in plan[key]:
+            assert 0.0 <= a < b <= total
