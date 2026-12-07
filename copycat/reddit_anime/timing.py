@@ -54,6 +54,8 @@ def build(ep: Episode, log=print) -> dict:
         ls = prod.get("lipsync", {}).get(sid)
         if ls:
             st = MO.cues_from_audio(x, sr, FPS, shout=bool(ls.get("shout")), **ls.get("params", {}))
+            if prod.get("mouth_method") == "v2":
+                st = MO.articulate(st, x, sr, FPS, lead=int(prod.get("mouth_lead_frames", 1)))
             st = MO.apply_overrides(st, ls.get("overrides"))
             cues[sid] = {"speaker": s["speaker"], "pose": ls["pose"], "start_frame": int(round(a_start * FPS)), "states": MO.encode(st),
                          "provisional": False, "source": r["file"], "overrides": ls.get("overrides", [])}
@@ -63,7 +65,7 @@ def build(ep: Episode, log=print) -> dict:
     man = {"episode": ep.id, "fps": FPS, "duration": total, "shots": shots, "source_manifest_duration": ep.data["format"]["durationSeconds"],
            "voice_engine": rep.get("engine"), "voice_model": rep.get("model")}
     (ep.gen / "render_manifest.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
-    cue_doc = {"fps": FPS, "method": "rms-hysteresis-v1", "params": {k: v for k, v in MO.DEFAULTS.items()}, "lines": cues}
+    cue_doc = {"fps": FPS, "method": "rms-hysteresis-v2-articulated" if prod.get("mouth_method") == "v2" else "rms-hysteresis-v1", "params": {k: v for k, v in MO.DEFAULTS.items()}, "lines": cues}
     (ep.gen / "mouth_cues.json").write_text(json.dumps(cue_doc, indent=1))
     write_report(ep, man, cues, rep)
     log(f"timeline {total:.2f}s ({len(shots)} shots); lip-synced lines: {', '.join(cues)}")

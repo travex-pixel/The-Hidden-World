@@ -188,6 +188,102 @@ def cue(name: str, dur: float, seed=0) -> np.ndarray:
     return x
 
 
+def clink() -> np.ndarray:
+    """Cutlery on china."""
+    return (D._metal([2900, 4400, 6900], [0.18, 0.12, 0.06], 0.4, [1, .5, .3], 9) * 0.6).astype(np.float32)
+
+
+def wobble() -> np.ndarray:
+    """Tiny embarrassed 'wobble' (comic vibrato blip)."""
+    t = D.tt(0.35)
+    f = 520 * (1 + 0.06 * np.sin(2 * np.pi * 14 * t))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.15)
+    y[:48] *= np.linspace(0, 1, 48)
+    return norm(y.astype(np.float32), 0.5)
+
+
+def sting(seed=91) -> np.ndarray:
+    """Dramatic 'dun!' sting: low brass stab + taiko + a dissonant high string hit."""
+    rg = np.random.default_rng(seed)
+    out = np.zeros((int(1.6 * SR), 2), np.float32)
+    place(out, taiko("odaiko", 0.8, seed), 0.0, -2)
+    place(out, J.brass([38, 45, 49], 0.6, 0.9, rg, swell=0.02).astype(np.float32), 0.0, -4)
+    place(out, J.strings([73, 74, 80], 0.5, 0.7, rg, bright=5000, attack=0.01, release=0.6).astype(np.float32), 0.0, -9)
+    return norm(J.reverb(out, 1.6)[: len(out)].astype(np.float32), 0.9)
+
+
+def rumble(dur: float, seed=93) -> np.ndarray:
+    """Sub-heavy menace rumble that swells (villain presence)."""
+    t = D.tt(dur)
+    n = D.lp(D.mono_noise(dur, seed), 140) * 1.6 + D.lp(D.mono_noise(dur, seed + 1), 400) * 0.3
+    sub = np.sin(2 * np.pi * 41 * t) * 0.4
+    env = np.minimum(1, t / (dur * 0.6)) * np.minimum(1, (dur - t) / 0.3)
+    return D.haas(norm(((n + sub) * env).astype(np.float32), 0.8), 9)
+
+
+def power_charge(dur: float, seed=95) -> np.ndarray:
+    """Anime power-up charge: rising riser + rumble + a crackling energy layer that densifies."""
+    rs = D.riser(dur, seed)
+    ru = rumble(dur, seed + 1)
+    rg = np.random.default_rng(seed + 2)
+    cr = np.zeros(int(dur * SR), np.float32)
+    t = 0.0
+    while t < dur - 0.02:
+        ln = int(rg.uniform(0.002, 0.008) * SR)
+        b = D.bp(rg.standard_normal(ln).astype(np.float32), 2000, 9000) * np.exp(-np.arange(ln) / (ln * 0.3)).astype(np.float32)
+        s0 = int(t * SR)
+        cr[s0:s0 + ln] += b[: len(cr[s0:s0 + ln])] * (t / dur)
+        t += rg.uniform(0.004, 0.05) * (1.2 - t / dur)
+    x = rs[: len(ru)] * 0.8 + ru[: len(rs)] * 0.9
+    x[: len(cr)] += D.pan(cr, 0.0)[: len(x)] * 0.5
+    return norm(x.astype(np.float32), 0.9)
+
+
+def _v1_plan(ctx, scene, cut) -> dict:
+    """The V1 (potato-001) sound plan, kept verbatim so V1 re-renders identically."""
+    S, w = ctx.S, ctx.w
+    sfx = []
+    P = lambda x, at, g=0.0, p=0.0: sfx.append((x, at, g, p))
+    P(taiko("odaiko", 0.9, 1), 0.0, -6)
+    P(D.whoosh(0.5, 3), cut["vs"] - 0.32, -10)
+    P(taiko("nagado", 0.8, 2), cut["vs"], -8)
+    P(taiko("odaiko", 1.0, 3), cut["reveal"], -7)
+    P(D.bass_drop(2.0, 5), cut["reveal"], -11)
+    P(ding(), w("s02", "love"), -16, 0.3)
+    P(D.whoosh(0.55, 7), ctx.we("s03", "this") - 0.12, -9)
+    P(clink(), cut["pot_table"] + 0.18, -20, 0.2)
+    s0, s1 = w("s05", 1), ctx.we("s05", 1)
+    for i in range(3):
+        P(taiko("shime", 0.6 + 0.15 * i, 10 + i), s0 + (s1 - s0) * i / 3, -12)
+    P(D.bass_drop(1.4, 13), s1 + 0.05, -16)
+    P(scratch(), cut["freeze"] - 0.04, -8)
+    P(gliss_down(), w("s07", 3), -13)
+    P(taiko("odaiko", 0.7, 20), cut["dad_close"], -9)
+    P(taiko("nagado", 0.9, 21), w("s08", "potato"), -8)
+    P(D.whoosh(0.4, 22), cut["panic"] - 0.25, -8)
+    P(taiko("nagado", 0.9, 23), cut["panic"], -7)
+    P(crunch(), w("s10", "bite"), -5)
+    P(D.bass_drop(1.6, 24), w("s10", "bite"), -12)
+    P(tiny_drip(), S["s11"]["audio_end"] + 0.1, -18, -0.3)
+    for i, ww in enumerate(S["s12"]["words"][:4]):
+        P(taiko("odaiko" if i % 2 == 0 else "nagado", 0.75 + 0.08 * i, 30 + i), ww["start"], -14 + i)
+    P(D.card_boom(3.0, 34), S["s12"]["words"][3]["start"] + 0.05, -13)
+    for i, (sid, word, mine, _t) in enumerate(scene.CHAT):
+        P(pop(1050 if mine else 820, i), w(sid, word), -14, 0.2 if mine else -0.2)
+    P(D.stamp_thunk(), w("s14", "failed"), -4)
+    P(victory_sting(), cut["boss_card"], -9)
+    music = [
+        ("taiko_war", 0.0, cut["boy_think"], -1.0, 0.05),
+        ("pluck", cut["boy_think"], cut["girl_close"], -4.0, 0.03),
+        ("temple_dread", cut["freeze"] + 0.3, cut["panic"], -2.0, 0.25),
+        ("shamisen_chase", cut["panic"], cut["dad_listen"], -5.0, 0.02),
+        ("koto_grief", cut["phone"], cut["failed"], -6.0, 0.2),
+    ]
+    rooms = [(cut["boy_think"], cut["panic"]), (cut["dad_listen"], cut["phone"])]
+    dead = [(S["s12"]["start"] + 0.04, S["s12"]["words"][0]["start"] - 0.03)]
+    return {"sfx": sfx, "music": music, "rooms": rooms, "dead_air": dead}
+
+
 # ------------------------------------------------------------------------------------------------ build
 
 def build(ep: Episode, verbose=True) -> dict:
@@ -218,56 +314,20 @@ def build(ep: Episode, verbose=True) -> dict:
             y = D.lp(y, 5200)                          # off-screen: a little duller
         place(dlg, y, s["audio_start"])
 
+    # ---------------------------------------------------------------- plan: the episode's own sound_plan, else the V1 plan
+    import sys
+    plan_d = scene.sound_plan(ctx, sys.modules[__name__]) if hasattr(scene, "sound_plan") else _v1_plan(ctx, scene, cut)
+
     # ---------------------------------------------------------------- SFX lane
     fxb = np.zeros((N + SR * 5, 2), np.float32)
-    P = lambda x, at, g=0.0, p=0.0: place(fxb, x, at, g, p)
-    # s01 hook: smash-in hit on frame 0 (no silence at the start), VS whoosh, boss reveal = odaiko + bass drop
-    P(taiko("odaiko", 0.9, 1), 0.0, -6)
-    P(D.whoosh(0.5, 3), cut["vs"] - 0.32, -10)
-    P(taiko("nagado", 0.8, 2), cut["vs"], -8)
-    P(taiko("odaiko", 1.0, 3), cut["reveal"], -7)
-    P(D.bass_drop(2.0, 5), cut["reveal"], -11)
-    # s02 sparkle on "love me"
-    P(ding(), w("s02", "love"), -16, 0.3)
-    # s03 snap-pan whoosh onto the potato
-    P(D.whoosh(0.55, 7), ctx.we("s03", "this") - 0.12, -9)
-    # s04 cutlery clink as the potato lands
-    P(D._metal([2900, 4400, 6900], [0.18, 0.12, 0.06], 0.4, [1, .5, .3], 9) * 0.6, cut["pot_table"] + 0.18, -20, 0.2)
-    # s05 three punch-ins + low sting on "po-ta-to"
-    s0, s1 = w("s05", 1), ctx.we("s05", 1)
-    for i in range(3):
-        P(taiko("shime", 0.6 + 0.15 * i, 10 + i), s0 + (s1 - s0) * i / 3, -12)
-    P(D.bass_drop(1.4, 13), s1 + 0.05, -16)
-    # s07 record-scratch freeze + downward gliss as the meter drains
-    P(scratch(), cut["freeze"] - 0.04, -8)
-    P(gliss_down(), w("s07", 3), -13)
-    # s08 low drums: entry + on "potato"
-    P(taiko("odaiko", 0.7, 20), cut["dad_close"], -9)
-    P(taiko("nagado", 0.9, 21), w("s08", "potato"), -8)
-    # s09 panic snap: impact whoosh
-    P(D.whoosh(0.4, 22), cut["panic"] - 0.25, -8)
-    P(taiko("nagado", 0.9, 23), cut["panic"], -7)
-    # s10 the bite
-    P(crunch(), w("s10", "bite"), -5)
-    P(D.bass_drop(1.6, 24), w("s10", "bite"), -12)
-    # s11 sweat drop plip
-    P(tiny_drip(), S["s11"]["audio_end"] + 0.1, -18, -0.3)
-    # s12 OUT. OF. MY. HOUSE. — one hit per word, getting bigger; HOUSE gets the boom
-    for i, ww in enumerate(S["s12"]["words"][:4]):
-        P(taiko("odaiko" if i % 2 == 0 else "nagado", 0.75 + 0.08 * i, 30 + i), ww["start"], -14 + i)
-    P(D.card_boom(3.0, 34), S["s12"]["words"][3]["start"] + 0.05, -13)
-    # s13 message pops
-    for i, (sid, word, mine, _t) in enumerate(scene.CHAT):
-        P(pop(1050 if mine else 820, i), w(sid, word), -14, 0.2 if mine else -0.2)
-    # s14 FAILED stamp + result sting
-    P(D.stamp_thunk(), w("s14", "failed"), -4)
-    P(victory_sting(), cut["boss_card"], -9)
+    for x, at, g, p in plan_d["sfx"]:
+        place(fxb, x, at, g, p)
     fxb = fxb[:N]
 
     # ---------------------------------------------------------------- room tone under the dinner scenes (not the boss arena)
     room = np.zeros((N, 2), np.float32)
     rt = room_tone(total)
-    for a, b in [(cut["boy_think"], cut["panic"]), (cut["dad_listen"], cut["phone"])]:
+    for a, b in plan_d["rooms"]:
         seg = rt[int(a * SR):int(b * SR)].copy()
         seg = D.fade(seg, 0.05, 0.05)
         place(room, seg, a, ROOM_DB + 20)
@@ -275,13 +335,7 @@ def build(ep: Episode, verbose=True) -> dict:
 
     # ---------------------------------------------------------------- music: sparse, sectioned, hard comic drops
     mus = np.zeros((N + SR * 6, 2), np.float32)
-    plan = [
-        ("taiko_war", 0.0, cut["boy_think"], -1.0, 0.05),
-        ("pluck", cut["boy_think"], cut["girl_close"], -4.0, 0.03),          # music DROPS on "Babe."
-        ("temple_dread", cut["freeze"] + 0.3, cut["panic"], -2.0, 0.25),
-        ("shamisen_chase", cut["panic"], cut["dad_listen"], -5.0, 0.02),
-        ("koto_grief", cut["phone"], cut["failed"], -6.0, 0.2),
-    ]                                                                       # s11-s12: dead air on purpose; s14: the sting
+    plan = plan_d["music"]
     for name, a, b, g, fin in plan:
         dur = b - a
         x = pluck_bed(dur) if name == "pluck" else cue(name, dur, 3)[: int(dur * SR)]
@@ -301,11 +355,14 @@ def build(ep: Episode, verbose=True) -> dict:
     stems = {"dialogue": dlg, "sfx": fxb, "music": mus, "room": room}
     gains = {"dialogue": 0.0, "sfx": -1.5, "music": 1.0, "room": 6.0}
     mix = sum(stems[k] * D.db(gains[k]) for k in stems)
-    # dead air before the shout: guarantee real silence (no tails) in [s12 start + 0.04, first word - 0.02]
-    a, b = int((S["s12"]["start"] + 0.04) * SR), int((S["s12"]["words"][0]["start"] - 0.03) * SR)
-    ramp = np.linspace(1, 0, int(0.04 * SR))[:, None]
-    mix[a - len(ramp):a] *= ramp
-    mix[a:b] = 0.0
+    # dead air (e.g. before the shout): guarantee real silence, no tails, with a 40 ms ramp into it
+    dead = 0
+    for ta, tb in plan_d["dead_air"]:
+        a, b = int(ta * SR), int(tb * SR)
+        ramp = np.linspace(1, 0, int(0.04 * SR))[:, None]
+        mix[a - len(ramp):a] *= ramp
+        mix[a:b] = 0.0
+        dead += b - a
     gen = ep.gen / "audio"
     gen.mkdir(parents=True, exist_ok=True)
     for k, x in stems.items():
@@ -315,7 +372,7 @@ def build(ep: Episode, verbose=True) -> dict:
     m = AD.loudnorm_two_pass(gen / "premaster.wav", gen / "mix.wav", offset_db=MIX_TARGET_LUFS - AD.LOUD_I)
     rep = {"target_lufs": MIX_TARGET_LUFS, "loudnorm": m, "verify": verify(gen / "mix.wav"), "gains_db": gains,
            "music_plan": [(n, round(a, 3), round(b, 3)) for n, a, b, *_ in plan],
-           "dead_air_before_shout_s": round((b - a) / SR, 3)}
+           "dead_air_s": round(dead / SR, 3)}
     (gen / "mix_report.json").write_text(json.dumps(rep, indent=2))
     if verbose:
         print(json.dumps(rep["verify"], indent=2))

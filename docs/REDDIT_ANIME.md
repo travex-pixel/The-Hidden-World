@@ -97,3 +97,45 @@ python -m copycat.reddit_anime.build   potato-001 --draft  # 540x960 preview
 python -m copycat.reddit_anime.build   potato-001          # 1080x1920 final + captions + deliverables
 python -m pytest tests/test_reddit_anime.py
 ```
+
+## V2 (potato-001-v2): from slideshow to a limited-animation episode
+
+V1 is the baseline and is still built unchanged by `build potato-001`. Its audio path is byte-identical (the hashes of the premaster, SFX and music match). V2 is a separate episode (`episodes/potato-001-v2`) with its own scene module (`scenes/potato_001_v2.py`). It reuses the same compositor, captions, Fish free-model voices, NumPy SFX/music and FFmpeg pipeline. The engine was not rebuilt; the new behaviour lives in three additive layers.
+
+### 1. `anim.py`: limited-animation layer (reusable)
+| helper | what it does | notes |
+|---|---|---|
+| `held(t, n)` | quantises time to holds on twos or threes | every motion goes through it, so the cut reads as cel animation, not floaty tweening |
+| `breathe(t, amp≈0.4 %, period, on=3)` | stepped torso Y-scale only | no bobbing of the whole sprite |
+| `blinks(t, seed)` | deterministic blink track: half, closed, closed, half; with occasional doubles | seeded per character, so re-renders match |
+| `EyeRig` / `_eyelid` | paints eyelids over the eye boxes of a base sprite | uses skin colour sampled from the eye interior, with one tapered lid line; only for sprites whose eyes are open (not on closed-eye or crying sprites) |
+| `accent(t, t0)` | anticipation (squash back) → snap → settle | use on the first stressed word of a line |
+| `recoil(t, t0)` | reaction push-back and tilt | for being shouted at |
+| `tremble(f, amp, every=2)` | stepped embarrassment or fear shake | random offsets on every 2nd frame, never sinusoidal |
+| `Puppet` / `Pose` | one call draws base, blink, mouth, breath and transforms | the pose gives scale, the face anchor and the torso line for table occlusion |
+| `aura`, `glow_asset`, `eye_glow`, `embers`, `shadow_top` | villain power-up FX driven by one intensity `k` | ramp `k` per stressed word ("OUT! OF! MY! HOUSE!") |
+
+**Rule of thumb:** characters are still between beats and move only on accents. Never add continuous sin-wave bobbing.
+
+### 2. Mouth timing v2 (`production.mouth_method = "v2"`)
+Cues still come from each line's **own dry track** (never the mix). `mouth.articulate` adds syllable closures: when the short-window RMS falls below 0.62× the neighbouring peaks inside an open run, the mouth steps down one state for one frame. `mouth_lead_frames` (default 1) then opens the mouth a frame before the sound, which is the standard animation lead. The mouth stays three-state.
+
+### 3. Scene-owned sound design (`sound_plan(ctx, L)`)
+A scene module can return `{sfx, music, rooms, dead_air}` with times taken from manifest word timings. `audio.build` then mixes from that plan; scenes without one fall back to the V1 plan. This lets comedy silence (the freeze beat, `dead_air`) and impact sounds land exactly on the words. New procedural SFX: `clink`, `wobble`, `sting`, `rumble`, `power_charge`.
+
+### Staging vocabulary used in V2 (all from existing sprites)
+VS cold open with the hook text · boss reveal · two-shot with the potato in the foreground and the table strip occluding the torsos (contact shadows) · whip pan · over-the-shoulder shots (a blurred, darkened foreground character via `blurred_pose`) · extreme eye close-up (crop at about 4–5× with a stepped punch-in) · freeze frame with the draining meter · low-angle villain with an anger mark · impact frame on the bite · pastel "food critic" backdrop · gloom lines · power-up with aura and embers · phone chat with bubbles keyed to words · result card. `zoom()` is applied before captions, so subtitles never scale.
+
+The off-screen mother is a voice over a reaction shot. No production labels are shown (`caption_label: {}`).
+
+### Reuse in the Naruto What-If engine
+`anim.py` depends only on the `fx.Canvas`/`render.Asset` API that both modes share, so it can be copied as is. Port in this order:
+1. `held`, `blinks` and `EyeRig`. These give the biggest "alive" gain for the least effort.
+2. `accent` and `recoil` on shouted lines.
+3. `aura`/`eye_glow` for power-ups, which suits that genre.
+4. `sound_plan`, so fights get beat-locked SFX.
+
+Do not merge into the Naruto branch; cherry-pick the file instead.
+
+### V2 result
+35.83 s (V1: 46.33 s) · 18 cuts (V1: ~8 holds) · −15.0 LUFS / −1.1 dBTP · no black segments · all Fish lines on the free model (credit unchanged).

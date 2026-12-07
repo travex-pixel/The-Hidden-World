@@ -68,9 +68,11 @@ def voice_meta(voice_id: str) -> dict:
     return r.json()
 
 
-def decode48(path: Path, post_fx: str = "") -> np.ndarray:
+def decode48(path: Path, post_fx: str = "", max_pause_ms: int = 520) -> np.ndarray:
+    """Decode to 48 kHz mono; internal pauses longer than max(700, max_pause_ms) are shortened to max_pause_ms (comedy edits
+    want tighter pauses than drama: production.json lines.<sid>.max_pause_ms)."""
     x = FA.decode_pcm(path, SR)
-    x = VC.compress_silences(x, SR, long_ms=700, to_ms=520)
+    x = VC.compress_silences(x, SR, long_ms=min(700, max_pause_ms + 120), to_ms=max_pause_ms)
     x = VC.trim_edges(x, SR, keep=0.03)
     if post_fx:
         from copycat.audio_drama import _fx_pipe
@@ -190,7 +192,7 @@ def synth(ep: Episode, use_piper: bool = False, log=print) -> dict:
             for k, t in enumerate(temps):
                 mp3 = client.synth(f"{ep.id}_{sid}_t{k}", text, vid, speed=float(ln.get("speed", 1.0)), temperature=t,
                                    voice_label=cast[spk].get("title"))
-                x = decode48(mp3, ln.get("post_fx", ""))
+                x = decode48(mp3, ln.get("post_fx", ""), int(ln.get("max_pause_ms", 520)))
                 m = measure(x, caption)
                 takes.append({"x": x, "m": m, "take": k, "src": str(mp3), "temperature": t})
         pick = choose_take(takes, ln, role)

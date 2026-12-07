@@ -84,6 +84,30 @@ def cues_from_audio(x: np.ndarray, sr: int, fps: int = 30, shout: bool = False, 
     return out
 
 
+def articulate(states: list[int], x: np.ndarray, sr: int, fps: int = 30, lead: int = 1, dip: float = 0.62, win: float = 0.025) -> list[int]:
+    """v2 refinement (limited-animation lip flap): (1) open ``lead`` frame(s) BEFORE the sound, as hand-timed anime does, so the
+    mouth never lags the voice; (2) at syllable boundaries inside a held-open run (a short-window RMS minimum that drops below
+    ``dip`` x the neighbouring peaks) step down one state for a single frame, so long vowels chatter per syllable instead of
+    freezing open. Deterministic; dwell is kept (a dip frame is always followed by >= 2 open frames)."""
+    s = list(states)
+    n = len(s)
+    if n < 4:
+        return s
+    r = frame_rms(x, sr, fps, win)[:n]
+    for i in range(2, n - 2):
+        if s[i] == CLOSED or s[i - 1] == CLOSED or s[i + 1] == CLOSED:
+            continue
+        lo = r[i]
+        pk = min(r[max(0, i - 3):i].max(), r[i + 1:i + 4].max())
+        if lo < r[i - 1] and lo <= r[i + 1] and pk > 0 and lo < dip * pk and s[i - 2] != CLOSED and i + 2 < n and s[i + 2] != CLOSED:
+            if not (i >= 1 and s[i - 1] != states[i - 1]):           # no two dips in a row
+                s[i] = s[i] - 1
+    if lead > 0:                                                         # shift earlier, keep the clip length
+        s = s[lead:] + [CLOSED] * lead
+        s[-1] = CLOSED
+    return s
+
+
 def apply_overrides(states: list[int], overrides: list[dict]) -> list[int]:
     s = list(states)
     for o in overrides or []:

@@ -45,7 +45,8 @@ class Asset:
 
     def draw(self, cv: fx.Canvas, scale: float, at, anchor, rot=0.0, alpha=1.0, mode="over"):
         """scale = design px per SOURCE px; anchor in SOURCE px."""
-        cv.draw(self.spr, scale / self.up, at, (anchor[0] * self.up, anchor[1] * self.up), rot, alpha, mode)
+        sc = (scale[0] / self.up, scale[1] / self.up) if isinstance(scale, (tuple, list)) else scale / self.up
+        cv.draw(self.spr, sc, at, (anchor[0] * self.up, anchor[1] * self.up), rot, alpha, mode)
 
 
 def upscale(rgba: np.ndarray, f: float) -> np.ndarray:
@@ -95,6 +96,7 @@ class Assets:
     def __init__(self, ep: Episode, hires: bool):
         up = 2.0 if hires else 1.0
         self.ep = ep
+        self.up = up
         cues = json.loads((ep.gen / "mouth_cues.json").read_text())
         self.cues = CueTrack(cues)
         spk = {"boy_nervous": "boy", "boy_panic": "boy", "girl_embarrassed": "girl", "dad_angry": "dad"}

@@ -51,10 +51,12 @@ class Canvas:
         self.img = np.zeros((H, W, 3), np.float32)
 
     def M(self, scale=1.0, rot_deg=0.0, at=(0, 0), anchor=(0, 0)):
-        """Affine sprite px -> canvas px: sprite point `anchor` lands on design point `at`, scaled (design px per sprite px)."""
-        s = scale * self.r
+        """Affine sprite px -> canvas px: sprite point `anchor` lands on design point `at`, scaled (design px per sprite px).
+        `scale` may be a number or (sx, sy) for squash & stretch."""
+        sx, sy = (scale if isinstance(scale, (tuple, list)) else (scale, scale))
+        sx, sy = sx * self.r, sy * self.r
         c, sn = math.cos(math.radians(rot_deg)), math.sin(math.radians(rot_deg))
-        A = np.array([[s * c, -s * sn], [s * sn, s * c]])
+        A = np.array([[c, -sn], [sn, c]]) @ np.diag([sx, sy])         # rotate after a (possibly non-uniform) squash/stretch
         t = np.array(at, float) * self.r - A @ np.array(anchor, float)
         return np.hstack([A, t[:, None]])
 
@@ -241,6 +243,22 @@ def mark(text="!", size=190, fill=(255, 214, 64), stroke=(25, 12, 10), rot=0) ->
     def p(d, s):
         d.text((w * s / 2, h * s / 2), text, font=f, fill=fill + (255,), anchor="mm", stroke_width=int(9 * s), stroke_fill=stroke + (255,))
     return _icon(w, h, p)
+
+
+@lru_cache(maxsize=None)
+def sparkle(size=90, fill=(255, 244, 170), edge=(255, 255, 255)) -> Sprite:
+    """Four-point anime sparkle (drawn, so it never depends on a font having the glyph)."""
+    def p(d, s):
+        c, R, r = size * s / 2, size * s * 0.48, size * s * 0.11
+        pts = []
+        for i in range(8):
+            a = math.pi / 4 * i - math.pi / 2
+            rr = R if i % 2 == 0 else r
+            pts.append((c + rr * math.cos(a), c + rr * math.sin(a)))
+        d.polygon(pts, fill=tuple(edge) + (255,))
+        pts2 = [(c + (x - c) * 0.72, c + (y - c) * 0.72) for x, y in pts]
+        d.polygon(pts2, fill=tuple(fill) + (255,))
+    return _icon(size, size, p)
 
 
 @lru_cache(maxsize=None)
