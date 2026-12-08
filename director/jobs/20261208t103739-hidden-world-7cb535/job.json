@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "script",
+  "stage": "validation",
   "createdAt": "2026-12-08T10:37:39.508Z",
-  "updatedAt": "2026-12-08T10:38:33.778Z",
+  "updatedAt": "2026-12-08T10:38:35.710Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -136,6 +136,23 @@
       "outputs": {
         "workingCopy": "director/jobs/20261208t103739-hidden-world-7cb535/work/episode"
       }
+    },
+    "validation": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:38:35.665Z",
+      "finishedAt": "2026-12-08T10:38:35.707Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "schema OK"
+      },
+      "outputs": {
+        "ok": true,
+        "id": "ep004-compliment-deadline",
+        "scenes": 9,
+        "sources": 0
+      }
     }
   },
   "plan": {
@@ -204,7 +221,7 @@
       "Fiction notice present in the package; claim/source status recorded; editorial score recorded as non-gating."
     ]
   },
-  "steps": 4,
+  "steps": 5,
   "correctionCycles": 0,
   "usage": {
     "reasonerCalls": 2,
