@@ -11,10 +11,10 @@
     "editorialGate": true,
     "editorialReview": true
   },
-  "status": "running",
-  "stage": "package",
+  "status": "awaiting_approval",
+  "stage": "approval",
   "createdAt": "2026-12-08T10:49:37.894Z",
-  "updatedAt": "2026-12-08T10:54:40.254Z",
+  "updatedAt": "2026-12-08T10:54:42.131Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -201,6 +201,10 @@
       "outputs": {
         "package": "director/jobs/20261208t104937-hidden-world-4afc2c/package/package.json"
       }
+    },
+    "approval": {
+      "status": "waiting",
+      "since": "2026-12-08T10:54:42.131Z"
     }
   },
   "plan": {
