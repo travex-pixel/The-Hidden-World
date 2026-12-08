@@ -15,6 +15,7 @@ import { Engine } from '../core/engine.mjs';
 import { makeReasoner } from '../reasoners/index.mjs';
 
 const TMP = mkdtempSync(join(tmpdir(), 'director-unit-'));
+mkdirSync(join(REPO_ROOT, 'director', 'jobs-test'), { recursive: true });
 process.env.DIRECTOR_MEMORY_DIR = join(TMP, 'memory');
 const baseConfig = () => ({
   spending: { extraSpendLimitUsd: 0, allowPaidApi: false },
@@ -151,9 +152,11 @@ test('technical and editorial correction budgets are separate', async () => {
     correction: (job) => { const k = job.pendingCorrection.every((f) => f.kind === 'editorial') ? 'editorial' : 'technical'; job.correctionCycles++; (job.cycles ||= { technical: 0, editorial: 0 })[k]++; job.pendingCorrection = null; for (const s of ['render', 'qa']) job.stages[s] = { status: 'invalidated', attempts: 0 }; return { status: 'ok' }; },
   });
   const done = await engine(store, a).run(j.id);
-  assert.equal(done.status, 'escalated');
+  assert.equal(done.status, 'awaiting_approval', 'editorial misses are handed to the human at the approval gate');
   assert.deepEqual(done.cycles, { technical: 2, editorial: 2 });
-  assert.match(done.escalation.reason, /editorial/);
+  assert.equal(done.quality.needsHumanReview, true);
+  assert.match(done.quality.editorialHandoff, /editorial/);
+  assert.ok(a.calls.includes('package'));
 });
 
 test('a successful targeted correction continues to package', async () => {

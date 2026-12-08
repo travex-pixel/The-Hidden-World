@@ -87,12 +87,16 @@ export class Engine {
         const kind = (res.findings || []).every((f) => f.kind === 'editorial') ? 'editorial' : 'technical';
         const used = (job.cycles ||= { technical: 0, editorial: 0 })[kind];
         if (used >= this.config.limits.maxCorrectionCycles + ((job.extraCycles || {})[kind] || 0)) {
+          if (kind === 'editorial') return this.#editorialHandoff(job, `editorial score still below target after ${used} editorial correction cycle(s)`);
           st.status = 'failed_qa';
           return this.#escalate(job, `${kind} QA still failing after ${used} ${kind} correction cycle(s)`, res);
         }
         job.pendingCorrection = res.findings; this.store.save(job); return 'continue';
       }
-      if (res.status === 'escalate') { st.status = 'escalated'; return this.#escalate(job, res.reason || 'adapter requested human review', res); }
+      if (res.status === 'escalate') {
+        if (stage === 'correction' && (res.findings || []).length && res.findings.every((f) => f.kind === 'editorial')) { st.status = 'done'; return this.#editorialHandoff(job, res.reason || 'no further editorial correction proposed'); }
+        st.status = 'escalated'; return this.#escalate(job, res.reason || 'adapter requested human review', res);
+      }
       if (['invalid', 'invalid_arguments', 'invalid_tool', 'blocked', 'missing_credentials', 'unavailable', 'budget_exceeded'].includes(res.status)) {
         st.status = 'failed'; break; // hard gates: retrying cannot help
       }
@@ -103,6 +107,17 @@ export class Engine {
     this.store.save(job);
     this.store.log(job.id, { type: 'job_failed', stage });
     return 'stop';
+  }
+
+  /** Editorial target missed after the allowed cycles: technical gates have passed,
+   *  so package it and hand the editorial call to the human at the approval gate. */
+  #editorialHandoff(job, reason) {
+    job.pendingCorrection = null;
+    job.stages.qa = { ...(job.stages.qa || {}), status: 'done', editorialHandoff: reason };
+    job.quality = { ...(job.quality || {}), needsHumanReview: true, editorialHandoff: reason };
+    this.store.save(job); this.store.log(job.id, { type: 'editorial_handoff', reason });
+    this.out(`⚑  ${reason}: packaging for human editorial review (not recommended for publication)`);
+    return 'continue';
   }
 
   #escalate(job, reason, res) {
