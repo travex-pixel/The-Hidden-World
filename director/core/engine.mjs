@@ -86,13 +86,14 @@ export class Engine {
         st.status = 'failed_qa'; st.outputs = res.outputs;
         const kind = (res.findings || []).every((f) => f.kind === 'editorial') ? 'editorial' : 'technical';
         const used = (job.cycles ||= { technical: 0, editorial: 0 })[kind];
-        if (used >= this.config.limits.maxCorrectionCycles) {
+        if (used >= this.config.limits.maxCorrectionCycles + ((job.extraCycles || {})[kind] || 0)) {
+          st.status = 'failed_qa';
           return this.#escalate(job, `${kind} QA still failing after ${used} ${kind} correction cycle(s)`, res);
         }
         job.pendingCorrection = res.findings; this.store.save(job); return 'continue';
       }
-      if (res.status === 'escalate') return this.#escalate(job, res.reason || 'adapter requested human review', res);
-      if (['invalid', 'blocked', 'missing_credentials', 'unavailable', 'budget_exceeded'].includes(res.status)) {
+      if (res.status === 'escalate') { st.status = 'escalated'; return this.#escalate(job, res.reason || 'adapter requested human review', res); }
+      if (['invalid', 'invalid_arguments', 'invalid_tool', 'blocked', 'missing_credentials', 'unavailable', 'budget_exceeded'].includes(res.status)) {
         st.status = 'failed'; break; // hard gates: retrying cannot help
       }
       st.status = 'failed';

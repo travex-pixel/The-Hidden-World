@@ -104,7 +104,7 @@ export function createAdapter({ store, config }) {
     description: 'Render an episode directory with the unmodified pipeline. Returns MP4 path, checksum and verify report.',
     input: { type: 'object', properties: {
       dir: { type: 'string' }, out: { type: 'string' }, quality: { enum: ['preview', 'final'] },
-      seed: { type: 'integer', minimum: 1, maximum: 999999 }, reuseVideo: { type: 'boolean' }, timeoutSec: { type: 'integer', minimum: 10, maximum: 7200 },
+      seed: { type: 'integer', minimum: 1, maximum: 999999 }, reuseVideo: { type: 'boolean' }, timeoutSec: { type: 'integer', minimum: 1, maximum: 7200 },
     }, required: ['dir', 'out', 'quality'], additionalProperties: false },
     output: { type: 'object', required: ['mp4', 'sha256', 'verify'] },
     run: async (a) => render(a),
@@ -340,7 +340,7 @@ export function createAdapter({ store, config }) {
       const res = await engine.ask(job, {
         role: findings.some((f) => f.kind === 'editorial') ? 'creative' : 'director', purpose: 'correction plan',
         task: 'Create a targeted correction plan. Fix exactly the failing findings with the fewest operations from the allowed list. Do not rebuild the episode. For technical defects, a scene that differs from the approved source is the prime suspect. Distinguish technical fixes from editorial changes.',
-        input: { findings, allowedOperations: allowed, scenesDifferingFromSource: differs, cycle: job.correctionCycles + 1, maxCycles: config.limits.maxCorrectionCycles, lessons: recentLessons() },
+        input: { findings, correctionKind: kindOf(findings), cycleOfThisKind: ((job.cycles || {})[kindOf(findings)] || 0) + 1, maxCyclesOfThisKind: config.limits.maxCorrectionCycles + ((job.extraCycles || {})[kindOf(findings)] || 0), scoreThreshold: config.quality.publishThreshold, lessons: recentLessons(), scenesDifferingFromSource: differs, allowedOperations: allowed },
         schema: { type: 'object', additionalProperties: false, required: ['diagnosis', 'operations', 'expectedEffect'], properties: {
           diagnosis: { type: 'string', maxLength: 1200 }, expectedEffect: { type: 'string', maxLength: 600 },
           operations: { type: 'array', maxItems: 6, items: { type: 'object', additionalProperties: false, required: ['op', 'args', 'reason'], properties: { op: { enum: Object.keys(OPERATIONS) }, args: { type: 'object' }, reason: { type: 'string', maxLength: 400 } } } } } },
@@ -360,7 +360,7 @@ export function createAdapter({ store, config }) {
         if (!r.ok) return { status: 'escalate', reason: `correction ${op.op} failed: ${r.errors.join('; ')}`, findings };
       }
       job.correctionCycles++;
-      const kind = findings.every((f) => f.kind === 'editorial') ? 'editorial' : 'technical';
+      const kind = kindOf(findings);
       (job.cycles ||= { technical: 0, editorial: 0 })[kind]++;
       const audioOnly = applied.every((a) => a.result?.scope === 'audio');
       const n = job.correctionCycles;
@@ -400,6 +400,7 @@ export function createAdapter({ store, config }) {
         video: { path: job.artifacts.render.mp4, sha256: job.artifacts.render.sha256, quality: job.options.quality || 'preview' },
         thumbnail: fr.ok ? { path: rel(thumb), at: res.output.thumbnailAt } : { error: fr.errors },
         quality: job.quality, qaReport: job.artifacts.lastQa,
+        recommendation: recommendation(job),
         publication: { status: 'NOT PUBLISHED', requires: 'explicit human approval (director approve <job>) and then the existing upload-youtube workflow', privacyDefault: 'private' },
         rights: ['Voices: approved commercially usable Piper voices (pipeline/voices.py)', 'Music/SFX: generated in-repo (pipeline/audio.py)'],
       };
@@ -448,10 +449,23 @@ export function createAdapter({ store, config }) {
     const f = join(memoryRoot(), 'lessons.jsonl');
     for (const c of pending) {
       c.awaitingVerdict = false;
-      c.verdict = findings.some((x) => x.severity === 'critical') ? 'did_not_fix' : 'fixed_technical';
-      appendFileSync(f, JSON.stringify({ at: new Date().toISOString(), job: job.id, adapter: 'hidden-world', episode: job.target, cycle: c.cycle, operations: c.operations, verdict: c.verdict, editorialAfter: editorial.total ?? null }) + '\n');
+      const prev = (job.artifacts.qaReports || []).length >= 2 ? JSON.parse(readFileSync(join(REPO_ROOT, job.artifacts.qaReports.at(-2)), 'utf8')).editorial?.total ?? null : null;
+      if (c.kind === 'editorial') c.verdict = editorial.total == null || prev == null ? 'editorial_unmeasured' : editorial.total > prev ? `editorial_improved ${prev}→${editorial.total}` : editorial.total < prev ? `editorial_worse ${prev}→${editorial.total}` : `editorial_no_change ${prev}`;
+      else c.verdict = findings.some((x) => x.severity === 'critical') ? 'did_not_fix' : 'fixed_technical';
+      appendFileSync(f, JSON.stringify({ at: new Date().toISOString(), job: job.id, adapter: 'hidden-world', episode: job.target, cycle: c.cycle, kind: c.kind, operations: c.operations, verdict: c.verdict, editorialAfter: editorial.total ?? null }) + '\n');
     }
   }
+  function recommendation(job) {
+    const q = job.quality || {}; const t = config.quality.publishThreshold; const why = [];
+    if (!q.technicalPass) why.push('technical QA has not passed');
+    if (q.editorialScore == null) why.push('no editorial score');
+    else if (q.editorialScore < t) why.push(`editorial score ${q.editorialScore} is below the ${t} target`);
+    if (q.needsHumanReview) why.push('some criteria were not assessable: human review needed');
+    if (job.editorialOverride) why.push(`editorial gate overridden by ${job.editorialOverride.by}`);
+    if ((job.options.quality || 'preview') === 'preview') why.push('preview render (540x960): re-render with --quality final before publishing');
+    return { recommendPublication: why.length === 0, reasons: why };
+  }
+  function kindOf(findings) { return findings.length && findings.every((f) => f.kind === 'editorial') ? 'editorial' : 'technical'; }
   function scenesDifferingFromSource(src, dst) {
     const a = JSON.parse(readFileSync(join(src, 'episode.json'), 'utf8')), b = JSON.parse(readFileSync(join(dst, 'episode.json'), 'utf8'));
     const byId = Object.fromEntries(a.scenes.map((s) => [s.id, JSON.stringify(s)]));

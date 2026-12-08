@@ -21,6 +21,8 @@ const HELP = `DIRECTOR - autonomous production orchestrator
   director cancel <job>        Ask a running job to stop at the next stage boundary.
   director approve <job> --by <name> [--note "..."]   Record human approval (does NOT upload).
   director reject <job> --by <name> --note "..."      Record rejection.
+  director resolve <job> --by <name> --decision accept-editorial|retry-editorial|retry-technical [--note ...]
+        Settle an escalated job (accept-editorial: package despite the score; never skips technical gates).
   director adapters            List connected and planned production engines.
   director tools [<adapter>]   List structured tool contracts.
   director tool <adapter> <tool> '<json-args>'   Call one tool directly (validated).
@@ -100,6 +102,27 @@ async function main() {
       store.save(j); store.log(j.id, { type: cmd === 'approve' ? 'approved' : 'rejected', by: j.approval.by, note: j.approval.note });
       if (config.persistence.gitCheckpoint) await checkpoint(j, cmd, config, store.dir(j.id));
       say(`${cmd}d by ${j.approval.by}. ${cmd === 'approve' ? 'Nothing was uploaded: publishing stays a separate, manual step (upload-youtube workflow).' : ''}`);
+      return 0;
+    }
+    case 'resolve': {
+      // Human resolution of an escalated job. Never approves publication.
+      const j = store.get(pos[1]);
+      if (j.status !== 'escalated') throw usage(`job is ${j.status}; only escalated jobs can be resolved`);
+      if (!flags.by || flags.by === true) throw usage('resolve needs --by <your name>');
+      const decision = flags.decision;
+      const record = { by: String(flags.by), decision, note: flags.note || null, at: new Date().toISOString(), scoreAtDecision: j.quality?.editorialScore ?? null };
+      if (decision === 'accept-editorial') {
+        if (!j.quality?.technicalPass) throw usage('technical QA has not passed: an editorial override cannot skip a technical defect');
+        j.editorialOverride = record; j.pendingCorrection = null;
+        j.stages.qa = { ...(j.stages.qa || {}), status: 'done', override: record };
+        delete j.stages.correction;
+      } else if (decision === 'retry-editorial' || decision === 'retry-technical') {
+        const k = decision.split('-')[1]; (j.extraCycles ||= {})[k] = ((j.extraCycles || {})[k] || 0) + 1;
+        j.stages.qa = { status: 'invalidated', attempts: 0 }; delete j.stages.correction; j.pendingCorrection = null;
+      } else throw usage('--decision must be accept-editorial, retry-editorial or retry-technical');
+      (j.resolutions ||= []).push(record); j.status = 'paused'; delete j.escalation;
+      store.save(j); store.log(j.id, { type: 'resolved', ...record });
+      say(`recorded ${decision} by ${record.by}; run  director resume ${j.id}`);
       return 0;
     }
     case 'adapters': emit({ connected: Object.fromEntries(Object.entries(ADAPTERS).map(([k, m]) => [k, m.descriptor])), planned: PLANNED });

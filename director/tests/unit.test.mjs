@@ -267,3 +267,20 @@ test('no code path in DIRECTOR uploads or publishes', () => {
   const out = spawnSync('grep', ['-rlE', 'youtube_upload|videos\\.insert|upload-youtube.yml.*dispatch|gh workflow run', join(REPO_ROOT, 'director'), '--include=*.mjs', '--include=*.py', '--exclude-dir=tests', '--exclude-dir=node_modules'], { encoding: 'utf8' }).stdout.trim();
   assert.equal(out, '', `unexpected upload references: ${out}`);
 });
+
+test('resolve: only escalated jobs; accept-editorial refused while a technical defect is open', () => {
+  const jobs = mkdtempSync(join(REPO_ROOT, 'director', 'jobs-test', 'unit-'));
+  const store = new JobStore(jobs);
+  const env = { ...process.env, DIRECTOR_JOBS_DIR: jobs, DIRECTOR_NO_GIT: '1' };
+  const cli = (...a) => spawnSync('node', [join(REPO_ROOT, 'director/bin/director.mjs'), ...a], { env, encoding: 'utf8' });
+  const j = store.create({ ...spec('ep-res'), adapter: 'hidden-world' });
+  assert.equal(cli('resolve', j.id, '--by', 't', '--decision', 'accept-editorial').status, 2);
+  j.status = 'escalated'; j.quality = { technicalPass: false }; store.save(j);
+  assert.match(cli('resolve', j.id, '--by', 't', '--decision', 'accept-editorial').stderr, /technical QA has not passed/);
+  j.quality.technicalPass = true; store.save(j);
+  assert.equal(cli('resolve', j.id, '--by', 't', '--decision', 'accept-editorial').status, 0);
+  const after = store.get(j.id);
+  assert.equal(after.status, 'paused'); assert.equal(after.stages.qa.status, 'done'); assert.equal(after.editorialOverride.by, 't');
+  assert.notEqual(after.status, 'approved', 'resolving never approves publication');
+  rmSync(jobs, { recursive: true, force: true });
+});

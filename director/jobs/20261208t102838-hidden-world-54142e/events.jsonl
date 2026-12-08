@@ -56,3 +56,5 @@
 {"at":"2026-12-08T10:36:12.272Z","type":"reasoner_call","role":"creative","purpose":"correction plan","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":8271,"outputTokens":771,"notionalUsd":0.0627664,"extraSpendUsd":0}}
 {"at":"2026-12-08T10:36:12.272Z","type":"stage_finished","stage":"correction","status":"escalate","errors":[],"evidence":[]}
 {"at":"2026-12-08T10:36:12.273Z","type":"escalated","reason":"planner proposed no operations"}
+{"at":"2026-12-08T10:36:14.115Z","type":"checkpoint","status":"ok","commit":"856c2a4","pushed":true}
+{"at": "2026-12-08T10:37:23.592174Z", "type": "manual_record_fix", "note": "Corrected records written by a since-fixed bug: correction stage status left 'running' on escalation; cycle-2 lesson verdict mislabelled 'fixed_technical' (editorial score unchanged at 70)."}
