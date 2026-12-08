@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "validation",
+  "stage": "render",
   "createdAt": "2026-12-08T10:28:38.679Z",
-  "updatedAt": "2026-12-08T10:31:56.513Z",
+  "updatedAt": "2026-12-08T10:33:11.856Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -152,9 +152,25 @@
       }
     },
     "render": {
-      "status": "invalidated",
-      "attempts": 0,
-      "invalidatedBecause": "correction cycle 1"
+      "status": "done",
+      "attempts": 1,
+      "invalidatedBecause": "correction cycle 1",
+      "startedAt": "2026-12-08T10:31:58.309Z",
+      "finishedAt": "2026-12-08T10:33:11.854Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "45.513s, 2.0 MB"
+      },
+      "outputs": {
+        "dir": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2",
+        "mp4": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/ep004-compliment-deadline.mp4",
+        "sha256": "744980c9bf1993f7b4ad338e50835c995fb7458de6291ac0160a4255e3d8b47a",
+        "bytes": 2020208,
+        "contactSheet": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/contact_sheet.png",
+        "script": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/script.md",
+        "reusedVideo": false
+      }
     },
     "qa": {
       "status": "invalidated",
@@ -238,7 +254,7 @@
       "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
     ]
   },
-  "steps": 9,
+  "steps": 10,
   "correctionCycles": 1,
   "usage": {
     "reasonerCalls": 4,
@@ -253,12 +269,12 @@
       "sha256": "2f87b909308201d9335ba6beebdcb0824604110922e4f5cf276f2688ed9dca03"
     },
     "render": {
-      "dir": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1",
-      "mp4": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/ep004-compliment-deadline.mp4",
-      "sha256": "667c9c7d0b2cbceb81d4bd002d1c7009700656d0a389f6f161ef28d8e2d0636e",
-      "bytes": 1937037,
-      "contactSheet": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/contact_sheet.png",
-      "script": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/script.md",
+      "dir": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2",
+      "mp4": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/ep004-compliment-deadline.mp4",
+      "sha256": "744980c9bf1993f7b4ad338e50835c995fb7458de6291ac0160a4255e3d8b47a",
+      "bytes": 2020208,
+      "contactSheet": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/contact_sheet.png",
+      "script": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/script.md",
       "reusedVideo": false
     },
     "renders": [
@@ -272,6 +288,17 @@
         "script": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/script.md",
         "reusedVideo": false,
         "at": "2026-12-08T10:31:02.140Z"
+      },
+      {
+        "n": 2,
+        "dir": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2",
+        "mp4": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/ep004-compliment-deadline.mp4",
+        "sha256": "744980c9bf1993f7b4ad338e50835c995fb7458de6291ac0160a4255e3d8b47a",
+        "bytes": 2020208,
+        "contactSheet": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/contact_sheet.png",
+        "script": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/script.md",
+        "reusedVideo": false,
+        "at": "2026-12-08T10:33:11.854Z"
       }
     ],
     "qaReports": [
