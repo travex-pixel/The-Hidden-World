@@ -13,3 +13,6 @@
 {"at":"2026-12-08T10:51:21.054Z","type":"stage_finished","stage":"validation","status":"ok","errors":[],"evidence":[]}
 {"at":"2026-12-08T10:51:22.831Z","type":"stage_started","stage":"render","attempt":1}
 {"at":"2026-12-08T10:52:32.450Z","type":"stage_finished","stage":"render","status":"ok","errors":[],"evidence":["duration 72.267s","verify all_passed=true","log: director/jobs/20261208t104937-hidden-world-4afc2c/artifacts/render-1/render.log"]}
+{"at":"2026-12-08T10:52:34.530Z","type":"stage_started","stage":"qa","attempt":1}
+{"at":"2026-12-08T10:53:11.838Z","type":"reasoner_call","role":"reviewer","purpose":"editorial scorecard","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":17226,"outputTokens":3440,"notionalUsd":0.12544860000000002,"extraSpendUsd":0}}
+{"at":"2026-12-08T10:53:11.840Z","type":"stage_finished","stage":"qa","status":"qa_failed","errors":["editorial score 71 < 85"],"evidence":[]}

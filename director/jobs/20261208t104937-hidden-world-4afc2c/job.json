@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "render",
+  "stage": "qa",
   "createdAt": "2026-12-08T10:49:37.894Z",
-  "updatedAt": "2026-12-08T10:52:32.451Z",
+  "updatedAt": "2026-12-08T10:53:11.841Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -179,6 +179,22 @@
         "script": "director/jobs/20261208t104937-hidden-world-4afc2c/artifacts/render-1/script.md",
         "reusedVideo": false
       }
+    },
+    "qa": {
+      "status": "failed_qa",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:52:34.529Z",
+      "finishedAt": "2026-12-08T10:53:11.840Z",
+      "result": {
+        "status": "qa_failed",
+        "errors": [
+          "editorial score 71 < 85"
+        ],
+        "summary": "editorial 71/100"
+      },
+      "outputs": {
+        "report": "director/jobs/20261208t104937-hidden-world-4afc2c/qa-1.json"
+      }
     }
   },
   "plan": {
@@ -253,13 +269,13 @@
       "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
     ]
   },
-  "steps": 6,
+  "steps": 7,
   "correctionCycles": 0,
   "usage": {
-    "reasonerCalls": 2,
-    "inputTokens": 37811,
-    "outputTokens": 11193,
-    "notionalUsd": 0.3852,
+    "reasonerCalls": 3,
+    "inputTokens": 55037,
+    "outputTokens": 14633,
+    "notionalUsd": 0.5106,
     "extraSpendUsd": 0
   },
   "artifacts": {
@@ -288,7 +304,11 @@
         "reusedVideo": false,
         "at": "2026-12-08T10:52:32.450Z"
       }
-    ]
+    ],
+    "qaReports": [
+      "director/jobs/20261208t104937-hidden-world-4afc2c/qa-1.json"
+    ],
+    "lastQa": "director/jobs/20261208t104937-hidden-world-4afc2c/qa-1.json"
   },
   "decisions": [
     {
@@ -306,8 +326,85 @@
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:53:11.837Z",
+      "role": "reviewer",
+      "purpose": "editorial scorecard",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
     }
   ],
   "fixtures": [],
-  "nextRenderAudioOnly": false
+  "nextRenderAudioOnly": false,
+  "quality": {
+    "technicalPass": true,
+    "critical": 0,
+    "editorialScore": 71,
+    "unassessed": [],
+    "needsHumanReview": false
+  },
+  "cycles": {
+    "technical": 0,
+    "editorial": 0
+  },
+  "pendingCorrection": [
+    {
+      "id": "editorial.hook",
+      "kind": "editorial",
+      "severity": "major",
+      "scene": null,
+      "evidence": "11: Frame 1 opens on a dense grid of 32 metronomes on a wheeled board with an 'IN STEP 32%' progress bar and a TIME-LAPSE tag. The caption 'Started at random. Then this.' sets up a concrete question. But the VO answers it within the first sentence or two ('they're all ticking together'), so the suspense is spent early. The hook also doesn't hint at the bridge, which is the real story and the bigger stake.",
+      "improvement": "Hold back the result: let the sync bar climb on screen while the VO asks 'How did they agree?' Add a one-line tease of the stakes in the first 3s, e.g. 'The same trick shut down a bridge in London.', so viewers know the metronomes lead somewhere."
+    },
+    {
+      "id": "editorial.story",
+      "kind": "editorial",
+      "severity": "major",
+      "scene": null,
+      "evidence": "16: The arc is clear: metronome mechanism (s02), control case with a solid table (s03), transfer to the Millennium Bridge (s04–s05), threshold (s06), closure and fix (s07), then a twist that questions the famous explanation (s08). The citations shown (Strogatz et al., Nature 2005; Macdonald, Proc. R. Soc. A 2009) match real sources, which builds trust. Every scene earns its place. The weak point: the twist undercuts the metronome analogy the first 22s built, and s09 never reconciles the two. 'Tiny pushes leaning the same way' works for both models but isn't said explicitly.",
+      "improvement": "Add one bridging line in s08/s09: 'Either way, the bridge was the board, and each step a nudge it passed on.' That makes the twist a deeper version of the opening idea rather than a contradiction. Mention briefly that the 2000 crowd held about 80,000 people, so 160 sounds small by comparison."
+    },
+    {
+      "id": "editorial.pacing",
+      "kind": "editorial",
+      "severity": "major",
+      "scene": null,
+      "evidence": "10: The scenes run 5–11s, with no long silences and dense, tight VO. The flagged problem is real: s06 is frozen for 5.13s from 38.73s. Frame 7 (around 39s) shows an empty graph at '0 walkers', and the curve only appears by frame 8 (300 walkers). So the key reveal of the episode is squeezed into the last ~2.5s of the scene, after 5s of a static, empty chart. s08 is the longest scene at 11.15s, and frames 10 and 11 are nearly identical apart from the 'STILL DEBATED' stamp, which suggests another low-motion stretch.",
+      "improvement": "Start the walker counter and curve drawing immediately in s06 and time it so the curve breaks upward right on the word 'takes off'. In s08, animate the two panels in turn, with the top row stepping in sync and then the bottom row swaying out of phase, so the comparison happens on screen instead of sitting still for 11s."
+    },
+    {
+      "id": "editorial.visual",
+      "kind": "editorial",
+      "severity": "major",
+      "scene": null,
+      "evidence": "11: The visual style is consistent: a parchment and paper-cutout look throughout. Diagrams are readable: the push/pull arrows in frame 3, the clear split screen with ✗/✓ in frame 4, and a strong colour change to the dusk-river bridge scenes. The 'CLOSED' sign with dampers is clear. Weaknesses: frames 2 and 3 are near-duplicates; frame 7 is an empty chart; frames 10 and 11 are near-identical, and their small citation text is too small to read on a phone. The '2001...' label in frame 9 sits oddly against a caption that says 'Closed after two days', which is a timeline mismatch. The bridge crowd in frame 5 is tiny and reads poorly at mobile size. The caption boxes sometimes repeat the on-screen text, as in frame 12.",
+      "improvement": "Make sure every 6s window has new visual information. Cut or animate the empty chart. Change '2001…' to 'June 12, 2000 → 2002'. Make the crowd figures larger on the bridge establishing shot. In the lesson scene, show either the burned-in caption or the large on-screen text, not both, and use the freed space for a final image that ties metronomes and walkers together."
+    },
+    {
+      "id": "editorial.audio",
+      "kind": "editorial",
+      "severity": "major",
+      "scene": null,
+      "evidence": "6: I can't hear the audio. The measurements show a mean of -17.4 dB, a peak of 0 dB and no long silences. The mean is reasonable for speech-led shorts, but a peak at 0 dBFS suggests possible clipping or no true-peak limiting. The script reads well: short declarative lines, good rhythm, a clear signpost ('Here's the twist'), and a light closing joke. Clarity, music balance and voice quality could not be verified.",
+      "improvement": "Apply a true-peak limiter at around -1 dBTP and normalise to the platform target (about -14 LUFS integrated). Confirm by listening that the VO sits clearly above any bed, especially under the busy s01 time-lapse. Say '160' as 'a hundred and sixty' consistently, matching the caption."
+    },
+    {
+      "id": "editorial.originality",
+      "kind": "editorial",
+      "severity": "major",
+      "scene": null,
+      "evidence": "10: Metronome sync is a heavily recycled viral clip, and the Millennium Bridge link is a standard pop-science pairing (Strogatz's own talk uses it). The episode stands out by including the 2009 balance-based counter-explanation and labelling it 'still debated', which is more honest and less derivative than most takes. The light mascot character and the closing joke add charm, but the core concept is familiar.",
+      "improvement": "Lead with the less-known angle, the claim that people may never have marched in sync, to get a fresh hook. Or add an unexpected modern example of the same effect, such as other footbridges or stadium stands, so the episode offers something viewers haven't seen."
+    },
+    {
+      "id": "editorial.payoff",
+      "kind": "editorial",
+      "severity": "major",
+      "scene": null,
+      "evidence": "7: The ending lands with a clear moral and a memorable joke ('maybe don't join in'). The closing frame shows the metronomes and the mascot, nodding back to the opening. However, the hook's question (why did the metronomes sync?) was answered at 22s, and the bridge twist is left open without saying which explanation the lesson supports. The final visual is static and sparse, with small metronomes and text repeated in the caption.",
+      "improvement": "End on a callback visual: metronomes and walkers swaying in unison side by side, then a hard cut. Link the lesson explicitly to the twist, so 'not falling into step' is shown to still count as 'leaning the same way'."
+    }
+  ]
 }
