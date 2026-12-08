@@ -5,14 +5,15 @@ Defects this catches (each has happened before or is a risk of parallel / chunke
 * ``frozen``   two consecutive frames identical at 192x108.  Every frame carries per-frame film grain and every shot moves, so
                a repeated frame means a frame was written twice (a dropped / duplicated frame), never an intentional hold.
 * ``blank``    a flat frame (luma std < 1.2) outside the programme's fade-in / fade-out frames: a missing layer or a failed draw.
-* ``black_rect`` a large near-black, flat block (>= 1/16 of the frame) inside an otherwise lit frame (mean luma > 45): the
-               "black rectangle" defect (a layer that rendered as zeros).  Legitimately dark pictures are not flat at this
-               scale (grain + texture), and dark scenes keep a low mean, so they do not trigger it.
+* ``black_rect`` a large near-black, flat block (>= 1/16 of the frame) inside an otherwise lit frame (mean luma > 45) whose
+               dark region is a RECTANGLE (fills >= 90 % of its bounding box): the "black rectangle" defect (a layer that
+               rendered as zeros).  Dark artwork darkened further by a grade + vignette (e.g. a night close-up's corner) is
+               flat too, but its dark region is irregular / radial, so it does not trigger it.
 * ``boundary`` (picture level) the luma change across a chunk boundary inside one shot is > 4x the median change of the
                neighbouring frame pairs and large in absolute terms: a discontinuity between independently rendered chunks.
 
-Thresholds were checked against a full rendered segment (naruto-1000y-p3-s1: dark night shots, white flashes, cards, fades,
-grids): zero findings on the accepted master.  Findings are WARNINGS in the render log + report; ``qa_verify`` stays the gate.
+Thresholds were checked against a full rendered segment (naruto-1000y-p3-s1, 31,677 frames: dark night shots, white flashes,
+cards, fades, grids).  Without the rectangle test, 20 frames of one night-graded close-up (s120) were flagged; with it, none.  Findings are WARNINGS in the render log + report; ``qa_verify`` stays the gate.
 """
 from __future__ import annotations
 
@@ -60,10 +61,24 @@ def frame_findings(fr, idx0=0, exempt=()):
         if mean[i] > 45:
             blocks = fr[i, : bh * 4, : bw * 4].reshape(4, bh, 4, bw).swapaxes(1, 2).reshape(16, -1)
             bmax, bstd = blocks.max(1), blocks.astype(np.float32).std(1)
-            hit = np.flatnonzero((bmax < 10) & (bstd < 1.5))
-            if len(hit):
-                out.append(dict(kind="black_rect", frame=g, blocks=hit.tolist(), mean=round(float(mean[i]), 1)))
+            hit = [int(b) for b in np.flatnonzero((bmax < 10) & (bstd < 1.5)) if _rect_like(fr[i], b // 4, b % 4, bh, bw)]
+            if hit:
+                out.append(dict(kind="black_rect", frame=g, blocks=hit, mean=round(float(mean[i]), 1)))
     return out
+
+
+def _rect_like(img, r, c, bh, bw, dark=14, fill=0.9):
+    """True when the near-black region holding grid block (r, c) is a rectangle (fills >= ``fill`` of its bounding box)."""
+    import cv2
+    n, lab, stats, _ = cv2.connectedComponentsWithStats((img < dark).astype(np.uint8), connectivity=4)
+    blk = lab[r * bh:(r + 1) * bh, c * bw:(c + 1) * bw]
+    ids = np.bincount(blk.ravel(), minlength=n)
+    ids[0] = 0                                                       # label 0 = not dark
+    k = int(ids.argmax())
+    if k == 0:
+        return False
+    x, y, w, h, area = stats[k]
+    return area >= fill * w * h
 
 
 def segment_findings(path, f0, i0, total, fade_in, fade_out):

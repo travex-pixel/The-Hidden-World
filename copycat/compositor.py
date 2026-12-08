@@ -857,7 +857,13 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
     caps_all = expand_captions(edit.get("captions")) if captions else []
     if captions and edit.get("caption_style") == "kinetic":     # opt-in (_config.captions); other edits are untouched
         from .captions_kinetic import kinetic_caps
-        caps_all = kinetic_caps(edit)
+        # Palette pinned to what every accepted master was rendered with.  Production ran `python -m copycat.compositor`, where
+        # this module is `__main__`: apply_franchise() recoloured __main__.SPEAKER_COLORS, but kinetic_caps() imported a second,
+        # never-franchised `copycat.compositor` and so always saw the legacy table (lit word warm yellow, labels DEFAULT_TAG grey).
+        # Importing callers (produce, storyboard) saw the franchise palette instead, i.e. a different picture.  Passing the legacy
+        # table explicitly gives every entry point the production look, bit for bit.  CONTRACT §31 describes speaker-coloured
+        # lit words: switching to the franchise palette is a creative decision for the owner (PERFORMANCE.md, "Known issues").
+        caps_all = kinetic_caps(edit, dict(_BC_SPEAKER_COLORS))
     fade = edit.get("fade") or {}                                   # long-form segments: {"in": s, "out": s}; absent = 12 / 30 frames
     extra = dict(fade_in=int(round(float(fade["in"]) * fps)) if "in" in fade else FADE_IN_F,
                  fade_out=int(round(float(fade["out"]) * fps)) if "out" in fade else FADE_OUT_F)

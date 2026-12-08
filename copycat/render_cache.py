@@ -30,7 +30,8 @@ ENTRY_MODULES = ["compositor.py", "duo.py", "clone_grid.py", "scene.py", "captio
                  "inserts_s1.py", "cards.py", "stamp.py", "scoreboard.py", "inserts.py", "vfx.py", "fonts.py", "visuals/paper.py"]
 # modules the compositor imports for planning, scheduling or keys only: they never touch a pixel (not traversed)
 NOT_RENDER = {"mapper.py", "render_cache.py", "render_farm.py", "renders.py", "vault_fetch.py", "domain_gate.py", "neardup.py",
-              "visuals/harvester.py", "visuals/narutopedia.py", "visuals/tagger.py", "visuals/local_indexer.py"}
+              "visuals/harvester.py", "visuals/narutopedia.py", "visuals/tagger.py", "visuals/local_indexer.py",
+              "frame_qa.py"}                    # frame_qa only reads finished segments (warnings), never draws a pixel
 ENV_KNOBS = ("COPYCAT_GRAIN", "COPYCAT_NOGRAIN", "COPYCAT_PRESET", "COPYCAT_WHITELIST")
 _IMPORT_RE = re.compile(r"^\s*from\s+(\.+)([\w.]*)\s+import\s+([^\n#]+)", re.M)
 

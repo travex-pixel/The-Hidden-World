@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import time
+from pathlib import Path
 
 import pytest
 
@@ -187,3 +188,44 @@ def test_compositor_cli_defaults_to_the_farm_driver(monkeypatch):
     called.clear()
     C.main(["proj", "--shots", "s001", "--legacy"])
     assert "legacy" in called and "new" not in called
+
+
+def test_produce_final_uses_the_optimised_driver_by_default(monkeypatch, tmp_path):
+    """`python -m copycat.produce <project>` (the documented production command) renders with render_project (the farm),
+    never the legacy driver unless --legacy is passed."""
+    from copycat import produce as P
+    called = {}
+    wav = tmp_path / "master.wav"
+    wav.write_bytes(b"RIFF")
+    (tmp_path / "build/copycat/proj").mkdir(parents=True)
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    monkeypatch.setattr(P, "missing_images", lambda pid: [])
+    monkeypatch.setattr(P, "_audio", lambda pid: wav)
+    monkeypatch.setattr(C, "plan_project", lambda *a, **k: 0)
+    monkeypatch.setattr(C, "render_project", lambda *a, **k: called.setdefault("new", a) and (tmp_path / "p.mp4", 1.0, {"fps": 30}, True))
+    monkeypatch.setattr(C, "render_project_legacy", lambda *a, **k: called.setdefault("legacy", a) and (tmp_path / "p.mp4", 1.0, {"fps": 30}, True))
+    monkeypatch.setattr(C, "write_srt", lambda *a, **k: None)
+    monkeypatch.setattr(C, "mux", lambda *a, **k: tmp_path / "master.mp4")
+    assert P.main(["proj", "--no-qa"]) in (0, None)
+    assert "new" in called and "legacy" not in called
+    assert called["new"][5] == "auto"                                   # adaptive workers
+    called.clear()
+    P.main(["proj", "--no-qa", "--legacy"])
+    assert "legacy" in called and "new" not in called
+
+
+def test_kinetic_captions_use_the_production_palette_whatever_the_franchise(monkeypatch):
+    """Every accepted master was rendered by `python -m copycat.compositor`, whose kinetic captions saw the legacy speaker
+    table (see build_jobs).  Importing callers (produce, storyboard) must get the same picture, so the same palette."""
+    from copycat import captions_kinetic as K
+    seen = {}
+
+    def fake(edit, colours=None):
+        seen["colours"] = colours
+        return []
+    monkeypatch.setattr(K, "kinetic_caps", fake)
+    monkeypatch.setitem(C.SPEAKER_COLORS, "NARUTO", (255, 138, 31))        # what apply_franchise() does for Naruto projects
+    edit = dict(fps=30, caption_style="kinetic", captions=[dict(start=0.0, end=1.0, text="Hi", speaker="NARUTO")],
+                shots=[dict(id="s001", start=0.0, end=1.0, type="card", card=dict(text="x"))])
+    C.build_jobs(edit, 192, 108, Path("/tmp"), {}, None, None, True)
+    assert seen["colours"] == C._BC_SPEAKER_COLORS and "NARUTO" not in seen["colours"]

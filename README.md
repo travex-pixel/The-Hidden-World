@@ -16,6 +16,10 @@ Five verified episodes, 27–32 s each. Story bible, scripts, QA and render inst
 ### Dark Psychology series (animated thrillers)
 **Episode 004 — *The Compliment With a Deadline*** → render it with the workflow (artifact `ep004-compliment-deadline-seed1-final`). Recurring cast in [`characters/`](characters/), rig in [`renderer/cast.js`](renderer/cast.js), design system in [docs/THRILLER_STYLE.md](docs/THRILLER_STYLE.md).
 
+### Naruto "What If" films (copycat engine)
+Made by the Python stills compositor in [`copycat/`](copycat/CONTRACT.md). Production commands and policy: [CLAUDE.md](CLAUDE.md)
+(`python -m copycat.produce <project>`: incremental, resumable, parallel, QA-gated). Performance notes: [PERFORMANCE.md](PERFORMANCE.md).
+
 ## How it works
 
 ```
