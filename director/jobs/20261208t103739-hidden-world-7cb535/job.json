@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "qa",
+  "stage": "package",
   "createdAt": "2026-12-08T10:37:39.508Z",
-  "updatedAt": "2026-12-08T10:42:16.827Z",
+  "updatedAt": "2026-12-08T10:42:29.470Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -188,6 +188,20 @@
       "outputs": {
         "report": "director/jobs/20261208t103739-hidden-world-7cb535/qa-1.json"
       }
+    },
+    "package": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:42:18.869Z",
+      "finishedAt": "2026-12-08T10:42:29.469Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "He Called Her the Smartest. Then He Needed Her Signature."
+      },
+      "outputs": {
+        "package": "director/jobs/20261208t103739-hidden-world-7cb535/package/package.json"
+      }
     }
   },
   "plan": {
@@ -256,13 +270,13 @@
       "Fiction notice present in the package; claim/source status recorded; editorial score recorded as non-gating."
     ]
   },
-  "steps": 8,
+  "steps": 9,
   "correctionCycles": 0,
   "usage": {
-    "reasonerCalls": 3,
-    "inputTokens": 28038,
-    "outputTokens": 8318,
-    "notionalUsd": 0.2684,
+    "reasonerCalls": 4,
+    "inputTokens": 34645,
+    "outputTokens": 9349,
+    "notionalUsd": 0.3419,
     "extraSpendUsd": 0
   },
   "artifacts": {
@@ -306,7 +320,8 @@
     "qaReports": [
       "director/jobs/20261208t103739-hidden-world-7cb535/qa-1.json"
     ],
-    "lastQa": "director/jobs/20261208t103739-hidden-world-7cb535/qa-1.json"
+    "lastQa": "director/jobs/20261208t103739-hidden-world-7cb535/qa-1.json",
+    "package": "director/jobs/20261208t103739-hidden-world-7cb535/package/package.json"
   },
   "decisions": [
     {
@@ -329,6 +344,14 @@
       "at": "2026-12-08T10:42:16.824Z",
       "role": "reviewer",
       "purpose": "editorial scorecard",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:42:29.323Z",
+      "role": "creative",
+      "purpose": "publication package",
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"

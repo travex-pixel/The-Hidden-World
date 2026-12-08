@@ -27,3 +27,8 @@
 {"at":"2026-12-08T10:41:40.052Z","type":"stage_started","stage":"qa","attempt":1}
 {"at":"2026-12-08T10:42:16.825Z","type":"reasoner_call","role":"reviewer","purpose":"editorial scorecard","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":15868,"outputTokens":3414,"notionalUsd":0.11067939999999998,"extraSpendUsd":0}}
 {"at":"2026-12-08T10:42:16.826Z","type":"stage_finished","stage":"qa","status":"ok","errors":[],"evidence":[]}
+{"at":"2026-12-08T10:42:18.868Z","type":"checkpoint","status":"ok","commit":"982df0d","pushed":true}
+{"at":"2026-12-08T10:42:18.870Z","type":"stage_started","stage":"package","attempt":1}
+{"at":"2026-12-08T10:42:29.324Z","type":"reasoner_call","role":"creative","purpose":"publication package","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":6607,"outputTokens":1031,"notionalUsd":0.073468,"extraSpendUsd":0}}
+{"at":"2026-12-08T10:42:29.469Z","type":"note","message":"Package references a PREVIEW render (540x960). Re-run with --quality final before publishing."}
+{"at":"2026-12-08T10:42:29.469Z","type":"stage_finished","stage":"package","status":"ok","errors":[],"evidence":[]}
