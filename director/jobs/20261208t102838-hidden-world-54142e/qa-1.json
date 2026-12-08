@@ -1,0 +1,133 @@
+{
+  "technical": {
+    "findings": [
+      {
+        "id": "frozen_frames",
+        "kind": "technical",
+        "severity": "critical",
+        "scene": "s08_frozen",
+        "evidence": "no visual change for 4.13s from 33.60s"
+      }
+    ],
+    "checks": {
+      "has_video_stream": true,
+      "has_audio_stream": true,
+      "codec_h264": true,
+      "codec_aac": true,
+      "dimensions": true,
+      "fps": true,
+      "audio_video_duration_match": true,
+      "duration_matches_timeline": true,
+      "decodes_without_errors": true,
+      "audio_not_silent": true,
+      "no_long_silence_gaps": true,
+      "no_clipping": true,
+      "no_unexpected_black": true,
+      "no_frozen_stretches": false,
+      "captions_within_limit": true
+    },
+    "measurements": {
+      "duration": 45.513,
+      "meanVolumeDb": -16.8,
+      "maxVolumeDb": -0.6,
+      "longSilences": [],
+      "sceneDurations": [
+        {
+          "scene": "s01_hook",
+          "seconds": 3.45
+        },
+        {
+          "scene": "s02_flattered",
+          "seconds": 4.1
+        },
+        {
+          "scene": "s03_pattern",
+          "seconds": 7.5
+        },
+        {
+          "scene": "s04_request",
+          "seconds": 5.97
+        },
+        {
+          "scene": "s05_reveal",
+          "seconds": 3.3
+        },
+        {
+          "scene": "s06_realise",
+          "seconds": 3.6
+        },
+        {
+          "scene": "s07_reversal",
+          "seconds": 5.66
+        },
+        {
+          "scene": "s08_frozen",
+          "seconds": 4.97
+        },
+        {
+          "scene": "s09_exit",
+          "seconds": 6.96
+        }
+      ]
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "total": 64,
+    "max": 100,
+    "unassessed": [],
+    "threshold": 85,
+    "reviewer": {
+      "backend": "claude-code",
+      "model": "opus",
+      "sawFrames": true
+    },
+    "summary": "This is a tight, well-written short about manipulative flattery. Its reversal works: Mara uses Theo's own compliment against him, and the closing line (\"A real compliment asks for nothing / Watch for the one with a deadline\") is strong. Two things hold it back. The biggest is the critical frozen/near-black stretch in s08 (4.13s from 33.60s). It lands on the emotional peak, \"You'd have said I was brilliant\", and the sampled frame there is almost entirely dark with faded captions. The second is that s05 and s06 run about 6.9s back to back with no voiceover, right after the request. Visually, the characters stay consistent and the phone-chat frames show the pattern well. However, the office bokeh background barely changes, frames 5 and 6 are near-duplicates, and the end card is crowded. The s05 \"typed her name\" reveal was not among the sampled frames, so I couldn't check it. Audio is judged only from the metrics: no long silences and a reasonable mean level, but the -0.6 dB peak leaves little headroom. Fix s08 first, then shorten or add voice to s05–s06. Rough total: 64/100.",
+    "criteria": {
+      "hook": {
+        "score": 9,
+        "assessed": true,
+        "observations": "The opening is a close-up of Theo saying \"You're the smartest person in this building\" with a 'DAY 1' tag. The close-up is clear and readable, and the flattery hints at manipulation. But nothing is at stake in the first 3s. No money, deadline or threat appears until s04 (15s), so the question it raises is vague ('is he sincere?') rather than specific.",
+        "improvements": "Bring a hint of the stake into the opening frames. For example, put the Northgate document or a phone notification in the background of shot 1, or open with a quick on-screen caption like 'Every compliment came with an invoice.' This makes viewers wait for the catch. You could also cut 'DAY 1' and use a cold open on the signing request."
+      },
+      "story": {
+        "score": 14,
+        "assessed": true,
+        "observations": "The arc is clear: flattery, then a pattern, then the request, then the realisation, then a reversal, then the moral. The phone thread (\"Northgate looks risky\" → \"ok.\" → \"Fine. I'll sign it off.\") shows the coercion without having to say it, which is good. Mara's reversal and her line \"You'd have said I was brilliant\" turn the tables neatly. Weak spots: the s05 caption \"He had already typed her name\" is ambiguous. Typed it where? On the sign-off? It also isn't clear when Mara decided to go to compliance, so the reversal feels a little unearned. The emotional peak (s08) is visually lost.",
+        "improvements": "Make s05 concrete: show the approval form with her name already filled in as approver. Plant one beat where Mara quietly forwards the numbers, such as a brief 'Sent to Compliance' flash in s03/s04, so the reversal pays off something we saw. Make sure s08 actually shows Theo's reaction."
+      },
+      "pacing": {
+        "score": 10,
+        "assessed": true,
+        "observations": "45.5s with no long silences flagged. However, s05 and s06 (21.0–27.9s) are about 6.9s back to back of caption-only, no-VO scenes, right at the midpoint where viewers tend to drop off. s08 has a critical 4.13s freeze from 33.60s. The sampled frame shows a near-black screen with dim captions, which kills momentum just before the ending. Frames 5 and 6 (s04) are nearly identical, so the 6s request scene feels static.",
+        "improvements": "Merge s05 and s06 into one roughly 3s beat with motion, such as a push-in on the form and a quick flip back through the compliment texts. Replace the frozen or black s08 with animated reaction shots that alternate between Theo's face and Mara's. Add a camera move or cutaway in s04 so it isn't one locked-off two-shot for 6s."
+      },
+      "visual": {
+        "score": 9,
+        "assessed": true,
+        "observations": "Across the 12 frames, the character designs stay consistent and the faces read clearly. The phone UI frames (3 and 4) are legible and effective, and the blinds shadow on Mara (frame 7) is a good mood choice. Problems: frame 10 (s08) is almost entirely black/blank and its captions are barely visible. The same blue/pink office bokeh background appears in nearly every shot. Frames 5 and 6 are near-duplicates. Frame 9 has unexplained story-progress bars at the top. The end card stacks a notification, a title, Theo's face and a caption on top of each other, and the title sits over his face. The dim word-by-word captions (e.g. 'this building', 'since lunch') reduce readability at the moment each frame was sampled. The s05 reveal was not sampled, so I couldn't check it.",
+        "improvements": "Fix the black/frozen s08 shot. Add more locations or framings, such as a desk insert, an over-the-shoulder shot of the screen or a compliance office. Remove the stray progress bars. Rebalance the end card: put the title in clear space, away from faces, and the notification above it. Raise the contrast on the inactive caption words."
+      },
+      "audio": {
+        "score": 5,
+        "assessed": true,
+        "observations": "I can't hear the audio. Judging from the metrics only: the mean level is -16.8 dB and no long silences were detected, both acceptable for mobile. The peak of -0.6 dB is close to clipping and leaves little headroom. The dialogue lines are short, natural and quotable, especially \"You'd have said I was brilliant\" and the closing moral. About 6.9s of the middle has no VO, so how good that stretch sounds depends on music I cannot hear. I can't judge voice clarity, the mix or the delivery.",
+        "improvements": "Limit true peaks to about -1 dBTP. Make sure music or sound effects carry the s05–s06 caption section, or add a short narrator line there. A human listener should confirm that the voices are clear against the music and that the Theo and Mara voices are distinct."
+      },
+      "originality": {
+        "score": 10,
+        "assessed": true,
+        "observations": "The idea of flattery as a manipulation tactic ('the compliment with a deadline') is a fresh, relatable angle for workplace-psychology content. The reversal, where the target turns the flattery back on the flatterer, is satisfying. The execution follows familiar explainer-short conventions (flat cartoon office, narrator moral at the end), so it feels like the house style rather than a standout.",
+        "improvements": "Lean further into the signature idea. For example, visually tag every compliment with a hidden 'request' timestamp that the viewer learns to spot. Give the reversal a sharper visual gag, like Theo's own glowing texts appearing in the compliance file."
+      },
+      "payoff": {
+        "score": 7,
+        "assessed": true,
+        "observations": "The ending answers the hook: the 'smartest person' compliment is turned back on Theo. The compliance notification ('9:00 a.m. Bring the Northgate file') is a neat final consequence, and the closing line is memorable. But the climactic exchange happens over a frozen, near-black frame, Mara's exit is shown only as a silhouette in a doorway, and the final card is too crowded for the last beat to land cleanly.",
+        "improvements": "Hold a clean close-up on Theo as the compliance notification lands. Then cut to an uncluttered title card with 'Watch for the one with a deadline' alone on screen, so the moral gets its own moment."
+      }
+    }
+  },
+  "at": "2026-12-08T10:31:47.447Z",
+  "render": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/ep004-compliment-deadline.mp4"
+}

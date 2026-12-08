@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "render",
+  "stage": "qa",
   "createdAt": "2026-12-08T10:28:38.679Z",
-  "updatedAt": "2026-12-08T10:31:02.140Z",
+  "updatedAt": "2026-12-08T10:31:47.448Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -169,6 +169,22 @@
         "script": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/script.md",
         "reusedVideo": false
       }
+    },
+    "qa": {
+      "status": "failed_qa",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:31:04.165Z",
+      "finishedAt": "2026-12-08T10:31:47.447Z",
+      "result": {
+        "status": "qa_failed",
+        "errors": [
+          "frozen_frames s08_frozen: no visual change for 4.13s from 33.60s"
+        ],
+        "summary": "1 critical technical defect(s)"
+      },
+      "outputs": {
+        "report": "director/jobs/20261208t102838-hidden-world-54142e/qa-1.json"
+      }
     }
   },
   "plan": {
@@ -233,13 +249,13 @@
       "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
     ]
   },
-  "steps": 6,
+  "steps": 7,
   "correctionCycles": 0,
   "usage": {
-    "reasonerCalls": 2,
-    "inputTokens": 21725,
-    "outputTokens": 7111,
-    "notionalUsd": 0.2625,
+    "reasonerCalls": 3,
+    "inputTokens": 48513,
+    "outputTokens": 11434,
+    "notionalUsd": 0.4387,
     "extraSpendUsd": 0
   },
   "artifacts": {
@@ -268,7 +284,11 @@
         "reusedVideo": false,
         "at": "2026-12-08T10:31:02.140Z"
       }
-    ]
+    ],
+    "qaReports": [
+      "director/jobs/20261208t102838-hidden-world-54142e/qa-1.json"
+    ],
+    "lastQa": "director/jobs/20261208t102838-hidden-world-54142e/qa-1.json"
   },
   "decisions": [
     {
@@ -286,6 +306,14 @@
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:31:47.445Z",
+      "role": "reviewer",
+      "purpose": "editorial scorecard",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
     }
   ],
   "fixtures": [
@@ -297,5 +325,25 @@
       "label": "DELIBERATELY SEEDED TEST DEFECT"
     }
   ],
-  "nextRenderAudioOnly": false
+  "nextRenderAudioOnly": false,
+  "quality": {
+    "technicalPass": false,
+    "critical": 1,
+    "editorialScore": 64,
+    "unassessed": [],
+    "needsHumanReview": false
+  },
+  "cycles": {
+    "technical": 0,
+    "editorial": 0
+  },
+  "pendingCorrection": [
+    {
+      "id": "frozen_frames",
+      "kind": "technical",
+      "severity": "critical",
+      "scene": "s08_frozen",
+      "evidence": "no visual change for 4.13s from 33.60s"
+    }
+  ]
 }
