@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "brief",
+  "stage": "script",
   "createdAt": "2026-12-08T10:28:38.679Z",
-  "updatedAt": "2026-12-08T10:29:44.581Z",
+  "updatedAt": "2026-12-08T10:29:46.523Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -118,6 +118,20 @@
       "outputs": {
         "brief": "director/jobs/20261208t102838-hidden-world-54142e/brief.json"
       }
+    },
+    "script": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:29:46.519Z",
+      "finishedAt": "2026-12-08T10:29:46.522Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "9 scenes in working copy"
+      },
+      "outputs": {
+        "workingCopy": "director/jobs/20261208t102838-hidden-world-54142e/work/episode"
+      }
     }
   },
   "plan": {
@@ -182,7 +196,7 @@
       "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
     ]
   },
-  "steps": 3,
+  "steps": 4,
   "correctionCycles": 0,
   "usage": {
     "reasonerCalls": 2,
@@ -191,7 +205,12 @@
     "notionalUsd": 0.2625,
     "extraSpendUsd": 0
   },
-  "artifacts": {},
+  "artifacts": {
+    "workingCopy": {
+      "path": "director/jobs/20261208t102838-hidden-world-54142e/work/episode",
+      "sha256": "2f87b909308201d9335ba6beebdcb0824604110922e4f5cf276f2688ed9dca03"
+    }
+  },
   "decisions": [
     {
       "at": "2026-12-08T10:29:15.795Z",
