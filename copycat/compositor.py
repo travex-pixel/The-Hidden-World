@@ -7,7 +7,9 @@ Deterministic Python frame generator: per shot, the source still is loaded once 
 every frame a FLOAT crop window is resampled with Pillow's float-box ``Image.resize`` (an exact
 sub-pixel scale+translate, bicubic, anti-aliased, ~10x faster than ``Image.transform(AFFINE)``
 and algebraically the same map), layers are composited with OpenCV saturating uint8 maths and
-piped to ffmpeg (libx264 crf17).  Shots render in parallel into cached segment files.
+piped to ffmpeg (libx264 crf17).  Shots (heavy ones split into frame-range chunks) render in parallel into a content-addressed
+segment store (``build/copycat/<id>/video/seg/``, see ``render_cache`` / ``render_farm``): unchanged shots are reused across
+runs, revisions and interruptions; ``--legacy`` selects the old driver.
 """
 from __future__ import annotations
 
@@ -753,57 +755,75 @@ def compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card, sb=N
     return fr
 
 
+class SegmentContext:
+    """Everything a shot's frames need (scene, painters, the previous shot's last frame for a dissolve).  ``frame(i)`` is the
+    exact per-frame maths of a render (shared by segment encoding and the frame / contact-sheet diagnostics)."""
+
+    def __init__(self, job):
+        W, H, fps = job["W"], job["H"], job["fps"]
+        shot, prev = job["shot"], job["prev"]
+        self.job, self.shot, self.fps = job, shot, fps
+        self.f0, f1, self.total = job["f0"], job["f1"], job["total"]
+        self.n = f1 - self.f0
+        f0 = self.f0
+        g = self.g = _globals(W, H)
+        self.caps = job["caps"]
+        self.is_card = is_card = shot.get("type") == "card"
+        scene = make_scene(shot, W, H, fps, g["vig"])
+        if shot.get("end_scene") or job.get("ff"):                # Part 3: end-scene darkening / flash-forward look (vfx.py)
+            from .vfx import EndSceneWrap, FlashForwardScene
+            scene = EndSceneWrap(scene, shot["end_scene"], fps) if shot.get("end_scene") else scene
+            scene = FlashForwardScene(scene, job["ff"], f0, fps) if job.get("ff") else scene
+        self.scene = scene
+        self.sb = scoreboard_painter(g, W, H, job.get("sb"))
+        self.sb_modes = (badge_mode(prev), badge_mode(shot)) if prev else (badge_mode(shot), badge_mode(shot))
+        self.fade_in, self.fade_out = job.get("fade_in", FADE_IN_F), job.get("fade_out", FADE_OUT_F)
+        prev_last = None
+        if shot.get("transition_in") == "dissolve" and prev and not is_card and int(job.get("i0", 0)) < DISSOLVE_FRAMES:
+            pn = job["pf1"] - job["pf0"]
+            pscene = make_scene(prev, W, H, fps, g["vig"])
+            prev_last = pscene.frame(pn - 1, pn)
+            if prev.get("type") != "card":
+                for c in job["pcaps"]:
+                    if prev.get("type") == "insert":
+                        g["cap"].draw_plate(prev_last, c, f0 - 1, fps)
+                    g["cap"].draw(prev_last, c, f0 - 1, fps)
+                if prev.get("stamp"):                    # a stamp still on screen when the shot ends is carried through the dissolve
+                    g["stamp"].draw(prev_last, prev["stamp"], pn - 1, pn, fps, stamp_delay(prev, fps))
+        self.prev_last = prev_last
+
+    def frame(self, i):
+        g, fps = self.g, self.fps
+        gfr = self.f0 + i
+        fr = compose_frame(self.scene, i, self.n, self.shot, g, self.caps, gfr, fps, self.prev_last, self.is_card, self.sb, self.sb_modes)
+        g["grain"].apply(fr, gfr)
+        if gfr < self.fade_in:
+            fr = cv2.convertScaleAbs(fr, alpha=gfr / self.fade_in)
+        if self.fade_out and gfr >= self.total - self.fade_out:
+            fr = cv2.convertScaleAbs(fr, alpha=max(0.0, (self.total - 1 - gfr) / self.fade_out))
+        return fr
+
+
 def render_segment(job):
     t0 = time.time()
+    ctx = SegmentContext(job)
     W, H, fps = job["W"], job["H"], job["fps"]
-    shot, prev = job["shot"], job["prev"]
-    f0, f1, total = job["f0"], job["f1"], job["total"]
-    n = f1 - f0
-    g = _globals(W, H)
-    caps = job["caps"]
-    is_card = shot.get("type") == "card"
-    scene = make_scene(shot, W, H, fps, g["vig"])
-    if shot.get("end_scene") or job.get("ff"):                # Part 3: end-scene darkening / flash-forward look (vfx.py)
-        from .vfx import EndSceneWrap, FlashForwardScene
-        scene = EndSceneWrap(scene, shot["end_scene"], fps) if shot.get("end_scene") else scene
-        scene = FlashForwardScene(scene, job["ff"], f0, fps) if job.get("ff") else scene
-    sb = scoreboard_painter(g, W, H, job.get("sb"))
-    sb_modes = (badge_mode(prev), badge_mode(shot)) if prev else (badge_mode(shot), badge_mode(shot))
-    fade_in, fade_out = job.get("fade_in", FADE_IN_F), job.get("fade_out", FADE_OUT_F)
-    prev_last = None
-    if shot.get("transition_in") == "dissolve" and prev and not is_card:
-        pn = job["pf1"] - job["pf0"]
-        pscene = make_scene(prev, W, H, fps, g["vig"])
-        prev_last = pscene.frame(pn - 1, pn)
-        if prev.get("type") != "card":
-            for c in job["pcaps"]:
-                if prev.get("type") == "insert":
-                    g["cap"].draw_plate(prev_last, c, f0 - 1, fps)
-                g["cap"].draw(prev_last, c, f0 - 1, fps)
-            if prev.get("stamp"):                    # a stamp still on screen when the shot ends is carried through the dissolve
-                g["stamp"].draw(prev_last, prev["stamp"], pn - 1, pn, fps, stamp_delay(prev, fps))
     out = Path(job["out"])
     tmp = out.with_suffix(".tmp.mp4")
     proc = ffmpeg_writer(tmp, W, H, fps, job.get("threads", 2))
+    i0, i1 = int(job.get("i0", 0)), int(job.get("i1", ctx.n))  # frame range of the shot this job renders (chunked shots)
     try:
-        for i in range(n):
-            gfr = f0 + i
-            fr = compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card, sb, sb_modes)
-            g["grain"].apply(fr, gfr)
-            if gfr < fade_in:
-                fr = cv2.convertScaleAbs(fr, alpha=gfr / fade_in)
-            if fade_out and gfr >= total - fade_out:
-                fr = cv2.convertScaleAbs(fr, alpha=max(0.0, (total - 1 - gfr) / fade_out))
-            proc.stdin.write(fr.tobytes())
+        for i in range(i0, i1):
+            proc.stdin.write(ctx.frame(i).tobytes())
         proc.stdin.close()
         rc = proc.wait()
     except Exception:
         proc.kill()
         raise
     if rc != 0:
-        raise RuntimeError(f"ffmpeg failed for {shot['id']}")
+        raise RuntimeError(f"ffmpeg failed for {ctx.shot['id']}")
     os.replace(tmp, out)
-    return shot["id"], n, time.time() - t0
+    return ctx.shot["id"], i1 - i0, time.time() - t0
 
 
 # --------------------------------------------------------------------------- driver
@@ -837,7 +857,13 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
     caps_all = expand_captions(edit.get("captions")) if captions else []
     if captions and edit.get("caption_style") == "kinetic":     # opt-in (_config.captions); other edits are untouched
         from .captions_kinetic import kinetic_caps
-        caps_all = kinetic_caps(edit)
+        # Palette pinned to what every accepted master was rendered with.  Production ran `python -m copycat.compositor`, where
+        # this module is `__main__`: apply_franchise() recoloured __main__.SPEAKER_COLORS, but kinetic_caps() imported a second,
+        # never-franchised `copycat.compositor` and so always saw the legacy table (lit word warm yellow, labels DEFAULT_TAG grey).
+        # Importing callers (produce, storyboard) saw the franchise palette instead, i.e. a different picture.  Passing the legacy
+        # table explicitly gives every entry point the production look, bit for bit.  CONTRACT §31 describes speaker-coloured
+        # lit words: switching to the franchise palette is a creative decision for the owner (PERFORMANCE.md, "Known issues").
+        caps_all = kinetic_caps(edit, dict(_BC_SPEAKER_COLORS))
     fade = edit.get("fade") or {}                                   # long-form segments: {"in": s, "out": s}; absent = 12 / 30 frames
     extra = dict(fade_in=int(round(float(fade["in"]) * fps)) if "in" in fade else FADE_IN_F,
                  fade_out=int(round(float(fade["out"]) * fps)) if "out" in fade else FADE_OUT_F)
@@ -874,7 +900,178 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
     return jobs, total
 
 
-def render_project(pid, edit_path=None, preview=False, shots=None, rng=None, workers=4, captions=True):
+# --------------------------------------------------------------------------- production driver (default since 2026-12)
+HEAVY_CHUNK = 30            # frames per chunk of a scene-builder shot (layer stacks / crowds render at 0.2-2 fps)
+LONG_SHOT = 450             # ordinary shots longer than this are split into ~LONG_CHUNK-frame chunks
+LONG_CHUNK = 300
+TYPE_COST = {"still": 1.0, "duo": 1.1, "clone_grid": 0.4, "card": 0.3, "insert": 0.8}
+
+
+def _heavy(shot):
+    return str(shot.get("asset_id") or "").startswith("sc_") or shot.get("camera") == "parallax"
+
+
+def shot_cost(shot):
+    """Relative CPU cost per frame (measured on naruto-1000y-p3-s1; only used for scheduling, never for keys)."""
+    c = 12.0 if _heavy(shot) else TYPE_COST.get(shot.get("type"), 1.0)
+    if shot.get("power"):
+        c *= 1.15
+    return c
+
+
+def chunk_ranges(shot, n):
+    """Deterministic frame ranges a shot is rendered in (a pure function of the shot, so cache keys never depend on the
+    worker count).  Chunks are bit-identical to the same frames of a whole-shot render (tests/test_render_farm.py)."""
+    if shot.get("type") in ("card", "insert") or n <= 0:
+        return [(0, n)]
+    size = HEAVY_CHUNK if _heavy(shot) else (LONG_CHUNK if n > LONG_SHOT else n)
+    k = max(1, round(n / size))
+    b = [round(n * q / k) for q in range(k + 1)]
+    return [(b[q], b[q + 1]) for q in range(k) if b[q + 1] > b[q]]
+
+
+ENCODER = dict(codec="libx264", pix="yuv420p", matrix="bt709", range="tv")
+
+
+def segment_jobs(jobs):
+    """Compositor jobs -> farm jobs (one per shot chunk) with content keys."""
+    from . import render_cache as RC
+    from .scoreboard import signature
+    out = []
+    for j in jobs:
+        shot, n = j["shot"], j["f1"] - j["f0"]
+        extra = []
+        if j.get("sb"):
+            extra.append(repr((signature(j["sb"], j["f0"] / j["fps"], j["f1"] / j["fps"]), badge_mode(shot), badge_mode(j.get("prev")))))
+        extra.append(json.dumps(sorted(SPEAKER_COLORS.items())))
+        enc = dict(ENCODER, crf=CRF[0], preset=os.environ.get("COPYCAT_PRESET", "faster"))
+        for i0, i1 in chunk_ranges(shot, n):
+            fj = dict(j, i0=i0, i1=i1, enc=enc)
+            fj["key"] = RC.segment_key(fj, extra)
+            fj["frames"] = i1 - i0
+            fj["cost"] = (i1 - i0) * shot_cost(shot)
+            fj["label"] = shot["id"] + (f"[{i0}:{i1}]" if (i0, i1) != (0, n) else "")
+            out.append(fj)
+    return out
+
+
+def _farm_worker(job):
+    """render_farm worker: one chunk of one shot into job["out"], then the frame-integrity checks on what was written."""
+    if job.get("threads") is None:
+        job["threads"] = 2
+    render_segment(job)
+    from .frame_qa import segment_findings
+    f = segment_findings(job["out"], job["f0"], job["i0"], job["total"], job.get("fade_in", FADE_IN_F), job.get("fade_out", FADE_OUT_F))
+    return {"warnings": [", ".join(f"{k}={v}" for k, v in x.items()) for x in f[:20]]}
+
+
+def ffmpeg_threads_for(workers):
+    """x264 threads per segment encoder: the encoders use ~10 % of a core each at our frame rates, so 1-2 is enough."""
+    from .render_farm import cpu_budget
+    return max(1, min(2, cpu_budget() // max(1, workers)))
+
+
+def concat(paths, out):
+    lst = Path(str(out) + ".txt")
+    with open(lst, "w") as fh:
+        for p in paths:
+            fh.write(f"file '{Path(p).resolve()}'\n")
+    tmp = Path(out).with_suffix(".tmp.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    "-movflags", "+faststart", str(tmp)], check=True)
+    os.replace(tmp, out)
+    return out
+
+
+def render_project(pid, edit_path=None, preview=False, shots=None, rng=None, workers="auto", captions=True, report_extra=None):
+    """Render the picture from cached / new shot segments (content-addressed, resumable, parallel).  -> (picture, speed, edit, ok)."""
+    from . import render_farm as RF
+    t_all = time.time()
+    edit = json.load(open(find_edit(pid, edit_path)))
+    fps = edit.get("fps", 30)
+    W, H = (960, 540) if preview else (edit.get("width", 1920), edit.get("height", 1080))
+    base = ROOT / f"build/copycat/{pid}/video"
+    store = RF.SegmentStore(base / "seg")
+    apply_franchise(pid)
+    vault = load_vault_index(pid)
+    jobs, total = build_jobs(edit, W, H, store.dir, vault, set(shots) if shots else None, rng, captions)
+    t_key = time.time()
+    fjobs = segment_jobs(jobs)
+    t_key = time.time() - t_key
+    others = 0
+    try:
+        from .renders import rendering
+        others = len([p for p in rendering() if p != pid])
+    except Exception:                                                  # noqa: BLE001
+        pass
+    w = workers
+    if w not in (None, "auto", 0):
+        w = int(w)
+    nw = RF.auto_workers(len(fjobs), others=others) if w in (None, "auto", 0) else w
+    for fj in fjobs:
+        fj["threads"] = ffmpeg_threads_for(nw)
+    label = f"render {pid}" + (" preview" if preview else "")
+    rep = RF.run(fjobs, _farm_worker, store, workers=nw, label=label, fps=fps, others=others)
+    partial = bool(shots or rng)
+    name = "picture" + ("_partial" if partial else "") + ("_preview" if preview else "") + ("" if captions else "_nocap") + ".mp4"
+    picture = base / name
+    t_cat = time.time()
+    concat([store.path(fj["key"]) for fj in fjobs], picture)
+    nfr = count_frames(picture)
+    t_cat = time.time() - t_cat
+    want = sum(fj["frames"] for fj in fjobs)
+    ok = nfr == want
+    from .frame_qa import boundary_findings
+    pos, bounds = 0, []
+    for fj in fjobs:                                                    # chunk boundaries inside a shot, as picture frame indexes
+        if fj["i0"] > 0:
+            bounds.append(pos)
+        pos += fj["frames"]
+    bq = boundary_findings(picture, bounds, fps) if ok else []
+    for x in bq:
+        print(f"[compositor] QA WARNING chunk boundary discontinuity: {x}", flush=True)
+        rep.setdefault("qa_warnings", []).append(dict(segment="boundary", finding=str(x)))
+    rep["chunk_boundaries_checked"] = len(bounds)
+    print(f"[compositor] {picture.relative_to(ROOT)} frames={nfr} expected={want} {'OK' if ok else 'MISMATCH'}", flush=True)
+    manifest = dict(project=pid, picture=str(picture.relative_to(ROOT)), W=W, H=H, fps=fps, captions=captions, preview=preview,
+                    partial=partial, frames=nfr, expected=want, ok=ok, created=time.time(),
+                    segments=[dict(label=fj["label"], shot=fj["shot"]["id"], i0=fj["i0"], i1=fj["i1"], key=fj["key"]) for fj in fjobs])
+    mname = base / (name.replace(".mp4", "") + "_manifest.json")
+    if mname.exists():                                                  # keep one generation back (gc keeps its segments)
+        os.replace(mname, mname.with_suffix(".prev.json"))
+    tmpm = mname.with_suffix(".json.tmp")
+    tmpm.write_text(json.dumps(manifest, indent=1))
+    os.replace(tmpm, mname)
+    el = time.time() - t_all
+    rep.update(project=pid, picture=manifest["picture"], frames=nfr, ok=ok, total_seconds=round(el, 2), key_seconds=round(t_key, 2),
+               concat_seconds=round(t_cat, 2), video_seconds=round(nfr / fps, 2), W=W, H=H, preview=preview)
+    rep.pop("job_seconds", None)
+    if report_extra:
+        rep.update(report_extra)
+    (base / (name.replace(".mp4", "") + "_render_report.json")).write_text(json.dumps(rep, indent=1))
+    speed = (rep["rendered_frames"] / fps / rep["seconds"]) if rep["rendered_frames"] and rep["seconds"] else float("nan")
+    print(f"[compositor] {nfr / fps:.1f}s of video: {rep['rendered']} segments rendered ({rep['rendered_frames']} fr), "
+          f"{rep['reused']} reused ({rep['reused_frames']} fr), {el:.1f}s total", flush=True)
+    return picture, speed, edit, ok
+
+
+def gc_segments(pid, keep_generations=True):
+    """Delete cached segments no current (or previous) manifest of the project refers to.  -> bytes freed."""
+    from .render_farm import SegmentStore
+    base = ROOT / f"build/copycat/{pid}/video"
+    keep = set()
+    for m in base.glob("*_manifest*.json"):
+        if not keep_generations and ".prev." in m.name:
+            continue
+        try:
+            keep |= {s["key"] for s in json.loads(m.read_text())["segments"]}
+        except (OSError, ValueError, KeyError):
+            pass
+    return SegmentStore(base / "seg").gc(keep, min_age_s=60)
+
+
+def render_project_legacy(pid, edit_path=None, preview=False, shots=None, rng=None, workers=4, captions=True):
+    """The pre-2026-12 driver (mtime cache keys, markers written at the end).  ``--legacy`` only: kept as a fallback."""
     edit = json.load(open(find_edit(pid, edit_path)))
     fps = edit.get("fps", 30)
     W, H = (960, 540) if preview else (edit.get("width", 1920), edit.get("height", 1080))
@@ -1176,7 +1373,9 @@ def main(argv=None):
     ap.add_argument("--shots")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--mux", action="store_true")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", default="auto", help="worker processes (default auto: CPU budget, shared with other renders, capped by memory)")
+    ap.add_argument("--legacy", action="store_true", help="the pre-2026-12 driver (debugging / regression fallback only)")
+    ap.add_argument("--gc", action="store_true", help="after the render, delete cached segments no current/previous manifest uses")
     ap.add_argument("--crf", type=int, default=17, help="x264 CRF of the picture segments (default 17)")
     ap.add_argument("--no-captions", action="store_true", help="render without burned-in captions (cached separately)")
     ap.add_argument("--make-fixture", action="store_true")
@@ -1187,8 +1386,15 @@ def main(argv=None):
         return 1 if plan_project(a.project_id, a.edit, a.crf, a.mux) else 0
     if a.make_fixture:
         make_fixture()
-    picture, speed, edit, ok = render_project(a.project_id, a.edit, a.preview,
-                                              a.shots.split(",") if a.shots else None, a.range, a.workers, not a.no_captions)
+    if a.legacy:
+        print("[compositor] LEGACY driver selected (--legacy): mtime cache keys, no resume, fixed workers", flush=True)
+        picture, speed, edit, ok = render_project_legacy(a.project_id, a.edit, a.preview, a.shots.split(",") if a.shots else None,
+                                                         a.range, 4 if a.workers == "auto" else int(a.workers), not a.no_captions)
+    else:
+        picture, speed, edit, ok = render_project(a.project_id, a.edit, a.preview,
+                                                  a.shots.split(",") if a.shots else None, a.range, a.workers, not a.no_captions)
+        if a.gc:
+            print(f"[compositor] gc: freed {gc_segments(a.project_id) / 2**20:.0f} MiB of unused segments", flush=True)
     if not (a.preview or a.shots or a.range):
         write_srt(a.project_id, edit)
     if a.mux:
