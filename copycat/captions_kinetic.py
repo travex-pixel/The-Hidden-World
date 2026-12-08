@@ -20,6 +20,7 @@ import colorsys
 import hashlib
 import json
 import math
+import os
 import re
 from pathlib import Path
 
@@ -230,9 +231,35 @@ def pop_scale(kind: str, dt: float) -> float:
     return POP_SETTLE
 
 
+_NO_CACHE = bool(os.environ.get("COPYCAT_NO_OVERLAY_CACHE"))     # debugging escape hatch: bypass the overlay memos
+
+
+_MEMO_CAP = 48 * 1024 * 1024         # bytes of blend memos kept (most recently used sprites; the sprite itself is never evicted)
+_MEMO_LRU = {}                       # id(sprite) -> sprite, oldest first (dict order)
+
+
+def _memo_bytes(m) -> int:
+    b = m["box"]
+    n = sum(a.nbytes for a in b[4:]) if b else 0
+    return n + sum(a.nbytes for a in m["col"].values())
+
+
+def _memo_touch(spr) -> None:
+    """Mark spr's memo most recently used, then evict the oldest memos while the total exceeds the cap (always keeping spr's)."""
+    k = id(spr)
+    _MEMO_LRU.pop(k, None)
+    _MEMO_LRU[k] = spr
+    total = sum(_memo_bytes(v.memo) for v in _MEMO_LRU.values())
+    while total > _MEMO_CAP and len(_MEMO_LRU) > 1:
+        ok = next(iter(_MEMO_LRU))
+        old = _MEMO_LRU.pop(ok)
+        total -= _memo_bytes(old.memo)
+        old.memo = None
+
+
 class _Sprite:
     """One word (or the speaker label): fill / outline / shadow masks at one scale, centred at (cx, cy) of the arrays."""
-    __slots__ = ("fill", "line", "shadow", "w", "h", "ox", "oy")
+    __slots__ = ("fill", "line", "shadow", "w", "h", "ox", "oy", "memo")      # memo: lazily cached constants of the k == 1 blend
 
 
 class KineticPainter:
@@ -278,6 +305,7 @@ class KineticPainter:
         sha = np.roll(np.roll(sha, int(round(SHADOW[1] * r)), axis=0), int(round(SHADOW[0] * r)), axis=1)
         gla = np.asarray(gl, np.float32) / 255 * GLOW[1]
         s = _Sprite()
+        s.memo = None
         s.fill = np.asarray(fill, np.float32)[..., None] / 255
         s.line = np.asarray(line, np.float32)[..., None] / 255
         s.shadow = np.clip(sha + gla * (1 - sha), 0, 1)[..., None]
@@ -400,6 +428,41 @@ class KineticPainter:
         if xb <= xa or yb <= ya:
             return
         sl = (slice(ya - y0, yb - y0), slice(xa - x0, xb - x0))
+        if (type(k) is float and k == 1.0 and not _NO_CACHE and xa == x0 and ya == y0 and xb == x0 + spr.w and yb == y0 + spr.h):
+            # settled word: x * 1.0 == x exactly in float32, and the sprite-only terms are constants -> same ops, same order, cached.
+            # Outside the box where shadow / line / fill are non-zero the blend is the identity on uint8 values (x*1 + 0*c, exact), so only that box is touched.
+            m = spr.memo
+            if m is None:
+                nz = (spr.shadow[..., 0] != 0) | (spr.line[..., 0] != 0) | (spr.fill[..., 0] != 0)
+                ys, xs = np.where(nz)
+                if len(ys) == 0:
+                    box = None
+                else:
+                    by0, by1, bx0, bx1 = int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
+                    bs = (slice(by0, by1), slice(bx0, bx1))
+                    box = (by0, by1, bx0, bx1, 1 - spr.shadow[bs], 1 - spr.line[bs], spr.line[bs] * np.asarray(INK, np.float32),
+                           1 - spr.fill[bs], spr.fill[bs])
+                m = spr.memo = {"box": box, "col": {}}
+            box = m["box"]
+            if box is None:
+                return
+            by0, by1, bx0, bx1, o_sh, o_ln, ink, o_fi, fl = box
+            ckey = tuple(float(c) for c in fill_col)
+            fc = m["col"].get(ckey)
+            if fc is None:
+                if len(m["col"]) >= 4:
+                    m["col"].clear()
+                fc = m["col"][ckey] = fl * np.asarray(fill_col, np.float32)
+            _memo_touch(spr)                       # (col dict may have grown)
+            roi = frame[y0 + by0:y0 + by1, x0 + bx0:x0 + bx1].astype(np.float32)
+            roi *= o_sh
+            roi *= o_ln
+            roi += ink
+            roi *= o_fi
+            roi += fc
+            np.clip(roi, 0, 255, out=roi)
+            frame[y0 + by0:y0 + by1, x0 + bx0:x0 + bx1] = roi.astype(np.uint8)
+            return
         roi = frame[ya:yb, xa:xb].astype(np.float32)
         sh, ln, fi = spr.shadow[sl] * k, spr.line[sl] * k, spr.fill[sl] * k
         roi *= 1 - sh
