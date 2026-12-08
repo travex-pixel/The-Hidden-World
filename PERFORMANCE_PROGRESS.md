@@ -19,7 +19,7 @@ The production branch is never modified by this work. Results and architecture: 
 6. [done] `copycat.produce` (setup / status / frames / preview / final / selftest), frame-integrity QA (`frame_qa.py`).
 7. [done] Benchmarks + visual regression (PERFORMANCE.md).
 8-10. [done] Defaults (`compositor` and `produce` both use the farm; `--legacy` explicit and loud), CLAUDE.md, CONTRACT.md §32-33,
-   handoff prompt, README pointer, tests (`tests/test_render_farm.py`, 15 tests).
+   handoff prompt, README pointer, tests (`tests/test_render_farm.py`, 16 tests).
 
 ## Benchmark summary (details: PERFORMANCE.md)
 Cold picture 2,386 s -> 1,707 / 1,803 s (1.32-1.40x; CPU-bound, x264 ~half the CPU); dialogue edit 2,386 s -> ~560 s (4.3x);
@@ -45,9 +45,21 @@ Visual: composed frames bit-identical; encodes PSNR 52.8 dB / SSIM 0.9977 vs bas
 * Without `build/copycat/<p>/audio/words.json` (a fresh container) kinetic captions use estimated word times. The benchmark
   renders here used estimated times (no audio in this container); production always has words.json from `copycat.words`.
 * Dialogue / timing edits re-render every shot after the edit (see PERFORMANCE.md "Incremental revisions").
-* Test suite: `tests/test_render_farm.py` 15/15 pass. Elsewhere in `tests/`, 11 failures + 5 errors (clone_grid, packaging, part2,
+* Test suite: `tests/test_render_farm.py` 16/16 pass. Elsewhere in `tests/`, 11 failures + 5 errors (clone_grid, packaging, part2,
   season1, whitelist: stale packaging-text assertions and data-dependent mapper fixtures) are identical on the untouched source
   commit `1b62720`: pre-existing, not touched here.
+
+## Sync with production (2026-12-08)
+* Merged `origin/ccr-3c48c771-jp052b` @ `34dcdc9` into this branch (clean). Production itself was not touched.
+* Verified on production's live project `naruto-1000y-p4-s1`: setup (106 images restored), frames (looked at: seven-digit
+  scoreboard, captions correct), selftest (duo, clone_grid, scene still: identical), new vs old driver on 460-500 s (SSIM 0.997).
+* Fixed while doing so: `produce setup` crashed when a scene composite's matte is not in git (now reports the matte, continues,
+  exits 1); `status` lists blocked shots; final refuses to start a master it cannot finish; `--shots` / `--range` /
+  `produce frames` no longer need the images of shots they do not render (previous-shot files only for dissolves; 651-frame
+  hash check: no pixel change). Tests: 16/16.
+* For the production session to do: commit the two Part 4 mattes (PERFORMANCE.md "Finding from the Part 4 sync").
+* To re-sync later: `git fetch origin ccr-3c48c771-jp052b && git merge --no-edit FETCH_HEAD`, then
+  `python -m pytest tests/test_render_farm.py` and `produce selftest <project>`; push this branch only.
 
 ## Continuation
 * `git fetch origin ccr-4fceea34-lz5gl2 && git checkout ccr-4fceea34-lz5gl2`

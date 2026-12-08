@@ -134,10 +134,22 @@ Nothing in those branches was modified.
   stable); splitting every shot into chunks would make a one-shot edit ~2x faster at the cost of more keyframes - not done.
 * No cross-session cache (see above): a new session re-renders a segment once (~29 min) before revisions become incremental.
 
+## Finding from the Part 4 sync: uncommitted mattes
+`assets/cache/naruto/mattes/` is git-ignored; mattes only reach other sessions when force-added. Part 4 s1 uses two scene
+composites whose mattes exist only in the production container: `sc_0301` (matte `nr_3023_48e8871eb9.png`, shot s001) and
+`sc_0123` (matte `nr_1749_871e334f0a.png`, shots s144, s155, s216, s249). Any NEW container (either driver) cannot rebuild
+them without `rembg`. Fix on the production side: `git add -f assets/cache/naruto/mattes/nr_3023_48e8871eb9.png
+assets/cache/naruto/mattes/nr_1749_871e334f0a.png` and commit. Until then `produce setup` names the missing mattes (it used to
+crash), `status` lists the blocked shots, a final refuses to start, and every other shot can still be previewed / rendered
+(`--shots`, `--range`, `produce frames`).
+
 ## Migrating into the production branch (needs the owner's approval; not done)
-The production branch (`ccr-3c48c771-jp052b`) has moved on since this branch was cut at `1b62720` (4 commits at the time of
-writing: Part 4 s1 data, vault entries, cast, a seven-digit scoreboard in `copycat/scoreboard.py`). A trial merge
-(`git merge-tree`) is clean, and the 15 tests pass on the merged tree. Procedure:
+**This branch already contains production up to `34dcdc9`** (merged in on 2026-12-08: Part 4 s1 data + accepted picture, vault
+entries, cast, seven-digit scoreboard, mapper fix; no conflicts). `git diff origin/ccr-3c48c771-jp052b HEAD` shows only the
+performance files, so merging this branch into production is a fast-forward for as long as production has not moved further.
+Checked on production's live project (`naruto-1000y-p4-s1`): `produce setup` / `status` / `frames` / `selftest` work, and a
+48.6 s range rendered by the new and the old driver matches (SSIM 0.997, the same encoder-variance level as the p3 benchmark).
+To stay in step while production keeps changing, repeat step 2 at any time (it only writes to this branch). Procedure:
 1. Make sure no render or audio job of the production session is running (`python -m copycat.renders`), or agree a moment.
 2. On the performance branch: `git fetch origin ccr-3c48c771-jp052b && git merge --no-edit FETCH_HEAD` (bring production in
    first, so its newest data wins wherever both touched a file; likely conflict spots if it moves further: `copycat/CONTRACT.md`,

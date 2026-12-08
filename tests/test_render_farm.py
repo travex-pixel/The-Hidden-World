@@ -231,3 +231,19 @@ def test_kinetic_captions_use_the_production_palette_whatever_the_franchise(monk
                 shots=[dict(id="s001", start=0.0, end=1.0, type="card", card=dict(text="x"))])
     C.build_jobs(edit, 192, 108, Path("/tmp"), {}, None, None, True)
     assert seen["colours"] == C._BC_SPEAKER_COLORS and "NARUTO" not in seen["colours"]
+
+
+def test_selected_shots_are_not_blocked_by_a_missing_image_elsewhere(tmp_path):
+    """A shot whose image is not on disk (e.g. a scene composite a fresh container cannot rebuild) must not stop
+    `--shots` / `--range` / `produce frames` work on the other shots; rendering it still fails loudly."""
+    img = tmp_path / "a.jpg"
+    img.write_bytes(b"x")
+    edit = dict(fps=30, captions=[], shots=[
+        dict(id="s001", start=0.0, end=1.0, type="still", asset_id="sc_9999", asset_path=str(tmp_path / "missing.jpg")),
+        dict(id="s002", start=1.0, end=2.0, type="still", asset_id="nr_0001", asset_path=str(img))])
+    jobs, total = C.build_jobs(edit, 192, 108, tmp_path, {}, {"s002"}, None, True)
+    assert [j["shot"]["id"] for j in jobs] == ["s002"] and total == 60
+    jobs, _ = C.build_jobs(edit, 192, 108, tmp_path, {}, None, (1.2, 1.8), True)
+    assert [j["shot"]["id"] for j in jobs] == ["s002"]
+    with pytest.raises(FileNotFoundError):
+        C.build_jobs(edit, 192, 108, tmp_path, {}, None, None, True)

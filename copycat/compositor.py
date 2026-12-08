@@ -874,22 +874,23 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
     jobs = []
     for k, s in enumerate(shots):
         s = dict(s)
+        if only and s["id"] not in only:                # selection first: a missing image of a shot that is not rendered
+            continue                                    # (e.g. a scene composite this container cannot rebuild) blocks nothing
+        if rng and not (s["end"] > rng[0] and s["start"] < rng[1]):
+            continue
         if s.get("type") != "card":
             s["_abs_path"] = asset_abs(s, vault)
         if s.get("type") in ("clone_grid", "duo"):
             s["panels"] = resolve_grid(s, vault)
-        if only and s["id"] not in only:
-            continue
-        if rng and not (s["end"] > rng[0] and s["start"] < rng[1]):
-            continue
         f0, f1 = fr[k]
         prev = None
         if k > 0:
             prev = dict(shots[k - 1])
-            if prev.get("type") != "card":
-                prev["_abs_path"] = asset_abs(prev, vault)
-            if prev.get("type") in ("clone_grid", "duo"):
-                prev["panels"] = resolve_grid(prev, vault)
+            if s.get("transition_in") == "dissolve":    # only a dissolve draws the previous shot: its files are needed then
+                if prev.get("type") != "card":
+                    prev["_abs_path"] = asset_abs(prev, vault)
+                if prev.get("type") in ("clone_grid", "duo"):
+                    prev["panels"] = resolve_grid(prev, vault)
         t0, t1 = f0 / fps, f1 / fps
         caps = [c for c in caps_all if c["end"] > t0 and c["start"] < t1]
         pt = (f0 - 1) / fps

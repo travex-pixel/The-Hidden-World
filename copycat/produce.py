@@ -76,6 +76,13 @@ def missing_images(pid):
     return sorted(i for i in edit_asset_ids(_edit(pid)) if i in vault and not (ROOT / vault[i]["path"]).exists())
 
 
+def blocked_shots(pid, miss):
+    """Ids of the shots that reference a missing vault image (they cannot render in this container)."""
+    from .vault_fetch import edit_asset_ids
+    miss = set(miss)
+    return [sh["id"] for sh in _edit(pid)["shots"] if edit_asset_ids({"shots": [sh]}) & miss]
+
+
 def plan_jobs(pid, preview=False, captions=True, crf=PROD_CRF):
     from . import compositor as C
     C.CRF[0] = int(crf)
@@ -93,7 +100,10 @@ def plan_jobs(pid, preview=False, captions=True, crf=PROD_CRF):
 def status(pid, crf=PROD_CRF):
     miss = missing_images(pid)
     if miss:
-        print(f"[status] {len(miss)} vault image(s) missing ({', '.join(miss[:6])}...): run `python -m copycat.produce setup {pid}`")
+        blocked = blocked_shots(pid, miss)
+        print(f"[status] {len(miss)} vault image(s) missing ({', '.join(miss[:6])}{'...' if len(miss) > 6 else ''}): run "
+              f"`python -m copycat.produce setup {pid}`.\n  Shots that cannot render until then ({len(blocked)}): "
+              f"{', '.join(blocked[:30]) or 'none'}{' ...' if len(blocked) > 30 else ''}")
         return 1
     fj, store, edit = plan_jobs(pid, crf=crf)
     have = [j for j in fj if store.valid(j["key"], j["frames"])]
@@ -124,6 +134,11 @@ def final(pid, crf=PROD_CRF, workers="auto", legacy=False, run_audio=False, qa=T
     miss = missing_images(pid)
     if miss:
         st.run("setup: restore vault images", setup, pid)
+        miss = missing_images(pid)
+        if miss:                                                       # never start a master that cannot finish
+            print(f"[produce] {len(miss)} vault image(s) still missing after setup ({', '.join(miss[:6])}): see the setup "
+                  f"messages above (a scene composite needs a matte that is not in this checkout).  Not rendering.", file=sys.stderr)
+            return 2
     if run_audio:
         st.run("audio (audio_drama, cached)", lambda: subprocess.run([sys.executable, "-m", "copycat.audio_drama", pid], check=True))
         st.run("words (alignment, cached)", lambda: subprocess.run([sys.executable, "-m", "copycat.words", pid], check=True))
@@ -255,7 +270,11 @@ def frames(pid, times=None, shots=None, every=None, preview=False):
     vault = C.load_vault_index(pid)
     outdir = ROOT / f"build/copycat/{pid}/frames"
     outdir.mkdir(parents=True, exist_ok=True)
-    jobs, total = C.build_jobs(edit, W, H, outdir, vault, None, None, True)
+    need = set(shots or [])                                            # only the shots asked for are resolved, so a missing
+    for (f0, f1), sh in zip(C.shot_frames(edit["shots"], fps), edit["shots"]):   # image elsewhere in the edit blocks nothing
+        if any(f0 <= int(round(t * fps)) < f1 for t in times or []):
+            need.add(sh["id"])
+    jobs, total = C.build_jobs(edit, W, H, outdir, vault, None if every else need, None, True)
     want = {}
     for j in jobs:
         sid = j["shot"]["id"]

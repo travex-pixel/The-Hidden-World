@@ -162,6 +162,7 @@ def main(argv=None):
           f"{len(sc)} scene composites, {len(ns)} eye edits")
     for i, why in bad:
         print(f"  ! {i}: {why}")
+    failed = []
     if not a.check:
         need_sc = [i for i in sorted(sc) if not (ROOT / vault.get(i, {}).get("path", f"assets/cache/naruto/images/{i}.jpg")).exists()]
         need_ns = [i for i in sorted(ns) if not (ROOT / vault.get(i, {}).get("path", f"assets/cache/naruto/images/{i}.jpg")).exists()]
@@ -171,11 +172,31 @@ def main(argv=None):
             from . import scene
             vp = ROOT / "assets/cache/naruto/vault.json"
             before = vp.read_bytes()
+            real_get, wanted = scene.get_matte, []
+
+            def get_matte(ref, spec=None, cache=True):                 # note which cached matte a build asks for
+                wanted.append(scene.MATTE_DIR / f"{scene.matte_key(ref, spec)}.png")
+                return real_get(ref, spec, cache)
+            scene.get_matte = get_matte
             try:
-                scene.build(need_sc)                                   # writes the composite images (and vault entries) ...
+                for sid in need_sc:                                    # one by one: a scene that cannot be rebuilt here
+                    del wanted[:]                                      # must not stop the others (or crash the restore)
+                    try:
+                        scene.build([sid])                             # writes the composite image (and a vault entry) ...
+                    except scene.MatteUnavailable as e:
+                        lost = [str(w.relative_to(ROOT)) for w in wanted if not w.exists()][-1:]
+                        failed.append((sid, lost[0] if lost else "?", str(e)))
             finally:
+                scene.get_matte = real_get
                 vp.write_bytes(before)                                 # ... but a restore never edits tracked project data
-    return 1 if bad else 0
+    if failed:
+        print(f"[vault_fetch] {len(failed)} scene composite(s) could NOT be rebuilt in this container:")
+        for sid, matte, why in failed:
+            print(f"  ! {sid}: needs the cut-out matte {matte}  ({why})")
+        print("  The mattes directory is git-ignored: the session that built these scenes must commit its mattes\n"
+              "  (git add -f assets/cache/naruto/mattes/<file>.png), or install rembg here to recompute them.\n"
+              "  Shots that use these scenes cannot render until then; every other shot can.")
+    return 1 if (bad or failed) else 0
 
 
 if __name__ == "__main__":
