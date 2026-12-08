@@ -14,7 +14,7 @@
 
 Checkpoint = `git add` + pathspec-only `git commit` of that job's folder and
 `director/memory`, then `git push` with 4 retries and backoff. A failed push is
-recorded in the event log (`checkpoint` events) and never hidden.
+recorded in `checkpoints.jsonl` (kept out of git, so a checkpoint never dirties its own folder) and printed by the CLI. It is never hidden.
 
 ## Resume rules (`director resume`)
 

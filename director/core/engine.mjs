@@ -154,7 +154,9 @@ export class Engine {
   async #checkpoint(job, label) {
     if (!this.config.persistence.gitCheckpoint) return;
     const r = await checkpoint(job, label, this.config, this.store.dir(job.id));
-    this.store.log(job.id, { type: 'checkpoint', ...r });
+    // Recorded outside git (checkpoints.jsonl is ignored) so a checkpoint never
+    // leaves its own job folder dirty and containers never conflict on it.
+    this.store.logCheckpoint(job.id, { label, ...r });
     if (r.status !== 'ok' && r.status !== 'nothing_to_commit') this.out(`   checkpoint: ${r.status} ${r.detail || ''}`);
   }
 }

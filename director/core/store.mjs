@@ -95,6 +95,10 @@ export class JobStore {
     appendFileSync(join(this.dir(jobId), 'events.jsonl'), line + '\n');
   }
 
+  logCheckpoint(jobId, r) {
+    appendFileSync(join(this.dir(jobId), 'checkpoints.jsonl'), JSON.stringify({ at: new Date().toISOString(), ...r }) + '\n');
+  }
+
   events(jobId) {
     const f = join(this.dir(jobId), 'events.jsonl');
     if (!existsSync(f)) return [];
