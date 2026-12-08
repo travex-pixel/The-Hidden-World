@@ -1,0 +1,50 @@
+{
+  "logline": "Thirty-two metronomes started at random end up ticking together because they share a board that can roll. The same hidden coupling, a crowd on a wobbling deck, shut London's Millennium Bridge two days after it opened. Then the twist: the crowd may never have marched in step at all.",
+  "hook": "Promise (s01): chaos turns into order with no hands involved (\"Nobody touched them\"). It's strong visual curiosity, but the stake is abstract. The title promises a shut London bridge, yet the bridge doesn't show up until s04, about 18.5 s in by minDuration. The guideline asks for a specific, personal stake within ~3 s, and the current hook doesn't deliver one. Fix: tie in the bridge early, e.g. a caption or line saying this trick closed a London bridge two days after it opened, and keep \"Nobody touched them\" as the button line.",
+  "arc": "Wonder, then understanding, then unease, then consequence, then doubt, then a wry close. s01 is curiosity: random chaos becomes eerie unison. s02–s03 bring the satisfaction of a hidden mechanism: the rolling board, and a solid table as the control. s04 is a bright pivot to opening-day celebration (\"crowds pour across\"). s05 turns uneasy as the sway feeds itself. s06 peaks with the 160-walker threshold where \"the wobble suddenly takes off.\" s07 releases the tension with the closure and roughly 90 dampers. s08 reopens it with a twist that questions the famous step-sync story. s09 settles on the principle and a light joke. Tension: rises s01, dips s02–s03, climbs s04–s06, peaks s06, falls s07, rises a little s08, resolves s09. Total minDuration is about 57 s, inside the 55–75 s target.",
+  "payoff": "Answer: the shared, movable medium (board or bridge) carries each small push to every other oscillator. \"The wobble is the messenger\" covers both cases and still holds after the s08 twist, which only changes how walkers push (balancing, not marching). s09 only implies this link and should say it outright. The closing gag \"maybe don't join in\" clashes with s08, which says walkers didn't choose to sync. The last beat should fit the twist, not the old myth.",
+  "atRisk": [
+    {
+      "scene": "s01_hook",
+      "issue": "No personal or specific stake in the first 3 s. It's spectacle only, and the title's bridge is ~18 s away. Viewers who came for the bridge may swipe away during 'metronome' footage. Bring the bridge closure into the opening caption or line."
+    },
+    {
+      "scene": "s02_board + s03_table",
+      "issue": "About 11 s of back-to-back explanation with no stakes, and the two overlap ('board nudges every other metronome' / 'wobble is the messenger'). This is the biggest dip. Tighten s02 so s03 lands as a quick visual A/B contrast rather than a second explanation."
+    },
+    {
+      "scene": "s04_bridge",
+      "issue": "The pivot line is good, but 'opens, and the crowds pour across' is neutral. Add a hint of threat (e.g. 'within minutes...') so the drop from s03 doesn't sag."
+    },
+    {
+      "scene": "s05_sway",
+      "issue": "'Widen their stride' is imprecise. The balancing response is a wider sideways stance or gait, not a longer stride. Check against S4/S8 before narration lock."
+    },
+    {
+      "scene": "s06_threshold",
+      "issue": "'Tests and models found' is vague attribution, and 'nothing much' is a flat phrase at the peak of the episode. Name the source type (e.g. 'Engineers' crowd tests') and make the takeoff a visual escalation instead of more narration."
+    },
+    {
+      "scene": "s07_fix",
+      "issue": "The release comes early. Closure plus a two-year fix plays as an ending, so viewers may leave before s08. Use a forward-pointing line into the twist."
+    },
+    {
+      "scene": "s08_twist",
+      "issue": "Longest scene (8 s). It can feel like it undermines the metronome premise the title sold. Tell viewers that the coupling through the deck still stands and only the 'marching in step' story is contested (S8, S9 vs S5)."
+    },
+    {
+      "scene": "s09_lesson",
+      "issue": "'Maybe don't join in' implies a choice to sync, which s08 just said wasn't needed. That's a mismatched final beat and a mild generic-AI sign-off. Replace it with a closing line that matches the twist."
+    }
+  ],
+  "keep": [
+    "'Nobody touched them.' A clean, eerie button for the hook.",
+    "'The wobble is the messenger.' The episode's thesis in five words. Echo it at the end.",
+    "'Swap the metronomes for people, and the board for a bridge.' An efficient, visual pivot.",
+    "The table-vs-board control in s03: a visual proof with no extra claims.",
+    "The specific numbers and dates: 10 June 2000, two days, ~160 walkers, ~90 dampers, 2002. All concrete and sourced (S4, S6).",
+    "The honest twist in s08, which presents the science as still debated instead of overclaiming (S5 vs S8/S9).",
+    "The fiction notice and 'give them a couple of minutes', which are honest about the sped-up animation.",
+    "Runtime of about 57 s at minDuration, inside the 55–75 s target, so the fixes should be trims and line swaps, not new scenes."
+  ]
+}

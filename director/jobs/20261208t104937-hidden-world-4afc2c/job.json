@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "discovery",
+  "stage": "brief",
   "createdAt": "2026-12-08T10:49:37.894Z",
-  "updatedAt": "2026-12-08T10:50:30.671Z",
+  "updatedAt": "2026-12-08T10:51:17.127Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -114,6 +114,20 @@
       "outputs": {
         "inspection": "director/jobs/20261208t104937-hidden-world-4afc2c/discovery.json"
       }
+    },
+    "brief": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:50:32.480Z",
+      "finishedAt": "2026-12-08T10:51:17.126Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "Thirty-two metronomes started at random end up ticking together because they share a board that can roll. The same hidden coupling, a crowd on a wobbling deck, shut London's Millennium Bridge two days after it opened. Then the twist: the crowd may never have marched in step at all."
+      },
+      "outputs": {
+        "brief": "director/jobs/20261208t104937-hidden-world-4afc2c/brief.json"
+      }
     }
   },
   "plan": {
@@ -188,13 +202,13 @@
       "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
     ]
   },
-  "steps": 2,
+  "steps": 3,
   "correctionCycles": 0,
   "usage": {
-    "reasonerCalls": 1,
-    "inputTokens": 20689,
-    "outputTokens": 6118,
-    "notionalUsd": 0.2113,
+    "reasonerCalls": 2,
+    "inputTokens": 37811,
+    "outputTokens": 11193,
+    "notionalUsd": 0.3852,
     "extraSpendUsd": 0
   },
   "artifacts": {},
@@ -203,6 +217,14 @@
       "at": "2026-12-08T10:50:28.647Z",
       "role": "director",
       "purpose": "production plan",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:51:17.124Z",
+      "role": "creative",
+      "purpose": "creative brief",
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"
