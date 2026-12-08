@@ -17,7 +17,7 @@ export async function checkpoint(job, label, config, jobDir) {
   try {
     const dir = relative(REPO_ROOT, jobDir || `${process.env.DIRECTOR_JOBS_DIR || REPO_ROOT + '/director/jobs'}/${job.id}`);
     if (dir.startsWith('..')) return { status: 'skipped', detail: 'jobs dir outside repository' };
-    const paths = [dir, 'director/memory'];
+    const paths = [dir, 'director/memory', 'director/queue.json'];
     await git(['add', '--', ...paths]);
     const { stdout: staged } = await git(['diff', '--cached', '--name-only', '--', ...paths]);
     if (!staged.trim()) return { status: 'nothing_to_commit' };

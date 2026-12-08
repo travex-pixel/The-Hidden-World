@@ -8,13 +8,14 @@ import { STAGES } from '../core/lifecycle.mjs';
 import { makeReasoner } from '../reasoners/index.mjs';
 import { loadAdapter, ADAPTERS, PLANNED } from '../adapters/index.mjs';
 import { checkpoint } from '../core/persist.mjs';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const HELP = `DIRECTOR - autonomous production orchestrator
 
   director produce <episode> [--objective "..."] [--quality preview|final] [--seed-defect <scene>] [--no-editorial-gate] [--max-steps N] [--force]
         Create a production job for an existing episode and run it to the approval gate.
+  director autopilot           One unattended tick: resume unfinished jobs, else start the next queued item (director/queue.json).
   director resume [<job>]      Continue a job (default: every unfinished job) from its last checkpoint.
   director status [<job>]      Show jobs, or one job's stages, QA and next action.
   director log <job>           Show a job's event log.
@@ -81,6 +82,34 @@ async function main() {
         report(done); code = Math.max(code, exitFor(done));
       }
       return code;
+    }
+    case 'autopilot': {
+      // One unattended tick: resume unfinished work, else start the next queued item.
+      // Safe to run from a cloud routine: duplicate and lock checks prevent overlap.
+      const unfinished = store.list().filter((j) => !TERMINAL.has(j.status));
+      const ran = [];
+      for (const j of unfinished) {
+        say(`autopilot: resuming ${j.id} (${j.status})`);
+        try { ran.push(await engineFor(j).run(j.id)); } catch (e) { if (e.code === 'JOB_LOCKED') say(`autopilot: ${j.id} is running elsewhere; skipped`); else throw e; }
+      }
+      if (!ran.length) {
+        const qf = join(process.cwd(), 'director', 'queue.json');
+        const q = existsSync(qf) ? JSON.parse(readFileSync(qf, 'utf8')) : { items: [] };
+        const item = q.items.find((i) => i.status === 'queued');
+        if (!item) { say('autopilot: nothing to do (no unfinished jobs, queue empty)'); emit({ ran: [] }); return 0; }
+        const job = store.create({ objective: item.objective || `Produce ${item.episode}`, adapter: item.adapter || 'hidden-world', target: item.episode, kind: 'produce-existing',
+          options: { quality: item.quality || 'preview', editorialGate: item.editorialGate !== false, editorialReview: true } });
+        item.status = 'started'; item.job = job.id; item.startedAt = new Date().toISOString();
+        writeFileSync(qf, JSON.stringify(q, null, 2) + '\n');
+        say(`autopilot: started queue item ${item.id} as job ${job.id}`);
+        const done = await engineFor(job).run(job.id);
+        item.status = done.status === 'awaiting_approval' ? 'awaiting_approval' : done.status; writeFileSync(qf, JSON.stringify(q, null, 2) + '\n');
+        if (config.persistence.gitCheckpoint) await checkpoint(done, 'autopilot queue update', config, store.dir(done.id));
+        ran.push(done);
+      }
+      for (const j of ran) report(j);
+      emit(ran.map(brief));
+      return Math.max(0, ...ran.map(exitFor));
     }
     case 'status': {
       if (pos[1]) { const j = store.get(pos[1]); emit(j); report(j, true); return 0; }

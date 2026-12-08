@@ -9,14 +9,18 @@ DIRECTOR is a Node CLI at `director/bin/director.mjs`. It owns the production
 state machine; you (this Claude Code session) are its operator. Its reasoning
 steps call `claude -p` on the user's subscription. Never call a paid API.
 
-## Before anything else in a fresh cloud session
+## Native pieces
 
-```bash
-pip install -q -r requirements.txt
-npm install --no-save --silent playwright@1.56.1   # repo pin; DIRECTOR points it at the preinstalled Chromium
-node director/bin/director.mjs doctor
-node director/bin/director.mjs status               # unfinished jobs survive in git
-```
+- Hooks (`.claude/settings.json`): SessionStart runs `director/bin/setup.sh` in cloud
+  sessions and prints `director status`. The PreToolUse guard blocks any upload/publish
+  command unless the owner approved it in this conversation.
+- Subagents (`.claude/agents/director-*.md`): planner, creative, reviewer (opus) and
+  assistant (haiku). The engine's reasoning calls use these definitions. In an
+  interactive session you may also call them with the Agent tool for ad-hoc
+  creative or review questions. Never let `director-creative` review its own work.
+- Routines: `director autopilot` is the unattended entry point (see director/docs/ROUTINES.md).
+
+If setup did not run: `bash director/bin/setup.sh && node director/bin/director.mjs doctor`.
 
 If `status` shows a job that is `running`/`paused`, run `director resume` first.
 
@@ -26,6 +30,9 @@ If `status` shows a job that is `running`/`paused`, run `director resume` first.
 |---|---|
 | "produce ep004" / "make the next episode publish-ready" | `node director/bin/director.mjs produce <episode-id> [--quality final]` |
 | "carry on" / "resume" | `node director/bin/director.mjs resume` |
+| "do the next thing" / "run autopilot" | `node director/bin/director.mjs autopilot` (resume unfinished, else next item in `director/queue.json`) |
+| "add X to the queue" | edit `director/queue.json` (status `queued`), commit and push |
+| "accept it anyway" (escalated job) | `resolve <job> --by "<name>" --decision accept-editorial` then `resume` |
 | "what's happening" | `node director/bin/director.mjs status [<job>]` and `log <job>` |
 | "stop it" | `node director/bin/director.mjs cancel <job>` |
 | "approve it" | Show the package and QA first, then `approve <job> --by "<user's name>"` only on explicit approval |
