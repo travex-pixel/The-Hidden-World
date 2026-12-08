@@ -1,0 +1,186 @@
+{
+  "id": "20261208t102838-hidden-world-54142e",
+  "key": "22246d7255bd720c",
+  "schema": "director.job/v1",
+  "objective": "Get Dark Psychology episode 004 publication-ready as a preview build: verify it, fix any defects, independently review it and prepare the YouTube package for my approval.",
+  "adapter": "hidden-world",
+  "target": "ep004-compliment-deadline",
+  "kind": "produce-existing",
+  "options": {
+    "quality": "preview",
+    "editorialGate": true,
+    "editorialReview": true
+  },
+  "status": "running",
+  "stage": "objective",
+  "createdAt": "2026-12-08T10:28:38.679Z",
+  "updatedAt": "2026-12-08T10:29:15.797Z",
+  "stages": {
+    "objective": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:28:38.683Z",
+      "finishedAt": "2026-12-08T10:29:15.796Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "Preview build of ep004-compliment-deadline (\"The Compliment With a Deadline\"), a 9-scene thriller short. The plan has four parts: an inventory of the inputs, validation and a preview render through runner.py, QA from verify.py plus extra-qa plus an independent review, and a YouTube package that waits for your approval. Two findings from the data shape the plan. First, the scene minDurations add up to 43.1 s, which is inside the 35-48 s target and the 30-75 s format. Second, the episode makes 1 claim but lists no sources, and no correction operation can add a source. If research.md doesn't support the claim, the fix is to reword it with set_narration, set_line_text or set_caption, or else escalate. No performance or analytics data exists, so the package must not claim any. The source episode is never modified; all edits go to the working copy. Approval happens only through `director approve`."
+      },
+      "outputs": {
+        "plan": {
+          "summary": "Preview build of ep004-compliment-deadline (\"The Compliment With a Deadline\"), a 9-scene thriller short. The plan has four parts: an inventory of the inputs, validation and a preview render through runner.py, QA from verify.py plus extra-qa plus an independent review, and a YouTube package that waits for your approval. Two findings from the data shape the plan. First, the scene minDurations add up to 43.1 s, which is inside the 35-48 s target and the 30-75 s format. Second, the episode makes 1 claim but lists no sources, and no correction operation can add a source. If research.md doesn't support the claim, the fix is to reword it with set_narration, set_line_text or set_caption, or else escalate. No performance or analytics data exists, so the package must not claim any. The source episode is never modified; all edits go to the working copy. Approval happens only through `director approve`.",
+          "steps": [
+            {
+              "stage": "objective",
+              "intent": "Confirm the plan targets episodes/ep004-compliment-deadline, uses quality=preview, and has the editorial gate and editorial review turned on. Use only adapter capabilities: runner.py validate/build/extra-qa, verify.py and the 7 listed correction operations."
+            },
+            {
+              "stage": "discovery",
+              "intent": "Check that episode.json, research.md, the scene .js and characters/theo, mara and narrator .json exist. Check those voices are approved in pipeline/voices.py. Check ffmpeg, node 20+ with playwright 1.56.1, and Chromium or DIRECTOR_CHROMIUM_PATH. Look for art_manifest. Record that sources=[] while claims=1."
+            },
+            {
+              "stage": "brief",
+              "intent": "Hook: s01 Theo's flattery line, spoken in the first 3.2 s. Arc: flattery (s01-s02), the pattern (s03), the request with a deadline (s04), the typed-name reveal and realisation (s05-s06), and Mara's reversal (s07-s08). Payoff: s09 'A real compliment asks for nothing.' Risks: the unsourced claim, the 6.9 s run of silent scenes, caption length, and the fiction disclosure."
+            },
+            {
+              "stage": "script",
+              "intent": "Copy the episode into the job workspace without changing the dialogue. Find which line carries the 1 claim (probably the s03 or s09 narration, or the s06 caption) and check whether research.md supports it."
+            },
+            {
+              "stage": "validation",
+              "intent": "Run runner.py validate on the working copy against pipeline/schema.py. This is a hard gate with 0 retries: any schema error stops the run and gets reported."
+            },
+            {
+              "stage": "render",
+              "intent": "Run runner.py build with --quality preview (about 70 s for all frames). Collect the mp4, verify.json, contact_sheet.png, script.md and timeline.json."
+            },
+            {
+              "stage": "qa",
+              "intent": "verify.py: all 12 checks pass, 35-48 s, 9:16. extra-qa: no black or frozen frames in silent s05+s06 (about 6.9 s) or s03, and the s06 caption (52 chars) is within the length limit. Every line is audible in the right voice and not masked by music. Reviewer uses the contact sheet: s05 shows her name, the s07 reversal reads clearly."
+            },
+            {
+              "stage": "correction",
+              "intent": "Make the smallest fix. Audio or text: set_music_gain, remove_sfx, set_line_text or set_narration, then rebuild with --reuse-video. Visual or timing: set_caption, set_scene_timing or restore_scene_from_source, then a full re-render. Unsourced claim: reword it as opinion or fiction, or escalate. Limit: 1 cycle."
+            },
+            {
+              "stage": "package",
+              "intent": "Write package.json and description.md containing a title, a description that includes the fiction notice, tags, the disclosure that synthetic Piper TTS voices are used, and a thumbnail concept in text only. Make no performance claims and add no sources that the episode doesn't have."
+            },
+            {
+              "stage": "approval",
+              "intent": "Present the preview mp4, contact sheet, scorecard and package, then wait for a human to run `director approve`. This stage never completes automatically and nothing is published."
+            }
+          ],
+          "risks": [
+            "The episode makes 1 claim but sources=[], and no correction operation can add a source. If research.md doesn't support the claim, the editorial gate may fail and the run escalates.",
+            "s05 and s06 are back-to-back silent scenes (about 6.9 s). Extra-qa may flag them as a frozen stretch unless they have motion.",
+            "The s06 caption is 52 characters and may exceed the caption length limit.",
+            "Any visual correction forces a full re-render of about 70 s because there is no scene-range renderer, and the retry budget is small (render 1, QA 1).",
+            "A missing Chromium or playwright 1.56.1, or a voice not on the approved list, blocks the render.",
+            "The company name 'Northgate' must stay clearly fictional. The fiction notice has to appear in the package."
+          ],
+          "qaFocus": [
+            "All 12 verify.py checks pass. Runtime is 35-48 s and the format is vertical 9:16.",
+            "No black or frozen frames flagged, especially in silent s05-s06 and the s03 phone_thread.",
+            "The s05 caption and the s06 caption (52 characters) are within the caption length limit and readable on a phone.",
+            "All theo, mara and narrator lines are present, in the correct approved voice, and not masked by music or SFX.",
+            "The contact sheet shows the s05 document with her name already typed, and the s07 reversal is clear.",
+            "The 1 claim is checked against research.md. If it is unsupported, it gets reworded or escalated.",
+            "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
+          ]
+        }
+      }
+    }
+  },
+  "plan": {
+    "summary": "Preview build of ep004-compliment-deadline (\"The Compliment With a Deadline\"), a 9-scene thriller short. The plan has four parts: an inventory of the inputs, validation and a preview render through runner.py, QA from verify.py plus extra-qa plus an independent review, and a YouTube package that waits for your approval. Two findings from the data shape the plan. First, the scene minDurations add up to 43.1 s, which is inside the 35-48 s target and the 30-75 s format. Second, the episode makes 1 claim but lists no sources, and no correction operation can add a source. If research.md doesn't support the claim, the fix is to reword it with set_narration, set_line_text or set_caption, or else escalate. No performance or analytics data exists, so the package must not claim any. The source episode is never modified; all edits go to the working copy. Approval happens only through `director approve`.",
+    "steps": [
+      {
+        "stage": "objective",
+        "intent": "Confirm the plan targets episodes/ep004-compliment-deadline, uses quality=preview, and has the editorial gate and editorial review turned on. Use only adapter capabilities: runner.py validate/build/extra-qa, verify.py and the 7 listed correction operations."
+      },
+      {
+        "stage": "discovery",
+        "intent": "Check that episode.json, research.md, the scene .js and characters/theo, mara and narrator .json exist. Check those voices are approved in pipeline/voices.py. Check ffmpeg, node 20+ with playwright 1.56.1, and Chromium or DIRECTOR_CHROMIUM_PATH. Look for art_manifest. Record that sources=[] while claims=1."
+      },
+      {
+        "stage": "brief",
+        "intent": "Hook: s01 Theo's flattery line, spoken in the first 3.2 s. Arc: flattery (s01-s02), the pattern (s03), the request with a deadline (s04), the typed-name reveal and realisation (s05-s06), and Mara's reversal (s07-s08). Payoff: s09 'A real compliment asks for nothing.' Risks: the unsourced claim, the 6.9 s run of silent scenes, caption length, and the fiction disclosure."
+      },
+      {
+        "stage": "script",
+        "intent": "Copy the episode into the job workspace without changing the dialogue. Find which line carries the 1 claim (probably the s03 or s09 narration, or the s06 caption) and check whether research.md supports it."
+      },
+      {
+        "stage": "validation",
+        "intent": "Run runner.py validate on the working copy against pipeline/schema.py. This is a hard gate with 0 retries: any schema error stops the run and gets reported."
+      },
+      {
+        "stage": "render",
+        "intent": "Run runner.py build with --quality preview (about 70 s for all frames). Collect the mp4, verify.json, contact_sheet.png, script.md and timeline.json."
+      },
+      {
+        "stage": "qa",
+        "intent": "verify.py: all 12 checks pass, 35-48 s, 9:16. extra-qa: no black or frozen frames in silent s05+s06 (about 6.9 s) or s03, and the s06 caption (52 chars) is within the length limit. Every line is audible in the right voice and not masked by music. Reviewer uses the contact sheet: s05 shows her name, the s07 reversal reads clearly."
+      },
+      {
+        "stage": "correction",
+        "intent": "Make the smallest fix. Audio or text: set_music_gain, remove_sfx, set_line_text or set_narration, then rebuild with --reuse-video. Visual or timing: set_caption, set_scene_timing or restore_scene_from_source, then a full re-render. Unsourced claim: reword it as opinion or fiction, or escalate. Limit: 1 cycle."
+      },
+      {
+        "stage": "package",
+        "intent": "Write package.json and description.md containing a title, a description that includes the fiction notice, tags, the disclosure that synthetic Piper TTS voices are used, and a thumbnail concept in text only. Make no performance claims and add no sources that the episode doesn't have."
+      },
+      {
+        "stage": "approval",
+        "intent": "Present the preview mp4, contact sheet, scorecard and package, then wait for a human to run `director approve`. This stage never completes automatically and nothing is published."
+      }
+    ],
+    "risks": [
+      "The episode makes 1 claim but sources=[], and no correction operation can add a source. If research.md doesn't support the claim, the editorial gate may fail and the run escalates.",
+      "s05 and s06 are back-to-back silent scenes (about 6.9 s). Extra-qa may flag them as a frozen stretch unless they have motion.",
+      "The s06 caption is 52 characters and may exceed the caption length limit.",
+      "Any visual correction forces a full re-render of about 70 s because there is no scene-range renderer, and the retry budget is small (render 1, QA 1).",
+      "A missing Chromium or playwright 1.56.1, or a voice not on the approved list, blocks the render.",
+      "The company name 'Northgate' must stay clearly fictional. The fiction notice has to appear in the package."
+    ],
+    "qaFocus": [
+      "All 12 verify.py checks pass. Runtime is 35-48 s and the format is vertical 9:16.",
+      "No black or frozen frames flagged, especially in silent s05-s06 and the s03 phone_thread.",
+      "The s05 caption and the s06 caption (52 characters) are within the caption length limit and readable on a phone.",
+      "All theo, mara and narrator lines are present, in the correct approved voice, and not masked by music or SFX.",
+      "The contact sheet shows the s05 document with her name already typed, and the s07 reversal is clear.",
+      "The 1 claim is checked against research.md. If it is unsupported, it gets reworded or escalated.",
+      "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
+    ]
+  },
+  "steps": 1,
+  "correctionCycles": 0,
+  "usage": {
+    "reasonerCalls": 1,
+    "inputTokens": 16402,
+    "outputTokens": 4587,
+    "notionalUsd": 0.1694,
+    "extraSpendUsd": 0
+  },
+  "artifacts": {},
+  "decisions": [
+    {
+      "at": "2026-12-08T10:29:15.795Z",
+      "role": "director",
+      "purpose": "production plan",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
+    }
+  ],
+  "fixtures": [
+    {
+      "op": "seed_blank_scene",
+      "args": {
+        "scene": "s08_frozen"
+      },
+      "label": "DELIBERATELY SEEDED TEST DEFECT"
+    }
+  ]
+}
