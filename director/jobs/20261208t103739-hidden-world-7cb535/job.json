@@ -1,0 +1,186 @@
+{
+  "id": "20261208t103739-hidden-world-7cb535",
+  "key": "22246d7255bd720c",
+  "schema": "director.job/v1",
+  "objective": "DEMO (editorial gate disabled, score recorded): produce ep004 as a preview build and prepare the YouTube package for owner review.",
+  "adapter": "hidden-world",
+  "target": "ep004-compliment-deadline",
+  "kind": "produce-existing",
+  "options": {
+    "quality": "preview",
+    "editorialGate": false,
+    "editorialReview": true
+  },
+  "status": "running",
+  "stage": "objective",
+  "createdAt": "2026-12-08T10:37:39.508Z",
+  "updatedAt": "2026-12-08T10:38:03.922Z",
+  "stages": {
+    "objective": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:37:39.511Z",
+      "finishedAt": "2026-12-08T10:38:03.921Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "Preview build of ep004-compliment-deadline (\"The Compliment With a Deadline\", thriller template, 9 scenes) through the hidden-world adapter, then a YouTube package for owner review. The scene minDurations add up to 43.1 s, inside the 35–48 s target and the 30–75 s format. The editorial gate is off for this demo. The reviewer still runs and its score is recorded, but the score doesn't block. Technical checks (schema validation, verify.py's 12 checks, extra-qa) still act as hard gates. Main gap: the episode declares claims: 1 but lists sources: [], so discovery must find out whether research.md actually supports the closing generalisation. That gap has to be recorded for the owner and must not be papered over. Corrections are limited to the 7 operations the adapter lists. Any video-level fix re-renders every frame (about 70 s at preview); audio-only fixes use --reuse-video. Nothing gets published. The run ends at a human `director approve`."
+      },
+      "outputs": {
+        "plan": {
+          "summary": "Preview build of ep004-compliment-deadline (\"The Compliment With a Deadline\", thriller template, 9 scenes) through the hidden-world adapter, then a YouTube package for owner review. The scene minDurations add up to 43.1 s, inside the 35–48 s target and the 30–75 s format. The editorial gate is off for this demo. The reviewer still runs and its score is recorded, but the score doesn't block. Technical checks (schema validation, verify.py's 12 checks, extra-qa) still act as hard gates. Main gap: the episode declares claims: 1 but lists sources: [], so discovery must find out whether research.md actually supports the closing generalisation. That gap has to be recorded for the owner and must not be papered over. Corrections are limited to the 7 operations the adapter lists. Any video-level fix re-renders every frame (about 70 s at preview); audio-only fixes use --reuse-video. Nothing gets published. The run ends at a human `director approve`.",
+          "steps": [
+            {
+              "stage": "objective",
+              "intent": "Confirm options: quality=preview, editorialGate=false, editorialReview=true. Plan ends at package plus human approval. There's no upload step because the adapter has no publish capability."
+            },
+            {
+              "stage": "discovery",
+              "intent": "Check these exist: episodes/ep004-compliment-deadline/episode.json, research.md, renderer/scenes/ep004-compliment-deadline.js, and characters/theo.json, mara.json, narrator.json. Every voice must be on the pipeline/voices.py approved list, and the Piper model files must already be present. Inventory the art_manifest if there is one. Flag the conflict between claims=1 and sources=[]."
+            },
+            {
+              "stage": "discovery",
+              "intent": "Check the runtime: python3 deps, ffmpeg, node 20+, playwright 1.56.1, and Chromium (DIRECTOR_CHROMIUM_PATH if the pinned build is missing). Report anything missing as a discovery failure. Don't install anything outside the documented npm --no-save command."
+            },
+            {
+              "stage": "brief",
+              "intent": "Hook: s01 'smartest person in this building' line. Arc: flattery → s03 pattern → s04 request with a deadline → silent reveal in s05/s06. Payoff: s07 reversal plus the s09 lesson. Risks to list: the unsourced claim; the 7.5 s narrator-only phone_thread pacing; two silent scenes back to back (6.9 s); the fictional 'Northgate' name colliding with a real company."
+            },
+            {
+              "stage": "script",
+              "intent": "Copy the episode into the job workspace and never edit the source. Make no authoring changes unless the brief names a defect. Keep the fictionNotice text exactly as written."
+            },
+            {
+              "stage": "validation",
+              "intent": "Run runner.py validate on the working copy. This is a hard gate with 0 retries. Each speaker prefix (theo/mara/narrator) must resolve to a character file, silent scenes s05/s06 must have no lines, and caption fields must match the schema."
+            },
+            {
+              "stage": "render",
+              "intent": "runner.py build <work> --out <out> --quality preview. Expected outputs: ep004-compliment-deadline.mp4, verify.json, contact_sheet.png, script.md, timeline.json. Log the wall time against the ~70 s preview expectation. One retry, and only on a render error or timeout."
+            },
+            {
+              "stage": "qa",
+              "intent": "verify.json: all 12 checks. extra-qa: no black or frozen stretches, with particular attention to silent s05/s06 and the document scene. Check caption length for 'Every compliment came one message before a request.' Confirm the timeline total is 35–48 s and no dialogue is cut by minDuration. Record the editorial score from the contact sheet, but don't gate on it."
+            },
+            {
+              "stage": "correction",
+              "intent": "Only for technical defects, and only with listed operations. Clipped dialogue → set_scene_timing. Caption too long → set_caption. Music masking voice → set_music_gain. Distracting SFX → remove_sfx. Damaged scene → restore_scene_from_source. Audio-only fixes rebuild with --reuse-video. Escalate if no operation fits or if the cycle limit is reached."
+            },
+            {
+              "stage": "package",
+              "intent": "Write package.json and description.md: title, description, tags, and a thumbnail concept (Theo's compliment over the signature-field document). Disclosures: the fictionNotice verbatim, synthetic/TTS voices, and whatever the source status of the claim is. State that the editorial score was recorded under a disabled gate, and that this is a preview-quality build."
+            },
+            {
+              "stage": "approval",
+              "intent": "Present the mp4, contact sheet, scorecard, QA report and package to the owner. Wait for `director approve`. This never auto-completes and nothing is published."
+            }
+          ],
+          "risks": [
+            "claims=1 but sources=[]: research.md may not back the s09 generalisation ('A real compliment asks for nothing'). Nothing must be fabricated; flag it in the package for the owner.",
+            "Missing character JSON or an unapproved/unavailable Piper voice for theo, mara or narrator fails validation or render.",
+            "Silent back-to-back scenes s05+s06 (≥6.9 s, no audio) could trip the frozen-stretch or black-stretch checks if the animation is static.",
+            "Spoken lines may run longer than their minDurations (e.g. s07, s04), stretching the episode toward or past 48 s or causing clipping.",
+            "With the gate disabled, a low editorial score won't block. The owner might mistake the preview for a release candidate unless the package says plainly that it isn't.",
+            "Any video-level correction costs a full re-render (~70 s), and there's no scene-range rendering.",
+            "The fictional company name 'Northgate' may collide with real firms, so the fiction disclosure matters."
+          ],
+          "qaFocus": [
+            "All 12 verify.py checks pass; read verify.json, don't assume.",
+            "Total runtime within 35–48 s, and each scene's audio fits inside its timing with no clipped dialogue.",
+            "No frozen or black stretches in silent scenes s05_reveal (document) and s06_realise.",
+            "Caption length and legibility at 9:16 for both captions, especially the 51-character s06 line.",
+            "Correct voice per speaker; narrator distinct from theo/mara; music gain doesn't mask dialogue.",
+            "Fiction notice present in the package; claim/source status recorded; editorial score recorded as non-gating."
+          ]
+        }
+      }
+    }
+  },
+  "plan": {
+    "summary": "Preview build of ep004-compliment-deadline (\"The Compliment With a Deadline\", thriller template, 9 scenes) through the hidden-world adapter, then a YouTube package for owner review. The scene minDurations add up to 43.1 s, inside the 35–48 s target and the 30–75 s format. The editorial gate is off for this demo. The reviewer still runs and its score is recorded, but the score doesn't block. Technical checks (schema validation, verify.py's 12 checks, extra-qa) still act as hard gates. Main gap: the episode declares claims: 1 but lists sources: [], so discovery must find out whether research.md actually supports the closing generalisation. That gap has to be recorded for the owner and must not be papered over. Corrections are limited to the 7 operations the adapter lists. Any video-level fix re-renders every frame (about 70 s at preview); audio-only fixes use --reuse-video. Nothing gets published. The run ends at a human `director approve`.",
+    "steps": [
+      {
+        "stage": "objective",
+        "intent": "Confirm options: quality=preview, editorialGate=false, editorialReview=true. Plan ends at package plus human approval. There's no upload step because the adapter has no publish capability."
+      },
+      {
+        "stage": "discovery",
+        "intent": "Check these exist: episodes/ep004-compliment-deadline/episode.json, research.md, renderer/scenes/ep004-compliment-deadline.js, and characters/theo.json, mara.json, narrator.json. Every voice must be on the pipeline/voices.py approved list, and the Piper model files must already be present. Inventory the art_manifest if there is one. Flag the conflict between claims=1 and sources=[]."
+      },
+      {
+        "stage": "discovery",
+        "intent": "Check the runtime: python3 deps, ffmpeg, node 20+, playwright 1.56.1, and Chromium (DIRECTOR_CHROMIUM_PATH if the pinned build is missing). Report anything missing as a discovery failure. Don't install anything outside the documented npm --no-save command."
+      },
+      {
+        "stage": "brief",
+        "intent": "Hook: s01 'smartest person in this building' line. Arc: flattery → s03 pattern → s04 request with a deadline → silent reveal in s05/s06. Payoff: s07 reversal plus the s09 lesson. Risks to list: the unsourced claim; the 7.5 s narrator-only phone_thread pacing; two silent scenes back to back (6.9 s); the fictional 'Northgate' name colliding with a real company."
+      },
+      {
+        "stage": "script",
+        "intent": "Copy the episode into the job workspace and never edit the source. Make no authoring changes unless the brief names a defect. Keep the fictionNotice text exactly as written."
+      },
+      {
+        "stage": "validation",
+        "intent": "Run runner.py validate on the working copy. This is a hard gate with 0 retries. Each speaker prefix (theo/mara/narrator) must resolve to a character file, silent scenes s05/s06 must have no lines, and caption fields must match the schema."
+      },
+      {
+        "stage": "render",
+        "intent": "runner.py build <work> --out <out> --quality preview. Expected outputs: ep004-compliment-deadline.mp4, verify.json, contact_sheet.png, script.md, timeline.json. Log the wall time against the ~70 s preview expectation. One retry, and only on a render error or timeout."
+      },
+      {
+        "stage": "qa",
+        "intent": "verify.json: all 12 checks. extra-qa: no black or frozen stretches, with particular attention to silent s05/s06 and the document scene. Check caption length for 'Every compliment came one message before a request.' Confirm the timeline total is 35–48 s and no dialogue is cut by minDuration. Record the editorial score from the contact sheet, but don't gate on it."
+      },
+      {
+        "stage": "correction",
+        "intent": "Only for technical defects, and only with listed operations. Clipped dialogue → set_scene_timing. Caption too long → set_caption. Music masking voice → set_music_gain. Distracting SFX → remove_sfx. Damaged scene → restore_scene_from_source. Audio-only fixes rebuild with --reuse-video. Escalate if no operation fits or if the cycle limit is reached."
+      },
+      {
+        "stage": "package",
+        "intent": "Write package.json and description.md: title, description, tags, and a thumbnail concept (Theo's compliment over the signature-field document). Disclosures: the fictionNotice verbatim, synthetic/TTS voices, and whatever the source status of the claim is. State that the editorial score was recorded under a disabled gate, and that this is a preview-quality build."
+      },
+      {
+        "stage": "approval",
+        "intent": "Present the mp4, contact sheet, scorecard, QA report and package to the owner. Wait for `director approve`. This never auto-completes and nothing is published."
+      }
+    ],
+    "risks": [
+      "claims=1 but sources=[]: research.md may not back the s09 generalisation ('A real compliment asks for nothing'). Nothing must be fabricated; flag it in the package for the owner.",
+      "Missing character JSON or an unapproved/unavailable Piper voice for theo, mara or narrator fails validation or render.",
+      "Silent back-to-back scenes s05+s06 (≥6.9 s, no audio) could trip the frozen-stretch or black-stretch checks if the animation is static.",
+      "Spoken lines may run longer than their minDurations (e.g. s07, s04), stretching the episode toward or past 48 s or causing clipping.",
+      "With the gate disabled, a low editorial score won't block. The owner might mistake the preview for a release candidate unless the package says plainly that it isn't.",
+      "Any video-level correction costs a full re-render (~70 s), and there's no scene-range rendering.",
+      "The fictional company name 'Northgate' may collide with real firms, so the fiction disclosure matters."
+    ],
+    "qaFocus": [
+      "All 12 verify.py checks pass; read verify.json, don't assume.",
+      "Total runtime within 35–48 s, and each scene's audio fits inside its timing with no clipped dialogue.",
+      "No frozen or black stretches in silent scenes s05_reveal (document) and s06_realise.",
+      "Caption length and legibility at 9:16 for both captions, especially the 51-character s06 line.",
+      "Correct voice per speaker; narrator distinct from theo/mara; music gain doesn't mask dialogue.",
+      "Fiction notice present in the package; claim/source status recorded; editorial score recorded as non-gating."
+    ]
+  },
+  "steps": 1,
+  "correctionCycles": 0,
+  "usage": {
+    "reasonerCalls": 1,
+    "inputTokens": 6856,
+    "outputTokens": 2553,
+    "notionalUsd": 0.0872,
+    "extraSpendUsd": 0
+  },
+  "artifacts": {},
+  "decisions": [
+    {
+      "at": "2026-12-08T10:38:03.920Z",
+      "role": "director",
+      "purpose": "production plan",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
+    }
+  ],
+  "fixtures": []
+}
