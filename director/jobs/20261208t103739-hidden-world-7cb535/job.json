@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "objective",
+  "stage": "discovery",
   "createdAt": "2026-12-08T10:37:39.508Z",
-  "updatedAt": "2026-12-08T10:38:03.922Z",
+  "updatedAt": "2026-12-08T10:38:05.950Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -94,6 +94,20 @@
           ]
         }
       }
+    },
+    "discovery": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:38:05.945Z",
+      "finishedAt": "2026-12-08T10:38:05.948Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "9 scenes, 0 sources"
+      },
+      "outputs": {
+        "inspection": "director/jobs/20261208t103739-hidden-world-7cb535/discovery.json"
+      }
     }
   },
   "plan": {
@@ -162,7 +176,7 @@
       "Fiction notice present in the package; claim/source status recorded; editorial score recorded as non-gating."
     ]
   },
-  "steps": 1,
+  "steps": 2,
   "correctionCycles": 0,
   "usage": {
     "reasonerCalls": 1,
