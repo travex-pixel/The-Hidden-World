@@ -4697,6 +4697,120 @@
    },
    "_previous": null,
    "_previous_note": "role did not exist; speakers fell back to DEFAULT"
+  },
+  "MINATO": {
+   "_id": "efda16f67db3453ab0569fadcee33059",
+   "title": "Minato Namikaze",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-08, Part 4): the only English model titled with his full name among the top three; calm, smooth, clear young male (tags). Measured 153 Hz, 158 wpm: a tenor, distinct from the narrator and the masked man (91 Hz). 'Minato' bf42c3f2 (most used) measured 91 Hz and raspy, too old and too close to MASKED_MAN; 'Minato' 77d33dd1 (126 Hz, heroic) kept as the alternate.",
+   "candidates": [
+    {
+     "_id": "efda16f67db3453ab0569fadcee33059"
+    },
+    {
+     "_id": "77d33dd1d7184b8b91f2a88ad5972d8f"
+    },
+    {
+     "_id": "bf42c3f244fa4eda8c0949a4ef9ba7b9"
+    }
+   ],
+   "measured": {
+    "f0_hz": 152.9,
+    "wpm": 158
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist"
+  },
+  "KUSHINA": {
+   "_id": "f38faaef3798400e839f125a083be66b",
+   "title": "Kushina",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-08, Part 4): the most used English 'Kushina' model (2,594 uses), tags soft/high/character. Measured 300 Hz, 177 wpm: bright and lively, which fits her. 'Kushina Uzumaki' 82517266 (273 Hz) is the alternate.",
+   "candidates": [
+    {
+     "_id": "f38faaef3798400e839f125a083be66b"
+    },
+    {
+     "_id": "82517266c7b44a9ab74a7dea25daf0af"
+    },
+    {
+     "_id": "3d57e8ad047e4ce983d444c7adaf2ebb"
+    }
+   ],
+   "measured": {
+    "f0_hz": 300.0,
+    "wpm": 177
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist"
+  },
+  "MADARA": {
+   "_id": "db8c842265034fea9714addd75e99363",
+   "title": "madara",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-08, Part 4): by far the most used English Madara model (108k uses, 427 likes), deep/raspy/serious. Measured 88 Hz, 160 wpm, clean silences. 'Madara Uchiha V1' b3efbe50 (72 Hz) and 'Madara' 4a188e1b have no silence between words in the test (a constant bed under the voice), kept as alternates.",
+   "candidates": [
+    {
+     "_id": "db8c842265034fea9714addd75e99363"
+    },
+    {
+     "_id": "b3efbe50b75541098a688fa1cc2635a4"
+    },
+    {
+     "_id": "4a188e1b0379417fa566f9c857422edd"
+    }
+   ],
+   "measured": {
+    "f0_hz": 87.6,
+    "wpm": 160
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist"
+  },
+  "HAGOROMO": {
+   "_id": "0747e42c72b94d08895560251516cd78",
+   "title": "hagoromo ōtsutsuki",
+   "tags": [
+    "name_match"
+   ],
+   "speed": 1.0,
+   "temperature": 0.7,
+   "post_fx": "",
+   "variant": "name_match",
+   "pinned": true,
+   "rationale": "name match on fish.audio (2026-12-08, Part 4): the only English Hagoromo model (158 uses), tags old/deep/narration. Measured 115 Hz, 143 wpm: slow and calm, fits the Sage of Six Paths.",
+   "candidates": [
+    {
+     "_id": "0747e42c72b94d08895560251516cd78"
+    }
+   ],
+   "measured": {
+    "f0_hz": 114.8,
+    "wpm": 143
+   },
+   "_previous": null,
+   "_previous_note": "role did not exist"
   }
  },
  "warnings": [],

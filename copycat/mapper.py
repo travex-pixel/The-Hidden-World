@@ -1332,8 +1332,12 @@ def run(pid, estimate=False, write=True):
     curation = json.loads(cur_p.read_text()) if cur_p.exists() else {}
     ov_p = proj / "shot_overrides.json"
     ov_all = json.loads(ov_p.read_text()) if ov_p.exists() else {}
-    overrides = {k: v for k, v in ov_all.items() if not k.startswith("_")}
+    overrides = {k: v for k, v in ov_all.items() if not k.startswith("_") and isinstance(v, dict)}
+    stray = {k: v for k, v in ov_all.items() if not k.startswith("_") and not isinstance(v, dict)}
     cfg = project_config(proj, curation, ov_all)
+    for k, v in stray.items():                           # a top-level setting (e.g. "captions": "kinetic") is config, not a shot
+        cfg.setdefault(k, v)
+        print(f"mapper: top-level shot_overrides key {k!r} is not a shot; read as _config.{k}")
     configure(fr["id"], script, cfg, pid)
     from . import clone_grid as _cg
     _cg.TOP_INSET = SCOREBOARD_TOP_INSET if (cfg.get("scoreboard") is not None or any("counter" in b for c in script["chapters"] for b in c["beats"])) else 0
