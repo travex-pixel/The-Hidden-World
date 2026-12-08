@@ -47,7 +47,9 @@ def project_of(argv):
             return None if pid.startswith("-") else pid
         if k + 2 < len(argv) and argv[k + 1] == "copycat.produce":           # the one-command pipeline (final or preview)
             rest = argv[k + 2:]
-            if rest[0] in ("status", "setup", "frames", "selftest"):
+            if rest[0] in ("status", "setup", "frames", "selftest",
+                           # scheduler front ends (pipeline.py): they start the compositor as a child, which is counted itself
+                           "plan", "run", "film", "verify", "clean", "disk", "recover", "adopt"):
                 return None
             if rest[0] in ("preview", "final"):
                 rest = rest[1:]

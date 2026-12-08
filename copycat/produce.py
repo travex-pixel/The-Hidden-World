@@ -12,6 +12,8 @@
     python -m copycat.produce setup <project>            # fresh container: restore the project's vault images (+ scenes)
     python -m copycat.produce selftest <project> [--shots s001,s043]
                                                          # chunked == whole-shot frames, bit for bit, on this machine
+    python -m copycat.produce plan|run|film|verify|clean|disk|recover|adopt ...
+                                                         # dependency-aware, resumable scheduler (copycat/pipeline.py, docs/PRODUCTION.md)
 
 Every run reuses verified segments from ``build/copycat/<p>/video/seg/`` (content-addressed: a shot re-renders only when
 something that can change its pixels changed) and survives interruption: run the same command again and finished segments
@@ -31,6 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROD_CRF = 20                    # the production runbook's `compositor --mux --crf 20` (handoff/NEW_SESSION_PROMPT.md)
 SUBCOMMANDS = ("preview", "frames", "status", "setup", "selftest", "final")
+PIPELINE_COMMANDS = ("plan", "run", "film", "verify", "clean", "disk", "recover", "adopt")    # copycat/pipeline.py
 
 
 def _edit(pid):
@@ -332,6 +335,9 @@ def selftest(pid, shots=None, W=960, H=540):
 # ------------------------------------------------------------------------------------------------ CLI
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in PIPELINE_COMMANDS:                           # dependency-aware scheduler, verify / clean / disk / recover
+        from . import pipeline
+        return pipeline.main(argv)
     cmd = argv.pop(0) if argv and argv[0] in SUBCOMMANDS else "final"
     ap = argparse.ArgumentParser(prog=f"copycat.produce {cmd}")
     ap.add_argument("project")
