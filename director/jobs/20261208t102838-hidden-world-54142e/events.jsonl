@@ -33,3 +33,7 @@
 {"at":"2026-12-08T10:31:58.306Z","type":"checkpoint","status":"ok","commit":"d5f1cdb","pushed":true}
 {"at":"2026-12-08T10:31:58.310Z","type":"stage_started","stage":"render","attempt":1}
 {"at":"2026-12-08T10:33:11.854Z","type":"stage_finished","stage":"render","status":"ok","errors":[],"evidence":["duration 45.513s","verify all_passed=true","log: director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/render.log"]}
+{"at":"2026-12-08T10:33:13.941Z","type":"checkpoint","status":"ok","commit":"6507f2f","pushed":true}
+{"at":"2026-12-08T10:33:13.943Z","type":"stage_started","stage":"qa","attempt":1}
+{"at":"2026-12-08T10:33:49.156Z","type":"reasoner_call","role":"reviewer","purpose":"editorial scorecard","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":15804,"outputTokens":3183,"notionalUsd":0.10574240000000001,"extraSpendUsd":0}}
+{"at":"2026-12-08T10:33:49.157Z","type":"stage_finished","stage":"qa","status":"qa_failed","errors":["editorial score 70 < 85"],"evidence":[]}
