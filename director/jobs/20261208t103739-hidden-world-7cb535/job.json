@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "validation",
+  "stage": "render",
   "createdAt": "2026-12-08T10:37:39.508Z",
-  "updatedAt": "2026-12-08T10:38:35.710Z",
+  "updatedAt": "2026-12-08T10:39:52.421Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -153,6 +153,26 @@
         "scenes": 9,
         "sources": 0
       }
+    },
+    "render": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:38:37.473Z",
+      "finishedAt": "2026-12-08T10:39:52.420Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "45.513s, 2.0 MB"
+      },
+      "outputs": {
+        "dir": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1",
+        "mp4": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/ep004-compliment-deadline.mp4",
+        "sha256": "744980c9bf1993f7b4ad338e50835c995fb7458de6291ac0160a4255e3d8b47a",
+        "bytes": 2020208,
+        "contactSheet": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/contact_sheet.png",
+        "script": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/script.md",
+        "reusedVideo": false
+      }
     }
   },
   "plan": {
@@ -221,7 +241,7 @@
       "Fiction notice present in the package; claim/source status recorded; editorial score recorded as non-gating."
     ]
   },
-  "steps": 5,
+  "steps": 6,
   "correctionCycles": 0,
   "usage": {
     "reasonerCalls": 2,
@@ -234,7 +254,29 @@
     "workingCopy": {
       "path": "director/jobs/20261208t103739-hidden-world-7cb535/work/episode",
       "sha256": "9cd6e727a8dc61b0dc02baa7cfd17a42f221e6ee934ea7c0f29fdbd0d905a64f"
-    }
+    },
+    "render": {
+      "dir": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1",
+      "mp4": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/ep004-compliment-deadline.mp4",
+      "sha256": "744980c9bf1993f7b4ad338e50835c995fb7458de6291ac0160a4255e3d8b47a",
+      "bytes": 2020208,
+      "contactSheet": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/contact_sheet.png",
+      "script": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/script.md",
+      "reusedVideo": false
+    },
+    "renders": [
+      {
+        "n": 1,
+        "dir": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1",
+        "mp4": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/ep004-compliment-deadline.mp4",
+        "sha256": "744980c9bf1993f7b4ad338e50835c995fb7458de6291ac0160a4255e3d8b47a",
+        "bytes": 2020208,
+        "contactSheet": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/contact_sheet.png",
+        "script": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/script.md",
+        "reusedVideo": false,
+        "at": "2026-12-08T10:39:52.420Z"
+      }
+    ]
   },
   "decisions": [
     {
@@ -254,5 +296,6 @@
       "status": "ok"
     }
   ],
-  "fixtures": []
+  "fixtures": [],
+  "nextRenderAudioOnly": false
 }
