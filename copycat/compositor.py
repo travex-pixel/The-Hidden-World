@@ -36,6 +36,7 @@ from .stamp import StampPainter
 from .scoreboard import ScoreboardPainter, badge_mode, compact_blend
 from .inserts import InsertScene
 from .vfx import ACCENTS, Atmosphere, Power, dissolve, flash, seed_of, smoothstep, whip, DISSOLVE_FRAMES, GRADES, grade_vignette
+from .render_cache import Timebase
 
 cv2.setNumThreads(1)
 ROOT = Path(__file__).resolve().parent.parent
@@ -760,12 +761,15 @@ class SegmentContext:
     exact per-frame maths of a render (shared by segment encoding and the frame / contact-sheet diagnostics)."""
 
     def __init__(self, job):
+        job = localise(job)                                       # shot timebase: times rebased to the shot (no-op otherwise)
         W, H, fps = job["W"], job["H"], job["fps"]
         shot, prev = job["shot"], job["prev"]
         self.job, self.shot, self.fps = job, shot, fps
         self.f0, f1, self.total = job["f0"], job["f1"], job["total"]
         self.n = f1 - self.f0
         f0 = self.f0
+        self.abs_f0 = job.get("abs_f0", f0)                       # place in the programme: read by the fades only
+        self.grain0 = job.get("grain0")                           # shot timebase: grain phase of the shot's first frame
         g = self.g = _globals(W, H)
         self.caps = job["caps"]
         self.is_card = is_card = shot.get("type") == "card"
@@ -794,13 +798,14 @@ class SegmentContext:
 
     def frame(self, i):
         g, fps = self.g, self.fps
-        gfr = self.f0 + i
+        gfr = self.f0 + i                                         # the clock of captions / scoreboard / flash-forward (shot timebase: i)
         fr = compose_frame(self.scene, i, self.n, self.shot, g, self.caps, gfr, fps, self.prev_last, self.is_card, self.sb, self.sb_modes)
-        g["grain"].apply(fr, gfr)
-        if gfr < self.fade_in:
-            fr = cv2.convertScaleAbs(fr, alpha=gfr / self.fade_in)
-        if self.fade_out and gfr >= self.total - self.fade_out:
-            fr = cv2.convertScaleAbs(fr, alpha=max(0.0, (self.total - 1 - gfr) / self.fade_out))
+        g["grain"].apply(fr, gfr if self.grain0 is None else self.grain0 + i)
+        pfr = self.abs_f0 + i                                     # frame number in the programme (== gfr in the absolute timebase)
+        if pfr < self.fade_in:
+            fr = cv2.convertScaleAbs(fr, alpha=pfr / self.fade_in)
+        if self.fade_out and pfr >= self.total - self.fade_out:
+            fr = cv2.convertScaleAbs(fr, alpha=max(0.0, (self.total - 1 - pfr) / self.fade_out))
         return fr
 
 
@@ -820,10 +825,11 @@ def render_segment(job):
     except Exception:
         proc.kill()
         raise
+    sid = ctx.shot.get("_sid", ctx.shot["id"])                    # the positional id (shot timebase renders under the stable key)
     if rc != 0:
-        raise RuntimeError(f"ffmpeg failed for {ctx.shot['id']}")
+        raise RuntimeError(f"ffmpeg failed for {sid}")
     os.replace(tmp, out)
-    return ctx.shot["id"], i1 - i0, time.time() - t0
+    return sid, i1 - i0, time.time() - t0
 
 
 # --------------------------------------------------------------------------- driver
@@ -852,10 +858,15 @@ def probe_duration(path):
 def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
     fps = edit.get("fps", 30)
     shots = edit["shots"]
-    fr = shot_frames(shots, fps)
+    tb = Timebase(fps) if edit.get("timebase") == "shot" else None      # opt-in (_config.timebase); other edits are untouched
+    fr = exact_frames(edit, tb) if tb else shot_frames(shots, fps)
     total = fr[-1][1]
-    caps_all = expand_captions(edit.get("captions")) if captions else []
-    if captions and edit.get("caption_style") == "kinetic":     # opt-in (_config.captions); other edits are untouched
+    caps_all = expand_captions(edit.get("captions")) if captions and not tb else []
+    if tb:                                                       # shot timebase: the same pages, every time on the exact grid
+        caps_all = exact_captions(edit, tb, dict(_BC_SPEAKER_COLORS)) if captions else []
+        cfr = [(tb.frame(tb.units(c["start"])), tb.frame(tb.units(c["end"]))) for c in caps_all]    # frames a page is on: [c0, c1)
+        skeys = stable_keys(shots)
+    elif captions and edit.get("caption_style") == "kinetic":     # opt-in (_config.captions); other edits are untouched
         from .captions_kinetic import kinetic_caps
         # Palette pinned to what every accepted master was rendered with.  Production ran `python -m copycat.compositor`, where
         # this module is `__main__`: apply_franchise() recoloured __main__.SPEAKER_COLORS, but kinetic_caps() imported a second,
@@ -891,13 +902,190 @@ def build_jobs(edit, W, H, outdir, vault, only=None, rng=None, captions=True):
             if prev.get("type") in ("clone_grid", "duo"):
                 prev["panels"] = resolve_grid(prev, vault)
         t0, t1 = f0 / fps, f1 / fps
-        caps = [c for c in caps_all if c["end"] > t0 and c["start"] < t1]
-        pt = (f0 - 1) / fps
-        pcaps = [c for c in caps_all if int(round(c["start"] * fps)) <= f0 - 1 < int(round(c["end"] * fps))]
+        if tb:                                                   # by frames (integer): the pages a frame of the shot can show
+            caps = [c for c, (c0, c1) in zip(caps_all, cfr) if c1 > f0 and c0 < f1]
+            pcaps = [c for c, (c0, c1) in zip(caps_all, cfr) if c0 <= f0 - 1 < c1]
+        else:
+            caps = [c for c in caps_all if c["end"] > t0 and c["start"] < t1]
+            pcaps = [c for c in caps_all if int(round(c["start"] * fps)) <= f0 - 1 < int(round(c["end"] * fps))]
         jobs.append(dict(shot=s, prev=prev, f0=f0, f1=f1, pf0=fr[k - 1][0] if k else 0, pf1=fr[k - 1][1] if k else 0,
                          total=total, W=W, H=H, fps=fps, caps=caps, pcaps=pcaps, **extra,
                          out=str(outdir / f"{s['id']}.mp4")))
+        if tb:                                                   # jobs stay in programme time (f0, ids, captions); localise() rebases them
+            jobs[-1].update(timebase="shot", skey=skeys[k], pskey=skeys[k - 1] if k else None)
     return jobs, total
+
+
+# --------------------------------------------------------------------------- shot timebase (CONTRACT section 34)
+# Opt-in per edit ("timebase": "shot", written by the mapper from _config.timebase).  The audio engine puts every beat and card
+# on the frame grid, so a dialogue edit moves everything after it by whole frames; here every job is rebased to its shot's
+# first frame before it is keyed or rendered, so shots the edit did not touch keep their cache key and their pixels.
+SETTLE_S = 32.0             # scoreboard: an event this old changes no pixel any more.  The finite animations end 4.5 s after an
+#                             event (the moment: 1.5 s roll + 3.0 s landing glow); the tick glow is exp(-tau / 0.75) and is only
+#                             absorbed exactly (float64, against the breathing term) from 30.3 s.  tests/test_timebase.py proves it
+#                             pixel for pixel for every event kind.
+FUTURE_S = 1.0              # scoreboard: an event this long after the shot's last frame cannot show in it
+FF_MARGIN_S = 0.25          # flash-forward: a span acts from 0.2 s before to 0.2 s after itself (vfx.flash_forward_k)
+FF_FAR_S = 1.0              # flash-forward: the look is flat 0.2 s inside an edge, so an edge further than this outside the shot
+#                             is written as exactly this far (a long span's other end may move without touching the key)
+GRAIN_POOL = 8              # Grain tiles: the phase of a shot's first frame comes from its stable key
+
+
+def stable_keys(shots):
+    """One id per shot that survives renumbering: the mapper's ``key`` (beat#cut[.sub]); ``card#<chapter>`` for a card; else
+    ``<beat>@<n>`` (the n-th shot of its beat).  A repeated id gets ``~k`` in programme order."""
+    out, seen, per_beat = [], {}, {}
+    for s in shots:
+        k = s.get("key")
+        if not k and s.get("type") == "card":
+            k = f"card#{s.get('chapter')}"
+        elif not k:
+            n = per_beat.get(s.get("beat_id"), 0)
+            per_beat[s.get("beat_id")] = n + 1
+            k = f"{s.get('beat_id')}@{n}"
+        c = seen.get(k, 0)
+        seen[k] = c + 1
+        out.append(k if not c else f"{k}~{c}")
+    return out
+
+
+def exact_frames(edit, tb):
+    """[(f0, f1)] of a shot-timebase edit.  Its cuts and anchors must sit on the frame grid (the mapper writes them there);
+    an edit that only carries the flag is refused rather than rendered a frame off."""
+    us = [(tb.units(s["start"]), tb.units(s["end"])) for s in edit["shots"]]
+    bad = [s["id"] for s, (a, _b) in zip(edit["shots"], us) if a % tb.fu]
+    bad += [f"anchor {x}" for x in edit.get("anchors") or [] if tb.units(x) % tb.fu]
+    if bad:
+        raise ValueError(f"edit {edit.get('id')}: \"timebase\": \"shot\" but {len(bad)} cut(s) / anchor(s) are off the frame grid "
+                         f"({', '.join(map(str, bad[:5]))}): re-run the audio engine and the mapper with _config.timebase \"shot\"")
+    return [(a // tb.fu, tb.frame(b)) for a, b in us]
+
+
+def exact_captions(edit, tb, colours):
+    """Caption pages of a shot-timebase edit, every time a grid value (6-decimal seconds).  Pages are planned in caption /
+    beat-local time by the functions of the absolute path (the same local numbers wherever the beat sits, so the same pages)
+    and placed with integer arithmetic.  Only the two kinetic rules that look across beats, the hand-over and the snap to a
+    picture cut, are restated here in units (tests/test_timebase.py holds them to captions_kinetic)."""
+    S, U = tb.seconds, tb.U
+    caps = edit.get("captions") or []
+    if edit.get("caption_style") != "kinetic":
+        out = []
+        for c in caps:
+            u0, u1 = tb.units(c["start"]), tb.units(c["end"])
+            for p in expand_captions([dict(c, start=0.0, end=S(u1 - u0))]):
+                out.append(dict(p, start=S(u0 + tb.units(p["start"])), end=S(u0 + tb.units(p["end"]))))
+        return out
+    import bisect
+    from . import captions_kinetic as K, words as Wm
+    beats = []                                                  # (origin in units, speaker, words in local seconds + 1)
+    wj = Wm.load(edit["id"]) if edit.get("id") else None
+    if wj and wj.get("beats") and caps and (abs(min(c["start"] for c in caps) - wj["beats"][0]["start"]) >= 0.05
+                                            or abs(max(c["end"] for c in caps) - wj["beats"][-1]["end"]) >= 0.05):
+        wj = None                                               # words.json of another audio build (same test as kinetic_caps)
+    if wj and wj.get("beats"):
+        for b in wj["beats"]:                                   # words.json: ms offsets from the beat's start, a frame-grid anchor
+            f = round(b["start"] * tb.fps)
+            if abs(b["start"] * tb.fps - f) > 0.02:
+                raise ValueError(f"words.json beat {b.get('id')} starts off the frame grid ({b['start']}): the shot timebase needs "
+                                 f"audio assembled on the grid (audio_drama with _config.timebase \"shot\", then words)")
+            ms = lambda x, a=b["start"]: 1.0 + round((float(x) - a) * 1000) / 1000
+            beats.append((f * tb.fu, b.get("speaker"), [dict(w=w["w"], start=ms(w["start"]), end=ms(w["end"])) for w in b.get("words") or []]))
+    else:                                                       # no word timing: each caption estimated (deterministic)
+        for c in caps:
+            u0, u1 = tb.units(c["start"]), tb.units(c["end"])
+            beats.append((u0, c.get("speaker") or "NARRATOR", Wm.estimate_words(c["text"], 1.0, 1.0 + S(u1 - u0))))
+    pages = []                                                  # [start, end, page]; kin word times in units while we work
+    join, early, lit = tb.units(K.JOIN), tb.units(0.2), tb.units(0.04)
+    for org, sp, ws in beats:
+        at = lambda x, org=org: org + tb.units(x) - U           # local 1.0 s is the beat's start (a page may open before it)
+        new = K.build_pages([{"speaker": sp, "words": ws}], colours)
+        for p in new:
+            for w in p["kin"]["words"]:
+                w["t"], w["e"] = at(w["t"]), at(w["e"])
+            pages.append([max(0, at(p["start"])), at(p["end"]), p])
+        if new and len(pages) > len(new):                       # hand-over across the beat boundary (build_pages, in units)
+            a, b = pages[-len(new) - 1], pages[-len(new)]
+            cont = b[0] - a[1] < join
+            if cont:
+                a[1] = b[0]
+            a[2]["kin"]["cont"], b[2]["kin"]["prev_sp"] = cont, (a[2]["speaker"] if cont else None)
+    cuts = sorted(tb.units(s["start"]) for s in edit.get("shots") or [])
+    for k, pg in enumerate(pages):                              # snap_to_cuts, in units
+        j = bisect.bisect_left(cuts, pg[0])
+        if j < len(cuts) and pg[0] < cuts[j] <= pg[0] + early and cuts[j] <= pg[2]["kin"]["words"][0]["t"] + lit:
+            if k and pages[k - 1][1] >= pg[0]:
+                pages[k - 1][1] = cuts[j]
+            pg[0] = cuts[j]
+    stamp = K._code_stamp()
+    out = []
+    for u0, u1, p in pages:
+        kin = dict(p["kin"], words=[dict(w, t=S(w["t"]), e=S(w["e"])) for w in p["kin"]["words"]], code=stamp)
+        out.append(dict(p, start=S(u0), end=S(u1), kin=kin))
+    return out
+
+
+def rebase_scoreboard(spec, tb, org, n):
+    """The scoreboard spec in shot-local seconds (org = the shot's first frame in units, n = its frames).  Events and preview
+    edges older than SETTLE_S are long settled and move to -SETTLE_S-1, -SETTLE_S-2, ... (most recent first; order and ties
+    kept, which is all the Timeline reads from them); those more than FUTURE_S after the last frame move to rank-spaced times
+    after it.  The result draws the same pixels as the true distances and is the scoreboard's term of the cache key, so the
+    key carries a distance only while that distance can change a pixel."""
+    ev = [tb.units(e["t"]) - org for e in spec.get("events") or []]
+    pv = spec.get("preview") or {}
+    sp = [(tb.units(a) - org, tb.units(b) - org) for a, b in pv.get("spans") or []]
+    lo, hi = -tb.units(SETTLE_S), n * tb.fu + tb.units(FUTURE_S)
+    pts = set(ev) | {u for ab in sp for u in ab}
+    move = {u: lo - (k + 1) * tb.U for k, u in enumerate(sorted((u for u in pts if u < lo), reverse=True))}
+    move.update({u: hi + (k + 1) * tb.U for k, u in enumerate(sorted(u for u in pts if u > hi))})
+    at = lambda u: tb.seconds(move.get(u, u))
+    out = dict(spec, events=[dict(e, t=at(u)) for e, u in zip(spec.get("events") or [], ev)])
+    if sp:
+        out["preview"] = dict(pv, spans=[[at(a), at(b)] for a, b in sp])
+    return out
+
+
+def localise(job):
+    """A shot-timebase job as its renderer sees it: every time rebased to the shot's first frame, f0 = 0, the stable key as
+    the shot id (seeds follow it; the positional id stays in ``_sid`` for labels).  A pure function of the job, used for the
+    cache key (segment_jobs) and by the renderer (SegmentContext): equal keys are equal pixels by construction.
+
+    Invariants: (1) times are differences of integer units, cut to 1e-6 s only when written (Timebase.seconds: downwards, so
+    a time on a frame boundary acts on that frame); captions switch on whole frames (ties up); no result depends on float fuzz.  (2) Nothing in the result changes when the programme before the
+    shot gets longer or shorter by whole frames, except ``abs_f0`` (and ``total``): the fades read them, and the key carries
+    them only for the shots a fade reaches.  Jobs of other edits are returned unchanged."""
+    if job.get("timebase") != "shot" or "abs_f0" in job:
+        return job
+    tb, fps = Timebase(job["fps"]), job["fps"]
+    f0, n = job["f0"], job["f1"] - job["f0"]
+    org = f0 * tb.fu
+    loc = lambda x: tb.seconds(tb.units(x) - org)                        # a time -> seconds after the shot's first frame
+    onf = lambda x: tb.seconds((tb.frame(tb.units(x)) - f0) * tb.fu)     # a caption edge -> the whole frame it switches on
+
+    def shot_l(s, key, fa, fb):
+        d = dict(s, id=key, _sid=s["id"], start=tb.seconds((fa - f0) * tb.fu), end=tb.seconds((fb - f0) * tb.fu))
+        if (d.get("stamp") or {}).get("time") is not None:
+            d["stamp"] = dict(d["stamp"], time=loc(d["stamp"]["time"]))
+        if isinstance(d.get("insert"), dict):                           # paper inserts animate against their beat
+            d["insert"] = dict(d["insert"], **{k: loc(d["insert"][k]) for k in ("beat_start", "beat_end") if k in d["insert"]})
+        return d
+
+    def cap_l(c):
+        d = dict(c, start=onf(c["start"]), end=onf(c["end"]))
+        if "kin" in c:
+            d["kin"] = dict(c["kin"], words=[dict(w, t=loc(w["t"]), e=loc(w["e"])) for w in c["kin"]["words"]])
+        return d
+    ff = None
+    if job.get("ff"):                                                   # spans that cannot touch the shot are dropped, far edges clamped
+        m, far, end = tb.units(FF_MARGIN_S), tb.units(FF_FAR_S), n * tb.fu
+        ff = [[tb.seconds(max(a, -far)), tb.seconds(min(b, end + far))]
+              for a, b in ((tb.units(a) - org, tb.units(b) - org) for a, b in job["ff"]) if b > -m and a < end + m] or None
+    prev = job.get("prev")
+    return dict(job, shot=shot_l(job["shot"], job["skey"], f0, job["f1"]),
+                prev=shot_l(prev, job["pskey"], job["pf0"], job["pf1"]) if prev else None,
+                f0=0, f1=n, pf0=0, pf1=job["pf1"] - job["pf0"], abs_f0=f0,
+                caps=[cap_l(c) for c in job["caps"]], pcaps=[cap_l(c) for c in job["pcaps"]],
+                sb=rebase_scoreboard(job["sb"], tb, org, n) if job.get("sb") else job.get("sb"), ff=ff,
+                grain0=seed_of(job["skey"], "grain") % GRAIN_POOL)
 
 
 # --------------------------------------------------------------------------- production driver (default since 2026-12)
@@ -940,14 +1128,19 @@ def segment_jobs(jobs):
     out = []
     for j in jobs:
         shot, n = j["shot"], j["f1"] - j["f0"]
+        lj = localise(j)                                          # what the key describes (j itself outside the shot timebase)
         extra = []
-        if j.get("sb"):
+        if j.get("sb") and lj is not j:                           # shot timebase: the rebased spec is what the painter gets
+            extra.append(repr((json.dumps(lj["sb"], sort_keys=True), badge_mode(shot), badge_mode(j.get("prev")))))
+        elif j.get("sb"):
             extra.append(repr((signature(j["sb"], j["f0"] / j["fps"], j["f1"] / j["fps"]), badge_mode(shot), badge_mode(j.get("prev")))))
         extra.append(json.dumps(sorted(SPEAKER_COLORS.items())))
+        if lj is not j:
+            extra.append("timebase=shot")
         enc = dict(ENCODER, crf=CRF[0], preset=os.environ.get("COPYCAT_PRESET", "faster"))
         for i0, i1 in chunk_ranges(shot, n):
             fj = dict(j, i0=i0, i1=i1, enc=enc)
-            fj["key"] = RC.segment_key(fj, extra)
+            fj["key"] = RC.segment_key(dict(lj, i0=i0, i1=i1, enc=enc), extra)
             fj["frames"] = i1 - i0
             fj["cost"] = (i1 - i0) * shot_cost(shot)
             fj["label"] = shot["id"] + (f"[{i0}:{i1}]" if (i0, i1) != (0, n) else "")

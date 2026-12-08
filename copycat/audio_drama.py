@@ -100,14 +100,25 @@ def emotion_speed_offset(beat: dict) -> float:
 
 
 def build_timeline(chapters: list[dict], dur_samples: dict[str, int], lead_in: float | None = None, tail: float | None = None,
-                   sr: int = SR, prof: dict | None = None) -> dict:
+                   sr: int = SR, prof: dict | None = None, snap_fps: int | None = None) -> dict:
     """Place beats sequentially. dur_samples: beat id -> dry speech length in samples.
 
     Returns {"beats":[{id,speaker,chapter,start,end,text,sfx,pause_ms}], "cards":[...], "sections":[...], "duration"}
     with all times in seconds rounded to 1 ms (computed in integer samples so nothing drifts).
+
+    ``snap_fps`` (shot timebase, CONTRACT section 34; None = off, the timeline is then exactly as before): every beat and card
+    starts on a picture frame.  The start is padded UP to the next frame boundary (sr / snap_fps samples; 0-33 ms of extra
+    silence at 30 fps, never shortened), so a longer or shorter line moves everything after it by whole frames.  An ``end``
+    is then written as its ms-rounded start plus its ms-rounded length: the same clip has the same length in ms wherever it
+    sits (start and end rounded separately differ by 1 ms from place to place).
     """
     lead_in = (prof["lead_in_s"] if prof else LEAD_IN_S) if lead_in is None else lead_in
     tail = (prof["tail_s"] if prof else TAIL_S) if tail is None else tail
+    if snap_fps and sr % int(snap_fps):
+        raise ValueError(f"snap_fps {snap_fps}: a frame is not a whole number of samples at {sr} Hz")
+    step = sr // int(snap_fps) if snap_fps else 1
+    grid = lambda x: -(-x // step) * step                               # next frame boundary at or after sample x
+    end_s = (lambda a, n: round(round(a / sr, 3) + round(n / sr, 3), 3)) if snap_fps else (lambda a, n: round((a + n) / sr, 3))
     t = int(round(lead_in * sr))
     beats, cards, sections = [], [], []
     for ch in chapters:
@@ -119,18 +130,20 @@ def build_timeline(chapters: list[dict], dur_samples: dict[str, int], lead_in: f
             card_s = min(card_s, float(prof["card_gap_s"]))
         if card_s > 0:
             n = int(round(card_s * sr))
+            t = grid(t)
             cards.append({"chapter": ch["id"], "numeral": ch.get("numeral"), "title": ch.get("title"),
-                          "start": round(t / sr, 3), "end": round((t + n) / sr, 3)})
+                          "start": round(t / sr, 3), "end": end_s(t, n)})
             t += n
         sec_start = ch_start
         for i, b in enumerate(ch["beats"]):
+            t = grid(t)
             if b["id"] in changes and changes[b["id"]] != cue:       # mid-chapter music change
                 sections.append({"chapter": ch["id"], "cue": cue, "start": round(sec_start / sr, 3), "end": round(t / sr, 3)})
                 sec_start, cue = t, changes[b["id"]]
             n = int(dur_samples[b["id"]])
             pause = beat_pause_ms(ch["beats"], i, prof)
             row = {"id": b["id"], "speaker": b["speaker"], "chapter": ch["id"], "start": round(t / sr, 3),
-                   "end": round((t + n) / sr, 3), "text": b["text"], "sfx": list(b.get("sfx") or []), "pause_ms": pause}
+                   "end": end_s(t, n), "text": b["text"], "sfx": list(b.get("sfx") or []), "pause_ms": pause}
             if b.get("stamp"):
                 row["stamp"] = dict(b["stamp"])
             if b.get("counter"):
@@ -143,7 +156,10 @@ def build_timeline(chapters: list[dict], dur_samples: dict[str, int], lead_in: f
     if sections:
         sections[0]["start"] = 0.0
         sections[-1]["end"] = total
-    return {"beats": beats, "cards": cards, "sections": sections, "duration": total}
+    tl = {"beats": beats, "cards": cards, "sections": sections, "duration": total}
+    if snap_fps:
+        tl["snap_fps"] = int(snap_fps)
+    return tl
 
 
 def dialogue_gaps(tl: dict) -> list[float]:
@@ -574,7 +590,9 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     synth_s = time.time() - t0
 
     # 2. timeline
-    tl = build_timeline(chapters, {bid: v[1] for bid, v in lines.items()}, prof=prof)
+    from copycat.mapper import project_timebase, TIMEBASE_FPS           # the one switch: _config.timebase "shot" (CONTRACT section 34)
+    snap = TIMEBASE_FPS if project_timebase(project) == "shot" else None
+    tl = build_timeline(chapters, {bid: v[1] for bid, v in lines.items()}, prof=prof, snap_fps=snap)
     total = tl["duration"]
     gaps = dialogue_gaps(tl)
     log(f"timeline: {total:.1f}s, {len(tl['beats'])} beats, {len(tl['cards'])} cards, longest gap {max(gaps) if gaps else 0:.2f}s")
@@ -654,6 +672,8 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     timing = {"duration": total, "sample_rate": SR,
               "beats": [{k: b[k] for k in ("id", "speaker", "chapter", "start", "end", "text")} for b in tl["beats"]],
               "cards": tl["cards"]}
+    if tl.get("snap_fps"):      # beats and cards start on picture frames (the mapper refuses a shot-timebase project without it)
+        timing["snap_fps"] = tl["snap_fps"]
     if prof["stamp_sfx"]:   # picture editor: land the CANON graphic on these times (seconds)
         timing["stamps"] = [{"beat": b["id"], "time": round(b["start"] + prof["stamp_offset_s"], 3), "label": b["stamp"].get("label", "CANON"),
                              "note": b["stamp"].get("note", "")} for b in tl["beats"] if b.get("stamp")]

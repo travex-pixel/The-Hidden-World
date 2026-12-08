@@ -809,3 +809,68 @@ before (same caps, same pixels, same segment hashes; tested).  Re-run the mapper
 `setup` (vault images via `vault_fetch`), `status`, `frames` (Mode A), `preview` (Mode B: `--changed | --shots | --chapter | --range`,
 `--audio-only`, `--full-res`), default = final (Modes C/D: plan check -> render -> captions.srt -> mux -> qa_verify -> production report
 `build/copycat/<id>/production_report.json`), `selftest`. Audio is never re-synthesised unless `--audio`.
+
+## 34. Shot timebase (opt-in: `_config.timebase: "shot"`; `mapper.py`, `compositor.py`, `render_cache.py`, `audio_drama.py`, `words.py`)
+Purpose: after a one-line dialogue edit only the shots under the edited beat (and the few that really depend on it) are mapped, aligned
+and rendered again; everything else is reused from cache.  Proof on a project: `python -m copycat.shift_test <project>`.
+* **Switch**: `_config.timebase` = `"shot"` | `"absolute"` (default; any other value is an error).  Read in one place,
+  `mapper.project_timebase(pid)`: the audio engine and the mapper call it, the mapper copies it to edit.json `"timebase": "shot"`, the
+  compositor reads only that.  Without the key nothing changes: old edits keep their keys and their pixels bit for bit
+  (`tests/test_timebase.py` holds recorded keys; `bench verify --tol 0` the golden frames).
+* **Grid**: `render_cache.Timebase(fps)`: integer units of 1/U s, U = lcm(1000, fps) (30 fps: U = 3000, a frame = 100 units, a ms = 3).
+  A time in a shot-timebase edit.json is a whole number of units written as 6-decimal seconds, cut downwards (`seconds()`: frame 2 is
+  0.066666, so a time on a frame boundary acts on that frame); readers recover the integer with `units()`.  Not ms: a frame is
+  33.333 ms, so ms-rounded seconds of a programme moved by K frames differ by 1 ms from place to place.  Nearest frame of a time =
+  ties up, everywhere.
+* **Audio** (`audio_drama.build_timeline(snap_fps=)`): every beat start and card start is padded UP to the next frame boundary (1,600
+  samples at 48 kHz / 30 fps; < 1 frame of extra silence per start, nothing shortened); an `end` = ms-rounded start + ms-rounded clip
+  length; timing.json carries `"snap_fps": 30`.  A longer line moves everything after it by whole frames.  Off = the timeline as before.
+* **Words** (`words.py`): the cache key of a beat is its text + clip length in ms (+ the clip's file name when known), not its place;
+  a cached row is re-timed from its whole-ms offsets to the beat start (`_reuse`).  Rows with the old key (text, start, end) stay
+  valid and are re-keyed on the next run; VERSION is unchanged.  After a one-beat edit one beat is aligned again.  (This replaces
+  "key = version, text, start, end" in section 31.)
+* **Mapper**: `exact_timing` reads timing.json structurally (a start = its frame, refused when timing.json has no matching `snap_fps`;
+  every other time = whole ms after the start it belongs to), so K frames later is exactly the same numbers + K frames.  Inside the
+  mapper those values carry a relative bias of 1e-9 (`TIE`) so a duration that lands exactly on a threshold (3.4 s, a half frame ...)
+  falls the same way wherever the beat sits; `_rt` removes it on the way out.  `snap_slots` puts every cut on a frame.  edit.json gets
+  `"timebase": "shot"`, `"anchors"` (0.0 + every beat and card start, sorted; all frame boundaries) and a `key` (`beat#cut[.sub]`) on
+  every non-card shot.  An estimated timing is snapped the same way (`snap_timing`).  The clone-grid plan is seeded by project, beat and
+  cut, not by the positional id.
+* **Sticky assignments**: `python -m copycat.mapper <id> [--previous <edit.json> | --fresh]` (default: the project's own edit.json).  A
+  slot whose `key` is in the previous edit with the same kind of shot and the same length in frames is kept as if pinned: its frame is
+  held for the solver (after the explicit pins, which win) and crop / layout / focus / grade / camera / effects / transition / insert
+  backdrop / grid panels are carried over; a field an override sets explicitly, and everything derived from script, config or beat
+  timing, is fresh.  Every other slot is solved again.  `mapper_report.json` `sticky` = `{previous, kept, resolved, detail:[{key, shot,
+  why}]}`, judged on the result (the shot equals the previous one apart from its place); a held frame the lock no longer allows or that
+  left the approved set is dropped with a WARNING and its reason in `detail`.  Kept means kept: to let the solver reconsider a kept
+  shot, pin it or run `--fresh`.  End-scene shots are always solved again.
+* **Compositor**: `build_jobs` keeps jobs in programme form (`f0`/`f1`, positional ids: `--shots`, labels, manifests, reports and
+  `frame_qa` are unchanged) and adds `timebase`, `skey` (stable key: the shot's `key`, `card#<chapter>`, else `<beat>@<n>`), `pskey`.
+  `localise(job)` rebases a job to its shot: `f0 = 0`, shot `id` = stable key (every seed follows it; positional id in `_sid`, outside
+  the key), `start = 0`, captions switch on whole local frames, kinetic word times / stamp time / insert beat times local, grain
+  phase = `seed_of(key, "grain") % 8` + local frame, scoreboard and flash-forward rebased (below), `abs_f0` = the programme frame.  It
+  is called in exactly two places, `segment_jobs` (the key) and `SegmentContext` (the pixels): equal keys are equal pixels by
+  construction.  The dissolve's previous-shot frame is drawn in the current shot's local time (frame -1).  Fades read `abs_f0` / `total`;
+  the key carries them only for shots a fade reaches (as before).  Chunked == whole shot and keys independent of the worker count hold
+  as in section 32.
+* **Captions** (`exact_captions`): pages are planned per caption / per beat in local time by the same functions as the absolute path
+  and placed in units; words.json times = whole ms after the beat's frame (a beat off the grid is refused).  The two kinetic rules that
+  look across beats (hand-over within 0.6 s, snap to a picture cut) are restated in units; a test holds them to `captions_kinetic`.
+* **Scoreboard** (`rebase_scoreboard`): the painter gets the spec in shot-local seconds and draws at local time (the breathing glow
+  restarts at each cut).  Events and preview edges older than `SETTLE_S` = 32 s move to -33 s, -34 s ... (most recent first: order,
+  ties and values kept, which is all a settled event contributes); those more than 1 s after the shot's last frame move to rank-spaced
+  times after it.  The rebased spec replaces `signature()` in the key.  32 s, not 5: the finite animations end 4.5 s after an event, but
+  the tick glow is exp(-tau / 0.75) and is absorbed exactly (float64) only from 30.3 s; `tests/test_timebase.py` proves pixel equality
+  at tau = SETTLE vs SETTLE + 500 s for every event kind.  Cost: a shot that starts within 32 s after a counter event which sits before
+  the edit keeps the distance in its key and renders again.
+* **Flash-forward**: spans rebased; a span that cannot reach the shot (0.25 s margin) is dropped, an edge more than 1 s outside the shot
+  is written as exactly 1 s outside (the look is flat 0.2 s inside an edge).  The flicker phase runs on local time.
+* **What still follows an edit** (each listed by `shift_test` with its reason): shots under the edited beat; a shot that dissolves out of
+  a changed shot; shots within SETTLE of a scoreboard event (or preview edge) on the other side of the edit; shots a fade reaches when
+  the programme end moves relative to them; a flash-forward span whose near edge moved.
+* **`python -m copycat.shift_test <project> [--beat b0NN] [--delta 0.6] [--min-reuse 0.95] [--keep]`**: no audio; a temporary copy of
+  the project (removed afterwards) mapped twice, the second time with one beat longer and `--previous`; reports kept / re-solved shots,
+  reusable segments and frames with every miss put down to a reason, and compares frames of matching shots rendered from both job lists
+  bit for bit.  Report: `build/copycat/vnext/shift_test_<project>.json`.  Exit 0 = reuse above the floor, every miss explained, pixels equal.
+* **Turning it on for a project**: set the key, re-assemble the audio (`audio_drama`, cached clips: the timeline moves by < 1 frame per
+  beat), `words`, `mapper`.  The first shot-timebase render is a full render (other seeds, other keys than the absolute edit).

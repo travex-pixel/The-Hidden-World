@@ -18,7 +18,8 @@ How a beat is timed (``method`` per beat):
 The aligner lives outside git: ``build/asr/sherpa-onnx-nemo-ctc-en-conformer-medium/`` (``model.int8.onnx`` +
 ``tokens.txt`` from the GitHub release ``k2-fsa/sherpa-onnx`` ``asr-models``) and ``build/asr/pylib``
 (``pip install --target build/asr/pylib kaldi-native-fbank``); override with ``COPYCAT_ASR_DIR``.  Without them every
-beat is estimated.  Cached per beat (key = text, times, clip, version): a rerun takes about a second.
+beat is estimated.  Cached per beat (key = text, clip length, version; not the beat's place in the programme: a row is
+re-timed from its offsets to the beat start, so after a one-line dialogue edit only that beat is aligned again).
 """
 from __future__ import annotations
 
@@ -388,15 +389,55 @@ def out_path(pid: str) -> Path:
     return ROOT / "build/copycat" / pid / "audio/words.json"
 
 
+def _ms(b: dict) -> int:
+    return round((b["end"] - b["start"]) * 1000)
+
+
 def beat_key(b: dict) -> str:
-    """Cache key of a beat: its text and placement (a re-voiced clip changes the placement).  Not the clip file, so an
-    aligned beat stays aligned after the Fish cache is cleaned to save disk."""
+    """Cache key of a beat: its text and the length of its clip in ms (a re-voiced clip has another length).  Not WHERE the
+    beat sits: a dialogue edit earlier in the programme moves a beat without changing its words, and its cached row is
+    re-timed from the offsets to the beat start (``_reuse``).  Not the clip file, so an aligned beat stays aligned after the
+    Fish cache is cleaned to save disk."""
+    return hashlib.sha1(json.dumps([VERSION, b["text"], _ms(b)], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def _legacy_key(b: dict) -> str:
+    """The key rows carried before it stopped depending on the placement (text + start + end)."""
     return hashlib.sha1(json.dumps([VERSION, b["text"], b["start"], b["end"]], ensure_ascii=False).encode()).hexdigest()[:12]
 
 
 def _same_beat(o: dict, b: dict) -> bool:
     return (o.get("start") == b["start"] and o.get("end") == b["end"] and o.get("v", VERSION) == VERSION
             and [w["w"] for w in o.get("words", [])] == split_words(b["text"]))
+
+
+def clip_name(beat: dict, row: dict | None) -> str | None:
+    """Name of the take the timeline placed at this beat (the Fish cache file of the beats export; the name alone, the file
+    may be gone), or None when the export is missing or from another audio build."""
+    if not row or not row.get("cache_file"):
+        return None
+    if abs(float(row.get("start", -1)) - beat["start"]) > 0.002 or abs(float(row.get("end", -1)) - beat["end"]) > 0.002:
+        return None
+    return Path(row["cache_file"]).name
+
+
+def _reuse(o: dict | None, b: dict, clip: str | None) -> dict | None:
+    """The cached row ``o`` as the row of beat ``b`` (words re-timed to where the beat sits now), or None when it was not
+    made from this text and clip.  Offsets are whole ms from the beat start, so a moved beat keeps exactly its word timing."""
+    if not o or "start" not in o or "end" not in o:
+        return None
+    own = dict(b, start=o["start"], end=o["end"])                      # the beat as the row saw it: same text, the row's placement
+    if o.get("key") not in (beat_key(own), _legacy_key(own)) and not (o.get("method") == "align" and _same_beat(o, b)):
+        return None                                                    # other text / aligner version
+    if abs(_ms(o) - _ms(b)) > 1:                                       # another take (1 ms: start and end are rounded separately)
+        return None
+    if clip and o.get("clip") and o["clip"] != clip:                   # a re-voiced take that happens to have the same length
+        return None
+    at = lambda x: round(min(b["start"] + round((x - o["start"]) * 1000) / 1000, b["end"]), 3)
+    row = dict(o, start=b["start"], end=b["end"], key=beat_key(b), words=[dict(w, start=at(w["start"]), end=at(w["end"])) for w in o.get("words", [])])
+    if clip or o.get("clip"):
+        row["clip"] = clip or o["clip"]
+    return row
 
 
 def build(pid: str, estimate_only: bool = False, force: bool = False, log=print) -> dict:
@@ -413,11 +454,10 @@ def build(pid: str, estimate_only: bool = False, force: bool = False, log=print)
     beats, n_al, n_est, n_cached = [], 0, 0, 0
     for b in timing["beats"]:
         clip = None if estimate_only else find_clip(b, rows.get(b["id"]))
+        name = clip_name(b, rows.get(b["id"]))
         key = beat_key(b)
-        o = old.get(b["id"])
-        if o and o.get("key") != key and o.get("method") == "align" and _same_beat(o, b):
-            o["key"] = key                               # rows written before the key left out the clip file
-        if o and o.get("key") == key and (o["method"] == "align" or "conf" in o or clip is None or estimate_only or aligner() is None):
+        o = _reuse(old.get(b["id"]), b, name)            # the same text and clip, wherever the beat sat when it was aligned
+        if o and (o["method"] == "align" or "conf" in o or clip is None or estimate_only or aligner() is None):
             beats.append(o)
             n_cached += 1
             n_al += o["method"] == "align"
@@ -431,6 +471,8 @@ def build(pid: str, estimate_only: bool = False, force: bool = False, log=print)
         if not words:
             words = estimate_words(b["text"], b["start"], b["end"])
         row = {"id": b["id"], "speaker": b["speaker"], "start": b["start"], "end": b["end"], "method": method, "key": key, "words": words}
+        if name:
+            row["clip"] = name
         if conf is not None:
             row["conf"] = round(conf, 3)
         beats.append(row)
