@@ -22,6 +22,7 @@ const HELP = `DIRECTOR - autonomous production orchestrator
   director cancel <job>        Ask a running job to stop at the next stage boundary.
   director approve <job> --by <name> [--note "..."]   Record human approval (does NOT upload).
   director reject <job> --by <name> --note "..."      Record rejection.
+  director retry <job>         Re-attempt the failed stage of a failed job.
   director resolve <job> --by <name> --decision accept-editorial|retry-editorial|retry-technical [--note ...]
         Settle an escalated job (accept-editorial: package despite the score; never skips technical gates).
   director adapters            List connected and planned production engines.
@@ -138,6 +139,15 @@ async function main() {
       if (config.persistence.gitCheckpoint) await checkpoint(j, cmd, config, store.dir(j.id));
       say(`${cmd}d by ${j.approval.by}. ${cmd === 'approve' ? 'Nothing was uploaded: publishing stays a separate, manual step (upload-youtube workflow).' : ''}`);
       return 0;
+    }
+    case 'retry': {
+      // Give a failed job one more attempt at its failed stage (e.g. after a fix).
+      const j = store.get(pos[1]);
+      if (j.status !== 'failed') throw usage(`job is ${j.status}; only failed jobs can be retried`);
+      const st = j.failure?.stage; if (st && j.stages[st]) j.stages[st] = { status: 'invalidated', attempts: 0, retriedAt: new Date().toISOString() };
+      (j.retries ||= []).push({ stage: st, at: new Date().toISOString(), by: flags.by || 'operator' });
+      delete j.failure; j.status = 'paused'; store.save(j); store.log(j.id, { type: 'retry', stage: st });
+      say(`job ${j.id} will retry ${st}; run  director resume ${j.id}`); return 0;
     }
     case 'resolve': {
       // Human resolution of an escalated job. Never approves publication.

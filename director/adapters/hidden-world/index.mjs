@@ -274,7 +274,11 @@ export function createAdapter({ store, config }) {
         if (existsSync(join(prev, 'video_silent.mp4'))) copyFileSync(join(prev, 'video_silent.mp4'), join(out, 'video_silent.mp4'));
       }
       const r = await tools.call('hw.render', { dir: rel(workDir(job)), out: rel(out), quality: job.options.quality || 'preview', seed: job.options.seed || 1, reuseVideo: !!(reuse && existsSync(join(out, 'video_silent.mp4'))), ...(job.options.renderTimeoutSec ? { timeoutSec: job.options.renderTimeoutSec } : {}) });
-      if (!r.ok) return { status: r.status, errors: r.errors, evidence: r.evidence };
+      if (!r.ok) {
+        const last = (job.corrections || []).at(-1);
+        if (r.status === 'invalid' && last && last.awaitingVerdict && last.kind === 'editorial') return rollbackEditorial(job, last, r.errors);
+        return { status: r.status, errors: r.errors, evidence: r.evidence };
+      }
       job.nextRenderAudioOnly = false;
       job.artifacts.render = { dir: rel(out), mp4: r.data.mp4, sha256: r.data.sha256, bytes: r.data.bytes, contactSheet: r.data.contactSheet, script: r.data.script, reusedVideo: !!reuse };
       (job.artifacts.renders ||= []).push({ n, ...job.artifacts.render, at: new Date().toISOString() });
@@ -345,7 +349,7 @@ export function createAdapter({ store, config }) {
       const res = await engine.ask(job, {
         role: findings.some((f) => f.kind === 'editorial') ? 'creative' : 'director', purpose: 'correction plan',
         task: 'Create a targeted correction plan. Fix exactly the failing findings with the fewest operations from the allowed list. Do not rebuild the episode. For technical defects, a scene that differs from the approved source is the prime suspect. Distinguish technical fixes from editorial changes.',
-        input: { findings, correctionKind: kindOf(findings), cycleOfThisKind: ((job.cycles || {})[kindOf(findings)] || 0) + 1, maxCyclesOfThisKind: config.limits.maxCorrectionCycles + ((job.extraCycles || {})[kindOf(findings)] || 0), scoreThreshold: config.quality.publishThreshold, lessons: recentLessons(), scenesDifferingFromSource: differs, allowedOperations: allowed },
+        input: { constraints: durationBudget(job), findings, correctionKind: kindOf(findings), cycleOfThisKind: ((job.cycles || {})[kindOf(findings)] || 0) + 1, maxCyclesOfThisKind: config.limits.maxCorrectionCycles + ((job.extraCycles || {})[kindOf(findings)] || 0), scoreThreshold: config.quality.publishThreshold, lessons: recentLessons(), scenesDifferingFromSource: differs, allowedOperations: allowed },
         schema: { type: 'object', additionalProperties: false, required: ['diagnosis', 'operations', 'expectedEffect'], properties: {
           diagnosis: { type: 'string', maxLength: 1200 }, expectedEffect: { type: 'string', maxLength: 600 },
           operations: { type: 'array', maxItems: 6, items: { type: 'object', additionalProperties: false, required: ['op', 'args', 'reason'], properties: { op: { enum: Object.keys(OPERATIONS) }, args: { type: 'object' }, reason: { type: 'string', maxLength: 400 } } } } } },
@@ -358,6 +362,7 @@ export function createAdapter({ store, config }) {
         plan = { diagnosis: 'rule-based fallback', operations: ops, expectedEffect: 'scene restored to approved source' }; planBackend = 'rules';
       }
       if (!plan.operations.length) return { status: 'escalate', reason: 'planner proposed no operations', findings };
+      copyFileSync(join(dst, 'episode.json'), join(store.dir(job.id), `correction-${job.correctionCycles + 1}.before.json`));
       const applied = [];
       for (const op of plan.operations) {
         const r = await tools.call('hw.apply_correction', { dir: rel(dst), source: rel(src), op: op.op, args: op.args });
@@ -459,6 +464,36 @@ export function createAdapter({ store, config }) {
       else c.verdict = findings.some((x) => x.severity === 'critical') ? 'did_not_fix' : 'fixed_technical';
       appendFileSync(f, JSON.stringify({ at: new Date().toISOString(), job: job.id, adapter: 'hidden-world', episode: job.target, cycle: c.cycle, kind: c.kind, operations: c.operations, verdict: c.verdict, editorialAfter: editorial.total ?? null }) + '\n');
     }
+  }
+  /** An editorial correction broke a hard constraint (schema/duration): undo it,
+   *  keep the last good render, and hand the editorial call to the human. */
+  function rollbackEditorial(job, corr, errors) {
+    const snap = join(store.dir(job.id), `correction-${corr.cycle}.before.json`);
+    const dst = workDir(job);
+    if (existsSync(snap)) copyFileSync(snap, join(dst, 'episode.json'));
+    else if (corr.cycle === 1) { // job predates snapshots: rebuild = source + labelled fixtures
+      copyFileSync(join(sourceDir(job.target), 'episode.json'), join(dst, 'episode.json'));
+      for (const fx of job.fixtures || []) applyOperation(dst, sourceDir(job.target), fx.op, fx.args);
+    } else return { status: 'error', errors: ['cannot roll back: no snapshot', ...errors] };
+    const prev = (job.artifacts.renders || []).at(-1);
+    if (!prev) return { status: 'error', errors: ['cannot roll back: no previous render', ...errors] };
+    job.artifacts.render = { dir: prev.dir, mp4: prev.mp4, sha256: prev.sha256, bytes: prev.bytes, contactSheet: prev.contactSheet, script: prev.script, reusedVideo: prev.reusedVideo };
+    corr.awaitingVerdict = false; corr.verdict = `rolled_back: ${errors[0]}`;
+    appendFileSync(join(memoryRoot(), 'lessons.jsonl'), JSON.stringify({ at: new Date().toISOString(), job: job.id, adapter: 'hidden-world', episode: job.target, cycle: corr.cycle, kind: 'editorial', operations: corr.operations, verdict: corr.verdict, lesson: 'Editorial rewrites must stay inside the episode duration budget.' }) + '\n');
+    const reason = `editorial correction ${corr.cycle} rolled back (${errors[0]}); previous render kept`;
+    job.stages.validation = { status: 'done', attempts: 1, note: 'working copy restored to pre-correction snapshot' };
+    job.stages.qa = { status: 'done', attempts: 1, editorialHandoff: reason };
+    job.quality = { ...(job.quality || {}), needsHumanReview: true, editorialHandoff: reason };
+    store.log(job.id, { type: 'correction_rolled_back', cycle: corr.cycle, errors });
+    return { status: 'ok', outputs: job.artifacts.render, summary: reason };
+  }
+  function durationBudget(job) {
+    const ep = JSON.parse(readFileSync(join(workDir(job), 'episode.json'), 'utf8'));
+    const lastQa = job.artifacts.lastQa ? JSON.parse(readFileSync(join(REPO_ROOT, job.artifacts.lastQa), 'utf8')) : null;
+    const now = lastQa?.technical?.measurements?.duration ?? null;
+    const [lo, hi] = ep.target_duration_seconds;
+    return { targetDurationSeconds: [lo, hi], currentDurationSeconds: now, headroomSeconds: now == null ? null : +(hi - now).toFixed(2),
+      rule: 'The render fails if total duration leaves this range. Narration is spoken at roughly 2.5 words per second: keep rewritten narration no longer than the original unless headroom allows.' };
   }
   function recommendation(job) {
     const q = job.quality || {}; const t = config.quality.publishThreshold; const why = [];
