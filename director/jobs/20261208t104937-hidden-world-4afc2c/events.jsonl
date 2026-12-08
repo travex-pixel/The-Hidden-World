@@ -28,3 +28,7 @@
 {"at":"2026-12-08T10:54:24.943Z","type":"stage_started","stage":"render","attempt":1}
 {"at":"2026-12-08T10:54:25.098Z","type":"correction_rolled_back","cycle":1,"errors":["exit 3: duration outside target range","[build 10:54:25] episode=ep003-metronome-bridge seed=1 quality=preview -> /home/user/The-Hidden-World/director/jobs/20261208t104937-hidden-world-4afc2c/artifacts/render-2","[build 10:54:25] narration: synthesising with Piper (cached per line)","[build 10:54:25] timeline: 9 scenes, 81.70s (target 55-75s)","[build 10:54:25] ERROR: total duration 81.70s outside target range 55-75s. Edit narration/min_duration or pass --target-duration."]}
 {"at":"2026-12-08T10:54:25.098Z","type":"stage_finished","stage":"render","status":"ok","errors":[],"evidence":[]}
+{"at":"2026-12-08T10:54:27.091Z","type":"stage_started","stage":"package","attempt":1}
+{"at":"2026-12-08T10:54:40.062Z","type":"reasoner_call","role":"creative","purpose":"publication package","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":7498,"outputTokens":1401,"notionalUsd":0.0778638,"extraSpendUsd":0}}
+{"at":"2026-12-08T10:54:40.253Z","type":"note","message":"Package references a PREVIEW render (540x960). Re-run with --quality final before publishing."}
+{"at":"2026-12-08T10:54:40.253Z","type":"stage_finished","stage":"package","status":"ok","errors":[],"evidence":[]}

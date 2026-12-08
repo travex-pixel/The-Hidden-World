@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "render",
+  "stage": "package",
   "createdAt": "2026-12-08T10:49:37.894Z",
-  "updatedAt": "2026-12-08T10:54:25.099Z",
+  "updatedAt": "2026-12-08T10:54:40.254Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -187,6 +187,20 @@
       "outputs": {
         "plan": "director/jobs/20261208t104937-hidden-world-4afc2c/correction-1.json"
       }
+    },
+    "package": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:54:27.090Z",
+      "finishedAt": "2026-12-08T10:54:40.253Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "Why 32 Metronomes Sync, and Why a London Bridge Had to Close"
+      },
+      "outputs": {
+        "package": "director/jobs/20261208t104937-hidden-world-4afc2c/package/package.json"
+      }
     }
   },
   "plan": {
@@ -261,13 +275,13 @@
       "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
     ]
   },
-  "steps": 11,
+  "steps": 12,
   "correctionCycles": 1,
   "usage": {
-    "reasonerCalls": 4,
-    "inputTokens": 63670,
-    "outputTokens": 16974,
-    "notionalUsd": 0.6163,
+    "reasonerCalls": 5,
+    "inputTokens": 71168,
+    "outputTokens": 18375,
+    "notionalUsd": 0.6942,
     "extraSpendUsd": 0
   },
   "artifacts": {
@@ -300,7 +314,8 @@
     "qaReports": [
       "director/jobs/20261208t104937-hidden-world-4afc2c/qa-1.json"
     ],
-    "lastQa": "director/jobs/20261208t104937-hidden-world-4afc2c/qa-1.json"
+    "lastQa": "director/jobs/20261208t104937-hidden-world-4afc2c/qa-1.json",
+    "package": "director/jobs/20261208t104937-hidden-world-4afc2c/package/package.json"
   },
   "decisions": [
     {
@@ -331,6 +346,14 @@
       "at": "2026-12-08T10:53:37.620Z",
       "role": "creative",
       "purpose": "correction plan",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:54:40.060Z",
+      "role": "creative",
+      "purpose": "publication package",
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"

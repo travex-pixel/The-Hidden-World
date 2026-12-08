@@ -1,0 +1,116 @@
+{
+  "schema": "director.package/v1",
+  "episode": "ep003-metronome-bridge",
+  "title": "Why 32 Metronomes Sync, and Why a London Bridge Had to Close",
+  "altTitles": [
+    "32 Metronomes, a Rolling Board, and London's Wobbly Bridge",
+    "The Hidden Physics That Closed London's Millennium Bridge",
+    "Nobody Touched Them: How 32 Metronomes Fall Into Step"
+  ],
+  "description": "Thirty-two metronomes start at random, and a couple of minutes later they're all ticking together. Nobody touched them. The trick is underneath: they sit on a board that can roll. Every tick nudges the board, and the board nudges every other metronome. Put them on a solid table and they never fall into step. The wobble is the messenger.\n\nNow swap the metronomes for people and the board for a bridge. On 10 June 2000, London's new Millennium Bridge opened and crowds poured across. Then it started swaying from side to side. Walkers shifted their footing to stay balanced, and each step pushed the bridge a little further. Tests and models found a tipping point at about 160 walkers. Two days after opening, the bridge closed. It reopened in 2002 after about 90 dampers were fitted.\n\nThe twist: the famous explanation says the crowd fell into step like the metronomes. Later research suggests nobody had to march in sync. Simply keeping their balance on a moving deck could have been enough. Scientists still debate it.\n\nNote: the metronome sequence is recreated in animation and sped up. In the original 2012 video, the metronomes take about two minutes to synchronise.\n\n#physics #science #shorts",
+  "tags": [
+    "metronome synchronization",
+    "32 metronomes",
+    "Millennium Bridge",
+    "London Millennium Bridge wobble",
+    "synchronization physics",
+    "coupled oscillators",
+    "physics explained",
+    "science shorts",
+    "engineering failure",
+    "bridge sway",
+    "crowd dynamics",
+    "tipping point",
+    "dampers",
+    "The Hidden World",
+    "how things work"
+  ],
+  "thumbnailAt": 35.5,
+  "thumbnailConcept": "The s05 sway frame (about 35.5 s, midway through the 30.73–38.41 s window): a packed Millennium Bridge deck tilting sideways, with walkers bracing in wide stances and motion lines showing the side-to-side swing. In one corner, a small inset shows a row of metronomes swinging in unison, to tie the bridge to the metronome hook. Overlay text, 3–4 words: \"IT CLOSED IN 2 DAYS\". Nothing else, and no claim that the crowd marched in step.",
+  "disclosures": [
+    "Made with AI assistance (script review, packaging) and code-rendered animation.",
+    "Metronome sequence recreated in animation and sped up; the original 2012 video takes about two minutes to synchronise."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "From chaos to order: 32 metronomes magically come together in sync",
+      "url": "https://soranews24.com/2012/09/27/from-chaos-to-order-32-metronomes-magically-come-together-in-sync-before-your-very-eyes/"
+    },
+    {
+      "id": "S2",
+      "title": "You are getting sleeeeeeepy (metronome synchronisation explained)",
+      "url": "https://www.discovermagazine.com/the-sciences/you-are-getting-sleeeeeeepy"
+    },
+    {
+      "id": "S3",
+      "title": "Synchronization of metronomes (Am. J. Phys. 70, 992-1000)",
+      "url": "https://www.uaa.alaska.edu/academics/college-of-arts-and-sciences/departments/physics-and-astronomy/_documents/metro.pdf"
+    },
+    {
+      "id": "S4",
+      "title": "The London Millennium Footbridge (Dallard, Fitzpatrick, Flint et al.), The Structural Engineer 79(22)",
+      "url": "https://www.istructe.org/journal/volumes/volume-79-(published-in-2001)/issue-22/the-london-millennium-footbridge/"
+    },
+    {
+      "id": "S5",
+      "title": "Crowd synchrony on the Millennium Bridge (Strogatz, Abrams, McRobie, Eckhardt, Ott), Nature 438, 43-44",
+      "url": "https://dmabrams.esam.northwestern.edu/pubs/Strogatz%20Abrams%20McRobie%20Eckhardt%20Ott%20-%20Crowd%20synchrony%20on%20the%20Millennium%20Bridge%20-%20Nature%202005.pdf"
+    },
+    {
+      "id": "S6",
+      "title": "Damper retrofit of the London Millennium Footbridge",
+      "url": "https://www.taylordevices.com/wp-content/uploads/66-Damper-Retrofit-of-London.pdf"
+    },
+    {
+      "id": "S7",
+      "title": "Cornell expert in group behavior shows why London's Millennium pedestrian bridge was not built for people",
+      "url": "https://news.cornell.edu/node/281741"
+    },
+    {
+      "id": "S8",
+      "title": "Biomechanically inspired modelling of pedestrian-induced forces on laterally oscillating structures (Macdonald)",
+      "url": "https://research-information.bris.ac.uk/en/publications/biomechanically-inspired-modelling-of-pedestrian-induced-forces-o/"
+    },
+    {
+      "id": "S9",
+      "title": "Foot force models of crowd dynamics on a wobbly bridge (Belykh, Jeter, Belykh), Science Advances",
+      "url": "https://arxiv.org/abs/1610.05366"
+    }
+  ],
+  "video": {
+    "path": "director/jobs/20261208t104937-hidden-world-4afc2c/artifacts/render-1/ep003-metronome-bridge.mp4",
+    "sha256": "45bec516cfe855e1bada6c2ac3e945572628f696f8c273d8293ab24e3ff6452a",
+    "quality": "preview"
+  },
+  "thumbnail": {
+    "path": "director/jobs/20261208t104937-hidden-world-4afc2c/artifacts/thumbnail.png",
+    "at": 35.5
+  },
+  "quality": {
+    "technicalPass": true,
+    "critical": 0,
+    "editorialScore": 71,
+    "unassessed": [],
+    "needsHumanReview": true,
+    "editorialHandoff": "editorial correction 1 rolled back (exit 3: duration outside target range); previous render kept"
+  },
+  "qaReport": "director/jobs/20261208t104937-hidden-world-4afc2c/qa-1.json",
+  "recommendation": {
+    "recommendPublication": false,
+    "reasons": [
+      "editorial score 71 is below the 85 target",
+      "some criteria were not assessable: human review needed",
+      "preview render (540x960): re-render with --quality final before publishing"
+    ]
+  },
+  "publication": {
+    "status": "NOT PUBLISHED",
+    "requires": "explicit human approval (director approve <job>) and then the existing upload-youtube workflow",
+    "privacyDefault": "private"
+  },
+  "rights": [
+    "Voices: approved commercially usable Piper voices (pipeline/voices.py)",
+    "Music/SFX: generated in-repo (pipeline/audio.py)"
+  ]
+}
