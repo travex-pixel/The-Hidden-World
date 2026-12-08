@@ -1,0 +1,33 @@
+{
+  "schema": "director.config/v1",
+  "spending": {
+    "extraSpendLimitUsd": 0,
+    "allowPaidApi": false,
+    "_note": "Subscription usage via Claude Code is not extra spend. Any backend that bills per token (OpenWorker/API key) is refused while allowPaidApi is false or the limit is 0."
+  },
+  "limits": {
+    "maxStepsPerRun": 40,
+    "maxStageRetries": 2,
+    "maxCorrectionCycles": 2,
+    "renderTimeoutSec": 900,
+    "reasonerTimeoutSec": 300,
+    "maxReasonerCallsPerJob": 30
+  },
+  "reasoner": {
+    "backend": "claude-code",
+    "models": {
+      "director": "opus",
+      "creative": "opus",
+      "reviewer": "opus",
+      "routine": "haiku"
+    }
+  },
+  "quality": {
+    "publishThreshold": 85,
+    "scorecard": "qa/scorecard.json"
+  },
+  "persistence": {
+    "gitCheckpoint": true,
+    "push": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "director.scorecard/v1",
+  "note": "Editorial assessment criteria, not validated predictions of YouTube performance.",
+  "threshold": 85,
+  "criteria": [
+    { "id": "hook", "name": "Opening hook", "max": 15, "guide": "Do the first 3 seconds create a specific, curiosity-driving question or stake?" },
+    { "id": "story", "name": "Storytelling and engagement", "max": 20, "guide": "Clear arc, escalating tension, emotional contrast, every scene justified." },
+    { "id": "pacing", "name": "Pacing and retention potential", "max": 15, "guide": "No dead air, beats land, information density suits the runtime." },
+    { "id": "visual", "name": "Visual execution", "max": 15, "guide": "Variety, readability, composition; judged ONLY from frames actually supplied." },
+    { "id": "audio", "name": "Audio and dialogue", "max": 10, "guide": "Narration clarity, line quality, mix. Text-only review cannot hear audio: use measured loudness evidence and script; otherwise unassessed." },
+    { "id": "originality", "name": "Originality and entertainment value", "max": 15, "guide": "Fresh angle, not derivative, genuinely entertaining." },
+    { "id": "payoff", "name": "Ending and payoff", "max": 10, "guide": "Does the ending answer the hook and leave a memorable final beat?" }
+  ],
+  "hardGates": "Any technical check with severity 'critical' that fails blocks publication regardless of editorial score."
+}
