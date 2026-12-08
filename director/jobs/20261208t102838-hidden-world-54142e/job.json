@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "correction",
+  "stage": "validation",
   "createdAt": "2026-12-08T10:28:38.679Z",
-  "updatedAt": "2026-12-08T10:31:54.465Z",
+  "updatedAt": "2026-12-08T10:31:56.513Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -134,9 +134,22 @@
       }
     },
     "validation": {
-      "status": "invalidated",
-      "attempts": 0,
-      "invalidatedBecause": "correction cycle 1"
+      "status": "done",
+      "attempts": 1,
+      "invalidatedBecause": "correction cycle 1",
+      "startedAt": "2026-12-08T10:31:56.476Z",
+      "finishedAt": "2026-12-08T10:31:56.512Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "schema OK"
+      },
+      "outputs": {
+        "ok": true,
+        "id": "ep004-compliment-deadline",
+        "scenes": 9,
+        "sources": 0
+      }
     },
     "render": {
       "status": "invalidated",
@@ -225,7 +238,7 @@
       "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
     ]
   },
-  "steps": 8,
+  "steps": 9,
   "correctionCycles": 1,
   "usage": {
     "reasonerCalls": 4,
