@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "brief",
+  "stage": "script",
   "createdAt": "2026-12-08T10:49:37.894Z",
-  "updatedAt": "2026-12-08T10:51:17.127Z",
+  "updatedAt": "2026-12-08T10:51:19.117Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -128,6 +128,20 @@
       "outputs": {
         "brief": "director/jobs/20261208t104937-hidden-world-4afc2c/brief.json"
       }
+    },
+    "script": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:51:19.112Z",
+      "finishedAt": "2026-12-08T10:51:19.116Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "9 scenes in working copy"
+      },
+      "outputs": {
+        "workingCopy": "director/jobs/20261208t104937-hidden-world-4afc2c/work/episode"
+      }
     }
   },
   "plan": {
@@ -202,7 +216,7 @@
       "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
     ]
   },
-  "steps": 3,
+  "steps": 4,
   "correctionCycles": 0,
   "usage": {
     "reasonerCalls": 2,
@@ -211,7 +225,12 @@
     "notionalUsd": 0.3852,
     "extraSpendUsd": 0
   },
-  "artifacts": {},
+  "artifacts": {
+    "workingCopy": {
+      "path": "director/jobs/20261208t104937-hidden-world-4afc2c/work/episode",
+      "sha256": "1851f2a45508fbbed580302bc14a3fa86d67b7fc1aec8c3367a7220506e1c295"
+    }
+  },
   "decisions": [
     {
       "at": "2026-12-08T10:50:28.647Z",
