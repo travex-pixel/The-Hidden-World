@@ -92,3 +92,24 @@ Usage for both jobs: 12 reasoner calls in total, **extra spend $0**.
 - 📋 New-episode authoring, scheduled unattended runs, second adapter, control centre.
 - Cross-machine render determinism: the same machine reproduced identical
   bytes; a fresh container produced a 0.15 s longer render.
+
+## Claude Code-native autopilot run (ep003, no seeded defects)
+
+Entry point: `director autopilot` (the routine command). It took queue item q1 and
+used real `claude -p` reasoning through the `.claude/agents` role definitions.
+
+1. Plan, discovery (9 scenes, 9 sources), brief, validation, preview render: technical PASS.
+   The held chart in `s06_threshold` (5.1 s still under narration) exists in the approved
+   source, so the baseline rule reports it as major, not critical.
+2. Independent review: 71/100. The editorial correction rewrote the hook and the ending.
+3. The re-render failed a hard gate: the new narration pushed the duration outside 55–75 s.
+   **Found by this run:** the job failed outright. **Fixed:** an editorial correction that
+   breaks a hard constraint is now rolled back to its snapshot, the last good render is
+   kept, and the planner gets the duration budget up front. Then `director retry` +
+   `resume` finished it.
+4. Package: "Why 32 Metronomes Sync, and Why a London Bridge Had to Close". Awaiting
+   approval, flagged `needsHumanReview` (editorial 71 < 85). 5 reasoner calls, $0 extra.
+
+**Not proven yet: a run fired by a cloud scheduled task.** Creating the scheduled task from
+this session was refused by the permission system. The owner creates it (prompt in
+docs/ROUTINES.md) or allows `create_trigger`. The command it runs is the one proven above.

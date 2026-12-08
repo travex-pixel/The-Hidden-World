@@ -1,5 +1,15 @@
 # DIRECTOR architecture
 
+**Runtime (Option C, Claude Code-native, no API keys):**
+- Skills: `/director` maps your requests to CLI commands.
+- Subagents: `.claude/agents/director-{planner,creative,reviewer,assistant}.md` define the
+  roles and models used by every reasoning call.
+- Hooks: `.claude/settings.json` has two. SessionStart sets up a cloud session and shows
+  status. PreToolUse blocks publishing and deleting state.
+- Routines: a scheduled cloud session runs `director autopilot`.
+- Repository state: job JSON and memory in git, pushed after every stage.
+- OpenWorker stays an optional reasoner backend for a later migration. Nothing else changes.
+
 ```
                  you (phone) ──► Claude Code session ──► /director skill
                                                           │  (operator)
