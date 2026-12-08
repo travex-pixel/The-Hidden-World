@@ -16,3 +16,6 @@
 {"at":"2026-12-08T10:52:34.530Z","type":"stage_started","stage":"qa","attempt":1}
 {"at":"2026-12-08T10:53:11.838Z","type":"reasoner_call","role":"reviewer","purpose":"editorial scorecard","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":17226,"outputTokens":3440,"notionalUsd":0.12544860000000002,"extraSpendUsd":0}}
 {"at":"2026-12-08T10:53:11.840Z","type":"stage_finished","stage":"qa","status":"qa_failed","errors":["editorial score 71 < 85"],"evidence":[]}
+{"at":"2026-12-08T10:53:14.563Z","type":"stage_started","stage":"correction","attempt":1}
+{"at":"2026-12-08T10:53:37.621Z","type":"reasoner_call","role":"creative","purpose":"correction plan","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":8633,"outputTokens":2341,"notionalUsd":0.1056736,"extraSpendUsd":0}}
+{"at":"2026-12-08T10:53:37.630Z","type":"stage_finished","stage":"correction","status":"ok","errors":[],"evidence":[]}
