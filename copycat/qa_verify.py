@@ -439,12 +439,19 @@ def run(pid, video=None, edit_path=None, vault_path=None):
                vault_found=bool(vault))
     rep["format"] = dict(width=vs["width"], height=vs["height"], fps=fps, codec=vs["codec_name"], pix_fmt=vs["pix_fmt"],
                          video_dur=vdur, audio_dur=adur, audio_codec=as_ and as_["codec_name"])
-    rep["audio"] = audio_metrics(video) if as_ else {}
-    rep["video"] = video_metrics(video)
-    rep["audio_cast"] = audio_cast(pid)
     sbspec = edit.get("scoreboard")
-    rep["sharpness"] = sharpness(video, edit["shots"], vdur, mask_scoreboard=bool(sbspec))
-    rep["scoreboard"] = scoreboard_ticks(video, sbspec, vdur) if sbspec else dict(present=False)
+    # the measurement passes are independent ffmpeg decodes of the same file: run them side by side (same results, ~1/3 the wall time)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        f_audio = ex.submit(audio_metrics, video) if as_ else None
+        f_video = ex.submit(video_metrics, video)
+        f_sharp = ex.submit(sharpness, video, edit["shots"], vdur, bool(sbspec))
+        f_sb = ex.submit(scoreboard_ticks, video, sbspec, vdur) if sbspec else None
+        rep["audio"] = f_audio.result() if f_audio else {}
+        rep["video"] = f_video.result()
+        rep["audio_cast"] = audio_cast(pid)
+        rep["sharpness"] = f_sharp.result()
+        rep["scoreboard"] = f_sb.result() if f_sb else dict(present=False)
     if edit.get("fade") is not None:                 # long-form segment: it must join its neighbours without a dip to black
         fd = edit["fade"]
         rep["edges"] = dict(first_luma=round(edge_luma(video, 0.04), 1), last_luma=round(edge_luma(video, vdur - 0.08), 1),

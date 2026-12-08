@@ -169,7 +169,12 @@ def main(argv=None):
             print(f"[vault_fetch] eye edits to rebuild: {' '.join(need_ns)}  (python -m copycat.sharingan_edit [--spec P] build)")
         if need_sc:
             from . import scene
-            scene.build(need_sc)
+            vp = ROOT / "assets/cache/naruto/vault.json"
+            before = vp.read_bytes()
+            try:
+                scene.build(need_sc)                                   # writes the composite images (and vault entries) ...
+            finally:
+                vp.write_bytes(before)                                 # ... but a restore never edits tracked project data
     return 1 if bad else 0
 
 

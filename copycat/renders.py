@@ -5,7 +5,7 @@
 
 `pgrep -fc copycat.compositor` also counts shell wait loops that merely mention the module (`until ! pgrep -f ...`).  This counts
 DISTINCT project names, from real render processes only: a Python interpreter running `-m copycat.compositor <project>` (not
-`--plan`; its pool workers share the command line), or an ffmpeg writing into `build/copycat/<project>/video/`.
+`--plan`; its pool workers share the command line) or `-m copycat.produce [preview] <project>`, or an ffmpeg writing into `build/copycat/<project>/video/`.
 """
 from __future__ import annotations
 
@@ -45,6 +45,13 @@ def project_of(argv):
         if k + 2 < len(argv) and argv[k + 1] == "copycat.compositor" and "--plan" not in argv:
             pid = argv[k + 2]
             return None if pid.startswith("-") else pid
+        if k + 2 < len(argv) and argv[k + 1] == "copycat.produce":           # the one-command pipeline (final or preview)
+            rest = argv[k + 2:]
+            if rest[0] in ("status", "setup", "frames", "selftest"):
+                return None
+            if rest[0] in ("preview", "final"):
+                rest = rest[1:]
+            return rest[0] if rest and not rest[0].startswith("-") else None
         return None
     if exe == "ffmpeg":
         for a in argv[1:]:

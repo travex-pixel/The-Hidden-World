@@ -147,7 +147,9 @@ Episode 1 (`naruto-whatif-ep01`) is the reference: its `edit.json` must stay byt
                python -m copycat.mapper <id>                      # writes edit.json + build/.../mapper_report.json
 5  storyboard  python -m copycat.storyboard <id>                  # build/copycat/<id>/storyboard/sheet_*.jpg (weak / unmatched boxed red)
 6  render      python -m copycat.compositor <id> --plan           # validates files + estimate, writes nothing
-               python -m copycat.compositor <id> --mux --crf 20   # -> releases/copycat/<id>/master.mp4 (+ captions.srt)
+               python -m copycat.produce preview <id> --changed    # 960x540 review of what changed (Mode B; see CLAUDE.md)
+               python -m copycat.produce <id>                     # = compositor --mux --crf 20 + qa_verify, incremental + resumable
+               (python -m copycat.compositor <id> --mux --crf 20  # the render step alone; same optimised driver)
 7  qa          python -m copycat.qa_verify <id>                   # gates on the real MP4;  --plan = picture-plan gates only (no video)
 8  extras      python -m copycat.shorts <id> [--plan]  ·  python -m copycat.thumbnail <id> [--plan|--out DIR]  ·  python -m copycat.packaging <id> [--dry-run|--out DIR]
 ```
@@ -299,8 +301,8 @@ for s in 1 2 3 4:                                          # segments are indepe
   (whitelist.json  ->  shot_overrides.json windows / grid_plan  ->  python -m copycat.inserts stills-s1)
   python -m copycat.mapper naruto-1000y-s$s --dry-run      # unmatched = 0, then without --dry-run
   python -m copycat.storyboard naruto-1000y-s$s            # badge + ticks visible on the sheets
-  python -m copycat.compositor naruto-1000y-s$s --plan  ->  --mux --crf 20
-  python -m copycat.qa_verify naruto-1000y-s$s             # incl. scoreboard ticks found == expected
+  python -m copycat.compositor naruto-1000y-s$s --plan  ->  python -m copycat.produce naruto-1000y-s$s   # render + mux + qa_verify
+                                                           # (qa_verify incl. scoreboard ticks found == expected)
 python -m copycat.join releases/copycat/naruto-1000y-full naruto-1000y-s1 naruto-1000y-s2 naruto-1000y-s3 naruto-1000y-s4
 ```
 Segment 1 and its scoreboard start (`start_years` null) are independent of the others; s2-s4 start values must equal the previous segment's last
@@ -777,3 +779,30 @@ before (same caps, same pixels, same segment hashes; tested).  Re-run the mapper
 * **Review**: `python -m copycat.captions_kinetic review <project> START END [--stills t1,t2] [--out DIR]` renders that window of the edit
   with kinetic captions (sound: master.wav, else the joined release containing the project, else the dialogue clips) ->
   `DIR/review.mp4` + full-size and 640x360 stills (default DIR `build/copycat/part3/captions_test/`).
+
+
+---------------------------------------------------------------------------------------------------------------------
+# Production performance layer (PROJECT OVERDRIVE, 2026-12) — default for every project
+
+## 32. Render driver, cache, resume (`compositor.render_project`, `render_farm.py`, `render_cache.py`)
+* Picture segments are stored content-addressed in `build/copycat/<id>/video/seg/<key>.mp4` + `<key>.json` (frames, bytes, QA findings).
+  The key hashes: the shot (minus absolute paths), the CONTENT of every image it reads (still, insert backdrop, grid/duo panels, `sc_` scene
+  spec + its frames + matte listing), captions on screen, the dissolve neighbour, scoreboard signature + badge modes, flash-forward spans,
+  fades only for shots they reach, frame range, W/H/fps, encoder (crf, preset), env knobs (`COPYCAT_GRAIN`, `COPYCAT_NOGRAIN`,
+  `COPYCAT_PRESET`, `COPYCAT_WHITELIST`), speaker colours, and the content of the renderer's import closure + `assets/fonts/copycat`.
+  No mtimes: a fresh clone or re-downloaded images reuse a byte-identical cache.
+* A segment is published atomically (packet count == frames, rename, then sidecar). Interrupted runs resume: verified segments are kept,
+  `.part` files ignored. Failed jobs retry twice (a crashed / OOM-killed worker rebuilds the pool). `--workers auto` (default) = CPU budget
+  (affinity + cgroup quota) divided by the other renders running (`copycat.renders`), capped by memory.
+* Scene-builder shots (`sc_*`, `camera: parallax`) render in 30-frame chunks, ordinary shots > 450 frames in ~300-frame chunks (cards and
+  inserts never: card state is per-shot). Chunks are bit-identical to whole-shot frames (`produce selftest`); boundaries are re-checked.
+* Every new segment gets frame-integrity checks (`frame_qa.py`): frozen, blank, black_rect, chunk boundary. Findings are printed as
+  `QA WARNING` and listed in `picture_render_report.json`.
+* Each render writes `<picture>_manifest.json` (segment keys in programme order; the previous one is kept as `.prev.json`) and
+  `<picture>_render_report.json`. `--gc` deletes segments neither manifest uses. `--legacy` = the old driver (`segments/` + `.hash`).
+* Crowd layers (`scene.CrowdLayer`) skip pixels a nearer member covers with alpha exactly 1.0 (bit-identical output).
+
+## 33. `copycat.produce` (one command; see CLAUDE.md for the policy)
+`setup` (vault images via `vault_fetch`), `status`, `frames` (Mode A), `preview` (Mode B: `--changed | --shots | --chapter | --range`,
+`--audio-only`, `--full-res`), default = final (Modes C/D: plan check -> render -> captions.srt -> mux -> qa_verify -> production report
+`build/copycat/<id>/production_report.json`), `selftest`. Audio is never re-synthesised unless `--audio`.

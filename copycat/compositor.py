@@ -755,58 +755,75 @@ def compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card, sb=N
     return fr
 
 
+class SegmentContext:
+    """Everything a shot's frames need (scene, painters, the previous shot's last frame for a dissolve).  ``frame(i)`` is the
+    exact per-frame maths of a render (shared by segment encoding and the frame / contact-sheet diagnostics)."""
+
+    def __init__(self, job):
+        W, H, fps = job["W"], job["H"], job["fps"]
+        shot, prev = job["shot"], job["prev"]
+        self.job, self.shot, self.fps = job, shot, fps
+        self.f0, f1, self.total = job["f0"], job["f1"], job["total"]
+        self.n = f1 - self.f0
+        f0 = self.f0
+        g = self.g = _globals(W, H)
+        self.caps = job["caps"]
+        self.is_card = is_card = shot.get("type") == "card"
+        scene = make_scene(shot, W, H, fps, g["vig"])
+        if shot.get("end_scene") or job.get("ff"):                # Part 3: end-scene darkening / flash-forward look (vfx.py)
+            from .vfx import EndSceneWrap, FlashForwardScene
+            scene = EndSceneWrap(scene, shot["end_scene"], fps) if shot.get("end_scene") else scene
+            scene = FlashForwardScene(scene, job["ff"], f0, fps) if job.get("ff") else scene
+        self.scene = scene
+        self.sb = scoreboard_painter(g, W, H, job.get("sb"))
+        self.sb_modes = (badge_mode(prev), badge_mode(shot)) if prev else (badge_mode(shot), badge_mode(shot))
+        self.fade_in, self.fade_out = job.get("fade_in", FADE_IN_F), job.get("fade_out", FADE_OUT_F)
+        prev_last = None
+        if shot.get("transition_in") == "dissolve" and prev and not is_card and int(job.get("i0", 0)) < DISSOLVE_FRAMES:
+            pn = job["pf1"] - job["pf0"]
+            pscene = make_scene(prev, W, H, fps, g["vig"])
+            prev_last = pscene.frame(pn - 1, pn)
+            if prev.get("type") != "card":
+                for c in job["pcaps"]:
+                    if prev.get("type") == "insert":
+                        g["cap"].draw_plate(prev_last, c, f0 - 1, fps)
+                    g["cap"].draw(prev_last, c, f0 - 1, fps)
+                if prev.get("stamp"):                    # a stamp still on screen when the shot ends is carried through the dissolve
+                    g["stamp"].draw(prev_last, prev["stamp"], pn - 1, pn, fps, stamp_delay(prev, fps))
+        self.prev_last = prev_last
+
+    def frame(self, i):
+        g, fps = self.g, self.fps
+        gfr = self.f0 + i
+        fr = compose_frame(self.scene, i, self.n, self.shot, g, self.caps, gfr, fps, self.prev_last, self.is_card, self.sb, self.sb_modes)
+        g["grain"].apply(fr, gfr)
+        if gfr < self.fade_in:
+            fr = cv2.convertScaleAbs(fr, alpha=gfr / self.fade_in)
+        if self.fade_out and gfr >= self.total - self.fade_out:
+            fr = cv2.convertScaleAbs(fr, alpha=max(0.0, (self.total - 1 - gfr) / self.fade_out))
+        return fr
+
+
 def render_segment(job):
     t0 = time.time()
+    ctx = SegmentContext(job)
     W, H, fps = job["W"], job["H"], job["fps"]
-    shot, prev = job["shot"], job["prev"]
-    f0, f1, total = job["f0"], job["f1"], job["total"]
-    n = f1 - f0
-    g = _globals(W, H)
-    caps = job["caps"]
-    is_card = shot.get("type") == "card"
-    scene = make_scene(shot, W, H, fps, g["vig"])
-    if shot.get("end_scene") or job.get("ff"):                # Part 3: end-scene darkening / flash-forward look (vfx.py)
-        from .vfx import EndSceneWrap, FlashForwardScene
-        scene = EndSceneWrap(scene, shot["end_scene"], fps) if shot.get("end_scene") else scene
-        scene = FlashForwardScene(scene, job["ff"], f0, fps) if job.get("ff") else scene
-    sb = scoreboard_painter(g, W, H, job.get("sb"))
-    sb_modes = (badge_mode(prev), badge_mode(shot)) if prev else (badge_mode(shot), badge_mode(shot))
-    fade_in, fade_out = job.get("fade_in", FADE_IN_F), job.get("fade_out", FADE_OUT_F)
-    prev_last = None
-    if shot.get("transition_in") == "dissolve" and prev and not is_card and int(job.get("i0", 0)) < DISSOLVE_FRAMES:
-        pn = job["pf1"] - job["pf0"]
-        pscene = make_scene(prev, W, H, fps, g["vig"])
-        prev_last = pscene.frame(pn - 1, pn)
-        if prev.get("type") != "card":
-            for c in job["pcaps"]:
-                if prev.get("type") == "insert":
-                    g["cap"].draw_plate(prev_last, c, f0 - 1, fps)
-                g["cap"].draw(prev_last, c, f0 - 1, fps)
-            if prev.get("stamp"):                    # a stamp still on screen when the shot ends is carried through the dissolve
-                g["stamp"].draw(prev_last, prev["stamp"], pn - 1, pn, fps, stamp_delay(prev, fps))
     out = Path(job["out"])
     tmp = out.with_suffix(".tmp.mp4")
     proc = ffmpeg_writer(tmp, W, H, fps, job.get("threads", 2))
-    i0, i1 = int(job.get("i0", 0)), int(job.get("i1", n))      # frame range of the shot this job renders (chunked shots)
+    i0, i1 = int(job.get("i0", 0)), int(job.get("i1", ctx.n))  # frame range of the shot this job renders (chunked shots)
     try:
         for i in range(i0, i1):
-            gfr = f0 + i
-            fr = compose_frame(scene, i, n, shot, g, caps, gfr, fps, prev_last, is_card, sb, sb_modes)
-            g["grain"].apply(fr, gfr)
-            if gfr < fade_in:
-                fr = cv2.convertScaleAbs(fr, alpha=gfr / fade_in)
-            if fade_out and gfr >= total - fade_out:
-                fr = cv2.convertScaleAbs(fr, alpha=max(0.0, (total - 1 - gfr) / fade_out))
-            proc.stdin.write(fr.tobytes())
+            proc.stdin.write(ctx.frame(i).tobytes())
         proc.stdin.close()
         rc = proc.wait()
     except Exception:
         proc.kill()
         raise
     if rc != 0:
-        raise RuntimeError(f"ffmpeg failed for {shot['id']}")
+        raise RuntimeError(f"ffmpeg failed for {ctx.shot['id']}")
     os.replace(tmp, out)
-    return shot["id"], i1 - i0, time.time() - t0
+    return ctx.shot["id"], i1 - i0, time.time() - t0
 
 
 # --------------------------------------------------------------------------- driver

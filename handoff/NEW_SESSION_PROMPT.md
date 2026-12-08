@@ -13,8 +13,9 @@ You're joining a working anime "What If" video pipeline in this repo. Before you
 A ~70-minute full-cast audio drama per film: four ~17-minute segments, Fish Audio TTS voices over REAL anime stills or edits
 of real stills (never generated characters), with a counter badge, kinetic captions and a score. Each segment goes:
 script.json → `python -m copycat.audio_drama <project>` → `python -m copycat.words <project>` → picture (plan/gen.py from
-`plan/cfg_base.json` → shot_overrides.json → mapper → `python -m copycat.storyboard` → `python -m copycat.compositor <project> --mux --crf 20 --workers 2`
-→ `python -m copycat.qa_verify <project>`). Then `python -m copycat.join <out_dir> <projects...> --intro-title "..."` and a
+`plan/cfg_base.json` → shot_overrides.json → mapper → `python -m copycat.storyboard` → previews with `python -m copycat.produce preview <project> --changed`
+→ final master + QA with `python -m copycat.produce <project>` (incremental, resumable, = `compositor --mux --crf 20` + `qa_verify`; see `CLAUDE.md`)).
+In a fresh container run `python -m copycat.produce setup <project>` first (restores the vault images the edit uses). Then `python -m copycat.join <out_dir> <projects...> --intro-title "..."` and a
 1080p encode under 400 MiB:
 `ffmpeg -i master.mp4 -map 0:v -map 0:a -c:v libx264 -preset slow -tune animation -b:v 640k -maxrate 5000k -bufsize 10000k -pix_fmt yuv420p -c:a aac -b:a 112k -movflags +faststart full_movie_1080p.mp4`.
 Validators: `python -m copycat.beast check <project>` (and `--film <prefix>`), `python -m copycat.tells <project>`, `python -m copycat.registers check`.
