@@ -136,7 +136,7 @@ def layout_x(n):
     for k in range(n - 1, -1, -1):
         items.append((("d", k), TILE_W))
         if k > 0 and k % 3 == 0:
-            items.append((("c",), COMMA_W))
+            items.append(((("c",) if k == 3 else ("c", k)), COMMA_W))   # ("c",) = thousands comma; ("c", 6) = millions
     total = sum(w for _, w in items) + TILE_GAP * (len([1 for i, _ in items if i[0] == "d"]) - 1)
     x, out = -total / 2.0, {}
     for key, w in items:
@@ -537,7 +537,7 @@ class ScoreboardPainter:
         if (e is None or tau is None or e["kind"] in ("first", "flip") or e.get("swap") or tau >= e["roll"] + 0.4 or old is None):
             lay, w = layout_x(n_new)
             cols = [(k, float(new[k]), 1.0, 0.0, 11 if (k == 0 and new[0] == HALF) else 10) for k in sorted(new)]
-            return cols, lay, w, (1.0 if n_new > 3 else 0.0)
+            return cols, lay, w, {kc: (1.0 if n_new > kc else 0.0) for kc in (3, 6)}
         n_old = max(old) + 1
         n = max(n_old, n_new)
         roll = e["roll"]
@@ -576,10 +576,12 @@ class ScoreboardPainter:
                     pos += sgn * 0.06 * math.sin(q * 9.0) * (1 - q) ** 2
             alpha = sstep(p * 2.2) if fresh else ((1.0 - sstep((p - 0.25) * 2.5)) if gone else 1.0)
             cols.append((k, pos % L, alpha, speed, L))
-        if n_new <= 3:
-            ca = 0.0 if n_old <= 3 else 1.0 - sstep((tau - roll * 0.5) / 0.4)
-        else:
-            ca = 1.0 if n_old > 3 else sstep((tau - roll * 0.6) / 0.4)
+        ca = {}
+        for kc in (3, 6):                                       # thousands / millions comma fade in or out with their digit
+            if n_new <= kc:
+                ca[kc] = 0.0 if n_old <= kc else 1.0 - sstep((tau - roll * 0.5) / 0.4)
+            else:
+                ca[kc] = 1.0 if n_old > kc else sstep((tau - roll * 0.6) / 0.4)
         return cols, lay, w, ca
 
     # ---- badge canvas -------------------------------------------------------------------------------------------
@@ -625,8 +627,9 @@ class ScoreboardPainter:
                 win = np.clip(win * 1.0, 0, 1)
             win = win * S.drum_w * alpha
             _paste(cv_rgb, cv_a, win, grad, x0, ty)
-        if comma_a > 0.01 and ("c",) in lay:
-            _paste(cv_rgb, cv_a, S.comma, tuple(dig_bot), int(round(cx + lay[("c",)] * K - S.px(COMMA_W) / 2)), ty, comma_a)
+        for ckey, kc in ((("c",), 3), (("c", 6), 6)):
+            if comma_a.get(kc, 0.0) > 0.01 and ckey in lay:
+                _paste(cv_rgb, cv_a, S.comma, tuple(dig_bot), int(round(cx + lay[ckey] * K - S.px(COMMA_W) / 2)), ty, comma_a[kc])
         # label (moment: crossfades nothing - the banner carries the text)
         lab = S.label_mask(st.get("label") or self.tl.label, width=None if P is S else P.pw)
         lcol = BLOOD["label"] if blood else _lerp(LABEL_RGB, LABEL_GOLD, gold)
@@ -1046,6 +1049,15 @@ SCENARIOS = {
                          ("04_back_10000", 3.45), ("05_tick_10110_roll", 3.95), ("06_10110", 4.9), ("07_99999", 7.6),
                          ("08_moment_new_drum", 8.75), ("09_landing", 9.55), ("10_hold_banner", 10.6), ("11_100000_corner", 12.6),
                          ("12_compact_100000", 12.6, 1.0)], dur=13.0, ext="jpg", crf=20),
+    # 1,000,000 YEARS (Part 4): gold 100,000 + progress bar to 1,000,000, a preview of 1,000,000 (seven digits, two commas),
+    # small and huge ticks, 999,999 -> 1,000,000 (a seventh drum and a second comma)
+    "1m": dict(spec=dict(start_years=100000, gold_from_start=True, moment_years=1000000, moment_text="1,000,000 YEARS", label="YEARS TRAINED",
+                         progress={"from": 100000, "to": 1000000}, preview=dict(years=1000000, spans=[[0.8, 3.0]])),
+               events=[(3.6, 100025), (5.2, 325000), (6.6, 999999), (8.0, 1000000)],
+               stills=[("00_start_100000_bar", 0.4), ("01_ff_in_roll", 1.05), ("02_preview_1000000", 2.2), ("03_snap_back", 3.15),
+                       ("04_back_100000", 3.45), ("05_tick_100025_roll", 3.95), ("06_325000", 6.0), ("07_999999", 7.6),
+                       ("08_moment_new_drum", 8.75), ("09_landing", 9.55), ("10_hold_banner", 10.6), ("11_1000000_corner", 12.6),
+                       ("12_compact_1000000", 12.6, 1.0)], dur=13.0, ext="jpg", crf=20),
     # 1,000 IZANAGI (Part 3): JUTSU COPIED 3,400 gold, a preview of "1" IZANAGI LEFT, the FLIP 3,600 -> IZANAGI LEFT 1,000, counting down,
     # the "1 LEFT" moment (moment_beat), 0
     "izanagi": dict(spec=dict(start_years=3400, gold_from_start=True, moment_years=None, moment_beat="b6", moment_text="1 LEFT",
@@ -1132,7 +1144,7 @@ def main(argv=None):
     ap.add_argument("--start", type=float)
     a = ap.parse_args(argv)
     if not a.out:
-        sub = f"part3/scoreboard_test/{a.scenario}" if a.scenario in ("100k", "izanagi") else "scoreboard_test"
+        sub = f"part3/scoreboard_test/{a.scenario}" if a.scenario in ("100k", "izanagi", "1m") else "scoreboard_test"
         a.out = str(Path(__file__).resolve().parent.parent / "build/copycat" / sub)
     run_test(a.out, frames=a.stills_only, label=a.label, moment_text=a.moment_text, start=a.start, scenario=a.scenario)
     return 0
