@@ -801,6 +801,9 @@ before (same caps, same pixels, same segment hashes; tested).  Re-run the mapper
 * Each render writes `<picture>_manifest.json` (segment keys in programme order; the previous one is kept as `.prev.json`) and
   `<picture>_render_report.json`. `--gc` deletes segments neither manifest uses. `--legacy` = the old driver (`segments/` + `.hash`).
 * Crowd layers (`scene.CrowdLayer`) skip pixels a nearer member covers with alpha exactly 1.0 (bit-identical output).
+* Kinetic captions always use the legacy speaker table (`build_jobs` passes it explicitly): that is what every accepted master was
+  rendered with under `python -m copycat.compositor` (see PERFORMANCE.md "Known issues"); importing callers (`produce`, `storyboard`)
+  now render the same picture and the same keys. `frame_qa.py` is outside the key closure (it only reads finished segments).
 
 ## 33. `copycat.produce` (one command; see CLAUDE.md for the policy)
 `setup` (vault images via `vault_fetch`), `status`, `frames` (Mode A), `preview` (Mode B: `--changed | --shots | --chapter | --range`,

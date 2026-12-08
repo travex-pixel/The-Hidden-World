@@ -142,7 +142,7 @@ class SegmentStore:
         freed, now = 0, time.time()
         for p in list(self.dir.iterdir()):
             stem = p.name.split(".")[0]
-            if stem in keep:
+            if stem in keep and ".part" not in p.name:              # a kept key's leftover .part from a killed run still goes
                 continue
             try:
                 if now - p.stat().st_mtime < min_age_s:

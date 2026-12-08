@@ -1,42 +1,56 @@
 # PROJECT OVERDRIVE — progress log (Naruto engine performance overhaul)
 
 Branch: `ccr-4fceea34-lz5gl2` (session branch; created from `ccr-3c48c771-jp052b` @ `1b62720`, the active production branch).
-The production branch is never modified by this work. See "Continuation" at the bottom to resume.
+The production branch is never modified by this work. Results and architecture: `PERFORMANCE.md`. Policy: `CLAUDE.md`.
 
-## Facts established (Stage 1 audit)
-* The Naruto engine is `copycat/` (Python stills compositor: PIL/OpenCV frames piped to libx264), NOT the Playwright/SVG
-  `pipeline/` (that one makes the 60-second Hidden World shorts). No Chromium is involved in Naruto production.
-* Production order per segment: `audio_drama` (Fish TTS, MP3 cache by content key) -> `words` (CTC alignment, cached per beat)
-  -> plan / mapper -> storyboard -> `compositor --mux --crf 20 --workers 2` -> `qa_verify` -> (4 segments) `join` -> 1080p web encode.
-* The compositor dominates wall-clock: 17.6-minute segment (31,677 frames) ~ 0.3-0.5x realtime.
-* Existing compositor already had per-shot segments + a hash marker, but:
-  - cache key used file **mtimes** (code + images): a fresh clone / new container / image re-download invalidates everything;
-  - key omitted renderer modules (`captions_kinetic.py`, `words.py`, `whitelist.py`, `franchise.py` ...) -> stale reuse possible;
-  - key included the programme's total length: any change of duration invalidated every shot;
-  - `.hash` markers were written only after the WHOLE pool finished: an interrupted render reused nothing;
-  - one failed shot aborted the run; a crashed worker could hang `multiprocessing.Pool`;
-  - production ran `--workers 2` on a 4-CPU container (CPU ~60 % busy);
-  - scene-builder crowd shots (`sc_0006`, 2,600 cut-out sprites) render at **0.2 fps** in one process = the long pole.
-* Vault images are git-ignored: a new container must re-fetch them (`copycat/vault_fetch.py`, new).
-* No GPU; ffmpeg 6.1 with libx264; 4 CPUs, 15 GiB RAM in this container.
+## Current stage
+**Done: stages 1-10.** Remaining for the owner: approve the migration into the production branch (procedure in `PERFORMANCE.md`).
 
-## Plan / stages
-1. [done] Audit, vault restore tool, baseline instrumentation.
-2. [in progress] Driver: content-addressed segment store (`render_cache.py`), resumable farm (`render_farm.py`), chunked heavy shots,
+## Stages
+1. [done] Audit (the Naruto engine is `copycat/`, a Python stills compositor; no Chromium), vault restore tool, measured baseline.
+2. [done] Driver: content-addressed segment store (`render_cache.py`), resumable farm (`render_farm.py`), chunked heavy shots,
    adaptive workers, retries, telemetry, manifests. Legacy driver kept behind `--legacy`.
-3. Hot paths (bit-exact only): crowd sprite compositing, still resampling, flash-forward, captions/scoreboard blits.
-4. Incremental revisions: shift-aware keys (dialogue edits move later shots in time).
-5. Persistent cross-session cache (GitHub release assets) for segments / Fish audio.
-6. One-command production + previews (`copycat.produce`), QA frame-integrity checks.
-7. Benchmarks + visual regression; 8-10 defaults, docs, CLAUDE.md, migration.
+3. [done] Hot paths, bit-exact only: crowd occlusion culling in `scene.CrowdLayer` (1.3-2.4x on crowd frames); `qa_verify` passes
+   in parallel. Tried and reverted: in-place float ops in caption / scoreboard blending (bit-exact but ~3 % = noise).
+4. [done, scoped] Incremental revisions: shots before a timing edit are reused; shift-invariance after it is out of scope
+   (it would change the timeline contract: grain phase, scoreboard phase, beat timing).
+5. [not possible here] Cross-session cache: GitHub release creation is refused (HTTP 403) for this session type; git must not
+   hold video. Documented; the store layout is ready for an external sync.
+6. [done] `copycat.produce` (setup / status / frames / preview / final / selftest), frame-integrity QA (`frame_qa.py`).
+7. [done] Benchmarks + visual regression (PERFORMANCE.md).
+8-10. [done] Defaults (`compositor` and `produce` both use the farm; `--legacy` explicit and loud), CLAUDE.md, CONTRACT.md §32-33,
+   handoff prompt, README pointer, tests (`tests/test_render_farm.py`, 15 tests).
 
-## Benchmarks
-(see PERFORMANCE.md once written; raw logs in the session scratchpad are not kept)
+## Benchmark summary (details: PERFORMANCE.md)
+Cold picture 2,386 s -> 1,707 / 1,803 s (1.32-1.40x; CPU-bound, x264 ~half the CPU); dialogue edit 2,386 s -> ~560 s (4.3x);
+killed render -> resumes (demonstrated twice); touched code/images -> 0 re-renders; one-shot / caption edit ~22 s (parity with
+the old in-container path); chapter edit ~330 s -> 270 s; qa_verify 274 s -> 186 s; status 0.6 s, frames 4.3 s, chapter preview 130 s.
+Visual: composed frames bit-identical; encodes PSNR 52.8 dB / SSIM 0.9977 vs baseline, equal fidelity to the exact source.
 
-## Known issues
-* (none yet)
+## Decisions
+* Bit-exact or nothing for frame maths: no change to resampling, grain, effects, encoder settings (x264 `faster`, crf 20 final).
+* x264 at the mandated settings is ~45-50 % of all CPU per frame (measured 72-94 ms/frame/core vs 79-86 ms for all Python
+  frame maths). With 4 vCPUs and no GPU the cold-render ceiling is therefore ~1.5-2x over the old 2-worker run; the big wins are
+  in revisions, interruptions and new sessions (content keys), not in the first render.
+* Cards are never chunked (their text cache makes a mid-shot start differ by one frame); everything else chunks bit-exactly.
+* Kinetic-caption palette pinned to what production rendered (see Known issues).
+* No cross-session claims: nothing persisted outside the container was demonstrated, so none is claimed.
+
+## Known issues / findings for the owner
+* **Caption colours differ from CONTRACT §31.** Production (`python -m copycat.compositor`) imported the compositor twice
+  (`__main__` and `copycat.compositor`); `apply_franchise()` only recoloured the first, so kinetic captions always used the
+  legacy table: lit word warm yellow and speaker labels grey for every speaker, where §31 describes speaker colours. Every
+  accepted film looks like that, so the engine now pins that palette explicitly for every entry point (no visible change).
+  Switching to the franchise colours is a one-line creative decision (`build_jobs` in `compositor.py`), left to the owner.
+* Without `build/copycat/<p>/audio/words.json` (a fresh container) kinetic captions use estimated word times. The benchmark
+  renders here used estimated times (no audio in this container); production always has words.json from `copycat.words`.
+* Dialogue / timing edits re-render every shot after the edit (see PERFORMANCE.md "Incremental revisions").
+* Test suite: `tests/test_render_farm.py` 15/15 pass. Elsewhere in `tests/`, 11 failures + 5 errors (clone_grid, packaging, part2,
+  season1, whitelist: stale packaging-text assertions and data-dependent mapper fixtures) are identical on the untouched source
+  commit `1b62720`: pre-existing, not touched here.
 
 ## Continuation
 * `git fetch origin ccr-4fceea34-lz5gl2 && git checkout ccr-4fceea34-lz5gl2`
-* Restore images for a project: `python -m copycat.vault_fetch <project>`
-* Next step: see the first unchecked stage above.
+* Restore images for a project: `python -m copycat.produce setup <project>`; then `produce status <project>`.
+* Re-verify exactness on a new machine: `python -m copycat.produce selftest <project>`; tests: `python -m pytest tests/test_render_farm.py`.
+* Benchmarks were run with scratch scripts (not committed): the commands are listed in PERFORMANCE.md so they can be repeated.

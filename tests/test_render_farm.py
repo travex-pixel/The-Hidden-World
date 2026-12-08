@@ -137,8 +137,10 @@ def test_interrupted_render_resumes_finished_segments(tmp_path):
 def test_store_gc_keeps_referenced(tmp_path):
     st = RF.SegmentStore(tmp_path / "seg")
     RF.run(_jobs(3), _worker, st, workers=2, label="t", heartbeat=5)
+    (st.dir / "k00.part.tmp.mp4").write_bytes(b"half")                # leftover of a killed run, for a kept key
     st.gc({"k00"})
     assert st.valid("k00", 10) and not st.valid("k01", 11) and not st.path("k02").exists()
+    assert not (st.dir / "k00.part.tmp.mp4").exists()
 
 
 def test_auto_workers_respects_budget_and_others(monkeypatch):

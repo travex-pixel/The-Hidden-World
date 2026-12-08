@@ -36,6 +36,8 @@ segments). Do not pass `--workers 2` out of habit: the default `auto` already sh
    reuse, memory). If throughput drops well below PERFORMANCE.md's numbers on the same container size, investigate.
 9. **Disk.** After a segment is accepted: `python -m copycat.compositor <p> --gc` keeps only the current (+ previous) manifest's segments;
    delete the whole `build/copycat/<p>/video` only when the segment will not be revised again.
-10. **Branches.** Commit to your own session branch; never push to another session's branch.
+10. **Caption palette is pinned** to the accepted masters' look (legacy table; see PERFORMANCE.md "Known issues"). Changing it
+    is the owner's creative call, not a performance or cleanup change.
+11. **Branches.** Commit to your own session branch; never push to another session's branch.
 
 More: `PERFORMANCE.md` (architecture, benchmarks, adopting the farm in other engines), `PERFORMANCE_PROGRESS.md` (work log).
