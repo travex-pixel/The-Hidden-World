@@ -1,0 +1,198 @@
+{
+  "id": "20261208t104937-hidden-world-4afc2c",
+  "key": "cbbf375e683c3a29",
+  "schema": "director.job/v1",
+  "objective": "Autonomous production: take The Hidden World ep003 (the metronome bridge) to a reviewed, packaged preview build ready for my approval.",
+  "adapter": "hidden-world",
+  "target": "ep003-metronome-bridge",
+  "kind": "produce-existing",
+  "options": {
+    "quality": "preview",
+    "editorialGate": true,
+    "editorialReview": true
+  },
+  "status": "running",
+  "stage": "objective",
+  "createdAt": "2026-12-08T10:49:37.894Z",
+  "updatedAt": "2026-12-08T10:50:28.649Z",
+  "stages": {
+    "objective": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:49:37.898Z",
+      "finishedAt": "2026-12-08T10:50:28.648Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "Take ep003-metronome-bridge (hidden-mechanism template, 9 narrated scenes, no dialogue) from the source episode to a preview build that has been reviewed, packaged and is waiting for approval. All edits happen on a working copy in the job workspace; the source episode is never changed. Scene minDurations add up to 57 s, inside the 55–75 s target. Narration length will set the real runtime, so it has to be measured. Hard gates are adapter validation, verify.py's 12 checks and runner.py extra-qa (black stretches, frozen stretches, caption length). Editorial review is opinion and only blocks against the configured threshold. Each fix uses the smallest listed operation. Audio-only fixes (set_music_gain, remove_sfx) re-render with --reuse-video. Caption, timing and scene fixes need a full ~70 s preview re-render. If an issue isn't covered by a listed operation, or the cycle limit is hit, the job is escalated and not improvised. The run ends at awaiting_approval. Only a human using `director approve` can complete it."
+      },
+      "outputs": {
+        "plan": {
+          "summary": "Take ep003-metronome-bridge (hidden-mechanism template, 9 narrated scenes, no dialogue) from the source episode to a preview build that has been reviewed, packaged and is waiting for approval. All edits happen on a working copy in the job workspace; the source episode is never changed. Scene minDurations add up to 57 s, inside the 55–75 s target. Narration length will set the real runtime, so it has to be measured. Hard gates are adapter validation, verify.py's 12 checks and runner.py extra-qa (black stretches, frozen stretches, caption length). Editorial review is opinion and only blocks against the configured threshold. Each fix uses the smallest listed operation. Audio-only fixes (set_music_gain, remove_sfx) re-render with --reuse-video. Caption, timing and scene fixes need a full ~70 s preview re-render. If an issue isn't covered by a listed operation, or the cycle limit is hit, the job is escalated and not improvised. The run ends at awaiting_approval. Only a human using `director approve` can complete it.",
+          "steps": [
+            {
+              "stage": "objective",
+              "intent": "Lock the parameters: target ep003-metronome-bridge, adapter hidden-world, quality=preview, editorialGate and editorialReview on. Duration window 55–75 s, vertical 9:16, template hidden-mechanism. Success means a passing preview render plus scorecard and package, stopped at approval."
+            },
+            {
+              "stage": "discovery",
+              "intent": "Confirm episode.json, research.md and renderer/scenes/ep003-metronome-bridge.js exist, and that the JS implements all 9 scene kinds. No characters/*.json is needed (no dialogue). Check the voice is on the voices.py approved list and its Piper model is present. Note any art_manifest. Check the ffmpeg, node 20+, playwright 1.56.1 and Chromium runtime."
+            },
+            {
+              "stage": "discovery",
+              "intent": "Check that research.md links all 8 claims to S1–S9: 32 metronomes (S1), board coupling and the solid table (S2, S3), opening 10 June 2000 and closure two days later (S4), about 160 walkers (S4, S5), reopening in 2002 with about 90 dampers (S6), and the synchrony vs balance debate (S5, S7–S9). Report gaps. URLs are recorded, not fetched."
+            },
+            {
+              "stage": "brief",
+              "intent": "Write brief.json. Hook: 32 random metronomes that synchronise (s01). Arc: board coupling (s02–s03) to the Millennium Bridge (s04–s07). Payoff: the twist that synchrony may not be required (s08), then the lesson (s09). Risks: overclaiming in s08, the sped-up metronome footage, two long captions, series=null."
+            },
+            {
+              "stage": "script",
+              "intent": "Copy the episode into the job workspace without changes. Keep the fictionNotice (metronome sequence recreated and sped up; the real one takes about 2 minutes) in the working copy so it reaches the package disclosures. Make no editorial rewrites unless the brief flags a factual risk."
+            },
+            {
+              "stage": "validation",
+              "intent": "Run runner.py validate on the working copy. This is a hard gate with zero retries. Any schema error stops the job and is reported verbatim."
+            },
+            {
+              "stage": "render",
+              "intent": "Run runner.py build <work> --out <job> --quality preview, which should take about 70 s. Confirm <id>.mp4, verify.json, contact_sheet.png, script.md and timeline.json all exist. One retry is allowed, only for render errors or timeouts."
+            },
+            {
+              "stage": "qa",
+              "intent": "Technical checks: verify.py's 12 checks and extra-qa. Specifically check that total runtime from timeline.json is within 55–75 s and that each scene is at or above its minDuration. Check caption length on s07 (about 63 chars) and s09 (about 68 chars). Look for frozen frames in s03 and s06, and for black frames at scene joins."
+            },
+            {
+              "stage": "qa",
+              "intent": "Editorial review using the contact sheet. Check that the hook lands in the first 2 s, the bridge transition in s04 is readable, and s08 presents the crowd-synchrony question as a scientific debate, not a debunk. Check that the visuals in s05 and s06 match the narration. Score against the threshold; the earlier ep004 job escalated at 70."
+            },
+            {
+              "stage": "correction",
+              "intent": "Map each defect to the smallest operation. Over-long caption: set_caption. Narration–caption mismatch: set_narration or set_caption. Runtime or minDuration miss: set_scene_timing. Loud music: set_music_gain. Distracting SFX: remove_sfx. Broken scene: restore_scene_from_source. Invalidate only affected stages. Audio-only fixes use --reuse-video. Else escalate."
+            },
+            {
+              "stage": "package",
+              "intent": "Write package.json and description.md: title (accurate that the bridge closed), description with S1–S9 cited, tags and thumbnail concept. Disclosures must include the fictionNotice and that the animation is a recreation. Flag series=null for the owner and don't invent a series."
+            },
+            {
+              "stage": "approval",
+              "intent": "Stop at awaiting_approval and give the owner the mp4, contact sheet, scorecard, verify.json and package. Never mark the job approved; only `director approve` completes it."
+            }
+          ],
+          "risks": [
+            "Narration length may push the runtime past 75 s or leave scenes over or under their minDuration (s08 has the most narration). A fix needs set_scene_timing or set_narration plus a full re-render.",
+            "Captions in s07 and s09 are long and may fail the caption-length check, so set_caption and a ~70 s re-render are likely.",
+            "Factual precision: the ~160 threshold (Arup measured about 166), ~90 dampers (viscous plus tuned-mass combined) and 'almost two years' (June 2000 to Feb 2002) all need research.md support, or they must be softened.",
+            "s08 could overstate the case against crowd synchrony. It has to present both views (S5 vs S8, S9) as an open debate.",
+            "Runtime gaps (Chromium or playwright version, missing Piper voice) can block the render. These are environment issues to report, not things to fix by improvising.",
+            "The editorial score may stay under the threshold after a single correction cycle, as happened with ep004 at 70, which would escalate the job.",
+            "series is null, so package metadata may be incomplete. The owner has to decide; it must not be invented."
+          ],
+          "qaFocus": [
+            "Total runtime within 55–75 s, with each of the 9 scenes at or above its minDuration according to timeline.json",
+            "Caption length check on s07 and s09, and each caption matching its narration",
+            "No frozen stretches in s03 (table vs board) or s06 (tipping point), and no black frames at scene joins",
+            "Metronomes in s01–s02 visibly drift from chaos into sync, so the hook works in the first 2 s",
+            "s08 presents crowd synchrony vs balance-driven sway as an open scientific debate",
+            "Dates and figures on screen (10 June 2000, ~160, two days, 2002, ~90 dampers) match the sources in research.md",
+            "Voice comes from the approved Piper list and music never masks the narration",
+            "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
+          ]
+        }
+      }
+    }
+  },
+  "plan": {
+    "summary": "Take ep003-metronome-bridge (hidden-mechanism template, 9 narrated scenes, no dialogue) from the source episode to a preview build that has been reviewed, packaged and is waiting for approval. All edits happen on a working copy in the job workspace; the source episode is never changed. Scene minDurations add up to 57 s, inside the 55–75 s target. Narration length will set the real runtime, so it has to be measured. Hard gates are adapter validation, verify.py's 12 checks and runner.py extra-qa (black stretches, frozen stretches, caption length). Editorial review is opinion and only blocks against the configured threshold. Each fix uses the smallest listed operation. Audio-only fixes (set_music_gain, remove_sfx) re-render with --reuse-video. Caption, timing and scene fixes need a full ~70 s preview re-render. If an issue isn't covered by a listed operation, or the cycle limit is hit, the job is escalated and not improvised. The run ends at awaiting_approval. Only a human using `director approve` can complete it.",
+    "steps": [
+      {
+        "stage": "objective",
+        "intent": "Lock the parameters: target ep003-metronome-bridge, adapter hidden-world, quality=preview, editorialGate and editorialReview on. Duration window 55–75 s, vertical 9:16, template hidden-mechanism. Success means a passing preview render plus scorecard and package, stopped at approval."
+      },
+      {
+        "stage": "discovery",
+        "intent": "Confirm episode.json, research.md and renderer/scenes/ep003-metronome-bridge.js exist, and that the JS implements all 9 scene kinds. No characters/*.json is needed (no dialogue). Check the voice is on the voices.py approved list and its Piper model is present. Note any art_manifest. Check the ffmpeg, node 20+, playwright 1.56.1 and Chromium runtime."
+      },
+      {
+        "stage": "discovery",
+        "intent": "Check that research.md links all 8 claims to S1–S9: 32 metronomes (S1), board coupling and the solid table (S2, S3), opening 10 June 2000 and closure two days later (S4), about 160 walkers (S4, S5), reopening in 2002 with about 90 dampers (S6), and the synchrony vs balance debate (S5, S7–S9). Report gaps. URLs are recorded, not fetched."
+      },
+      {
+        "stage": "brief",
+        "intent": "Write brief.json. Hook: 32 random metronomes that synchronise (s01). Arc: board coupling (s02–s03) to the Millennium Bridge (s04–s07). Payoff: the twist that synchrony may not be required (s08), then the lesson (s09). Risks: overclaiming in s08, the sped-up metronome footage, two long captions, series=null."
+      },
+      {
+        "stage": "script",
+        "intent": "Copy the episode into the job workspace without changes. Keep the fictionNotice (metronome sequence recreated and sped up; the real one takes about 2 minutes) in the working copy so it reaches the package disclosures. Make no editorial rewrites unless the brief flags a factual risk."
+      },
+      {
+        "stage": "validation",
+        "intent": "Run runner.py validate on the working copy. This is a hard gate with zero retries. Any schema error stops the job and is reported verbatim."
+      },
+      {
+        "stage": "render",
+        "intent": "Run runner.py build <work> --out <job> --quality preview, which should take about 70 s. Confirm <id>.mp4, verify.json, contact_sheet.png, script.md and timeline.json all exist. One retry is allowed, only for render errors or timeouts."
+      },
+      {
+        "stage": "qa",
+        "intent": "Technical checks: verify.py's 12 checks and extra-qa. Specifically check that total runtime from timeline.json is within 55–75 s and that each scene is at or above its minDuration. Check caption length on s07 (about 63 chars) and s09 (about 68 chars). Look for frozen frames in s03 and s06, and for black frames at scene joins."
+      },
+      {
+        "stage": "qa",
+        "intent": "Editorial review using the contact sheet. Check that the hook lands in the first 2 s, the bridge transition in s04 is readable, and s08 presents the crowd-synchrony question as a scientific debate, not a debunk. Check that the visuals in s05 and s06 match the narration. Score against the threshold; the earlier ep004 job escalated at 70."
+      },
+      {
+        "stage": "correction",
+        "intent": "Map each defect to the smallest operation. Over-long caption: set_caption. Narration–caption mismatch: set_narration or set_caption. Runtime or minDuration miss: set_scene_timing. Loud music: set_music_gain. Distracting SFX: remove_sfx. Broken scene: restore_scene_from_source. Invalidate only affected stages. Audio-only fixes use --reuse-video. Else escalate."
+      },
+      {
+        "stage": "package",
+        "intent": "Write package.json and description.md: title (accurate that the bridge closed), description with S1–S9 cited, tags and thumbnail concept. Disclosures must include the fictionNotice and that the animation is a recreation. Flag series=null for the owner and don't invent a series."
+      },
+      {
+        "stage": "approval",
+        "intent": "Stop at awaiting_approval and give the owner the mp4, contact sheet, scorecard, verify.json and package. Never mark the job approved; only `director approve` completes it."
+      }
+    ],
+    "risks": [
+      "Narration length may push the runtime past 75 s or leave scenes over or under their minDuration (s08 has the most narration). A fix needs set_scene_timing or set_narration plus a full re-render.",
+      "Captions in s07 and s09 are long and may fail the caption-length check, so set_caption and a ~70 s re-render are likely.",
+      "Factual precision: the ~160 threshold (Arup measured about 166), ~90 dampers (viscous plus tuned-mass combined) and 'almost two years' (June 2000 to Feb 2002) all need research.md support, or they must be softened.",
+      "s08 could overstate the case against crowd synchrony. It has to present both views (S5 vs S8, S9) as an open debate.",
+      "Runtime gaps (Chromium or playwright version, missing Piper voice) can block the render. These are environment issues to report, not things to fix by improvising.",
+      "The editorial score may stay under the threshold after a single correction cycle, as happened with ep004 at 70, which would escalate the job.",
+      "series is null, so package metadata may be incomplete. The owner has to decide; it must not be invented."
+    ],
+    "qaFocus": [
+      "Total runtime within 55–75 s, with each of the 9 scenes at or above its minDuration according to timeline.json",
+      "Caption length check on s07 and s09, and each caption matching its narration",
+      "No frozen stretches in s03 (table vs board) or s06 (tipping point), and no black frames at scene joins",
+      "Metronomes in s01–s02 visibly drift from chaos into sync, so the hook works in the first 2 s",
+      "s08 presents crowd synchrony vs balance-driven sway as an open scientific debate",
+      "Dates and figures on screen (10 June 2000, ~160, two days, 2002, ~90 dampers) match the sources in research.md",
+      "Voice comes from the approved Piper list and music never masks the narration",
+      "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
+    ]
+  },
+  "steps": 1,
+  "correctionCycles": 0,
+  "usage": {
+    "reasonerCalls": 1,
+    "inputTokens": 20689,
+    "outputTokens": 6118,
+    "notionalUsd": 0.2113,
+    "extraSpendUsd": 0
+  },
+  "artifacts": {},
+  "decisions": [
+    {
+      "at": "2026-12-08T10:50:28.647Z",
+      "role": "director",
+      "purpose": "production plan",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
+    }
+  ],
+  "fixtures": []
+}
