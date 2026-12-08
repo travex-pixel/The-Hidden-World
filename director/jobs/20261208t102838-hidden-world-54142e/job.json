@@ -11,10 +11,10 @@
     "editorialGate": true,
     "editorialReview": true
   },
-  "status": "running",
-  "stage": "qa",
+  "status": "escalated",
+  "stage": "correction",
   "createdAt": "2026-12-08T10:28:38.679Z",
-  "updatedAt": "2026-12-08T10:36:01.808Z",
+  "updatedAt": "2026-12-08T10:36:12.274Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -190,14 +190,14 @@
       }
     },
     "correction": {
-      "status": "done",
+      "status": "running",
       "attempts": 1,
-      "startedAt": "2026-12-08T10:33:51.095Z",
-      "finishedAt": "2026-12-08T10:34:06.881Z",
+      "startedAt": "2026-12-08T10:36:03.849Z",
+      "finishedAt": "2026-12-08T10:36:12.272Z",
       "result": {
-        "status": "ok",
+        "status": "escalate",
         "errors": [],
-        "summary": "3 op(s): set_caption, set_caption, set_scene_timing"
+        "summary": null
       },
       "outputs": {
         "plan": "director/jobs/20261208t102838-hidden-world-54142e/correction-2.json"
@@ -266,13 +266,13 @@
       "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
     ]
   },
-  "steps": 15,
+  "steps": 16,
   "correctionCycles": 2,
   "usage": {
-    "reasonerCalls": 7,
-    "inputTokens": 93423,
-    "outputTokens": 20093,
-    "notionalUsd": 0.7921,
+    "reasonerCalls": 8,
+    "inputTokens": 101694,
+    "outputTokens": 20864,
+    "notionalUsd": 0.8549,
     "extraSpendUsd": 0
   },
   "artifacts": {
@@ -387,6 +387,14 @@
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:36:12.271Z",
+      "role": "creative",
+      "purpose": "correction plan",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
     }
   ],
   "fixtures": [
@@ -491,5 +499,67 @@
       "awaitingVerdict": false,
       "verdict": "fixed_technical"
     }
-  ]
+  ],
+  "escalation": {
+    "reason": "planner proposed no operations",
+    "at": "2026-12-08T10:36:12.272Z",
+    "findings": [
+      {
+        "id": "editorial.hook",
+        "kind": "editorial",
+        "severity": "major",
+        "scene": null,
+        "evidence": "9: Frame 1 is a clean, warm close-up of Theo with a 'DAY 1' tag, and the line 'You're the smartest person in this building.' is spoken at 0.60s, so the hook starts quickly. It sets up an uneasy flattery dynamic, but there is no visible stake or threat in the first 3 seconds. It plays as an ordinary compliment, not a question the viewer needs answered. The 'DAY 1' tag is tiny in the top-left corner and easy to miss.",
+        "improvement": "Plant the danger in the first 3s. One option is a brief flash-forward of the 'Signed: Mara' line, or the phone with the Northgate payment pending, before Theo's line. Another is an on-screen caption like 'He said this 40 times. Every one came with a price.' Make the DAY 1 marker bigger so the timeline is clear."
+      },
+      {
+        "id": "editorial.story",
+        "kind": "editorial",
+        "severity": "major",
+        "scene": null,
+        "evidence": "15: The arc is tight: flattery, then a pattern (the phone frames show pushback on 'Northgate looks risky' answered with a cold 'ok.', then 'Fine. I'll sign it off.'), then the request, the reveal, the realisation and the reversal. The compliance reversal ('had these numbers since lunch') lands well, and 'You'd have said I was brilliant' is a sharp callback. Weak spots: the s05 pre-typed signature reveal, which is the key evidence, does not appear in any sampled frame, so I can't confirm it read clearly on screen. The s06 caption mostly repeats what the s03 narration and phone already showed. Mara's own suspicion is never shown building up before she flips it.",
+        "improvement": "Give the 'Signed: Mara' document a clear, lingering close-up and make it the visual centrepiece of s05. Replace or sharpen the s06 line so it adds new information instead of repeating the pattern. Add one beat of Mara quietly forwarding the numbers earlier so the reversal feels earned, not convenient."
+      },
+      {
+        "id": "editorial.pacing",
+        "kind": "editorial",
+        "severity": "major",
+        "scene": null,
+        "evidence": "11: The runtime is 45.2s with no long silences. Scenes run 3–7.5s, and most dialogue beats are short and land. But s05 and s06 together make 6.6s with no voiceover, only captions, in the middle of the video, which is a likely retention dip. s03 at 7.5s is the longest scene and runs over two near-static phone frames. Frames 5/6 (the s04 two-shot) and 8/9 (the Mara reversal shot) are almost identical, so long stretches hold on one composition.",
+        "improvement": "Cut s03 to about 5s. Put sound design, a short sting or a quick push-in on the silent reveal/realise beats, or a whispered VO line. Change the framing within s04 and s07, e.g. cut to the paper, then a close-up of Theo, then Mara, so held shots don't sit on screen for 5–6s."
+      },
+      {
+        "id": "editorial.visual",
+        "kind": "editorial",
+        "severity": "major",
+        "scene": null,
+        "evidence": "11: The flat illustrated style is consistent and the characters stay on-model across frames. The bokeh office backdrop adds mood. The phone UI frames are readable and tell part of the story without narration. The realisation frame, with blind-slat shadows across Mara's widened eyes, is the strongest image. The exit silhouette and the compliance notification in the final frame work well. Problems: frames 5/6 and 8/9 are near-duplicates. Frame 9 has a stray UI artifact at the top (three pill-shaped bars). The speaker labels (THEO/MARA) are tiny and overlap clothing, e.g. on Theo's collar in frame 1. The end title 'THE COMPLIMENT WITH A DEADLINE' and the channel mark sit on top of the door and Theo's face. Unspoken caption words in grey are hard to read on dark backgrounds.",
+        "improvement": "Remove the top-bar artifact. Make the speaker labels larger and give them a backing plate. Add shot variety inside scenes (insert of the document, OTS reversed, Theo's reaction close-up). Move the end title to a clean area or a dark scrim so it doesn't cover Theo. Raise the contrast of the grey unspoken caption text."
+      },
+      {
+        "id": "editorial.audio",
+        "kind": "editorial",
+        "severity": "major",
+        "scene": null,
+        "evidence": "6: I can't hear the audio, so this is based only on the measurements and the script. Mean volume is -16.8 dB and peak is -0.6 dB, which leaves very little headroom and may clip on some platforms. There are no long silences. The dialogue is crisp and natural: 'No. Just you.' and 'You'd have said I was brilliant' are strong lines. There is no information on voice quality, music or ducking, and I can't verify what the 6.6s silent stretch sounds like.",
+        "improvement": "Bring the peak down to about -1.5 dBTP and normalise to about -14 LUFS integrated. Make sure the s05/s06 silent beats have deliberate score or sound design, such as a pen scratch or notification ping. Check that the three voices (Theo, Mara, Narrator) are clearly different in timbre."
+      },
+      {
+        "id": "editorial.originality",
+        "kind": "editorial",
+        "severity": "major",
+        "scene": null,
+        "evidence": "10: Framing flattery as transactional manipulation is a familiar 'red flags' explainer subject, but the workplace-fraud setting and the victim beating him to compliance give it a satisfying turn. The 'compliment with a deadline' framing is memorable. The overall structure (manipulation, realisation, comeback, moral) is very common in short-form psychology content.",
+        "improvement": "Add one unexpected, specific detail that only this story would have, e.g. a concrete tell like the compliments always arriving at 4:55pm. Or subvert the moral slightly instead of ending on a standard PSA line."
+      },
+      {
+        "id": "editorial.payoff",
+        "kind": "editorial",
+        "severity": "major",
+        "scene": null,
+        "evidence": "8: The ending answers the hook: the flattery was a tool, and Mara turns it back on him. The final frames show her leaving as a silhouette and the 'Compliance 9:00 a.m. Bring the Northgate file' notification on Theo's screen, which gives a strong visual consequence. The closing narration 'A real compliment asks for nothing. Watch for the one with a deadline.' ties neatly to the title. The title card overlay clutters the last image a little.",
+        "improvement": "Hold on Theo's reaction to the compliance notification for a moment before the moral, and let the title card appear on a clean frame afterwards so the consequence and the moral each land separately."
+      }
+    ]
+  }
 }

@@ -51,3 +51,8 @@
 {"at":"2026-12-08T10:35:25.920Z","type":"stage_started","stage":"qa","attempt":1}
 {"at":"2026-12-08T10:36:01.806Z","type":"reasoner_call","role":"reviewer","purpose":"editorial scorecard","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":15822,"outputTokens":3484,"notionalUsd":0.1118362,"extraSpendUsd":0}}
 {"at":"2026-12-08T10:36:01.807Z","type":"stage_finished","stage":"qa","status":"qa_failed","errors":["editorial score 70 < 85"],"evidence":[]}
+{"at":"2026-12-08T10:36:03.848Z","type":"checkpoint","status":"ok","commit":"87c6f09","pushed":true}
+{"at":"2026-12-08T10:36:03.854Z","type":"stage_started","stage":"correction","attempt":1}
+{"at":"2026-12-08T10:36:12.272Z","type":"reasoner_call","role":"creative","purpose":"correction plan","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":8271,"outputTokens":771,"notionalUsd":0.0627664,"extraSpendUsd":0}}
+{"at":"2026-12-08T10:36:12.272Z","type":"stage_finished","stage":"correction","status":"escalate","errors":[],"evidence":[]}
+{"at":"2026-12-08T10:36:12.273Z","type":"escalated","reason":"planner proposed no operations"}
