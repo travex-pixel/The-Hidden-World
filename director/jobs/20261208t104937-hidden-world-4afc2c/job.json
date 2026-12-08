@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "correction",
+  "stage": "validation",
   "createdAt": "2026-12-08T10:49:37.894Z",
-  "updatedAt": "2026-12-08T10:53:37.630Z",
+  "updatedAt": "2026-12-08T10:53:39.625Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -144,9 +144,22 @@
       }
     },
     "validation": {
-      "status": "invalidated",
-      "attempts": 0,
-      "invalidatedBecause": "correction cycle 1"
+      "status": "done",
+      "attempts": 1,
+      "invalidatedBecause": "correction cycle 1",
+      "startedAt": "2026-12-08T10:53:39.587Z",
+      "finishedAt": "2026-12-08T10:53:39.624Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "schema OK"
+      },
+      "outputs": {
+        "ok": true,
+        "id": "ep003-metronome-bridge",
+        "scenes": 9,
+        "sources": 9
+      }
     },
     "render": {
       "status": "invalidated",
@@ -245,7 +258,7 @@
       "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
     ]
   },
-  "steps": 8,
+  "steps": 9,
   "correctionCycles": 1,
   "usage": {
     "reasonerCalls": 4,
