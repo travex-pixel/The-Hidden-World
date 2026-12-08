@@ -11,10 +11,10 @@
     "editorialGate": true,
     "editorialReview": true
   },
-  "status": "running",
-  "stage": "validation",
+  "status": "failed",
+  "stage": "render",
   "createdAt": "2026-12-08T10:49:37.894Z",
-  "updatedAt": "2026-12-08T10:53:39.625Z",
+  "updatedAt": "2026-12-08T10:53:43.586Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -162,9 +162,22 @@
       }
     },
     "render": {
-      "status": "invalidated",
-      "attempts": 0,
-      "invalidatedBecause": "correction cycle 1"
+      "status": "failed",
+      "attempts": 1,
+      "invalidatedBecause": "correction cycle 1",
+      "startedAt": "2026-12-08T10:53:41.449Z",
+      "finishedAt": "2026-12-08T10:53:43.584Z",
+      "result": {
+        "status": "invalid",
+        "errors": [
+          "exit 3: duration outside target range",
+          "[build 10:53:41] episode=ep003-metronome-bridge seed=1 quality=preview -> /home/user/The-Hidden-World/director/jobs/20261208t104937-hidden-world-4afc2c/artifacts/render-2",
+          "[build 10:53:41] narration: synthesising with Piper (cached per line)",
+          "[build 10:53:43] timeline: 9 scenes, 81.70s (target 55-75s)",
+          "[build 10:53:43] ERROR: total duration 81.70s outside target range 55-75s. Edit narration/min_duration or pass --target-duration."
+        ],
+        "summary": null
+      }
     },
     "qa": {
       "status": "invalidated",
@@ -258,7 +271,7 @@
       "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
     ]
   },
-  "steps": 9,
+  "steps": 10,
   "correctionCycles": 1,
   "usage": {
     "reasonerCalls": 4,
@@ -360,5 +373,19 @@
       ],
       "awaitingVerdict": true
     }
-  ]
+  ],
+  "failure": {
+    "stage": "render",
+    "result": {
+      "status": "invalid",
+      "errors": [
+        "exit 3: duration outside target range",
+        "[build 10:53:41] episode=ep003-metronome-bridge seed=1 quality=preview -> /home/user/The-Hidden-World/director/jobs/20261208t104937-hidden-world-4afc2c/artifacts/render-2",
+        "[build 10:53:41] narration: synthesising with Piper (cached per line)",
+        "[build 10:53:43] timeline: 9 scenes, 81.70s (target 55-75s)",
+        "[build 10:53:43] ERROR: total duration 81.70s outside target range 55-75s. Edit narration/min_duration or pass --target-duration."
+      ],
+      "summary": null
+    }
+  }
 }
