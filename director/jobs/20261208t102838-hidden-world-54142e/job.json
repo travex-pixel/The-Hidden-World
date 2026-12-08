@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "qa",
+  "stage": "correction",
   "createdAt": "2026-12-08T10:28:38.679Z",
-  "updatedAt": "2026-12-08T10:31:47.448Z",
+  "updatedAt": "2026-12-08T10:31:54.465Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -134,56 +134,32 @@
       }
     },
     "validation": {
-      "status": "done",
-      "attempts": 1,
-      "startedAt": "2026-12-08T10:29:48.306Z",
-      "finishedAt": "2026-12-08T10:29:48.344Z",
-      "result": {
-        "status": "ok",
-        "errors": [],
-        "summary": "schema OK"
-      },
-      "outputs": {
-        "ok": true,
-        "id": "ep004-compliment-deadline",
-        "scenes": 9,
-        "sources": 0
-      }
+      "status": "invalidated",
+      "attempts": 0,
+      "invalidatedBecause": "correction cycle 1"
     },
     "render": {
+      "status": "invalidated",
+      "attempts": 0,
+      "invalidatedBecause": "correction cycle 1"
+    },
+    "qa": {
+      "status": "invalidated",
+      "attempts": 0,
+      "invalidatedBecause": "correction cycle 1"
+    },
+    "correction": {
       "status": "done",
       "attempts": 1,
-      "startedAt": "2026-12-08T10:29:50.097Z",
-      "finishedAt": "2026-12-08T10:31:02.140Z",
+      "startedAt": "2026-12-08T10:31:49.291Z",
+      "finishedAt": "2026-12-08T10:31:54.464Z",
       "result": {
         "status": "ok",
         "errors": [],
-        "summary": "45.513s, 1.9 MB"
+        "summary": "1 op(s): restore_scene_from_source"
       },
       "outputs": {
-        "dir": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1",
-        "mp4": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/ep004-compliment-deadline.mp4",
-        "sha256": "667c9c7d0b2cbceb81d4bd002d1c7009700656d0a389f6f161ef28d8e2d0636e",
-        "bytes": 1937037,
-        "contactSheet": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/contact_sheet.png",
-        "script": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-1/script.md",
-        "reusedVideo": false
-      }
-    },
-    "qa": {
-      "status": "failed_qa",
-      "attempts": 1,
-      "startedAt": "2026-12-08T10:31:04.165Z",
-      "finishedAt": "2026-12-08T10:31:47.447Z",
-      "result": {
-        "status": "qa_failed",
-        "errors": [
-          "frozen_frames s08_frozen: no visual change for 4.13s from 33.60s"
-        ],
-        "summary": "1 critical technical defect(s)"
-      },
-      "outputs": {
-        "report": "director/jobs/20261208t102838-hidden-world-54142e/qa-1.json"
+        "plan": "director/jobs/20261208t102838-hidden-world-54142e/correction-1.json"
       }
     }
   },
@@ -249,13 +225,13 @@
       "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
     ]
   },
-  "steps": 7,
-  "correctionCycles": 0,
+  "steps": 8,
+  "correctionCycles": 1,
   "usage": {
-    "reasonerCalls": 3,
-    "inputTokens": 48513,
-    "outputTokens": 11434,
-    "notionalUsd": 0.4387,
+    "reasonerCalls": 4,
+    "inputTokens": 53981,
+    "outputTokens": 11889,
+    "notionalUsd": 0.4915,
     "extraSpendUsd": 0
   },
   "artifacts": {
@@ -314,6 +290,14 @@
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:31:54.461Z",
+      "role": "director",
+      "purpose": "correction plan",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
     }
   ],
   "fixtures": [
@@ -334,16 +318,19 @@
     "needsHumanReview": false
   },
   "cycles": {
-    "technical": 0,
+    "technical": 1,
     "editorial": 0
   },
-  "pendingCorrection": [
+  "pendingCorrection": null,
+  "corrections": [
     {
-      "id": "frozen_frames",
+      "cycle": 1,
       "kind": "technical",
-      "severity": "critical",
-      "scene": "s08_frozen",
-      "evidence": "no visual change for 4.13s from 33.60s"
+      "plan": "director/jobs/20261208t102838-hidden-world-54142e/correction-1.json",
+      "operations": [
+        "restore_scene_from_source({\"scene\":\"s08_frozen\"})"
+      ],
+      "awaitingVerdict": true
     }
   ]
 }

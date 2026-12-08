@@ -1,0 +1,45 @@
+{
+  "cycle": 1,
+  "kind": "technical",
+  "findings": [
+    {
+      "id": "frozen_frames",
+      "kind": "technical",
+      "severity": "critical",
+      "scene": "s08_frozen",
+      "evidence": "no visual change for 4.13s from 33.60s"
+    }
+  ],
+  "plan": {
+    "diagnosis": "One critical technical finding: frozen_frames in s08_frozen. The picture doesn't change for 4.13s starting at 33.60s. s08_frozen is the only scene that differs from the approved source episode, so the edit made to that scene is the likely cause of the freeze. This is a technical fix, not an editorial change. Rewriting text or changing timing would not fix a frozen render, and could even make the hold longer. The audio-only operations can't affect the picture.",
+    "operations": [
+      {
+        "op": "restore_scene_from_source",
+        "args": {
+          "scene": "s08_frozen"
+        },
+        "reason": "Technical fix: s08_frozen is the only scene that differs from the approved source, and the 4.13s freeze is inside it. Restoring the approved version undoes the bad change with one operation and no editorial changes."
+      }
+    ],
+    "expectedEffect": "s08_frozen should render the same as in the approved source, so the 4.13s freeze at 33.60s should go away and frozen_frames should pass on re-check. No other scenes, text, timing or audio change. If the freeze is still there in cycle 2, the source scene itself is at fault and will need a different fix."
+  },
+  "planBackend": "reasoner",
+  "applied": [
+    {
+      "op": "restore_scene_from_source",
+      "args": {
+        "scene": "s08_frozen"
+      },
+      "reason": "Technical fix: s08_frozen is the only scene that differs from the approved source, and the 4.13s freeze is inside it. Restoring the approved version undoes the bad change with one operation and no editorial changes.",
+      "status": "ok",
+      "errors": [],
+      "result": {
+        "op": "restore_scene_from_source",
+        "changed": true,
+        "scope": "video",
+        "fixture": false
+      }
+    }
+  ],
+  "audioOnly": false
+}

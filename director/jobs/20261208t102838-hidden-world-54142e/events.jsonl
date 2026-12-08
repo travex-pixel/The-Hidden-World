@@ -23,3 +23,7 @@
 {"at":"2026-12-08T10:31:04.165Z","type":"stage_started","stage":"qa","attempt":1}
 {"at":"2026-12-08T10:31:47.446Z","type":"reasoner_call","role":"reviewer","purpose":"editorial scorecard","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":26788,"outputTokens":4323,"notionalUsd":0.1762208,"extraSpendUsd":0}}
 {"at":"2026-12-08T10:31:47.447Z","type":"stage_finished","stage":"qa","status":"qa_failed","errors":["frozen_frames s08_frozen: no visual change for 4.13s from 33.60s"],"evidence":[]}
+{"at":"2026-12-08T10:31:49.290Z","type":"checkpoint","status":"ok","commit":"0074757","pushed":true}
+{"at":"2026-12-08T10:31:49.291Z","type":"stage_started","stage":"correction","attempt":1}
+{"at":"2026-12-08T10:31:54.462Z","type":"reasoner_call","role":"director","purpose":"correction plan","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":5468,"outputTokens":455,"notionalUsd":0.052836,"extraSpendUsd":0}}
+{"at":"2026-12-08T10:31:54.464Z","type":"stage_finished","stage":"correction","status":"ok","errors":[],"evidence":[]}

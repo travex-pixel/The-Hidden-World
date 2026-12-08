@@ -735,9 +735,58 @@
       "transition": "cut",
       "caption_y": 1640,
       "shot": {
-        "env": "dark",
-        "camera": {},
-        "actors": []
+        "env": "office_night",
+        "grade": "cold",
+        "camera": {
+          "zoom": [
+            1,
+            1.12
+          ]
+        },
+        "actors": [
+          {
+            "who": "theo",
+            "view": "front",
+            "x": 540,
+            "y": 760,
+            "scale": 2.2,
+            "light": "right",
+            "acting": [
+              {
+                "t": 0,
+                "expr": "frozen",
+                "gaze": [
+                  -0.35,
+                  -0.1
+                ],
+                "turn": -0.2,
+                "tilt": 0
+              },
+              {
+                "line": 0,
+                "off": 0.2,
+                "expr": "tight",
+                "gaze": [
+                  -0.3,
+                  0
+                ],
+                "turn": -0.2,
+                "tilt": 2
+              },
+              {
+                "line": 1,
+                "off": 0.6,
+                "expr": "cold",
+                "gaze": [
+                  0.1,
+                  0.5
+                ],
+                "turn": -0.05,
+                "tilt": 4
+              }
+            ]
+          }
+        ]
       }
     },
     {
