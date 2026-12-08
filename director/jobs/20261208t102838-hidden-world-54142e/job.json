@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "qa",
+  "stage": "correction",
   "createdAt": "2026-12-08T10:28:38.679Z",
-  "updatedAt": "2026-12-08T10:33:49.164Z",
+  "updatedAt": "2026-12-08T10:34:06.882Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -134,73 +134,32 @@
       }
     },
     "validation": {
-      "status": "done",
-      "attempts": 1,
-      "invalidatedBecause": "correction cycle 1",
-      "startedAt": "2026-12-08T10:31:56.476Z",
-      "finishedAt": "2026-12-08T10:31:56.512Z",
-      "result": {
-        "status": "ok",
-        "errors": [],
-        "summary": "schema OK"
-      },
-      "outputs": {
-        "ok": true,
-        "id": "ep004-compliment-deadline",
-        "scenes": 9,
-        "sources": 0
-      }
+      "status": "invalidated",
+      "attempts": 0,
+      "invalidatedBecause": "correction cycle 2"
     },
     "render": {
-      "status": "done",
-      "attempts": 1,
-      "invalidatedBecause": "correction cycle 1",
-      "startedAt": "2026-12-08T10:31:58.309Z",
-      "finishedAt": "2026-12-08T10:33:11.854Z",
-      "result": {
-        "status": "ok",
-        "errors": [],
-        "summary": "45.513s, 2.0 MB"
-      },
-      "outputs": {
-        "dir": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2",
-        "mp4": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/ep004-compliment-deadline.mp4",
-        "sha256": "744980c9bf1993f7b4ad338e50835c995fb7458de6291ac0160a4255e3d8b47a",
-        "bytes": 2020208,
-        "contactSheet": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/contact_sheet.png",
-        "script": "director/jobs/20261208t102838-hidden-world-54142e/artifacts/render-2/script.md",
-        "reusedVideo": false
-      }
+      "status": "invalidated",
+      "attempts": 0,
+      "invalidatedBecause": "correction cycle 2"
     },
     "qa": {
-      "status": "failed_qa",
-      "attempts": 1,
-      "invalidatedBecause": "correction cycle 1",
-      "startedAt": "2026-12-08T10:33:13.943Z",
-      "finishedAt": "2026-12-08T10:33:49.157Z",
-      "result": {
-        "status": "qa_failed",
-        "errors": [
-          "editorial score 70 < 85"
-        ],
-        "summary": "editorial 70/100"
-      },
-      "outputs": {
-        "report": "director/jobs/20261208t102838-hidden-world-54142e/qa-2.json"
-      }
+      "status": "invalidated",
+      "attempts": 0,
+      "invalidatedBecause": "correction cycle 2"
     },
     "correction": {
       "status": "done",
       "attempts": 1,
-      "startedAt": "2026-12-08T10:31:49.291Z",
-      "finishedAt": "2026-12-08T10:31:54.464Z",
+      "startedAt": "2026-12-08T10:33:51.095Z",
+      "finishedAt": "2026-12-08T10:34:06.881Z",
       "result": {
         "status": "ok",
         "errors": [],
-        "summary": "1 op(s): restore_scene_from_source"
+        "summary": "3 op(s): set_caption, set_caption, set_scene_timing"
       },
       "outputs": {
-        "plan": "director/jobs/20261208t102838-hidden-world-54142e/correction-1.json"
+        "plan": "director/jobs/20261208t102838-hidden-world-54142e/correction-2.json"
       }
     }
   },
@@ -266,13 +225,13 @@
       "The package includes the fiction notice and the synthetic-voice disclosure, and makes no analytics claims."
     ]
   },
-  "steps": 11,
-  "correctionCycles": 1,
+  "steps": 12,
+  "correctionCycles": 2,
   "usage": {
-    "reasonerCalls": 5,
-    "inputTokens": 69785,
-    "outputTokens": 15072,
-    "notionalUsd": 0.5972,
+    "reasonerCalls": 6,
+    "inputTokens": 77601,
+    "outputTokens": 16609,
+    "notionalUsd": 0.6803,
     "extraSpendUsd": 0
   },
   "artifacts": {
@@ -359,6 +318,14 @@
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:34:06.877Z",
+      "role": "creative",
+      "purpose": "correction plan",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
     }
   ],
   "fixtures": [
@@ -380,66 +347,9 @@
   },
   "cycles": {
     "technical": 1,
-    "editorial": 0
+    "editorial": 1
   },
-  "pendingCorrection": [
-    {
-      "id": "editorial.hook",
-      "kind": "editorial",
-      "severity": "major",
-      "scene": null,
-      "evidence": "9: 0–3.45s: Theo in close-up says 'You're the smartest person in this building.' with a 'DAY 1' tag. It's a direct line to the viewer and a little off, but it sounds like plain praise. Nothing on screen yet suggests a threat or something at stake. The manipulation only shows at s04 (15s). Theo's warm smile in frame 1 reads as sincere, not suspicious.",
-      "improvement": "Make the flattery feel threatening in the first 3 seconds. One option is a quick cold-open insert of the Northgate document with Mara's name already typed, or the phone pinging during the line. Another is a one-line caption such as 'Day 1. He needed a signature.' Or play Theo's smile against a cutaway that hints at what he's after."
-    },
-    {
-      "id": "editorial.story",
-      "kind": "editorial",
-      "severity": "major",
-      "scene": null,
-      "evidence": "15: The arc is tight: flattery, a conditioning pattern (shown well in the phone thread: 'Northgate looks risky', then 'ok.', then 'Fine. I'll sign it off.'), the request, her realisation, a reversal and her exit. The reversal ('You're right. I am sharp enough… compliance has had these numbers since lunch') turns his flattery back on him, and 'You'd have said I was brilliant' hits hard. Weak spot: the key reveal 'He had already typed her name' never shows clearly in the sampled frames. The document on the desk (frames 5–6) is generic grey lines with no readable name, so the scapegoat stake is told, not shown. Also, she already gave in once in the month-long thread, but we never see why she resists this time.",
-      "improvement": "Show a readable close-up of the document's signature line with 'Mara' pre-typed for s05. Add one beat (a look, or her hand stopping over the pen) that marks why this request is the one she won't sign, so her realisation feels earned and not just announced by a caption."
-    },
-    {
-      "id": "editorial.pacing",
-      "kind": "editorial",
-      "severity": "major",
-      "scene": null,
-      "evidence": "11: 45.5s across 9 scenes of 3.3–7.5s each. No long silences were measured. Dialogue is dense and short. s05 and s06 back-to-back (about 6.9s) have no voice, only captions. That is a quiet stretch right before the reversal and a likely drop-off point. s09 runs 6.96s, and narration doesn't start until 40.01s, leaving about 1.5s with no voice at the start of the exit.",
-      "improvement": "Squeeze s05 and s06 into one 3–4s beat with a hard visual (name on the document, then a quick montage of compliment-then-request messages), or give it a sound hit. Start the s09 narration about 0.5s after the cut, and trim the tail so the title card lands sooner."
-    },
-    {
-      "id": "editorial.visual",
-      "kind": "editorial",
-      "severity": "major",
-      "scene": null,
-      "evidence": "10: The flat 2D character style is consistent, and the captions are readable with word highlighting and speaker tags. The phone-thread frames (3–4) are the clearest storytelling images. Blinds shadow on Mara's face (frame 7) and the over-the-shoulder reversal shots are good choices. The final frames, with Mara's silhouette in the doorway, a 'Compliance 9:00 a.m. Bring the Northgate file' notification and Theo's closed eyes, are strong. Weaknesses: the same bokeh office background appears in every frame. Frames 5 and 6 are almost identical. The document is unreadable. Stray tab/progress-bar shapes sit across the top of frame 9. The title card 'THE COMPLIMENT WITH A DEADLINE' sits on the doorway and Theo's face, which clutters the final frame.",
-      "improvement": "Vary the settings: Theo's office, Mara's desk, a corridor. Push in or change angle between the two s04 lines. Make the document readable. Remove the UI artifacts in frame 9. Give the title card its own clear space or a separate end frame, not on top of the doorway and Theo's face."
-    },
-    {
-      "id": "editorial.audio",
-      "kind": "editorial",
-      "severity": "major",
-      "scene": null,
-      "evidence": "6: I couldn't hear the audio, so this is based only on the measurements and the script. Mean volume is -16.8 dB and peak is -0.6 dB, which is very close to clipping. No long silences were detected. The lines are short, natural and in character for each speaker. The narrator's closing line ('Watch for the one with a deadline') is quotable. About 7s of the middle (s05–s06) has no voice. I can't tell if the music carries that gap. I can't judge voice quality, clarity or the music/dialogue balance.",
-      "improvement": "Pull the true peak down to about -1 dBTP. Make sure there's a deliberate music or sound cue (a ping or tone drop) under the captions-only stretch in s05–s06. Check with a listen that Mara's reversal lines get a clear tonal shift."
-    },
-    {
-      "id": "editorial.originality",
-      "kind": "editorial",
-      "severity": "major",
-      "scene": null,
-      "evidence": "11: Flattery used as manipulation at work is a familiar 'red flag' topic. The fresh angle is that she turns the flattery back on him, using his own compliment to explain why she went to compliance. The phone thread showing the compliment-then-request pattern is a smart, easy-to-share device.",
-      "improvement": "Push the pattern device further: show 3–4 quick message pairs, each a compliment followed by an ask, so viewers spot the rhythm themselves before the caption names it. That makes the lesson something viewers figure out, not something they're told."
-    },
-    {
-      "id": "editorial.payoff",
-      "kind": "editorial",
-      "severity": "major",
-      "scene": null,
-      "evidence": "8: The ending answers the opening flattery: 'You'd have said I was brilliant.' The closing line 'A real compliment asks for nothing. Watch for the one with a deadline.' ties back to the title. The Compliance 9:00 a.m. notification and Theo closing his eyes are a strong final image. The narration is a bit preachy, and the title overlay muddies the last frame.",
-      "improvement": "Let the Compliance notification and Theo's reaction play cleanly for a beat before the narration. Consider ending on the notification sound with the title shown after it, not on top of it."
-    }
-  ],
+  "pendingCorrection": null,
   "corrections": [
     {
       "cycle": 1,
@@ -450,6 +360,17 @@
       ],
       "awaitingVerdict": false,
       "verdict": "fixed_technical"
+    },
+    {
+      "cycle": 2,
+      "kind": "editorial",
+      "plan": "director/jobs/20261208t102838-hidden-world-54142e/correction-2.json",
+      "operations": [
+        "set_caption({\"scene\":\"s01_hook\",\"text\":\"Day 1. He needed a signature.\"})",
+        "set_caption({\"scene\":\"s05_reveal\",\"text\":\"Signed: Mara. He typed it before he ever asked.\"})",
+        "set_scene_timing({\"scene\":\"s05_reveal\",\"min_duration\":3,\"pad_after\":0})"
+      ],
+      "awaitingVerdict": true
     }
   ]
 }
