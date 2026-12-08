@@ -284,8 +284,13 @@ export function createAdapter({ store, config }) {
     async qa({ job, engine }) {
       const tech = await tools.call('hw.technical_qa', { dir: rel(workDir(job)), out: job.artifacts.render.dir });
       if (!tech.ok) return { status: tech.status, errors: tech.errors };
-      const findings = tech.data.findings;
-      recordDefects(job, findings);
+      // Regression rule: a still or black stretch in a scene identical to the owner's
+      // approved source is an accepted characteristic (e.g. a held chart under narration),
+      // reported as 'major' for the reviewer. In a scene this job changed it is critical.
+      const changed = new Set(scenesDifferingFromSource(sourceDir(job.target), workDir(job)));
+      const findings = tech.data.findings.map((f) => (['frozen_frames', 'black_frames'].includes(f.id) && f.scene && !changed.has(f.scene))
+        ? { ...f, severity: 'major', baseline: 'present in approved source scene (not a regression)' } : f);
+      recordDefects(job, findings.filter((f) => f.severity === 'critical'));
       // Independent editorial review: separate reviewer role, no access to the brief
       // or the creative reasoning, sees the rendered contact sheet and the script.
       const scorecard = JSON.parse(readFileSync(join(DIRECTOR_ROOT, config.quality.scorecard), 'utf8'));

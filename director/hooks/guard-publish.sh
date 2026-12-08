@@ -9,7 +9,7 @@ if printf '%s' "$cmd" | grep -qiE 'youtube_upload|youtube\.py|upload-youtube|vid
   echo "Blocked by DIRECTOR: publishing needs the owner's explicit approval in this conversation. Ask them first; if they approve, prefix the command with DIRECTOR_PUBLISH_APPROVED=1." >&2
   exit 2
 fi
-if printf '%s' "$cmd" | grep -qE 'rm -rf? .*director/(jobs|memory)'; then
+if printf '%s' "$cmd" | grep -qE 'rm -[a-zA-Z]*r[a-zA-Z]* .*director/(jobs|memory)(/|[[:space:]]|$)'; then
   echo "Blocked by DIRECTOR: deleting production state needs the owner's explicit approval." >&2
   exit 2
 fi

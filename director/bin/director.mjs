@@ -90,10 +90,10 @@ async function main() {
       const ran = [];
       for (const j of unfinished) {
         say(`autopilot: resuming ${j.id} (${j.status})`);
-        try { ran.push(await engineFor(j).run(j.id)); } catch (e) { if (e.code === 'JOB_LOCKED') say(`autopilot: ${j.id} is running elsewhere; skipped`); else throw e; }
+        try { ran.push(await engineFor(j).run(j.id, { maxSteps: flags['max-steps'] ? Number(flags['max-steps']) : undefined })); } catch (e) { if (e.code === 'JOB_LOCKED') say(`autopilot: ${j.id} is running elsewhere; skipped`); else throw e; }
       }
       if (!ran.length) {
-        const qf = join(process.cwd(), 'director', 'queue.json');
+        const qf = process.env.DIRECTOR_QUEUE_FILE || join(process.cwd(), 'director', 'queue.json');
         const q = existsSync(qf) ? JSON.parse(readFileSync(qf, 'utf8')) : { items: [] };
         const item = q.items.find((i) => i.status === 'queued');
         if (!item) { say('autopilot: nothing to do (no unfinished jobs, queue empty)'); emit({ ran: [] }); return 0; }
@@ -102,10 +102,16 @@ async function main() {
         item.status = 'started'; item.job = job.id; item.startedAt = new Date().toISOString();
         writeFileSync(qf, JSON.stringify(q, null, 2) + '\n');
         say(`autopilot: started queue item ${item.id} as job ${job.id}`);
-        const done = await engineFor(job).run(job.id);
+        const done = await engineFor(job).run(job.id, { maxSteps: flags['max-steps'] ? Number(flags['max-steps']) : undefined });
         item.status = done.status === 'awaiting_approval' ? 'awaiting_approval' : done.status; writeFileSync(qf, JSON.stringify(q, null, 2) + '\n');
         if (config.persistence.gitCheckpoint) await checkpoint(done, 'autopilot queue update', config, store.dir(done.id));
         ran.push(done);
+      }
+      { // keep queue entries in step with their jobs
+        const qf = process.env.DIRECTOR_QUEUE_FILE || join(process.cwd(), 'director', 'queue.json');
+        if (existsSync(qf)) { const q = JSON.parse(readFileSync(qf, 'utf8')); let dirty = false;
+          for (const j of ran) for (const it of q.items) if (it.job === j.id && it.status !== j.status) { it.status = j.status; dirty = true; }
+          if (dirty) { writeFileSync(qf, JSON.stringify(q, null, 2) + '\n'); if (config.persistence.gitCheckpoint && ran[0]) await checkpoint(ran[0], 'autopilot queue sync', config, store.dir(ran[0].id)); } }
       }
       for (const j of ran) report(j);
       emit(ran.map(brief));
