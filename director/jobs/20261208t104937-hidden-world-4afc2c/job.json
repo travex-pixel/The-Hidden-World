@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "script",
+  "stage": "validation",
   "createdAt": "2026-12-08T10:49:37.894Z",
-  "updatedAt": "2026-12-08T10:51:19.117Z",
+  "updatedAt": "2026-12-08T10:51:21.055Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -142,6 +142,23 @@
       "outputs": {
         "workingCopy": "director/jobs/20261208t104937-hidden-world-4afc2c/work/episode"
       }
+    },
+    "validation": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:51:21.015Z",
+      "finishedAt": "2026-12-08T10:51:21.054Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "schema OK"
+      },
+      "outputs": {
+        "ok": true,
+        "id": "ep003-metronome-bridge",
+        "scenes": 9,
+        "sources": 9
+      }
     }
   },
   "plan": {
@@ -216,7 +233,7 @@
       "The fictionNotice (animation recreated and sped up) appears in the package disclosures"
     ]
   },
-  "steps": 4,
+  "steps": 5,
   "correctionCycles": 0,
   "usage": {
     "reasonerCalls": 2,
