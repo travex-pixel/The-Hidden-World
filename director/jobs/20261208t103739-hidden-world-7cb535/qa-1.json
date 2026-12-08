@@ -1,0 +1,125 @@
+{
+  "technical": {
+    "findings": [],
+    "checks": {
+      "has_video_stream": true,
+      "has_audio_stream": true,
+      "codec_h264": true,
+      "codec_aac": true,
+      "dimensions": true,
+      "fps": true,
+      "audio_video_duration_match": true,
+      "duration_matches_timeline": true,
+      "decodes_without_errors": true,
+      "audio_not_silent": true,
+      "no_long_silence_gaps": true,
+      "no_clipping": true,
+      "no_unexpected_black": true,
+      "no_frozen_stretches": true,
+      "captions_within_limit": true
+    },
+    "measurements": {
+      "duration": 45.667,
+      "meanVolumeDb": -16.6,
+      "maxVolumeDb": -0.6,
+      "longSilences": [],
+      "sceneDurations": [
+        {
+          "scene": "s01_hook",
+          "seconds": 3.48
+        },
+        {
+          "scene": "s02_flattered",
+          "seconds": 4
+        },
+        {
+          "scene": "s03_pattern",
+          "seconds": 7.5
+        },
+        {
+          "scene": "s04_request",
+          "seconds": 6.25
+        },
+        {
+          "scene": "s05_reveal",
+          "seconds": 3.3
+        },
+        {
+          "scene": "s06_realise",
+          "seconds": 3.6
+        },
+        {
+          "scene": "s07_reversal",
+          "seconds": 5.8
+        },
+        {
+          "scene": "s08_frozen",
+          "seconds": 4.79
+        },
+        {
+          "scene": "s09_exit",
+          "seconds": 6.96
+        }
+      ]
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "total": 69,
+    "max": 100,
+    "unassessed": [],
+    "threshold": 85,
+    "reviewer": {
+      "backend": "claude-code",
+      "model": "opus",
+      "sawFrames": true
+    },
+    "criteria": {
+      "hook": {
+        "score": 9,
+        "assessed": true,
+        "observations": "Frame 1 is a clean close-up of Theo, with a DAY 1 tag and the caption 'You're the smartest person in this building.' The line is a little off and suggests a hidden motive, but nothing in the first 3 seconds sets up a stake (money, a signature, risk). A viewer only feels a vague 'is this flattery?' question. The warm, smiling framing reads like a pleasant scene, not a warning.",
+        "improvements": "Hint at the request inside 3 seconds. For example, cut in a quick shot of an unsigned Northgate form or a phone buzzing with 'need a favour' under the compliment. Or open with an on-screen question like 'Why does he only praise her before deadlines?' so the curiosity is specific, not just a mood."
+      },
+      "story": {
+        "score": 15,
+        "assessed": true,
+        "observations": "The arc is clear and tight: compliment, a pattern montage (the phone thread showing 'Northgate looks risky' → 'ok.' → 'Fine. I'll sign it off' → 'This is why you're my favourite' is good show-don't-tell), the request, her realisation, the reversal and the exit. Mara's comeback ('You'd have said I was brilliant') turns the hook back on him well. Weak point: the s05 reveal 'He had already typed her name' is a caption-only beat, and no sampled frame shows what it refers to (a signature field? an approval form?). The story's key turn therefore depends on unseen text. Her move from flattered to suspicious happens off-screen between s03 and s04.",
+        "improvements": "Make the s05 reveal visual: an insert of the payment authorisation with 'Approver: Mara' already filled in. Add one short beat in the pattern section where Mara visibly hesitates, so her reversal feels earned and not sudden."
+      },
+      "pacing": {
+        "score": 11,
+        "assessed": true,
+        "observations": "45.7s across 9 scenes. Scene lengths of 3.3–7.5s suit the runtime, and no long silences were measured. But s05 and s06 are back-to-back silent caption scenes (~6.9s with no dialogue) right at the turning point, which risks drop-off. Frames 5 and 6 are almost identical two-shots, so s04 holds one static setup for 6.25s. s09 has ~1.4s before the narrator starts and then runs to the end card.",
+        "improvements": "Merge s05 and s06 into one ~4s beat with a visual insert plus a single caption, or put a short voice line or sound sting under it. Add a push-in or reaction cutaway during s04 so the two request lines aren't one held frame. Start the s09 narration sooner."
+      },
+      "visual": {
+        "score": 10,
+        "assessed": true,
+        "observations": "The flat-illustration style is consistent, with stable character designs (Theo's suit and pin, Mara's green top and hoops) and a cohesive night-office bokeh palette. The phone-thread insert is the strongest frame: readable and full of story. The blind-shadow close-up on Mara (frame 7) is a good mood shift. Problems: the 'THEO'/'MARA' speaker labels are tiny and in frame 1 overlap the shirt collar. Frames 5 and 6 are near duplicates. In the final frame the title 'THE COMPLIMENT WITH A DEADLINE' and the 'THE HIDDEN WORLD' badge sit right over the door and Theo's face, so the end card is cluttered. Faces hardly change expression, so Theo's 'frozen' beat (frame 10) looks almost the same as his smiling one.",
+        "improvements": "Move the end title into clear negative space, or dim the scene behind it. Make the speaker labels bigger and keep them off the characters. Give Theo a clearly different expression in s08 (tight jaw, eyes down). Swap one of the duplicate s04 frames for a close-up of the document or of Mara's face."
+      },
+      "audio": {
+        "score": 6,
+        "assessed": true,
+        "observations": "I couldn't hear the audio, so this score rests only on the measurements and the script. Mean volume of -16.6 dB is a reasonable level for short-form, but the -0.6 dB peak leaves almost no headroom and could clip after platform transcoding. No long silences were detected. The dialogue is tight and natural ('No. Just you.' / 'You'd have said I was brilliant.'), and the narrator lines are short. Voice quality, music bed, mix balance and how the silent s05–s06 stretch sounds can't be judged.",
+        "improvements": "Limit true peak to about -1.0 to -1.5 dBTP. Make sure the s05–s06 caption stretch has a deliberate music or sound-effect shift (for example, the room tone drops) so it doesn't come across as dead air. Have a human listener check that the voices are clear over the music."
+      },
+      "originality": {
+        "score": 10,
+        "assessed": true,
+        "observations": "Flattery as a manipulation tactic is a familiar topic in psychology explainers, and the narrator's closing moral follows the usual 'hidden world' formula. What freshens it is the concrete workplace fraud setup (the Northgate payment, compliance already alerted) and the protagonist outsmarting him instead of simply realising. The 'compliment with a deadline' framing is catchy and easy to share.",
+        "improvements": "Add one specific, surprising detail that makes the pattern feel observed rather than generic, such as timestamps showing every compliment arrived minutes before a request. Or cut the closing narration and trust the reversal to carry the message."
+      },
+      "payoff": {
+        "score": 8,
+        "assessed": true,
+        "observations": "The ending answers the hook directly: the 'smartest person' compliment is turned back on Theo, and 'You'd have said I was brilliant' is a strong callback. Mara leaving through the door and the 'Compliance 9:00 a.m. Bring the Northgate file' notification make a satisfying visual consequence. The final narrator line 'Watch for the one with a deadline' is memorable. The cluttered title overlay weakens the very last frame slightly.",
+        "improvements": "Hold the compliance notification on Theo's reaction for a beat before the title appears, so the consequence lands on its own. Then show the title on a clean frame."
+      }
+    },
+    "summary": "This is a tight, well-built 45s workplace manipulation short with a satisfying reversal and callback ending, held back by a soft opening and a caption-only middle. Its strengths are the phone-thread montage, which shows the pattern without narration, Mara's sharp comeback, and the compliance-notification payoff. Its weaknesses: the hook sets a mood but no stake. The key reveal ('He had already typed her name') is never shown in the sampled frames. Two silent caption scenes in a row (~7s) risk losing viewers. Some frames are near duplicates and expressions barely change. The end title covers the characters. I couldn't hear the audio, so that score comes only from the loudness measurements and the script: levels are fine, but the -0.6 dB peak needs more headroom. Highest-impact fixes are to show the pre-filled approver name visually, compress s05–s06, and put a hint of the request into the first 3 seconds."
+  },
+  "at": "2026-12-08T10:42:16.825Z",
+  "render": "director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-2/ep004-compliment-deadline.mp4"
+}

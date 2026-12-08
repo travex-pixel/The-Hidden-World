@@ -12,9 +12,9 @@
     "editorialReview": true
   },
   "status": "running",
-  "stage": "render",
+  "stage": "qa",
   "createdAt": "2026-12-08T10:37:39.508Z",
-  "updatedAt": "2026-12-08T10:41:37.922Z",
+  "updatedAt": "2026-12-08T10:42:16.827Z",
   "stages": {
     "objective": {
       "status": "done",
@@ -174,6 +174,20 @@
         "reusedVideo": false
       },
       "invalidatedBecause": "render missing (director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/ep004-compliment-deadline.mp4); container was probably replaced"
+    },
+    "qa": {
+      "status": "done",
+      "attempts": 1,
+      "startedAt": "2026-12-08T10:41:40.052Z",
+      "finishedAt": "2026-12-08T10:42:16.826Z",
+      "result": {
+        "status": "ok",
+        "errors": [],
+        "summary": "technical pass; editorial 69"
+      },
+      "outputs": {
+        "report": "director/jobs/20261208t103739-hidden-world-7cb535/qa-1.json"
+      }
     }
   },
   "plan": {
@@ -242,13 +256,13 @@
       "Fiction notice present in the package; claim/source status recorded; editorial score recorded as non-gating."
     ]
   },
-  "steps": 7,
+  "steps": 8,
   "correctionCycles": 0,
   "usage": {
-    "reasonerCalls": 2,
-    "inputTokens": 12170,
-    "outputTokens": 4904,
-    "notionalUsd": 0.1577,
+    "reasonerCalls": 3,
+    "inputTokens": 28038,
+    "outputTokens": 8318,
+    "notionalUsd": 0.2684,
     "extraSpendUsd": 0
   },
   "artifacts": {
@@ -288,7 +302,11 @@
         "reusedVideo": false,
         "at": "2026-12-08T10:41:37.921Z"
       }
-    ]
+    ],
+    "qaReports": [
+      "director/jobs/20261208t103739-hidden-world-7cb535/qa-1.json"
+    ],
+    "lastQa": "director/jobs/20261208t103739-hidden-world-7cb535/qa-1.json"
   },
   "decisions": [
     {
@@ -306,8 +324,23 @@
       "backend": "claude-code",
       "model": "opus",
       "status": "ok"
+    },
+    {
+      "at": "2026-12-08T10:42:16.824Z",
+      "role": "reviewer",
+      "purpose": "editorial scorecard",
+      "backend": "claude-code",
+      "model": "opus",
+      "status": "ok"
     }
   ],
   "fixtures": [],
-  "nextRenderAudioOnly": false
+  "nextRenderAudioOnly": false,
+  "quality": {
+    "technicalPass": true,
+    "critical": 0,
+    "editorialScore": 69,
+    "unassessed": [],
+    "needsHumanReview": false
+  }
 }

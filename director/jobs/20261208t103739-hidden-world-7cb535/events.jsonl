@@ -23,3 +23,7 @@
 {"at":"2026-12-08T10:40:06.292Z","type":"recovery_invalidated","reason":"render missing (director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-1/ep004-compliment-deadline.mp4); container was probably replaced","stages":["render","qa","package"]}
 {"at":"2026-12-08T10:40:06.295Z","type":"stage_started","stage":"render","attempt":1}
 {"at":"2026-12-08T10:41:37.921Z","type":"stage_finished","stage":"render","status":"ok","errors":[],"evidence":["duration 45.667s","verify all_passed=true","log: director/jobs/20261208t103739-hidden-world-7cb535/artifacts/render-2/render.log"]}
+{"at":"2026-12-08T10:41:40.050Z","type":"checkpoint","status":"ok","commit":"fdfb27a","pushed":true}
+{"at":"2026-12-08T10:41:40.052Z","type":"stage_started","stage":"qa","attempt":1}
+{"at":"2026-12-08T10:42:16.825Z","type":"reasoner_call","role":"reviewer","purpose":"editorial scorecard","backend":"claude-code","model":"opus","status":"ok","usage":{"inputTokens":15868,"outputTokens":3414,"notionalUsd":0.11067939999999998,"extraSpendUsd":0}}
+{"at":"2026-12-08T10:42:16.826Z","type":"stage_finished","stage":"qa","status":"ok","errors":[],"evidence":[]}
