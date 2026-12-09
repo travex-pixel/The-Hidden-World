@@ -21,6 +21,7 @@ The optimised production pipeline is the default. Follow these rules in every se
 | Check the cache / reclaim disk safely / diagnose | `produce verify <p> [--deep]`, `produce clean <p> [--dry-run] [--accepted]`, `produce disk`, `produce recover <p>` |
 | Continuity for the next segment or writer | `python -m copycat.handover build|check <project>`, `handover film <prefix>` |
 | Benchmarks and pixel regression | `python -m copycat.bench run|compare|ceiling|golden|verify` (records in `benchmarks/`) |
+| Benchmark (and optionally deliver) the YouTube delivery encode of a QA-passed master | `python -m copycat.encode_bench <p> [--full] [--alternatives] [--deliver segmentN_1080p.mp4] [--out benchmarks/x.json]` |
 
 `python -m copycat.compositor <project> --mux --crf 20` still works and uses the same optimised driver (adaptive workers, cached
 segments). Do not pass `--workers 2` out of habit: the default `auto` already shares the CPU with other renders in this container.

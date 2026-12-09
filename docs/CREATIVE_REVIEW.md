@@ -38,6 +38,11 @@ Cost baseline: plain still ~12 ms/frame. "Opt-in" = new `_config` flag; absent f
 - Now: every move is `ease_io` and +-6-10 % regardless of length, so each shot starts and ends stationary and a 6.7 s shot moves at 45 % of the speed of a 3 s one (`compositor.camera_path`). Mechanical metronome; cuts land on dead frames.
 - Change: `_config.camera_profile: "living"`: amp x clamp(0.7 + 0.1 x dur, 0.7, 1.5) and ease-out-only on pushes, ease-in-only on pulls (movement continues through the cut).
 - Cost: 0 (per-shot constant path). Risk: medium; changes every hash, hence opt-in per project. A/B: 8-shot preview, two versions.
+- **Status (2026-12): implemented, opt-in, NOT enabled on any project.** `_config.camera_profile: "living"` (+ `camera_profile_min_s`, default 6) makes the
+  mapper write `cam_profile: "living"` on stills longer than the threshold (punch zoom, parallax and `sc_` composites are skipped); the compositor
+  scales the amplitude and blends the easing `0.55 p + 0.45 c` (pulls ease in, everything else eases out).  Without the field every frame is
+  bit-identical to before (golden 567/567).  A/B: `build/copycat/naruto-1000y-p4-s1/preview/living_ab/living_ab_naruto-1000y-p4-s1.mp4`
+  (A = current left, B = living right, 15 qualifying holds).  Enabling it is the owner's creative call.
 
 **4. Emphasis kick (picture joins the caption pop)**
 - Now: CAPS words pop in the caption, the picture does nothing (s041 "ME", s245 "AGAIN!").

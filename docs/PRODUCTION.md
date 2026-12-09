@@ -151,3 +151,14 @@ Segments `<prefix>-s1..sN` that exist, in order.  Pass 1 prepares every segment 
 `--join` runs `copycat.join` into `releases/copycat/<prefix with -pN -> -partN>` (override: `--out DIR`, `--intro-title`), `--encode` the delivery encode
 (refused above 400 MiB).  Join and encode have fingerprints (the segment masters, captions, edit files): a finished join or encode is not repeated.  A segment
 without a master and a passing `qa_report.json` blocks the join.
+
+**Per-segment delivery encode and its benchmark.**
+```
+python -m copycat.encode_bench naruto-1000y-p4-s2 --full --alternatives --deliver segment2_1080p.mp4 --out benchmarks/delivery_encode_p4s2.json
+```
+Refuses a master without a passing `qa_report.json`.  Encodes the production delivery spec (x264 `-preset slow -tune animation`, ABR 900k,
+VBV 5000k/10000k, zone `0,1200,b=3.0` for the cold open, AAC 128k, faststart) on three 40 s excerpts (start, middle, end), or the whole master
+with `--full`; `--alternatives` adds preset medium, two-pass slow and preset veryslow on the same excerpts.  Each run reports wall time, child CPU
+seconds, size, bitrate and PSNR/SSIM against the master.  `--deliver NAME` moves the full production encode into `releases/copycat/<p>/NAME`
+(atomic rename of a finished file).  Work files and the ffmpeg log go to `build/copycat/<p>/encode_bench/`.  Run it when no render is active,
+or the timings measure the contention, not the encoder.

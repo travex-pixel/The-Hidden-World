@@ -892,3 +892,15 @@ and rendered again; everything else is reused from cache.  Proof on a project: `
   bit for bit.  Report: `build/copycat/vnext/shift_test_<project>.json`.  Exit 0 = reuse above the floor, every miss explained, pixels equal.
 * **Turning it on for a project**: set the key, re-assemble the audio (`audio_drama`, cached clips: the timeline moves by < 1 frame per
   beat), `words`, `mapper`.  The first shot-timebase render is a full render (other seeds, other keys than the absolute edit).
+
+## 35. Camera profile "living" (opt-in: `_config.camera_profile: "living"`; `mapper.living_profile`, `compositor.cam_ease`, `living_amp`)
+* **Config**: `_config.camera_profile: "living"` and optional `_config.camera_profile_min_s` (default 6.0).  Absent = off; off is bit-identical
+  to the engine before this section (golden 567/567, `--tol 0`).
+* **Mapper**: after the sticky pass, every still shot with `end - start > camera_profile_min_s` gets `cam_profile: "living"` unless its camera is
+  `impact_punch_zoom` or `parallax`, its asset is an `sc_` composite (rendered by `scene.py`), or the shot already carries `cam_profile`
+  (an override wins; `"cam_profile": "default"` in `shot_overrides.json` opts one shot out).
+* **Compositor**: a shot with `cam_profile: "living"` multiplies its camera amplitude by `clamp(0.7 + 0.1 x dur_s, 0.7, 1.5)` and replaces
+  `ease_io` with `0.55 p + 0.45 c`, where `c = p^2` for `slow_pull_out` (eases in, still moving at the cut) and `c = 1 - (1 - p)^2` for every
+  other move (eases out, already moving at the first frame).  Punch zoom ignores the profile.
+* **Cache**: `cam_profile` is shot data, so it is part of the segment key; switching the profile on re-renders exactly the marked shots.
+* **Status**: creative proposal 3 in `docs/CREATIVE_REVIEW.md`; not enabled on any released or in-production project.
