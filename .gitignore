@@ -17,7 +17,10 @@ assets/cache/fish-audio/
 # naruto vault
 assets/cache/naruto/images/
 assets/cache/naruto/raw/
-assets/cache/naruto/mattes/
+# final cutout mattes are project data (a fresh container rebuilds scene composites from them): only the
+# intermediate raw/ mattes and the derived parallax backgrounds stay ignored. See preflight SCENE_MATTE_UNTRACKED.
+assets/cache/naruto/mattes/raw/
+assets/cache/naruto/mattes/*_bg.jpg
 releases/copycat/*/full_movie*.mp4
 releases/copycat/*/segment*_1080p.mp4
 handoff/*.zip

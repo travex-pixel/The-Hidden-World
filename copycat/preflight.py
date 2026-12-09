@@ -1138,6 +1138,52 @@ def check_assets(R: Report, pid, fr, ov, edit, scenes):
                   f"python -m copycat.produce setup {pid} (restores vault images and scene composites)")
     if scenes is None:
         R.skip("picture.scenes", "picture", f"{_rel(_pdir(pid) / 'scenes.json')} does not exist: sc_* ids were only checked against the vault")
+    check_scene_mattes(R, pid, uses)
+
+
+def check_scene_mattes(R: Report, pid, uses):
+    """A scene composite is rebuilt in every fresh container from its spec, and that build reads the cutout mattes from
+    assets/cache/naruto/mattes/. A matte that exists only in one container's working tree (not committed) makes the
+    scene unbuildable everywhere else unless rembg can regenerate it (isnet mattes regenerate near-exactly; grabcut ones
+    do not). Reported per matte, once, with the shots that depend on it."""
+    sc_uses = {aid: w for aid, w in uses.items() if aid.startswith("sc_")}
+    if not sc_uses:
+        return
+    try:
+        from . import scene as S, vault_fetch as VF
+        specs = S.all_specs()
+    except Exception as e:                                                      # noqa: BLE001
+        R.skip("picture.scene_mattes", "picture", f"copycat.scene could not be loaded ({type(e).__name__}: {e})")
+        return
+    need: dict[str, list] = {}
+    for aid in sorted(sc_uses):
+        if aid not in specs:
+            continue
+        try:
+            miss = VF.untracked_mattes(specs[aid][1])
+        except Exception as e:                                                  # noqa: BLE001
+            R.skip("picture.scene_mattes", "picture", f"matte tracking could not be checked for {aid} ({type(e).__name__}: {e})")
+            return
+        for m, present in miss:
+            need.setdefault(m, [present, []])[1].append(aid)
+    for m, (present, sids) in sorted(need.items()):
+        shots = []
+        for sid in sids:
+            for _f, k in sc_uses[sid]:
+                if str(k) not in shots:
+                    shots.append(str(k))
+        use_txt = ", ".join(shots[:5]) + ("..." if len(shots) > 5 else "")
+        where = {"file": m}
+        if present:
+            R.add("SCENE_MATTE_UNTRACKED", "warning", "picture", where,
+                  f"matte {Path(m).name} (scene {', '.join(sids)}; used by {use_txt}) exists only in this working tree: a fresh container cannot rebuild the scene without regenerating it",
+                  "assets/cache/naruto/mattes/ holds hand-checked final mattes; they are part of the project data",
+                  f"git add -f {m} && commit it on the session branch")
+        else:
+            R.add("SCENE_MATTE_MISSING", "warning", "picture", where,
+                  f"matte {Path(m).name} (scene {', '.join(sids)}; used by {use_txt}) is neither committed nor on disk: `produce setup` must regenerate it (needs rembg; isnet mattes regenerate near-exactly, grabcut/`full` ones may differ)",
+                  "assets/cache/naruto/mattes/ holds hand-checked final mattes; they are part of the project data",
+                  f"pip install 'rembg[cpu]' && python -m copycat.produce setup {pid}; LOOK at the rebuilt scene, then git add -f {m}")
 
 
 def check_provenance(R: Report, pid, fr, edit):

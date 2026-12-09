@@ -65,6 +65,25 @@ Visual: composed frames bit-identical; encodes PSNR 52.8 dB / SSIM 0.9977 vs bas
 * To re-sync later: `git fetch origin ccr-3c48c771-jp052b && git merge --no-edit FETCH_HEAD`, then
   `python -m pytest tests/test_render_farm.py` and `produce selftest <project>`; push this branch only.
 
+## Matte durability (2026-12-09)
+* Finding: 13 final cut-out mattes in 11 scenes (sc_0123, 0142, 0144, 0161, 0203, 0221, 0241, 0242, 0301, 0340, 0341) are
+  used by released or in-progress films (p3-s2..s4, sharingan p3-s2/s3, p4-s1..s3) but exist only in the container that built
+  them: `assets/cache/naruto/mattes/` was git-ignored (36 mattes had been force-added). A fresh container cannot rebuild those
+  scene composites, so their shots cannot render, unless rembg recomputes the matte.
+* Measured: with rembg 2.0.91 / onnxruntime 1.29, recomputing the committed isnet mattes gives 3 of 4 byte-identical and the
+  4th off by one level on one pixel; grabcut mattes do not recompute identically. Two Part 4 scenes (sc_0123, sc_0301) rebuilt
+  here from recomputed mattes, twice, byte-identical composites both times. 12 of the 13 lost mattes are isnet; for 4 of the 11
+  scenes (sc_0144, sc_0161, sc_0241, sc_0242) the source frame was not on disk here either, so they could not be tried.
+* Changes (none in the render-key closure, so no cached segment is invalidated):
+  `.gitignore` now ignores only `mattes/raw/` and the derived parallax `*_bg.jpg`, so new final mattes show up in `git status`;
+  `vault_fetch.scene_mattes` / `untracked_mattes` derive a scene's mattes from its spec (matches what a real build reads on
+  all 18 buildable scenes); preflight warns `SCENE_MATTE_UNTRACKED` / `SCENE_MATTE_MISSING` per matte with the shots that need
+  it; `produce setup` lists mattes it had to recompute and gives the rembg install hint when it cannot; `requirements.txt`
+  names rembg as optional. Tests: `tests/test_scene_mattes.py` (5). Full suite: same 11 failures + 5 errors as before (data
+  this container lacks), 735 pass.
+* For the production session: commit the mattes preflight lists (`python -m copycat.preflight <project>`), from the
+  container where they were made. Recomputed copies from here were NOT committed: the originals may still exist there.
+
 ## Continuation
 * `git fetch origin ccr-4fceea34-lz5gl2 && git checkout ccr-4fceea34-lz5gl2`
 * Restore images for a project: `python -m copycat.produce setup <project>`; then `produce status <project>`.

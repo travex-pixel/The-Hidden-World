@@ -140,6 +140,50 @@ def fetch(ids, vault, check_only=False):
     return missing, bad, got
 
 
+def scene_mattes(spec: dict) -> list:
+    """Matte files (repo-relative) a scene build reads, derived from the spec alone (no images, no model): the background plate
+    and plate layers with a ``matte``, every cut-out layer (matte spec or {}), every crowd source.  Same key as scene.get_matte."""
+    from . import scene as S
+
+    def ref_of(d):
+        return d.get("path") or d.get("asset")
+
+    out = []
+
+    def add(d, mspec):
+        r = ref_of(d)
+        if r:
+            p = S.MATTE_DIR / f"{S.matte_key(r, dict(mspec or {}))}.png"
+            rel = str(p.relative_to(ROOT))
+            if rel not in out:
+                out.append(rel)
+    bg = spec.get("bg") or {}
+    if bg.get("matte"):
+        add(bg, bg["matte"])
+    for L in spec.get("layers") or []:
+        typ = L.get("type", "cutout")
+        if typ == "cutout":
+            add(L, L.get("matte"))
+        elif typ == "plate" and L.get("matte"):
+            add(L, L["matte"])
+        elif typ == "crowd":
+            for src in L.get("sources") or []:
+                add(src, src.get("matte"))
+    return out
+
+
+def untracked_mattes(spec: dict) -> list:
+    """[(matte path, present on disk)] for mattes a scene needs that are not committed: a fresh container cannot rebuild the
+    scene without them (the model that makes them is not installed everywhere)."""
+    import subprocess
+    need = scene_mattes(spec)
+    if not need:
+        return []
+    r = subprocess.run(["git", "ls-files", "--", *need], cwd=ROOT, capture_output=True, text=True)
+    tracked = set(r.stdout.split()) if r.returncode == 0 else set(need)
+    return [(p, (ROOT / p).exists()) for p in need if p not in tracked]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="copycat.vault_fetch", description=__doc__.split("\n")[0])
     ap.add_argument("projects", nargs="*")
@@ -162,7 +206,7 @@ def main(argv=None):
           f"{len(sc)} scene composites, {len(ns)} eye edits")
     for i, why in bad:
         print(f"  ! {i}: {why}")
-    failed = []
+    failed, regen = [], []
     if not a.check:
         need_sc = [i for i in sorted(sc) if not (ROOT / vault.get(i, {}).get("path", f"assets/cache/naruto/images/{i}.jpg")).exists()]
         need_ns = [i for i in sorted(ns) if not (ROOT / vault.get(i, {}).get("path", f"assets/cache/naruto/images/{i}.jpg")).exists()]
@@ -175,8 +219,13 @@ def main(argv=None):
             real_get, wanted = scene.get_matte, []
 
             def get_matte(ref, spec=None, cache=True):                 # note which cached matte a build asks for
-                wanted.append(scene.MATTE_DIR / f"{scene.matte_key(ref, spec)}.png")
-                return real_get(ref, spec, cache)
+                mp = scene.MATTE_DIR / f"{scene.matte_key(ref, spec)}.png"
+                wanted.append(mp)
+                fresh = not mp.exists()
+                a = real_get(ref, spec, cache)
+                if fresh and mp.exists() and mp not in regen:          # computed here (rembg / grabcut), not restored
+                    regen.append(mp)
+                return a
             scene.get_matte = get_matte
             try:
                 for sid in need_sc:                                    # one by one: a scene that cannot be rebuilt here
@@ -189,12 +238,19 @@ def main(argv=None):
             finally:
                 scene.get_matte = real_get
                 vp.write_bytes(before)                                 # ... but a restore never edits tracked project data
+    if regen:
+        print(f"[vault_fetch] {len(regen)} cut-out matte(s) were not in git and were recomputed here:")
+        for mp in regen:
+            print(f"  ~ {mp.relative_to(ROOT)}")
+        print("  isnet mattes recompute near-exactly; grabcut / poly ones may differ from the original. LOOK at the\n"
+              "  rebuilt scenes, then commit the mattes so every container gets the same cut-out (preflight: SCENE_MATTE_UNTRACKED).")
     if failed:
         print(f"[vault_fetch] {len(failed)} scene composite(s) could NOT be rebuilt in this container:")
         for sid, matte, why in failed:
             print(f"  ! {sid}: needs the cut-out matte {matte}  ({why})")
-        print("  The mattes directory is git-ignored: the session that built these scenes must commit its mattes\n"
-              "  (git add -f assets/cache/naruto/mattes/<file>.png), or install rembg here to recompute them.\n"
+        print("  Final mattes are project data: the session that built these scenes must commit them\n"
+              "  (git add -f assets/cache/naruto/mattes/<file>.png), or install rembg here to recompute isnet mattes\n"
+              "  (pip install 'rembg[cpu]': free, local; the isnet-anime model downloads once on first use).\n"
               "  Shots that use these scenes cannot render until then; every other shot can.")
     return 1 if (bad or failed) else 0
 
