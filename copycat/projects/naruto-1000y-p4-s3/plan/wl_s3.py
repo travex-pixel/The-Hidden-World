@@ -37,6 +37,7 @@ nr_1485|neutral_portrait|day|jiraiya|determined|closeup|Jiraiya portrait, pale s
 nr_3016|myoboku|day|naruto,jiraiya|grin|medium|teen Naruto laughing and winking, Jiraiya writing on a rock behind (alive)
 nr_0549|neutral_portrait|day|neji|determined|closeup|Neji's Byakugan close-up, Leaf headband, war era (alive)
 nr_1307|battlefield|day|neji,hinata|determined|medium|Neji and Hinata side by side in war vests, green chakra (before any impact)
+nr_1331|battlefield|day|sasuke|determined|closeup|war-end Sasuke, low tilted face: Sharingan (right eye, top), Rinnegan (left eye) under the bangs, faint smirk (fix pass)
 sc_0340|seal_mindscape|night|kurama,naruto|calm|closeup|A05 composite: mirrored real Kurama profile (nr_2378) faces the real teen Naruto face (nr_2794), cool seal light
 sc_0341|neutral_portrait|dusk|naruto|calm|closeup|A06 composite: real teen Naruto face (nr_2794) before warm light, faint Sage-face echoes (nr_3023), cold blue seal edge
 """
