@@ -100,3 +100,7 @@ p4-s1 (released) shows `render` stale only because renderer code changed (segmen
 - RUNNING: Opus fix editor, brief scratchpad/s3_fix_brief.txt (sticky mapping, explicit pins).  NEXT: lead re-check of changed shots ->
   `produce run naruto-1000y-p4-s3` (incremental) -> QA -> encode_bench --full --deliver segment3_1080p.mp4 -> metadata runtime check.
 - S3 metadata drafted: releases/copycat/naruto-1000y-p4-s3/youtube_metadata.json (runtime 16:37 to re-check on the final master).
+- DONE 2026-12-09: S3 delivered. Fix pass (26 shots, Opus editor; lead swapped its 3 Eternal-Mangekyo picks for nr_0925 / nr_3175 and
+  dropped nr_1245 from the whitelist) + s164 cam_amp 1.0 (0.5 still froze after x264).  QA PASS.  segment3_1080p.mp4 124.5 MiB, PSNR 46.65,
+  SSIM 0.992 (benchmarks/delivery_encode_p4s3.json).  Handover curated (HANDOVER PASS).  S1 and S2 re-adopted (code-only staleness from the
+  timebase_switch fix + vault scenes).  Disk after: see `df`; S3 render cache can be gc'd once the owner accepts S3 (rule 9).

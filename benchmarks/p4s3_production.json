@@ -36,5 +36,47 @@
   ],
   "loudness": -14.5,
   "scoreboard": "6 / 6"
+ },
+ "fix_pass": {
+  "shots_changed": 26,
+  "frames_rendered": 3255,
+  "segments_rendered": 33,
+  "segments_reused": 262,
+  "render_fps": 31.34,
+  "render_wall_s": 113,
+  "mux_s": 42,
+  "note": "QA still FAILED on s164 (0.77 s): cam_amp 0.5 motion was flattened by x264 on the soft composite"
+ },
+ "fix_pass_2": {
+  "shots_changed": 1,
+  "frames_rendered": 266,
+  "render_wall_s": 33,
+  "mux_s": 42,
+  "qa": "PASS"
+ },
+ "qa_final": {
+  "pass": true,
+  "info_only": [
+   "blurry shots = tick-surge shots s105 s132 s179 s230 (intended)",
+   "first frame fade 1.6 (join info, as S2)"
+  ],
+  "loudness_lufs": -14.5,
+  "true_peak_dbtp": -2.3,
+  "scoreboard": "6/6",
+  "voices": "7/7, 0 fallbacks",
+  "max_single_frame_reuse": 4,
+  "duration_s": 997.477
+ },
+ "delivery_encode": {
+  "wall_s": 918.7,
+  "cpu_s": 3374.8,
+  "x_realtime": 1.09,
+  "bytes": 130529709,
+  "video_kbps": 905.3,
+  "audio_kbps": 132.9,
+  "psnr_db": 46.65,
+  "ssim": 0.992,
+  "note": "started at loadavg 6.3 (handover/adopt ran alongside); S2: 832 s wall, 3020 CPU-s",
+  "record": "benchmarks/delivery_encode_p4s3.json"
  }
 }
