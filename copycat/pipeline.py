@@ -2,12 +2,13 @@
 
     python -m copycat.produce plan    <project> [--json] [--why]      # what is up to date / stale / blocked, why, and what it costs
     python -m copycat.produce run     <project> [--to S] [--from S] [--audio] [--dry-run] [--keep-going] [--force] [--no-preflight]
+                                                [--overwrite-plan] [--rebuild-released]
     python -m copycat.produce film    <prefix> [plan|run] [--join] [--encode] [--audio]
     python -m copycat.produce verify  <project> [--deep]              # every stored segment against its sidecar (exit 1 if the manifest is broken)
     python -m copycat.produce clean   <project>|--all [--dry-run] [--accepted]
     python -m copycat.produce disk                                    # per-project usage + what `clean` would reclaim
     python -m copycat.produce recover <project>                       # diagnose a stuck / failed project, print the one next command
-    python -m copycat.produce adopt   <project>                       # record a finished, pre-pipeline project as up to date
+    python -m copycat.produce adopt   <project>                       # record a finished, pre-pipeline project as accepted / up to date
 
 Stage graph (one segment)::
 
@@ -83,10 +84,26 @@ def atomic_write_json(path: Path, data):
     os.replace(tmp, path)
 
 
-def read_json(path, default=None):
+_WARNED: set = set()
+
+
+def warn_once(msg: str):
+    """A visible, once-per-process warning line (stderr) for something that was skipped, and what that means."""
+    if msg not in _WARNED:
+        _WARNED.add(msg)
+        print(f"[pipeline] WARNING: {msg}", file=sys.stderr, flush=True)
+
+
+def read_json(path, default=None, quiet=False):
+    """The parsed file, `default` when it does not exist.  A file that exists but cannot be read / parsed also gives `default`, with a warning
+    (unless `quiet`): callers treat it as absent, and the operator must be told."""
     try:
         return json.loads(Path(path).read_text())
-    except (OSError, ValueError):
+    except FileNotFoundError:
+        return default
+    except (OSError, ValueError) as e:
+        if not quiet:
+            warn_once(f"cannot read {path} ({type(e).__name__}: {e}); treating it as absent")
         return default
 
 
@@ -130,38 +147,63 @@ class LockHeld(Exception):
 
 
 class FileLock:
-    """O_EXCL lock file holding {pid, start_ticks, ...}.  A lock whose process is gone (or whose pid was recycled) is stale and is taken over."""
+    """Lock file holding {pid, start_ticks, ...}, published with a hard link so it is never observed empty.  A lock whose process is gone (or whose
+    pid was recycled) is stale and is taken over; an unreadable / empty lock younger than EMPTY_LOCK_S belongs to a run that is starting."""
+    EMPTY_LOCK_S = 10.0
 
     def __init__(self, path, **info):
         self.path, self.info, self.took_over = Path(path), info, None
+
+    def _create(self, body) -> bool:
+        tmp = self.path.with_name(f"{self.path.name}.{os.getpid()}.new")
+        tmp.write_text(json.dumps(body))
+        try:
+            os.link(tmp, self.path)                                  # atomic: fails when the lock exists, readers see the whole body
+            return True
+        except FileExistsError:
+            return False
+        except OSError:                                              # no hard links here: fall back to O_EXCL (+ the empty-lock grace below)
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            except FileExistsError:
+                return False
+            with os.fdopen(fd, "w") as f:
+                json.dump(body, f)
+            return True
+        finally:
+            with contextlib.suppress(OSError):
+                tmp.unlink()
 
     def acquire(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         body = dict(self.info, pid=os.getpid(), start_ticks=proc_ticks(os.getpid()), at=time.time())
         for _ in range(3):
-            try:
-                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            except FileExistsError:
-                cur = read_json(self.path, {}) or {}
-                if cur.get("pid") and cur["pid"] != os.getpid() and pid_alive(cur["pid"], cur.get("start_ticks")):
-                    raise LockHeld(cur)
-                self.took_over = cur
+            if self._create(body):
+                return self
+            cur = read_json(self.path, {}, quiet=True) or {}
+            if not cur:                                              # empty / half-written: a run that is starting right now, unless it is old
+                try:
+                    young = time.time() - self.path.stat().st_mtime < self.EMPTY_LOCK_S
+                except OSError:
+                    continue                                         # vanished meanwhile: try again
+                if young:
+                    raise LockHeld({})
+            elif cur.get("pid") and cur["pid"] != os.getpid() and pid_alive(cur["pid"], cur.get("start_ticks")):
+                raise LockHeld(cur)
+            self.took_over = cur
+            if (read_json(self.path, {}, quiet=True) or {}) == cur:     # still the lock we judged stale (not one a faster process just took)
                 with contextlib.suppress(FileNotFoundError):
                     os.unlink(self.path)
-                continue
-            with os.fdopen(fd, "w") as f:
-                json.dump(body, f)
-            return self
-        raise LockHeld(read_json(self.path, {}) or {})
+        raise LockHeld(read_json(self.path, {}, quiet=True) or {})
 
     def update(self, **kw):
-        body = read_json(self.path, {}) or {}
+        body = read_json(self.path, {}, quiet=True) or {}
         if body.get("pid") == os.getpid():
             body.update(kw)
             atomic_write_json(self.path, body)
 
     def release(self):
-        cur = read_json(self.path, {}) or {}
+        cur = read_json(self.path, {}, quiet=True) or {}
         if cur.get("pid") == os.getpid():
             with contextlib.suppress(FileNotFoundError):
                 os.unlink(self.path)
@@ -370,6 +412,11 @@ class CacheProbeClient:
         extra = {k: v for k, v in (extra or {}).items() if k in ("top_p", "repetition_penalty", "volume") and v is not None} or None
         path = FA.cache_path(beat_id, FA.cache_key(self.model, reference_id, spoken_text, speed, temperature, extra))
         hit = path.exists() and FA.ffprobe_duration(path) > FA.MIN_CLIP_S
+        if path.exists() and not hit:                                    # same rule as FishClient.synth: "ffprobe could not run" is not a miss
+            try:
+                hit = FA._probe_once(path) > FA.MIN_CLIP_S
+            except Exception:                                            # noqa: BLE001
+                hit = True
         self.seen.append((beat_id, len(spoken_text), hit))
         return path
 
@@ -392,7 +439,7 @@ def probe_audio_cache(pid: str, root: Path = ROOT) -> dict:
         gaps = AD.VC.missing_roles(fcast, speakers, prof["role_fallback"]) if fcast else speakers
         nbeats = sum(len(c["beats"]) for c in script["chapters"])
         if not fcast or gaps:
-            return dict(ok=True, engine="piper", beats=nbeats, uncached=[], chars=0, calls=0, error=None)
+            return dict(ok=True, engine="piper", beats=nbeats, uncached=[], chars=0, calls=0, error=None, no_fish_voice=list(gaps), no_fish_cast=not fcast)
         probe = CacheProbeClient(FA.model_name())
 
         with _Patch(AD, fish_line_48k=lambda *a, **k: (np.zeros(1, np.float32), 1), _take_measure=lambda p, t: {}), \
@@ -449,6 +496,7 @@ class Stage:
     optional: bool = False
     watch_outputs: bool = False                          # outputs edited by hand since the run are a conflict (the stage would overwrite them)
     satisfied: Callable = None                           # (ctx, rec) -> (ok, reason): extra "is the work really still there" check
+    commit: Callable = None                              # (ctx, ran_ok) -> problem | None: runs after the command; moves a temp output over the real one only if it is good
     explain: dict = field(default_factory=dict)          # {label: (ctx, rec) -> str | None}
     cost: Callable = None                                # (ctx, status) -> dict
     eta: Callable = None                                 # (ctx, cost) -> (seconds, unit rate source) fallback in seconds
@@ -519,7 +567,8 @@ def other_renders(root=ROOT, rendering=None) -> dict:
     try:
         from . import renders
         r = (rendering or renders.rendering)()
-    except Exception:                                                    # noqa: BLE001
+    except Exception as e:                                               # noqa: BLE001
+        warn_once(f"could not look for running renders ({type(e).__name__}: {e}); assuming none, so a CPU-heavy stage may start next to a render")
         return {}
     known = {p.name for p in (Path(root) / "copycat/projects").iterdir()} if (Path(root) / "copycat/projects").is_dir() else set()
     return {p: n for p, n in r.items() if p in known}
@@ -539,8 +588,14 @@ class Pipeline:
 
     # ---- state
     def load(self):
-        st = read_json(self.state_path, None)
-        if not isinstance(st, dict) or st.get("version") != STATE_VERSION:
+        self.aside = None                                               # (reason, backup name) when a state.json had to be set aside (done by run())
+        st = read_json(self.state_path, None, quiet=True)
+        if self.state_path.exists() and (not isinstance(st, dict) or st.get("version") != STATE_VERSION):
+            v = st.get("version") if isinstance(st, dict) else None
+            self.aside = (f"version {v!r}, this scheduler writes {STATE_VERSION}" if isinstance(st, dict) else "it is not a readable JSON object",
+                          f"state.json.v{v}.bak" if isinstance(st, dict) else "state.json.corrupt.bak")
+            st = {}
+        if not isinstance(st, dict):
             st = {}
         st.setdefault("version", STATE_VERSION)
         st.setdefault("project", self.ctx.pid)
@@ -599,7 +654,7 @@ class Pipeline:
         if rec is None:
             S.own = "stale"
             have = [k for k, p in outs.items() if k not in st.cleanable and Path(p).exists()]
-            S.reasons = ["never run" + (f" (outputs exist but are not recorded: `produce adopt {ctx.pid}` records them, `produce run` rebuilds)"
+            S.reasons = ["never run" + (f" (outputs exist but are not recorded: `produce adopt {ctx.pid}` records them as accepted; `produce run {ctx.pid}` rebuilds them)"
                                         if have else "")]
             return S
         if rec.get("status") == "running":
@@ -651,8 +706,8 @@ class Pipeline:
                 msg = None
                 try:
                     msg = ex(ctx, rec) if ex else None
-                except Exception:                                        # noqa: BLE001 - an explanation must never break planning
-                    msg = None
+                except Exception as e:                                   # noqa: BLE001 - an explanation must never break planning
+                    msg = f"{label} changed (the detailed explanation failed: {type(e).__name__}: {e})"
                 out.append(msg or (f"{label} changed" if label in was else f"{label} is new"))
         for label in sorted(set(was) - set(S.digests)):
             out.append(f"{label} is gone")
@@ -804,7 +859,9 @@ class Pipeline:
             if c.get("error") or c.get("ok") is False:
                 out.append(f"voice: cannot prove the Fish cache covers every beat ({c.get('error')}); treated as MAY COST MONEY")
             elif c.get("engine") == "piper":
-                out.append("voice: local Piper (no API)")
+                why = ("there is no Fish cast config for this franchise" if c.get("no_fish_cast")
+                       else f"no Fish voice for {', '.join(c.get('no_fish_voice') or [])}")
+                out.append(f"voice: FALLS BACK to local Piper for the whole script ({why}); no API cost, but not the Fish voices of an accepted take")
             elif not c.get("uncached"):
                 out.append(f"voice: all {c.get('beats')} beats cached (0 API calls)")
             else:
@@ -823,7 +880,18 @@ class Pipeline:
             out.append(f"cost unknown: {c['error']}")
         return out
 
+    def unadopted_release(self) -> bool:
+        """A QA-passed release master with no pipeline state at all: a project accepted before the scheduler existed.  `run` would rebuild it."""
+        return not self.state.get("stages") and qa_passed(self.ctx)
+
+    def adopt_note(self) -> str:
+        p = self.ctx.pid
+        return (f"{p} has a release master that passed QA but no pipeline state: `produce run` refuses to rebuild it. `produce adopt {p}` records the current state "
+                f"as accepted; `produce run {p} --rebuild-released` rebuilds it on purpose (overwrites releases/copycat/{p}/master.mp4)")
+
     def next_command(self, res) -> str | None:
+        if self.unadopted_release():
+            return f"python -m copycat.produce adopt {self.ctx.pid}"
         todo = [n for n, S in res.items() if S.status not in ("ok",) and not self.by_name[n].optional]
         if not todo:
             return None
@@ -847,13 +915,15 @@ class Pipeline:
 
     # ---- run
     def run(self, to=None, from_=None, audio=False, dry_run=False, keep_going=False, force=False, preflight=True, storyboard=False,
-            wait=0.0, workers=None, resume_cmd=None) -> int:
+            wait=0.0, workers=None, resume_cmd=None, overwrite_plan=False, rebuild_released=False) -> int:
         out, ctx = self.out, self.ctx
         names = self.select(to, from_, storyboard)
         opts = Opts(audio=audio, workers=workers, keep_going=keep_going)
-        resume_cmd = resume_cmd or f"python -m copycat.produce run {ctx.pid}" + "".join(
-            f" {f}" for f, on in (("--audio", audio), ("--keep-going", keep_going), ("--force", force)) if on) + \
-            (f" --to {to}" if to else "") + (f" --from {from_}" if from_ else "")
+        resume_cmd = resume_cmd or f"python -m copycat.produce run {shlex.quote(ctx.pid)}" + "".join(
+            f" {f}" for f, on in (("--audio", audio), ("--keep-going", keep_going), ("--force", force), ("--no-preflight", not preflight),
+                                  ("--storyboard", storyboard), ("--overwrite-plan", overwrite_plan), ("--rebuild-released", rebuild_released)) if on) + \
+            (f" --to {to}" if to else "") + (f" --from {from_}" if from_ else "") + \
+            (f" --workers {workers}" if workers not in (None, "auto", 0) else "") + (f" --wait {wait:g}" if wait else "")
         if dry_run:
             return self.dry_run(names, audio, force)
         lock = FileLock(ctx.pipe / "run.lock", project=ctx.pid, stage=None)
@@ -867,14 +937,33 @@ class Pipeline:
                 out(f"[run] took over a stale lock (pid {lock.took_over.get('pid')} is gone)")
             self.state = self.load()
             ctx.state = self.state
+            if self.aside:
+                why, name = self.aside
+                bak = self.state_path.with_name(name)
+                k = 1
+                while bak.exists():
+                    bak = self.state_path.with_name(f"{name}.{k}")
+                    k += 1
+                os.replace(self.state_path, bak)
+                out(f"[run] {self.state_path} was set aside as {bak.name} ({why}): this run starts from an empty state, so every stage counts as never run")
+            if not rebuild_released and self.unadopted_release():
+                out(f"[run] REFUSED: {self.adopt_note()}")
+                return 7
             self.recover_interrupted()
             res = self.evaluate(with_cost=False)
             todo = [n for n in names if force or res[n].own != "ok"]
+            conflict = [n for n in todo if "hand-edit conflict" in res[n].notes]
+            if conflict and not overwrite_plan:
+                out(f"[run] STOP: {'; '.join(f'{n}: {res[n].reasons[0]}' for n in conflict)}.")
+                out("      Move the change into plan/plan_<sN>.py or cfg_base.json (gen.py regenerates shot_overrides.json from them), "
+                    "or pass --overwrite-plan to let gen.py replace the hand edit")
+                out(f"      resume: {resume_cmd} --overwrite-plan")
+                return 6
             if not todo:
                 out(f"[run] {ctx.pid}: everything up to date" + (f" ({', '.join(names)})" if len(names) < len(self.stages) else ""))
                 return 0
             out(f"[run] {ctx.pid}: {len(todo)} stage(s) to run: {', '.join(todo)}")
-            if preflight and not self.run_preflight(todo[0]):
+            if preflight and not self.run_preflight(todo[0], resume_cmd):
                 return 3
             failed, rc_final, n = set(), 0, len(names)
             for i, name in enumerate(names, 1):
@@ -930,8 +1019,9 @@ class Pipeline:
         finally:
             lock.release()
 
-    def run_preflight(self, first_stage) -> bool:
-        """Call the validator (copycat.preflight.run(pid, stage=...) -> {ok, counts, findings, skipped}); absent = skipped; errors block."""
+    def run_preflight(self, first_stage, resume_cmd=None) -> bool:
+        """Call the validator (copycat.preflight.run(pid, stage=...) -> {ok, counts, findings, skipped}); absent = skipped; errors block;
+        a validator that crashes is NOT a pass (--no-preflight is the explicit way round)."""
         fn = self.preflight_fn
         if fn is None:
             try:
@@ -940,22 +1030,37 @@ class Pipeline:
             except ImportError:
                 self.out("[run] preflight: skipped (copycat.preflight not available)")
                 return True
+        bypass = f"{resume_cmd or 'python -m copycat.produce run ' + self.ctx.pid} --no-preflight" if "--no-preflight" not in (resume_cmd or "") else resume_cmd
         try:
             r = fn(self.ctx.pid, stage=PREFLIGHT_STAGE.get(first_stage, first_stage)) or {}
-        except Exception as e:                                           # noqa: BLE001 - a broken validator must not hide the real problem
-            self.out(f"[run] preflight crashed ({type(e).__name__}: {e}); continuing without it")
-            return True
+        except Exception as e:                                           # noqa: BLE001
+            self.out(f"[run] preflight CRASHED ({type(e).__name__}: {e}): the validator did not finish, which is not a pass. "
+                     f"Fix the script / validator (`python -m copycat.preflight {self.ctx.pid}`), or run without it on purpose: {bypass}")
+            return False
         counts = r.get("counts") or {}
         sk = r.get("skipped")
         self.out(f"[run] preflight ({PREFLIGHT_STAGE.get(first_stage, first_stage)}): {'ok' if r.get('ok') else 'ERRORS'} "
                  f"{json.dumps(counts, sort_keys=True) if counts else ''}{f' ({len(sk)} skipped)' if isinstance(sk, (list, dict)) and sk else ''}".rstrip())
-        for f in (r.get("findings") or [])[:15]:
+        fs = [f for f in (r.get("findings") or [])]
+        live = [f for f in fs if not (isinstance(f, dict) and f.get("waived"))]
+        rank = {"error": 0, "warning": 1, "info": 2}
+        live.sort(key=lambda f: rank.get((f.get("severity") or f.get("level")) if isinstance(f, dict) else None, 3))
+        for f in live[:15]:
             if isinstance(f, dict):
-                self.out(f"        [{f.get('severity') or f.get('level') or '?'}] {f.get('message') or f.get('msg') or f}")
+                w = f.get("where") or {}
+                loc = w.get("beat") or w.get("shot") or w.get("chapter") or ""
+                code = f.get("code") or ""
+                self.out(f"        [{f.get('severity') or f.get('level') or '?'}] {code}{(' ' + str(loc)) if loc else ''}: {f.get('message') or f.get('msg') or f}")
+                if f.get("fix"):
+                    self.out(f"            fix: {f['fix']}")
             else:
                 self.out(f"        {f}")
+        if len(live) > 15:
+            self.out(f"        ... and {len(live) - 15} more: python -m copycat.preflight {self.ctx.pid}")
+        if len(live) < len(fs):
+            self.out(f"        ({len(fs) - len(live)} waived finding(s) not shown)")
         if not r.get("ok"):
-            self.out("[run] preflight found errors: fix them, or pass --no-preflight to run anyway")
+            self.out(f"[run] preflight found errors: fix them, or pass --no-preflight to run anyway: {bypass}")
             return False
         return True
 
@@ -964,6 +1069,8 @@ class Pipeline:
         res = self.evaluate(with_cost=True, audio=audio)
         todo = [n for n in names if force or res[n].own != "ok"]
         out(f"[dry-run] {self.ctx.pid}: {len(todo)} of {len(names)} stage(s) would run")
+        if self.unadopted_release():
+            out(f"[dry-run] `run` would REFUSE: {self.adopt_note()}")
         rc = 0
         for n in names:
             S = res[n]
@@ -1037,8 +1144,11 @@ class Pipeline:
             outs = st.outputs(ctx)
             ctx.memo.clear()
             problem = None
+            cp = st.commit(ctx, rc == 0) if st.commit else None
             if rc != 0:
                 problem = f"exit {rc}"
+            elif cp:
+                problem = cp
             else:
                 gone = [k for k, p in outs.items() if k not in st.cleanable and not Path(p).exists()]
                 if gone:
@@ -1123,7 +1233,9 @@ def _franchise_paths(ctx):
         from . import franchise as F
         fr = F.for_project(ctx.pid) if ctx.root == ROOT else F.load((_read(ctx.script) or {}).get("franchise", F.DEFAULT))
         return ctx.root / fr["cast_config"], ctx.root / fr["vault_dir"] / "vault.json"
-    except Exception:                                                    # noqa: BLE001
+    except Exception as e:                                               # noqa: BLE001
+        warn_once(f"{ctx.pid}: cannot read the franchise registry ({type(e).__name__}: {e}); the cast config and vault.json are NOT part of the audio / map / qa "
+                  f"fingerprints, so a change to them will not show as stale")
         return None, None
 
 
@@ -1138,12 +1250,25 @@ def _mod_code(*entries):
     return f
 
 
+def _timebase_switch(ctx) -> str:
+    """The project's `_config.timebase` as audio_drama / the mapper read it (shot_overrides.json, curation.json, mapper_config.json): the audio engine
+    snaps its timeline to frames when it says "shot".  Only this switch is fingerprinted (not the rest of shot_overrides.json, which `plan` regenerates)."""
+    vals = []
+    for n in ("shot_overrides.json", "curation.json", "mapper_config.json"):
+        d = _read(ctx.proj / n)
+        d = d if isinstance(d, dict) else {}
+        cfg = d.get("_config") if isinstance(d.get("_config"), dict) else {}
+        vals.append(f"{n}={cfg.get('timebase', d.get('timebase'))}")
+    return "; ".join(vals)
+
+
 def _audio_inputs(ctx):
     cast, _v = _franchise_paths(ctx)
     d = {"script.json": ctx.script}
     if cast:
         d["cast config"] = cast
     d["voicecast.json"] = ctx.proj / "voicecast.json"
+    d["timebase switch"] = _timebase_switch(ctx)
     return d
 
 
@@ -1210,7 +1335,8 @@ def _words_cost(ctx, S):
         try:
             from . import words
             keyf = words.beat_key
-        except Exception:                                               # noqa: BLE001
+        except (ImportError, AttributeError) as e:
+            warn_once(f"words.beat_key is unavailable ({e}); every beat is counted as needing alignment in the cost estimate")
             keyf = lambda b: None                                        # noqa: E731
         todo = [b for b in timing["beats"] if old.get(b["id"], {}).get("key") != keyf(b)]
         first = todo[0]["id"] if todo else None
@@ -1342,8 +1468,25 @@ def _mux_inputs(ctx):
     return {"render": (ctx.rec("render") or {}).get("fingerprint"), "audio": _audio_master_digest(ctx)}
 
 
+def _plan_reads(ctx) -> set:
+    """Which of script.json / timing.json / words.json the project's plan generators mention (plan/**/*.py): those are inputs of the plan stage."""
+    d = ctx.proj / "plan"
+    text = ""
+    if d.is_dir():
+        for f in sorted(d.rglob("*.py")):
+            with contextlib.suppress(OSError):
+                text += f.read_text(encoding="utf-8", errors="replace")
+    return {n for n in ("script.json", "timing.json", "words.json") if n in text}
+
+
 def _qa_inputs(ctx):
-    return {"master.mp4": ctx.rel / "master.mp4", "edit.json": ctx.proj / "edit.json", "timing.json": ctx.audio / "timing.json"}
+    _cast, vault = _franchise_paths(ctx)
+    d = {"master.mp4": ctx.rel / "master.mp4", "edit.json": ctx.proj / "edit.json", "timing.json": ctx.audio / "timing.json", "script.json": ctx.script,
+         "shot_overrides.json": ctx.proj / "shot_overrides.json", "whitelist.json": ctx.proj / "whitelist.json",
+         "voice_report.json": ctx.audio / "voice_report.json", "episode1_timeline_audio.json": ctx.proj / "episode1_timeline_audio.json"}
+    if vault:
+        d["vault.json"] = vault
+    return d
 
 
 def _qa_eta(ctx, c):
@@ -1370,7 +1513,7 @@ def project_stages(ctx: Ctx) -> list:
               code=_mod_code("audio_drama.py"), config=lambda c: {"engine": "fish"},
               outputs=lambda c: {"timing.json": c.audio / "timing.json", "loudness.json": c.audio / "loudness.json", "master.wav": c.audio / "master.wav",
                                  "episode1_beats.json": c.proj / "episode1_beats.json"},
-              cleanable=("master.wav",), cmd=lambda c, o: [PY, "-m", "copycat.audio_drama", c.pid, "--engine", "fish"], costs_money=True, heavy=True,
+              cleanable=("master.wav",), cmd=lambda c, o: [PY, "-m", "copycat.audio_drama", c.pid, "--engine", "fish"] + ([] if o.audio else ["--fish-offline"]), costs_money=True, heavy=True,
               explain={"script.json": _explain_script}, cost=_audio_cost, gate=_audio_gate, on_ok=_snap_script),
         Stage("words", "word alignment for kinetic captions", needs=("audio",),
               inputs=lambda c: {"timing.json": c.audio / "timing.json", "episode1_beats.json": c.proj / "episode1_beats.json"},
@@ -1378,8 +1521,19 @@ def project_stages(ctx: Ctx) -> list:
               cmd=lambda c, o: [PY, "-m", "copycat.words", c.pid], heavy=True, cost=_words_cost, eta=_words_eta),
     ]
     if has_plan:
-        stages.append(Stage("plan", "picture plan -> shot_overrides.json (plan/gen.py)",
-                            inputs=lambda c: {"plan/": c.proj / "plan", "whitelist.json": c.proj / "whitelist.json"}, optional_inputs=("whitelist.json",),
+        reads = _plan_reads(ctx)
+
+        def plan_inputs(c):
+            d = {"plan/": c.proj / "plan", "whitelist.json": c.proj / "whitelist.json"}
+            if "script.json" in reads:
+                d["script.json"] = c.script
+            if "timing.json" in reads:
+                d["timing.json"] = c.audio / "timing.json"
+            if "words.json" in reads:
+                d["words.json"] = c.audio / "words.json"
+            return d
+        stages.append(Stage("plan", "picture plan -> shot_overrides.json (plan/gen.py)", needs=(("audio",) if reads & {"timing.json", "words.json"} else ()) + (("words",) if "words.json" in reads else ()),
+                            inputs=plan_inputs, optional_inputs=("whitelist.json",),
                             outputs=lambda c: {"shot_overrides.json": c.proj / "shot_overrides.json"}, watch_outputs=True,
                             cmd=lambda c, o: [PY, str(c.proj / "plan" / "gen.py")]))
     map_needs = ("audio", "plan") if has_plan else ("audio",)
@@ -1418,6 +1572,7 @@ def project_stages(ctx: Ctx) -> list:
               cmd=lambda c, o: [PY, "-m", "copycat.compositor", c.pid, "--crf", str(o.crf), "--mux", "--workers", _workers_arg(c, o)],
               eta=lambda c, cost: FALLBACK_MUX_S),
         Stage("qa", "qa_verify gates on the real master", needs=("mux",), inputs=_qa_inputs, code=_mod_code("qa_verify.py"),
+              optional_inputs=("shot_overrides.json", "whitelist.json", "voice_report.json", "episode1_timeline_audio.json"),
               outputs=lambda c: {"qa_report.json": c.rel / "qa_report.json"}, cmd=lambda c, o: [PY, "-m", "copycat.qa_verify", c.pid],
               heavy=True, eta=_qa_eta, satisfied=lambda c, r: (qa_passed(c), "qa_report.json does not say pass")),
     ]
@@ -1475,6 +1630,20 @@ def film_stages(ctx: Ctx, segs: list, out_dir: Path, intro="The Promise") -> lis
             return False, f"full_movie_1080p.mp4 is {fmt_b(f.stat().st_size)}, over the {fmt_b(MAX_ENCODE_BYTES)} delivery limit"
         return True, ""
 
+    enc_final, enc_tmp = out_dir / "full_movie_1080p.mp4", out_dir / "full_movie_1080p.tmp.mp4"
+
+    def encode_commit(c, ran_ok):
+        """The encode writes to a temp name; the delivered film is replaced only by a finished encode under the size limit."""
+        if not enc_tmp.exists():
+            return None
+        size = enc_tmp.stat().st_size
+        if not ran_ok or size >= MAX_ENCODE_BYTES:
+            enc_tmp.unlink()
+            return (None if not ran_ok else f"finished but its result does not hold: the encode is {fmt_b(size)}, over the {fmt_b(MAX_ENCODE_BYTES)} delivery limit "
+                                            f"(the existing full_movie_1080p.mp4 was not touched)")
+        os.replace(enc_tmp, enc_final)
+        return None
+
     return [
         Stage("join", "copycat.join: stream-copy the masters, merged srt, chapters, verification", inputs=join_inputs,
               code=_mod_code("join.py"), config=lambda c: {"intro": intro, "segments": segs},
@@ -1483,19 +1652,32 @@ def film_stages(ctx: Ctx, segs: list, out_dir: Path, intro="The Promise") -> lis
         Stage("encode", "delivery encode (ffmpeg, under 400 MiB)", needs=("join",), inputs=lambda c: {"join": (c.rec("join") or {}).get("fingerprint")},
               config=lambda c: {"args": ENCODE_ARGS}, outputs=lambda c: {"full_movie_1080p.mp4": out_dir / "full_movie_1080p.mp4"}, heavy=True,
               cmd=lambda c, o: ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-stats", "-i", str(out_dir / "master.mp4"), "-map", "0:v", "-map", "0:a",
-                                *ENCODE_ARGS, str(out_dir / "full_movie_1080p.mp4")],
-              satisfied=encode_check),
+                                *ENCODE_ARGS, str(enc_tmp)],
+              satisfied=encode_check, commit=encode_commit),
     ]
 
 
 # ------------------------------------------------------------------------------------------------ verify / clean / disk / recover
+def manifest_keep(ctx: Ctx):
+    """(set of segment keys the manifests of this project use, None) or (None, why): None keys = the manifests cannot say which segments are in use
+    (the current one is missing or any is unreadable), so nothing may be called an orphan or deleted."""
+    keep = set()
+    cur = ctx.video / "picture_manifest.json"
+    if not cur.exists():
+        return None, f"no current manifest ({cur.name} absent: the render was interrupted before it wrote one, or the video cache was cleaned)"
+    for m in sorted(ctx.video.glob("*_manifest*.json")):
+        d = read_json(m, None)
+        try:
+            keep |= {s["key"] for s in d["segments"]}
+        except (TypeError, KeyError):
+            return None, f"{m.name} is unreadable or malformed"
+    return keep, None
+
+
 def verify(pid, deep=False, root=ROOT, out=print, count_packets=None) -> int:
     ctx = Ctx(pid, root)
     seg = ctx.video / "seg"
-    mans = sorted(ctx.video.glob("*_manifest*.json")) if ctx.video.is_dir() else []
-    keep = set()
-    for m in mans:
-        keep |= {s["key"] for s in (read_json(m, {}) or {}).get("segments", [])}
+    keep, nokeep = manifest_keep(ctx)
     cur = _manifest(ctx)
     rc_ = 0
     if cur is None:
@@ -1512,19 +1694,31 @@ def verify(pid, deep=False, root=ROOT, out=print, count_packets=None) -> int:
             rc_ = 1
             out(f"  fix: python -m copycat.produce run {pid}   (invalid segments are discarded and re-rendered; valid ones are kept)")
     if seg.is_dir():
-        orphans = [p for p in seg.iterdir() if p.name.split(".")[0] not in keep and ".part" not in p.name and not p.name.endswith(".tmp")]
+        orphans = [p for p in seg.iterdir() if p.name.split(".")[0] not in keep and ".part" not in p.name and not p.name.endswith(".tmp")] if keep is not None else []
         parts = [p for p in seg.iterdir() if ".part" in p.name or p.name.endswith(".tmp")]
+        if keep is None:
+            out(f"  cannot tell which segments are orphans: {nokeep}. They are all kept (`produce clean` never deletes segments in that case)")
         if orphans:
             out(f"  orphans (no manifest uses them): {len(orphans)} files, {fmt_b(sum(p.stat().st_size for p in orphans))}  -> `produce clean {pid}`")
         if parts:
             out(f"  partial files (.part/.tmp): {len(parts)}, {fmt_b(sum(p.stat().st_size for p in parts))}  -> `produce clean {pid}`")
-        if not orphans and not parts:
+        if not orphans and not parts and keep is not None:
             out("  no orphan or partial files")
     return rc_
 
 
 def _is_project(root, name):
     return (Path(root) / "copycat/projects" / name).is_dir()
+
+
+def project_id_problem(pid, root=ROOT) -> str | None:
+    """None when `pid` names exactly one existing directory directly under copycat/projects/ (not '', '.', '..', nor anything with a separator)."""
+    if not isinstance(pid, str) or not pid or pid in (".", "..") or "/" in pid or "\\" in pid or "\0" in pid:
+        return f"{pid!r} is not a project id (one directory name under copycat/projects/)"
+    d = Path(root) / "copycat/projects" / pid
+    if not d.is_dir() or d.is_symlink() or d.resolve().parent != (Path(root) / "copycat/projects").resolve():
+        return f"{pid!r} is not a directory of copycat/projects/"
+    return None
 
 
 def _inside(path: Path, base: Path) -> bool:
@@ -1540,18 +1734,25 @@ def _gc_plan(ctx: Ctx, min_age_s=60.0) -> list:
     seg = ctx.video / "seg"
     if not seg.is_dir():
         return []
-    keep = set()
-    for m in ctx.video.glob("*_manifest*.json"):
-        keep |= {s["key"] for s in (read_json(m, {}) or {}).get("segments", [])}
+    keep, nokeep = manifest_keep(ctx)
     now, out = time.time(), []
     for p in seg.iterdir():
         stem = p.name.split(".")[0]
-        if stem in keep and ".part" not in p.name:
+        if keep is None:                                                 # cannot tell what is in use: only partial files may go
+            if ".part" not in p.name:
+                continue
+        elif stem in keep and ".part" not in p.name:
             continue
         with contextlib.suppress(OSError):
             if now - p.stat().st_mtime >= min_age_s:
                 out.append(p)
     return out
+
+
+def _accepted_is_current(ctx: Ctx) -> bool:
+    """render, mux and qa are recorded `ok` for the CURRENT fingerprints (so the release master on disk is what the current inputs produce)."""
+    pl = Pipeline(ctx, project_stages(ctx), out=lambda *_: None)
+    return all(pl.eval_stage(pl.by_name[n]).own == "ok" for n in ("render", "mux", "qa") if n in pl.by_name)
 
 
 def clean_plan(ctx: Ctx, accepted=False, now=None) -> list:
@@ -1560,7 +1761,12 @@ def clean_plan(ctx: Ctx, accepted=False, now=None) -> list:
     items = []
     seg = ctx.video / "seg"
     g = _gc_plan(ctx)
-    items.append(dict(item="orphan / stale-generation segments (gc_segments)", paths=g, bytes=sum(tree_size(p) for p in g), kind="gc"))
+    keep, nokeep = manifest_keep(ctx) if seg.is_dir() else (set(), None)
+    if keep is None:
+        items.append(dict(item="orphan / stale-generation segments (gc_segments)", paths=g, bytes=sum(tree_size(p) for p in g), kind="rm",
+                          note=None if g else f"kept: {nokeep}; every segment is kept", partial_only=True))
+    else:
+        items.append(dict(item="orphan / stale-generation segments (gc_segments)", paths=g, bytes=sum(tree_size(p) for p in g), kind="gc"))
     parts = []
     if ctx.build.is_dir():
         for dp, dn, fn in os.walk(ctx.build, followlinks=False):
@@ -1588,7 +1794,10 @@ def clean_plan(ctx: Ctx, accepted=False, now=None) -> list:
         why = None
         if not ok:
             why = "skipped: no release master with a passing qa_report.json"
-        else:
+        elif not _accepted_is_current(ctx):
+            ok = False
+            why = "skipped: the release master is not the current build (render, mux and qa are not all recorded ok for the current inputs): a newer revision keeps its cache"
+        if ok:
             if ctx.video.exists():
                 acc.append(ctx.video)
             if (ctx.audio / "master.wav").exists():
@@ -1598,7 +1807,7 @@ def clean_plan(ctx: Ctx, accepted=False, now=None) -> list:
 
 
 def project_busy(ctx: Ctx, rendering=None) -> str | None:
-    lk = read_json(ctx.pipe / "run.lock")
+    lk = read_json(ctx.pipe / "run.lock", quiet=True)
     if lk and lk.get("pid") != os.getpid() and pid_alive(lk.get("pid"), lk.get("start_ticks")):
         return f"a pipeline run is active (pid {lk['pid']})"
     if ctx.pid in other_renders(ctx.root, rendering):
@@ -1608,6 +1817,11 @@ def project_busy(ctx: Ctx, rendering=None) -> str | None:
 
 def clean(pid=None, all_=False, dry_run=False, accepted=False, root=ROOT, out=print, rendering=None, gc=None) -> int:
     root = Path(root)
+    if pid:
+        bad = project_id_problem(pid, root)
+        if bad:
+            out(f"[clean] REFUSED: {bad}")
+            return 2
     pids = [pid] if pid else sorted(p.name for p in (root / "build/copycat").iterdir() if p.is_dir() and _is_project(root, p.name)) if (root / "build/copycat").is_dir() else []
     if not pids:
         out("[clean] nothing to clean")
@@ -1626,9 +1840,11 @@ def clean(pid=None, all_=False, dry_run=False, accepted=False, root=ROOT, out=pr
         out(f"[clean] {p}" + ("  (dry run)" if dry_run else ""))
         for it in items:
             freed = 0
-            if it.get("note"):
+            if it.get("note") and not it["paths"]:
                 out(f"    {it['item']:<56} {it['note']}")
                 continue
+            if it.get("partial_only") and it["paths"]:
+                out(f"    {it['item']:<56} (manifest missing or unreadable: only partial files are removed, every segment is kept)")
             if not dry_run and it["paths"]:
                 if it["kind"] == "gc":
                     before = sum(tree_size(x) for x in it["paths"])
@@ -1693,7 +1909,7 @@ def recover(pid, root=ROOT, out=print, probe=None, rendering=None) -> int:
     ctx = pl.ctx
     out(f"[recover] {pid}")
     findings, nxt = [], None
-    lk = read_json(ctx.pipe / "run.lock")
+    lk = read_json(ctx.pipe / "run.lock", quiet=True)
     if lk:
         if pid_alive(lk.get("pid"), lk.get("start_ticks")):
             out(f"  - a run is ACTIVE: pid {lk['pid']}, stage {lk.get('stage')}. Wait for it (logs: {ctx.pipe / 'logs'}).")
@@ -1728,6 +1944,9 @@ def recover(pid, root=ROOT, out=print, probe=None, rendering=None) -> int:
     if nxt is None:
         todo = [n for n, S in res.items() if S.status != "ok" and not pl.by_name[n].optional]
         nxt = (f"python -m copycat.produce run {pid}" + (" --audio" if gated else "")) if todo else None
+        if pl.unadopted_release():
+            findings.append(pl.adopt_note())
+            nxt = f"python -m copycat.produce adopt {pid}"
     for f in findings:
         out(f"  - {f}")
     if not findings:
@@ -1738,7 +1957,7 @@ def recover(pid, root=ROOT, out=print, probe=None, rendering=None) -> int:
 
 # ------------------------------------------------------------------------------------------------ film commands
 def film(prefix, action="plan", join=False, encode=False, audio=False, dry_run=False, keep_going=False, intro="The Promise", out_dir=None,
-         preflight=True, wait=0.0, root=ROOT, out=print, as_json=False, why=False, pipeline_factory=None) -> int:
+         preflight=True, wait=0.0, root=ROOT, out=print, as_json=False, why=False, pipeline_factory=None, overwrite_plan=False, rebuild_released=False) -> int:
     root = Path(root)
     segs = film_segments(prefix, root)
     if not segs:
@@ -1772,12 +1991,14 @@ def film(prefix, action="plan", join=False, encode=False, audio=False, dry_run=F
     rcs = []
     # pass 1: every segment's cheap + audio stages up to the mapper (they may be prepared ahead); pass 2: renders, one at a time
     for s in segs:
-        rc_ = mk(s).run(to="map", audio=audio, dry_run=dry_run, keep_going=keep_going, preflight=preflight, wait=wait)
+        rc_ = mk(s).run(to="map", audio=audio, dry_run=dry_run, keep_going=keep_going, preflight=preflight, wait=wait,
+                        overwrite_plan=overwrite_plan, rebuild_released=rebuild_released)
         rcs.append(rc_)
         if rc_ and not keep_going:
             return rc_
     for s in segs:
-        rc_ = mk(s).run(audio=audio, dry_run=dry_run, keep_going=keep_going, preflight=False, wait=wait)
+        rc_ = mk(s).run(audio=audio, dry_run=dry_run, keep_going=keep_going, preflight=False, wait=wait,
+                        overwrite_plan=overwrite_plan, rebuild_released=rebuild_released)
         rcs.append(rc_)
         if rc_ and not keep_going:
             return rc_
@@ -1786,7 +2007,8 @@ def film(prefix, action="plan", join=False, encode=False, audio=False, dry_run=F
         return max(rcs)
     if join or encode:
         return fpl.run(to="encode" if encode else "join", dry_run=dry_run, keep_going=keep_going, preflight=False, wait=wait,
-                       resume_cmd=f"python -m copycat.produce film {prefix} run --join" + (" --encode" if encode else ""))
+                       resume_cmd=f"python -m copycat.produce film {prefix} run --join" + (" --encode" if encode else "") + (" --audio" if audio else "")
+                       + (" --keep-going" if keep_going else "") + (" --no-preflight" if not preflight else "") + (f" --wait {wait:g}" if wait else ""))
     return 0
 
 
@@ -1824,6 +2046,8 @@ def main(argv=None) -> int:
         ap.add_argument("--dry-run", action="store_true")
         ap.add_argument("--keep-going", action="store_true")
         ap.add_argument("--no-preflight", action="store_true")
+        ap.add_argument("--overwrite-plan", action="store_true", help="let plan/gen.py overwrite a shot_overrides.json that was edited by hand")
+        ap.add_argument("--rebuild-released", action="store_true", help="rebuild a project whose release master passed QA but that has no pipeline state (see `adopt`)")
         ap.add_argument("--wait", type=float, default=0.0, help="seconds to wait for another heavy job instead of stopping")
     if cmd == "run":
         ap.add_argument("--to")
@@ -1834,6 +2058,11 @@ def main(argv=None) -> int:
     if cmd == "verify":
         ap.add_argument("--deep", action="store_true", help="ffprobe packet counts of every segment")
     a = ap.parse_args(argv)
+    if cmd in ("plan", "run", "verify", "recover", "adopt"):
+        bad = project_id_problem(a.project)
+        if bad:
+            print(f"[{cmd}] REFUSED: {bad}", file=sys.stderr)
+            return 2
     if cmd == "plan":
         pl = load_pipeline(a.project)
         res = pl.evaluate(with_cost=True)
@@ -1842,15 +2071,18 @@ def main(argv=None) -> int:
         else:
             print(pl.plan_text(res, a.why))
             nxt = pl.next_command(res)
+            if pl.unadopted_release():
+                print(f"note: {pl.adopt_note()}")
             print(f"next: {nxt}" if nxt else "next: nothing to do")
         return 0
     if cmd == "run":
         return load_pipeline(a.project).run(a.to, a.from_, a.audio, a.dry_run, a.keep_going, a.force, not a.no_preflight, a.storyboard, a.wait,
-                                            a.workers)
+                                            a.workers, overwrite_plan=a.overwrite_plan, rebuild_released=a.rebuild_released)
     if cmd == "film":
         return film(a.project, a.action, a.join or a.encode, a.encode, getattr(a, "audio", False), getattr(a, "dry_run", False),
                     getattr(a, "keep_going", False), a.intro_title, a.out, not getattr(a, "no_preflight", False), getattr(a, "wait", 0.0),
-                    as_json=a.json, why=a.why)
+                    as_json=a.json, why=a.why, overwrite_plan=getattr(a, "overwrite_plan", False),
+                    rebuild_released=getattr(a, "rebuild_released", False))
     if cmd == "verify":
         return verify(a.project, a.deep)
     if cmd == "clean":

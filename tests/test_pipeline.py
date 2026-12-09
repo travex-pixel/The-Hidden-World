@@ -320,12 +320,13 @@ def test_preflight_absent_errors_and_bypass(fake):
     t = fake.pipeline(preflight=lambda pid, stage=None: {"ok": False, "counts": {"error": 1}, "findings": [{"severity": "error", "message": "no cast for X"}]})
     assert t.run() == 3 and fake.calls == [] and "no cast for X" in fake.text()
     assert fake.pipeline(preflight=lambda pid, stage=None: {"ok": False}).run(preflight=False) == 0
-    # a preflight that blows up must not hide the build
+    # a preflight that blows up is NOT a pass: the run stops, and --no-preflight is the explicit way round
     def boom(pid, stage=None):
         raise RuntimeError("bad validator")
     f2 = Fake(fake.root / "x")
     (f2.root / "x").mkdir(exist_ok=True)
-    assert f2.pipeline(preflight=boom).run() == 0 and "preflight crashed" in f2.text()
+    assert f2.pipeline(preflight=boom).run() == 3 and "preflight CRASHED" in f2.text() and f2.calls == []
+    assert f2.pipeline(preflight=boom).run(preflight=False) == 0
 
 
 def test_preflight_gets_first_stage_to_run(fake):
@@ -548,7 +549,8 @@ def test_clean_default_removes_only_safe_things(clean_root):
     assert "reclaimed" in "\n".join(out)
 
 
-def test_clean_accepted_needs_a_passing_release(clean_root):
+def test_clean_accepted_needs_a_passing_release(clean_root, monkeypatch):
+    monkeypatch.setattr(P, "_accepted_is_current", lambda ctx: True)                         # render / mux / qa recorded ok for the current inputs
     P.clean("p1", accepted=True, root=clean_root, out=[].append, rendering=lambda: {})
     b = clean_root / "build/copycat/p1"
     assert not (b / "video").exists() and not (b / "audio/master.wav").exists()

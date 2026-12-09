@@ -88,7 +88,8 @@ def plan_jobs(pid, preview=False, captions=True, crf=PROD_CRF):
     C.apply_franchise(pid)
     vault = C.load_vault_index(pid)
     from .render_farm import SegmentStore
-    store = SegmentStore(ROOT / f"build/copycat/{pid}/video/seg")
+    store = SegmentStore.__new__(SegmentStore)                           # SegmentStore() creates its directory: planning / dry runs must write nothing
+    store.dir = ROOT / f"build/copycat/{pid}/video/seg"
     jobs, total = C.build_jobs(edit, W, H, store.dir, vault, None, None, captions)
     return C.segment_jobs(jobs), store, edit
 

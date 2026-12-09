@@ -96,13 +96,20 @@ def load_script(pid: str) -> dict:
     return json.loads(script_path(pid).read_text(encoding="utf-8"))
 
 
-def load_handover(pid: str):
+class HandoverError(ValueError):
+    pass
+
+
+def load_handover(pid: str, strict: bool = False):
+    """The parsed handover.json; None when absent.  An unparsable file is also None, unless `strict` (then HandoverError: never mistake it for 'no handover')."""
     p = handover_path(pid)
     if not p.exists():
         return None
     try:
         return json.loads(p.read_text(encoding="utf-8"))
-    except ValueError:
+    except ValueError as e:
+        if strict:
+            raise HandoverError(f"{p} is not valid JSON ({e}); fix the syntax by hand: `handover build` will not overwrite a file it cannot read (the curated story block lives there)") from e
         return None
 
 
@@ -251,7 +258,7 @@ def story_template() -> dict:
 def build(pid: str, write: bool = True) -> dict:
     """Create / refresh handover.json.  The `story` block is kept exactly as it is once present."""
     script = load_script(pid)
-    old = load_handover(pid) or {}
+    old = load_handover(pid, strict=True) or {}
     doc = {"auto": summarize(pid, script), "story": old.get("story") if isinstance(old.get("story"), dict) else story_template()}
     if write:
         handover_path(pid).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -286,11 +293,17 @@ def check_ex(pid: str):
                         f"{pid}: script.json not found", "CONTRACT section 1", "create the segment script first")], S
     script = load_script(pid)
     cur = summarize(pid, script)
-    own = load_handover(pid)
     hv = f"copycat/projects/{pid}/handover.json"
+    try:
+        own = load_handover(pid, strict=True)
+    except HandoverError as e:
+        own = None
+        F.append(finding("HANDOVER_INVALID", "error", stage, {"file": hv}, f"{pid}: handover.json cannot be read: {e}", RULE_HANDOVER,
+                         f"fix the JSON syntax of {hv} by hand (do not run `handover build` over it: it refuses, the curated story block would be lost)"))
     if own is None:
-        F.append(finding("HANDOVER_MISSING", "info", stage, {"file": hv}, f"{pid} has no handover.json yet",
-                         RULE_HANDOVER, f"when the segment is final: python -m copycat.handover build {pid}"))
+        if not F:
+            F.append(finding("HANDOVER_MISSING", "info", stage, {"file": hv}, f"{pid} has no handover.json yet",
+                             RULE_HANDOVER, f"when the segment is final: python -m copycat.handover build {pid}"))
     else:
         h = (own.get("auto") or {}).get("script_hash")
         if h != cur["script_hash"]:
@@ -521,7 +534,11 @@ def main(argv=None) -> int:
         sub.add_parser(n).add_argument("project" if n != "film" else "prefix")
     a = ap.parse_args(argv)
     if a.cmd == "build":
-        doc = build(a.project)
+        try:
+            doc = build(a.project)
+        except HandoverError as e:
+            print(f"ERROR: {e}", file=sys.stderr)
+            return 1
         size = handover_path(a.project).stat().st_size
         print(f"wrote {handover_path(a.project).relative_to(ROOT)} ({size} bytes; story curated: {doc['story'].get('curated')})")
         if size > TARGET_BYTES:

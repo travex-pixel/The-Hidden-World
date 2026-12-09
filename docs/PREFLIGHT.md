@@ -19,7 +19,8 @@ A check whose input does not exist yet (no `timing.json`, no `edit.json`, no bri
 
 | stage | code | severity | what it means (source of the rule) |
 |---|---|---|---|
-| script | `SCRIPT_MISSING` `SCRIPT_JSON` | error | no script / invalid JSON |
+| script | `SCRIPT_MISSING` `SCRIPT_JSON` | error | no script / invalid JSON / not a JSON object (`null`, a list) |
+| script | `SCRIPT_SHAPE` | error | a value of the wrong type (chapters / beats not lists, a beat that is not an object, text or speaker not a string, a lone surrogate, a non-numeric `pause_after_ms` / `card_seconds` / `target_wpm`, a list as `franchise` or `spike`); the other checks are not run until it is fixed |
 | script | `ID_MISMATCH` `PART_MISMATCH` `SEGMENT_MISMATCH` | error | `id` / `part` / `segment` disagree with the folder name (`<film>[-pN]-sK`) |
 | script | `META_KEY_MISSING` `CHAPTER_KEY_MISSING` `BEAT_KEY_MISSING` | error | key missing (CONTRACT section 1 + PROMPT.md Stage 3); `part >= 2` also needs `registers`, `targets`; `part >= 3` also `beast` |
 | script | `DOMAIN_MISMATCH` `FRANCHISE_UNKNOWN` | error | domain differs from `config/franchises/<f>.json` |
@@ -38,6 +39,7 @@ A check whose input does not exist yet (no `timing.json`, no `edit.json`, no bri
 | script | `METADATA_CONFLICT` `FILM_SEGMENT_GAP` `FILM_PREFIX` | error/warning | title / part / franchise / domain differ between segments of a film |
 | script | `HANDOVER_COUNTER_START` | error | segment starts its counter somewhere other than where the previous one ended |
 | script | `HANDOVER_STALE` | error | `handover.json` no longer matches `script.json` (hash) |
+| script | `HANDOVER_INVALID` | error | `handover.json` exists but is not valid JSON; fix the syntax by hand (`handover build` refuses to overwrite it) |
 | script | `HANDOVER_DEAD_SPEAKS` | error | a speaker under `story.dead` speaks without a `flashback` / `dream` / `flash_forward` beat marker or a `story.dead_may_speak` entry |
 | script | `HANDOVER_PREV_MISSING` `HANDOVER_PREV_STALE` | warning | previous segment has no handover.json / its handover is stale |
 | script | `HANDOVER_MISSING` `HANDOVER_COUNTER_OK` `HANDOVER_DEAD_EXEMPT` `HANDOVER_NEW_SPEAKER` `HANDOVER_LOOPS_CARRIED` `HANDOVER_HOOK` `HANDOVER_NOT_CURATED` | info | the handover facts a writer should read (previous hook next to this opening, new speakers, loops carried) |
@@ -51,7 +53,7 @@ A check whose input does not exist yet (no `timing.json`, no `edit.json`, no bri
 | picture | `EDIT_START` `EDIT_GAP` `EDIT_OVERLAP` `EDIT_DURATION` `EDIT_SHOT_ID_DUP` `EDIT_END_MISMATCH` `EDIT_AUDIO_MISMATCH` `EDIT_CAPTION_RANGE` `EDIT_EMPTY` | error | shots must be contiguous, positive, cover [0, duration]; last shot end == audio duration within one frame; captions inside the programme |
 | picture | `EDIT_BEAT_UNKNOWN` `SHOT_TOO_LONG` | warning | edit points at a beat the script lacks (stale edit); a shot over 12 s |
 | picture | `SCOREBOARD_EVENTS` `SCOREBOARD_SPEC` | error/warning | `edit.json scoreboard` events differ from the script's counter beats; `start_years` disagrees between the spec, `plan/cfg_base.json` and the edit |
-| any | `VALIDATOR_CRASH` | error | `script_tools` crashed on the script's shape |
+| any | `VALIDATOR_CRASH` | error | a check crashed on the script's shape; the finding names the check and, when known, the beat it was processing. Never waivable; `produce run` treats a crashing validator as a failure, not a pass |
 
 Checks use the scoreboard spec of `shot_overrides.json` `_config.scoreboard` (what the mapper reads), else `plan/cfg_base.json`.
 
@@ -67,14 +69,15 @@ Loop: send the writer message, receive the new script, `python -m copycat.prefli
 `python -m copycat.handover build <p>` writes `copycat/projects/<p>/handover.json` (about 2-4 KB): `auto` (mechanical: id, film, part, segment, title, duration,
 beats, counter `{label,start,end,ticks,mode}`, speakers with line counts, new speakers, `last_beats` (3, verbatim), `open_loops`, chapters, `script_hash`) and
 `story` (curated: `alive`, `dead`, `dead_may_speak {NAME: reason}`, `changed_from_original`, `locations`, `promises`, `running_jokes`, `notes`, `curated`).
-`build` creates `story` as an empty template with `"curated": false` and never overwrites it afterwards. Build again whenever the script changes (preflight reports `HANDOVER_STALE`).
+`build` creates `story` as an empty template with `"curated": false` and never overwrites it afterwards; on a `handover.json` it cannot parse it stops with an error and leaves the file alone. Build again whenever the script changes (preflight reports `HANDOVER_STALE`).
 `python -m copycat.handover check <p>` compares with the previous segment (same prefix, segment - 1; segment 1 -> the last segment of the previous part).
 A dead character may speak when the beat has a truthy `flashback`, `dream` or `flash_forward` key (the shipped scripts only use `flash_forward`) or the name has a
 `dead_may_speak` reason (then the finding is `info`). `python -m copycat.handover film <prefix>` writes `copycat/films/<prefix>.handover.md` and `.json`:
 counter ledger per segment, who is alive, the final hook, open loops, cast with pinned voices, chapters.
 
 ## Waivers (`copycat/projects/<p>/preflight_waivers.json`)
-`{"waivers": [{"code", "where": "<beat|shot|chapter>" or "*", "reason", "by", "date"}]}` (a bare list also works). A matching error or warning is still printed,
+`{"waivers": [{"code", "where": "<beat|shot|chapter>" or "*", "reason", "by", "date"}]}` (a bare list also works). `where` is required (an entry without it is a
+`WAIVER_INVALID` warning and waives nothing); `SCRIPT_MISSING`, `SCRIPT_JSON`, `SCRIPT_SHAPE` and `VALIDATOR_CRASH` (nothing was validated) cannot be waived. A matching error or warning is still printed,
 marked `WAIVED` with its reason, and listed under `waived` in `--json`; it does not count in `errors` / `warnings` and does not fail the exit code
 (`counts.waived`, summary `waived=N`). A waiver that matches nothing is a `WAIVER_UNUSED` warning, so stale ones get cleaned up. The tool never writes waivers;
 a person adds them, with the measured value against the limit in the reason.

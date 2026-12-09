@@ -89,13 +89,25 @@ def cache_path(beat_id: str, key: str) -> Path:
     return CACHE_DIR / f"{beat_id}_{key[:12]}.mp3"
 
 
+def _probe_once(path: Path) -> float:
+    """Duration in seconds; 0.0 when ffprobe ran and found no readable audio (a corrupt / truncated clip).  Raises when ffprobe could NOT run
+    (timeout on a saturated box, no ffprobe binary): that says nothing about the clip."""
+    p = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
+                       capture_output=True, text=True, timeout=30)
+    try:
+        return float(p.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
 def ffprobe_duration(path: Path) -> float:
     try:
-        p = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
-                           capture_output=True, text=True, timeout=30)
-        return float(p.stdout.strip())
+        return _probe_once(path)
     except Exception:
         return 0.0
+
+
+PROBE_RETRY_PAUSES_S = (0.5, 1.5)
 
 
 def strip_cues(text: str) -> str:
@@ -167,6 +179,35 @@ class FishError(RuntimeError):
         self.msg = msg
 
 
+class FishOffline(RuntimeError):
+    """The API is switched off (COPYCAT_FISH_OFFLINE=1, set by `produce run` without --audio) and a clip is not in the cache, or the cache cannot be read."""
+    status = 0
+
+
+def offline() -> bool:
+    return os.environ.get("COPYCAT_FISH_OFFLINE", "") not in ("", "0")
+
+
+def cached_clip_ok(path: Path) -> bool:
+    """True = a usable cached clip; False = absent / corrupt / too short (re-synthesis is right).  When ffprobe itself cannot run (timeout on a busy box)
+    the clip is probed again after a pause; if it still cannot be probed the cached clip is used with a warning (a miss is billed and overwrites the
+    accepted take)."""
+    if not path.exists():
+        return False
+    if ffprobe_duration(path) > MIN_CLIP_S:
+        return True
+    err = None
+    for pause in (0.0,) + tuple(PROBE_RETRY_PAUSES_S):
+        time.sleep(pause)
+        try:
+            return _probe_once(path) > MIN_CLIP_S
+        except Exception as e:                                          # noqa: BLE001
+            err = e
+    print(f"[fish_audio] WARNING: cannot run ffprobe on the cached clip {path.name} ({type(err).__name__}: {err}); using it as is (never re-synthesised because a checker failed)",
+          file=sys.stderr, flush=True)
+    return True
+
+
 class FishClient:
     def __init__(self, model: str | None = None, session=None, sleep=time.sleep, stats: Stats | None = None, cache_dir: Path | None = None):
         import requests
@@ -233,12 +274,15 @@ class FishClient:
         with self.stats.lock:
             self.stats.voice_lines[label] = self.stats.voice_lines.get(label, 0) + 1
         flag = path.with_suffix(".flag.json")
-        if use_cache and path.exists() and ffprobe_duration(path) > MIN_CLIP_S:
+        if use_cache and cached_clip_ok(path):
             self.stats.add(cache_hits=1)
             if flag.exists():                       # a clip flagged on its first synthesis stays flagged
                 with self.stats.lock:
                     self.stats.flagged.append(json.loads(flag.read_text()))
             return path
+        if offline():
+            raise FishOffline(f"{beat_id} is not in the Fish cache ({path.name}) and COPYCAT_FISH_OFFLINE is set: the API is not called "
+                              f"(`produce run` only calls Fish with --audio)")
         temp = temperature
         for attempt in (0, 1):
             path.write_bytes(self.tts_bytes(self.body(spoken_text, reference_id, speed, temp, extra)))

@@ -69,7 +69,9 @@ def _readj(p: Path):
 
 
 def _beats(script):
-    return [(c, b) for c in script.get("chapters", []) if isinstance(c, dict) for b in c.get("beats", []) if isinstance(b, dict)]
+    chs = script.get("chapters")
+    return [(c, b) for c in (chs if isinstance(chs, list) else []) if isinstance(c, dict)
+            for b in (c["beats"] if isinstance(c.get("beats"), list) else []) if isinstance(b, dict)]
 
 
 def _num(v):
@@ -230,6 +232,67 @@ def check_structure(R: Report, pid, script, fr) -> bool:
     return ok
 
 
+def check_shape(R: Report, pid, script) -> bool:
+    """Wrong-typed containers / values that every later check would trip over (chapters, beats, ids, text, speaker, numbers).
+    Each one becomes a SCRIPT_SHAPE finding naming the place; False = the other checks were not run on this script."""
+    f = _sfile(pid)
+    ok = True
+
+    def bad(where, msg, fix):
+        nonlocal ok
+        ok = False
+        R.add("SCRIPT_SHAPE", "error", "script", dict(where, file=f), msg, R_CONTRACT + " (value types)", fix)
+
+    def num(v):
+        return v is None or _num(v) is not None
+
+    chs = script.get("chapters")
+    if "chapters" in script and not isinstance(chs, list):
+        bad({}, f"chapters is {type(chs).__name__}, not a list of chapter objects", 'make "chapters" a list: [{"id": "cold_open", "beats": [...]}, ...]')
+        chs = []
+    if isinstance(script.get("franchise"), (list, dict)):
+        bad({}, f"franchise is {type(script['franchise']).__name__}, not a franchise id string", 'use a registered id such as "naruto"')
+    if "target_wpm" in script and not num(script["target_wpm"]):
+        bad({}, f"target_wpm is {script['target_wpm']!r}, not a number", 'use a number such as 170')
+    for ci, c in enumerate(chs or [], 1):
+        if not isinstance(c, dict):
+            bad({"chapter": f"#{ci}"}, f"chapter #{ci} is {type(c).__name__}, not an object", "chapters are objects with id, numeral, title, card_seconds, music, beats")
+            continue
+        cid = c.get("id")
+        if "id" in c and not isinstance(cid, str):
+            bad({"chapter": f"#{ci}"}, f"chapter #{ci} has id {cid!r}, not a string", 'give it a string id such as "ch1"')
+        if "card_seconds" in c and not num(c["card_seconds"]):
+            bad({"chapter": cid}, f"chapter {cid!r} card_seconds is {c['card_seconds']!r}, not a number", "use a number of seconds (0 for no card)")
+        if "beats" in c and not isinstance(c["beats"], list):
+            bad({"chapter": cid}, f"chapter {cid!r} beats is {type(c['beats']).__name__}, not a list of beat objects", 'make "beats" a list of beat objects')
+            continue
+        for bi, b in enumerate(c.get("beats") or [], 1):
+            if not isinstance(b, dict):
+                bad({"chapter": cid}, f"beat #{bi} of chapter {cid!r} is {type(b).__name__}, not an object", "beats are objects with id, speaker, text, ...")
+                continue
+            bid = b.get("id")
+            w = {"beat": bid if isinstance(bid, str) else f"#{bi} of {cid}"}
+            sp = b.get("speaker")
+            if "speaker" not in b:
+                bad(w, f"beat {w['beat']!r} has no key 'speaker'", 'add "speaker" (an approved speaker key)')
+            elif not isinstance(sp, str):
+                bad(w, f"beat {w['beat']} speaker is {sp!r}, not a speaker name string", 'use one approved speaker key, e.g. "NARRATOR"')
+            if "text" in b:
+                t = b["text"]
+                if not isinstance(t, str):
+                    bad(w, f"beat {w['beat']} text is {type(t).__name__}, not a string", "the spoken words, as one string")
+                else:
+                    try:
+                        t.encode("utf-8")
+                    except UnicodeEncodeError:
+                        bad(w, f"beat {w['beat']} text contains a lone surrogate (an unpaired \\ud83d-style escape): it cannot be stored or hashed", "replace the broken character (it was half of an emoji or a bad copy-paste)")
+            if "pause_after_ms" in b and not num(b["pause_after_ms"]):
+                bad(w, f"beat {w['beat']} pause_after_ms is {b['pause_after_ms']!r}, not a number of milliseconds", "use 180 / 300 / 650 (per pause_class)")
+            if b.get("spike") is not None and not isinstance(b["spike"], str):
+                bad(w, f"beat {w['beat']} spike is {b['spike']!r}, not a spike name", f"use one of {list(BS.SPIKES)} (or remove the key)")
+    return ok
+
+
 def _key_hint(k, pid, parsed):
     if k == "id":
         return f'"{pid}"'
@@ -294,6 +357,35 @@ _DROP = [r"^b\d+: id not unique", r"^b\d+: speaker \S+ not in franchise speakers
          r"^registers: \d+ beat\(s\) without a valid register", r"^registers: narrator outside low/level/drive"]
 
 
+def _crash_beat(exc):
+    """The beat id a validator was processing when it raised (a local `bid` / `b` / `beat` in the innermost frame that has one), or None."""
+    found = None
+    tb = exc.__traceback__
+    while tb is not None:
+        loc = tb.tb_frame.f_locals
+        for name in ("bid", "beat_id"):
+            if isinstance(loc.get(name), str) and re.fullmatch(r"b\d+", loc[name]):
+                found = loc[name]
+        for name in ("b", "beat", "bt"):
+            if isinstance(loc.get(name), dict) and isinstance(loc[name].get("id"), str):
+                found = loc[name]["id"]
+        tb = tb.tb_next
+    return found
+
+
+def _guard(R: Report, pid, check, fn, *args):
+    """Run one check; a crash becomes a VALIDATOR_CRASH finding that names the check and, when known, the beat (never a traceback, never a pass)."""
+    try:
+        return fn(*args)
+    except Exception as e:                                              # noqa: BLE001 - a validator crash is itself a finding
+        bid = _crash_beat(e)
+        R.add("VALIDATOR_CRASH", "error", "script", {"file": _sfile(pid), "beat": bid, "check": check},
+              f"{check} crashed ({type(e).__name__}: {e})" + (f" while processing beat {bid}" if bid else "") + ": the script's shape is not what the validator expects",
+              "copycat/preflight.py: a validator that crashes has not validated anything",
+              (f"look at beat {bid}: one of its fields has the wrong type; " if bid else "") + f"run `python -m copycat.preflight {pid}` after correcting it (waivers do not apply to a crash)")
+        return None
+
+
 def run_script_tools(pid) -> tuple[list[str], str | None]:
     """The VIOLATION lines of `python -m copycat.script_tools <pid>` (validate + totals + registers + beast), or (None, crash text)."""
     buf = io.StringIO()
@@ -301,7 +393,8 @@ def run_script_tools(pid) -> tuple[list[str], str | None]:
         with _validator_roots(), contextlib.redirect_stdout(buf):
             ST.main([pid])
     except Exception as e:                                              # noqa: BLE001 - a validator crash is itself a finding
-        return [], f"{type(e).__name__}: {e}"
+        bid = _crash_beat(e)
+        return [], f"{type(e).__name__}: {e}" + (f" (while checking beat {bid})" if bid else "")
     return [ln[len("VIOLATION: "):] for ln in buf.getvalue().splitlines() if ln.startswith("VIOLATION: ")], None
 
 
@@ -565,7 +658,7 @@ def check_spike_values(R: Report, pid, script):
     f = _sfile(pid)
     for _c, b in _beats(script):
         sp = b.get("spike")
-        if sp is not None and sp not in BS.SPIKES:
+        if sp is not None and (not isinstance(sp, str) or sp not in BS.SPIKES):
             R.add("SPIKE_VALUE", "error", "script", {"file": f, "beat": b.get("id")}, f"{b.get('id')} spike {sp!r} is not a spike kind", "copycat/beast.py SPIKES; CONTRACT section 23",
                   f"use one of {list(BS.SPIKES)} (or remove the key)")
 
@@ -1181,7 +1274,7 @@ def check_picture(R: Report, pid, script, fr, timing, spec, spec_file):
 def _load_fr(R: Report, pid, script):
     try:
         return FR.load(script.get("franchise") or FR.DEFAULT)
-    except (OSError, ValueError):
+    except (OSError, ValueError, TypeError):
         R.add("FRANCHISE_UNKNOWN", "error", "script", {"file": _sfile(pid)}, f"franchise {script.get('franchise')!r} has no config/franchises/<id>.json", "copycat/franchise.py registry", "use a registered franchise id (config/franchises/)")
         return None
 
@@ -1193,56 +1286,65 @@ def run(pid: str, stage: str = "all", film: str | None = None) -> dict:
     stages = STAGES if stage == "all" else (stage,)
     R = Report(pid, stages)
     sp = H.script_path(pid)
-    script = None
+    script, loaded = None, False
     if not sp.exists():
         R.add("SCRIPT_MISSING", "error", "script", {"file": _rel(sp)}, f"{_rel(sp)} does not exist", "CONTRACT section 1", "create the segment's script.json")
     else:
         try:
-            script = _readj(sp)
-        except ValueError as e:
+            script, loaded = _readj(sp), True
+        except (ValueError, OSError) as e:                               # UnicodeDecodeError is a ValueError
             R.add("SCRIPT_JSON", "error", "script", {"file": _rel(sp)}, f"script.json is not valid JSON: {e}", "CONTRACT section 1", "fix the JSON syntax (the error names the line / column)")
-    if script is not None and not isinstance(script, dict):
-        R.add("SCRIPT_JSON", "error", "script", {"file": _rel(sp)}, "script.json must be a JSON object", "CONTRACT section 1", "wrap the script in an object")
+    if loaded and not isinstance(script, dict):
+        R.add("SCRIPT_JSON", "error", "script", {"file": _rel(sp)}, f"script.json must be a JSON object, it holds {type(script).__name__}", "CONTRACT section 1", "wrap the script in an object")
         script = None
     if script is None:
         return _result(R)
     fr = _load_fr(R, pid, script)
+    if not check_shape(R, pid, script):
+        R.skip("script.checks", "script", "values of the wrong type (see the SCRIPT_SHAPE findings): every other check was not run")
+        return _result(R)
     structure_ok = check_structure(R, pid, script, fr) if R.want("script") else True
     spec, spec_file = scoreboard_spec(pid)
     if R.want("script"):
         if fr:
-            check_speakers(R, pid, script, fr)
+            _guard(R, pid, "speaker check", check_speakers, R, pid, script, fr)
         check_registers_values(R, pid, script)
         check_spike_values(R, pid, script)
         if structure_ok and fr:
             lines, crash = run_script_tools(pid)
             if crash:
-                R.add("VALIDATOR_CRASH", "error", "script", {"file": _sfile(pid)}, f"copycat.script_tools crashed on this script ({crash}); the script's shape is not what the validator expects", "copycat/script_tools.py (needs every key of CONTRACT section 1)", "fix the structure findings above first, then re-run")
+                bid = re.search(r"while checking beat (b\d+)", crash)
+                R.add("VALIDATOR_CRASH", "error", "script", {"file": _sfile(pid), "beat": bid.group(1) if bid else None, "check": "script_tools"},
+                      f"copycat.script_tools crashed on this script ({crash}); the script's shape is not what the validator expects", "copycat/script_tools.py (needs every key of CONTRACT section 1)",
+                      (f"look at beat {bid.group(1)}: one of its fields has the wrong type (every list-valued key such as sfx, vfx, visuals must be a list, [] when empty); " if bid else "")
+                      + f"run `python -m copycat.script_tools {pid}` to see the traceback (waivers do not apply to a crash)")
             else:
-                map_violations(R, pid, script, lines)
+                _guard(R, pid, "script_tools mapping", map_violations, R, pid, script, lines)
             if fr:
-                check_tells(R, pid, script, fr)
+                _guard(R, pid, "house-style check", check_tells, R, pid, script, fr)
         else:
             R.skip("script.script_tools", "script", "the script's structure is incomplete (see the BEAT_KEY_MISSING / META_KEY_MISSING findings): script_tools, registers, beast and tells were not run")
-        check_counters(R, pid, script)
-        check_film_metadata(R, pid, script, film)
+        _guard(R, pid, "counter check", check_counters, R, pid, script)
+        _guard(R, pid, "film metadata check", check_film_metadata, R, pid, script, film)
         if film:
-            check_film_beast(R, film)
-        fs, sk = H.check_ex(pid)
-        R.extend([x for x in fs if x["code"] != "HANDOVER_UNKNOWN_SPEAKER"])
-        R.skipped.extend({"check": s["check"], "stage": "script", "reason": s["reason"]} for s in sk)
+            _guard(R, pid, "film beast check", check_film_beast, R, film)
+        got = _guard(R, pid, "handover check", H.check_ex, pid)
+        if got:
+            fs, sk = got
+            R.extend([x for x in fs if x["code"] != "HANDOVER_UNKNOWN_SPEAKER"])
+            R.skipped.extend({"check": s["check"], "stage": "script", "reason": s["reason"]} for s in sk)
     timing = None
     if fr and structure_ok:
         if R.want("audio"):
-            timing = check_audio(R, pid, script, fr)
+            timing = _guard(R, pid, "audio check", check_audio, R, pid, script, fr)
         elif R.want("picture"):
             tp = _bdir(pid) / "audio" / "timing.json"
             try:
                 timing = _readj(tp) if tp.exists() else None
-            except ValueError:
+            except (ValueError, OSError):
                 timing = None
         if R.want("picture"):
-            check_picture(R, pid, script, fr, timing, spec, spec_file)
+            _guard(R, pid, "picture check", check_picture, R, pid, script, fr, timing, spec, spec_file)
     elif R.want("audio") or R.want("picture"):
         R.skip("audio+picture", "audio" if R.want("audio") else "picture", "the script's structure is incomplete: audio and picture checks were not run")
     return _result(R)
@@ -1254,30 +1356,50 @@ def load_waivers(pid):
         return []
     try:
         w = _readj(p)
-    except ValueError:
+    except (ValueError, OSError):
         return []
-    return [x for x in (w.get("waivers") if isinstance(w, dict) else w) or [] if isinstance(x, dict)]
+    raw = (w.get("waivers") if isinstance(w, dict) else w) or []
+    return [x for x in raw if isinstance(x, dict)] if isinstance(raw, list) else []
+
+
+NON_WAIVABLE = {"SCRIPT_MISSING", "SCRIPT_JSON", "SCRIPT_SHAPE", "VALIDATOR_CRASH", "WAIVER_INVALID"}    # "nothing was validated": no waiver can turn these into a pass
 
 
 def apply_waivers(R: Report):
-    """Mark findings matched by preflight_waivers.json {code, where: beat|shot|chapter|"*", reason, by, date}; unmatched waivers warn."""
+    """Mark findings matched by preflight_waivers.json {code, where: beat|shot|chapter|"*", reason, by, date}; unmatched waivers warn.
+    A waiver without an explicit `where`, or for a code that means "nothing was validated", is reported (WAIVER_INVALID) and waives nothing."""
     ws = load_waivers(R.pid)
+    wfile = _rel(_pdir(R.pid) / "preflight_waivers.json")
+    valid = []
+    for i, w in enumerate(ws):
+        why = None
+        if not isinstance(w.get("code"), str) or not w["code"]:
+            why = "it has no `code`"
+        elif w["code"] in NON_WAIVABLE:
+            why = f"{w['code']} means the script was not validated and cannot be waived"
+        elif not (isinstance(w.get("where"), str) and w["where"].strip()):
+            why = "it has no `where` (a beat / shot / chapter id, or \"*\" for every finding of that code)"
+        if why:
+            R.add("WAIVER_INVALID", "warning", "script", {"file": wfile}, f"waiver #{i + 1} for {w.get('code')!r} is ignored: {why}", "preflight_waivers.json (docs/PREFLIGHT.md 'Waivers')",
+                  "write it as {\"code\": ..., \"where\": \"b041\" | \"*\", \"reason\": ..., \"by\": ..., \"date\": ...} or delete it")
+        else:
+            valid.append((i, w))
     used = set()
     waived = []
     for f in R.findings:
-        if f["severity"] == "info":
+        if f["severity"] == "info" or f["code"] in NON_WAIVABLE:
             continue
-        for i, w in enumerate(ws):
-            loc = w.get("where", "*")
+        for i, w in valid:
+            loc = w["where"]
             wl = f["where"]
-            if w.get("code") == f["code"] and (loc in ("*", None) or loc in (wl.get("beat"), wl.get("shot"), wl.get("chapter")) or loc in (wl.get("beats") or [])):
+            if w.get("code") == f["code"] and (loc == "*" or loc in (wl.get("beat"), wl.get("shot"), wl.get("chapter")) or loc in (wl.get("beats") or [])):
                 f["waived"] = {"reason": w.get("reason"), "by": w.get("by"), "date": w.get("date"), "where": loc}
                 used.add(i)
                 waived.append(f)
                 break
-    for i, w in enumerate(ws):
+    for i, w in valid:
         if i not in used:
-            R.add("WAIVER_UNUSED", "warning", "script", {"file": _rel(_pdir(R.pid) / "preflight_waivers.json")}, f"waiver for {w.get('code')!r} at {w.get('where')!r} ({w.get('reason')!r}) matches no finding",
+            R.add("WAIVER_UNUSED", "warning", "script", {"file": wfile}, f"waiver for {w.get('code')!r} at {w.get('where')!r} ({w.get('reason')!r}) matches no finding",
                   "preflight_waivers.json (docs/PREFLIGHT.md 'Waivers')", "delete the stale waiver (the problem is gone or the location changed)")
     return waived
 
@@ -1320,9 +1442,9 @@ def run_film(prefix: str, stage: str = "all") -> dict:
 
 WRITER_CODES = {"ID_MISMATCH", "PART_MISMATCH", "SEGMENT_MISMATCH", "META_KEY_MISSING", "DOMAIN_MISMATCH", "CHAPTER_KEY_MISSING", "CHAPTER_ID_DUP", "BEAT_KEY_MISSING",
                 "BEAT_ID_INVALID", "BEAT_ID_DUP", "BEAT_ID_ORDER", "METADATA_CONFLICT", "FILM_SEGMENT_GAP", "HANDOVER_DEAD_SPEAKS", "COUNTER_FORMAT", "COUNTER_NOT_MONOTONIC",
-                "COUNTER_RANGE", "COUNTER_LEDGER", "SPIKE_VALUE", "SCRIPT_RULE"}
+                "COUNTER_RANGE", "COUNTER_LEDGER", "SPIKE_VALUE", "SCRIPT_RULE", "SCRIPT_SHAPE"}
 EDITOR_CODES = {"OVERRIDES_JSON", "EDIT_JSON"}
-ENGINE_CODES = {"SPEAKER_NO_COLOUR", "SPEAKER_NO_VOICE", "FRANCHISE_UNKNOWN", "VALIDATOR_CRASH", "SCRIPT_MISSING", "SCRIPT_JSON", "FILM_PREFIX", "VOICE_CHANGED", "VOICE_FALLBACK"}
+ENGINE_CODES = {"WAIVER_INVALID", "SPEAKER_NO_COLOUR", "SPEAKER_NO_VOICE", "FRANCHISE_UNKNOWN", "VALIDATOR_CRASH", "SCRIPT_MISSING", "SCRIPT_JSON", "FILM_PREFIX", "VOICE_CHANGED", "VOICE_FALLBACK"}
 
 
 def actor_of(f: dict) -> str:

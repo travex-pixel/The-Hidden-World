@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -230,11 +231,14 @@ def join(out_dir, projects, intro_title="The Promise", do_verify=True, releases=
     lst = out / "_concat.txt"
     lst.write_text("".join(f"file '{m.resolve()}'\n" for m in masters))
     dest = out / "master.mp4"
+    tmp = out / "master.tmp.mp4"                                         # an existing delivered master is replaced only by a finished join
     r = run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-map", "0:v:0", "-map", "0:a:0",
-             "-movflags", "+faststart", str(dest)])
+             "-movflags", "+faststart", str(tmp)])
     lst.unlink(missing_ok=True)
     if r.returncode:
+        tmp.unlink(missing_ok=True)
         raise RuntimeError(r.stderr[-400:])
+    os.replace(tmp, dest)
     durs = [i["duration"] for i in infos]
     offs, acc = [], 0.0
     for d in durs:
