@@ -92,3 +92,11 @@ p4-s1 (released) shows `render` stale only because renderer code changed (segmen
 - Editor (Opus) finished the picture: plan_s3.py, wl_s3.py, shot_overrides.json, edit.json, two scenes sc_0340 (Kurama+Naruto) and
   sc_0341 (memory ghosts) - both inspected, faces above caption band.  NEXT: gen.py -> `mapper --fresh` -> preflight -> tick check ->
   independent storyboard review -> `produce run` -> look at frames -> encode_bench --deliver segment3_1080p.mp4 -> metadata.
+- Re-assembled on the shot timebase (0 API calls, 5 min): 997.48 s, -14.0 LUFS, TP -2.0, snap_fps 30.  gen + `mapper --fresh` +
+  preflight PASS (errors 0).  Counter: 6/6 ticks = spoken numbers, roll lands 0.2-1.0 s after the line (same rule as S2).
+- First master: render 14m58s (33.7 fps, 4 workers; benchmarks/p4s3_production.json), mux 43 s, QA FAIL on one 0.97 s freeze at s164
+  (HOLD cam_amp 0.3 on soft sc_0341; sc_0341 also has a dark right-edge band).  Independent Opus review of master sheets: 3 must-fix
+  (baby-Naruto nr_0602 on s141/s257; plain-eyed Sasuke nr_1421 on eye lines), 8 should-fix; lead verified the key ones on real frames.
+- RUNNING: Opus fix editor, brief scratchpad/s3_fix_brief.txt (sticky mapping, explicit pins).  NEXT: lead re-check of changed shots ->
+  `produce run naruto-1000y-p4-s3` (incremental) -> QA -> encode_bench --full --deliver segment3_1080p.mp4 -> metadata runtime check.
+- S3 metadata drafted: releases/copycat/naruto-1000y-p4-s3/youtube_metadata.json (runtime 16:37 to re-check on the final master).
