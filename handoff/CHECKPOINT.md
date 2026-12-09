@@ -147,3 +147,6 @@ NEXT (in order):
   before the end (re-check on real timing). Key fix: the four-shadow drill now FAILS (b111) and the final cohort's correction
   ("Stand still. Make it move first.") is what lands the relay at b200-b206. Editor notes from the verifier: b111 needs a picture that
   shows the failure; the marked-kunai insert recurs on purpose (rhyme with S1). Step 1 of NEXT is DONE; start at step 2 (voice).
+- S4 VOICED (2026-12-09): 17:45 (1065.0 s), -14.0 LUFS, TP -1.9, 152 wpm, 0 silences; 1,000,000 tick b196 at 978.8 s = 86.3 s before the
+  end (inside 90 s). First run made 205 clips then hit a transient proxy reset; resumed run: 11 API calls, 315 cache hits. Picture editor
+  (Opus, handoff/briefs/p4s4_editor_brief.txt) running. NEXT: lead check of the editor's frames -> `python -m copycat.ship naruto-1000y-p4-s4`.
