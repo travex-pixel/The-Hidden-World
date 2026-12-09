@@ -33,13 +33,14 @@ A/B of the proposed "living" camera on holds > 6 s.  Standing: a YouTube title +
 3. Deleting `/tmp/claude-0/joined/` (634 MB stray test join from another session) frees disk; needs the owner's OK.
 
 ## Open engine items (found in this production)
-- mapper: grid planning (`_beat_spans`) starts beat 1 at 0.0 s, under an opening chapter card (worked around with pins in S2).
-- the mux pass rewrites `picture_render_report.json`, so the render's own numbers survive only in the log.
-- preflight has no voice-count check, so the QA gate above surfaced only after the render.
-- an engine code change re-ran the audio stage (cache hits only, no spend).
-
+All four were FIXED in d494b1d (744 tests pass; S2, p4-s1 and p3-s4 edit.json byte-identical):
+- mapper `_beat_spans` now starts beat 1 at the opening card's end.
+- the scheduler keeps the last frame-drawing render report as `picture_render_report_last.json`.
+- preflight `CAST_FEWER_VOICES_THAN_QA` warns at script time (S2: 8 speakers -> 7 voices, CLONE/NARUTO shared).
+- the audio stage no longer imports the mapper/renderer (`copycat/timebase_switch.py`): closure 46 -> 17 modules.  The one-time
+  re-run this change needed hit ENOSPC on S2 (outputs byte-identical); S2 was re-accepted with `produce adopt` instead.
 ## Known limitations
-- Disk: ~0.8 GB free of the session allowance; a new master needs ~0.3 GB; S2 audio stems hold 0.85 GB until S2 is accepted.
+- Disk: ~0.65 GB free of the session allowance; a new master needs ~0.3 GB; S2 audio stems hold 0.85 GB until S2 is accepted.
 - `produce clean` removes `build/copycat/<p>/preview/` wholesale: keep review artefacts under `review/`.
 
 ## Exact next action
@@ -54,3 +55,10 @@ See the "Progress log" below; the last line is the next action.
   `mapper._beat_spans` opening-card fix.  Full suite 740 passed before the last two; new tests pass.
 - Verifying: S2 audio stage re-run offline (one-time, code change) must be byte-identical
   (`scratchpad/s2_audio_before.sha`); then re-map S2 and check edit.json is unchanged (sha1 266a8c2bbf0d).
+- DONE: engine fixes committed and pushed (d494b1d).  `produce adopt naruto-1000y-p4-s2`: audio/map/storyboard/mux recorded; only qa is
+  stale (voice gate pending the owner anyway).
+- RUNNING: S2 picture fix pass.  An Opus editor subagent has brief `scratchpad/s2_fix_brief.txt` (findings H1-H3, M1-M7, L1-L6, sticky map,
+  frames only, no render).  NEXT: when it reports, re-check every changed shot with `produce frames`, then
+  `produce run naruto-1000y-p4-s2` (incremental render + mux + QA; expect only the voice gate to fail), LOOK at the frames, run
+  `produce clean naruto-1000y-p4-s2 --dry-run` then clean, re-run the delivery encode benchmark on the new master, commit, push and report.
+
