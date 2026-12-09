@@ -58,6 +58,10 @@ Visual: composed frames bit-identical; encodes PSNR 52.8 dB / SSIM 0.9977 vs bas
   `produce frames` no longer need the images of shots they do not render (previous-shot files only for dissolves; 651-frame
   hash check: no pixel change). Tests: 16/16.
 * For the production session to do: commit the two Part 4 mattes (PERFORMANCE.md "Finding from the Part 4 sync").
+* 2026-12-09: production had already merged this engine up to `4a93bda` (its commit `f219a81`) and built on it (37 commits to
+  `c911ef4`). Merged those in here (clean; 256 engine tests pass; 651-frame hash check vs production's compositor: identical).
+  What production still lacks is only the sync-fix commit `d14602d` (setup survives uncommitted mattes, status lists blocked
+  shots, selection before asset resolution): 6 files, a fast-forward from `c911ef4`.
 * To re-sync later: `git fetch origin ccr-3c48c771-jp052b && git merge --no-edit FETCH_HEAD`, then
   `python -m pytest tests/test_render_farm.py` and `produce selftest <project>`; push this branch only.
 
