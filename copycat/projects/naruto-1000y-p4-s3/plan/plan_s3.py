@@ -257,7 +257,7 @@ pin("b129#0", "nr_3116", (0.5, 0.45, 1.2), **NR)
 duo("b130#0", "side", ("nr_2342", (0.5, 0.68, 1.6), "NARUTO", None), ("nr_0634", (0.72, 0.38, 1.5), None), react=0.5, vfx=["red_glow"])
 pin("b131#0", "nr_1250", (0.55, 0.45, 1.3), **NR)                           # his Rinnegan (3/4)
 pin("b132#0", "nr_1331", (0.6, 0.6, 1.05), **NR)                         # fix S1
-pin("b133#0", "sc_0341", layout="fill", crop={"x": 0.5, "y": 0.45, "zoom": 1.0}, **D, **dict(HOLD, cam_amp=0.5), power=RAY(0.4, k=0.3))   # SCENE A06 + drop; fix Q1: cam_amp 0.5 = visible motion (an sc_ shot ignores crop: the original framing, stated so the sticky map keeps it)
+pin("b133#0", "sc_0341", layout="fill", crop={"x": 0.5, "y": 0.45, "zoom": 1.0}, **D, **dict(HOLD, cam_amp=1.0), power=RAY(0.4, k=0.3))   # SCENE A06 + drop; fix Q1: cam_amp 1.0 (0.5 still read as frozen after x264 on this soft composite) (an sc_ shot ignores crop: the original framing, stated so the sticky map keeps it)
 pin("b134#0", "nr_3025", (0.5, 0.45, 1.2), power=[IW(0.0), SH(0.0, k=14)])
 cuts("b135", [0, .5, 1])
 pin("b135#0", "nr_2314", (0.5, 0.5, 1.05), **DR)
