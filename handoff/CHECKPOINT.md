@@ -68,3 +68,10 @@ See the "Progress log" below; the last line is the next action.
   "waiting for me", "a day before I was born"), s209 -> nr_2444 (Naruto above the Leaf, "favourite place"; nr_1183's label needs an
   eyes crop for its later collar).  Preflight PASS errors=0.
 - RUNNING: `produce run naruto-1000y-p4-s2` (47 segments / 5580 frames), log `build/copycat/vnext/logs/s2_render_3.log`.
+- DONE: S2 fix-pass master rendered (47 segments / 5580 frames in 3m25s at 31.6 fps, mux 44 s, QA 2m38s; 6m51s wall).  New master
+  979.2 s; captions.srt byte-identical; QA: every hard gate passes except the owner-pending voice gate (7 < 8); single-frame reuse
+  max 5 -> 4; 6/6 ticks; 0 QA WARNINGs; same info flags as before (tick-flash "blurry" shots, opening card fade).  Stills from
+  the master itself checked (12 fixed shots).
+- RUNNING: delivery encode benchmark on the new master (`benchmarks/delivery_encode_p4s2_fixpass.json`, log
+  `build/copycat/vnext/logs/s2_encode_fixpass.log`).  NEXT: send the new review copy, `produce clean naruto-1000y-p4-s2` (dry run
+  showed 45.7 MiB of superseded segments + old logs only), commit, push, final report.
