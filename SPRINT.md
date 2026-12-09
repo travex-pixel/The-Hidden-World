@@ -1,7 +1,7 @@
 # SPRINT.md — Animation engine V-Next (performance, reliability, scale)
 
-Branch: `claude/engine-vnext-jp052b` (local; cut from the production branch `ccr-3c48c771-jp052b` @ `34dcdc9`, then merged with
-the Overdrive engine `ccr-4fceea34-lz5gl2` @ `4a93bda`). The production branch is NOT modified by this sprint.
+Branch: `ccr-3c48c771-jp052b` (production). The sprint was built on a separate local branch cut from production @ `34dcdc9`,
+merged with the Overdrive engine `ccr-4fceea34-lz5gl2` @ `4a93bda`, and pushed to production on 2026-12-09 with the owner's approval.
 Records: `benchmarks/*.json` (raw numbers), `docs/ENGINE_DECISIONS.md` (decision log), `PERFORMANCE.md` (Overdrive's report),
 `docs/PRODUCTION.md` (operator runbook), `docs/PREFLIGHT.md` (validator), `docs/CREATIVE_REVIEW.md`, `docs/ORIGINAL_IP.md`.
 
@@ -88,7 +88,8 @@ deliberate change, not squeezed in at the end.
 * Old commands keep working (`produce <p>`, `compositor <p> --mux --crf 20`); they use the same driver and caches.
 
 ## Rollback
-* Whole sprint: the production branch `ccr-3c48c771-jp052b` @ `34dcdc9` is untouched; staying on it is the rollback.
+* Whole sprint: `34dcdc9` is the last commit before it. `git checkout 34dcdc9 -- copycat tests` (or a revert of the range
+  `34dcdc9..HEAD`) restores the previous engine; released masters are files in `releases/` and are not affected either way.
 * Only the speed-ups: every fast path keeps its reference implementation. `COPYCAT_NO_OVERLAY_CACHE=1` (badge and caption
   caches), `COPYCAT_CROWD_REFERENCE=1` (crowd), `--legacy` (pre-Overdrive renderer; say why if used).
 * Only the shot timebase: remove `"timebase"` from `_config` before voicing. A segment already voiced in shot mode should
@@ -176,10 +177,7 @@ own timebase (step 4).
 | Benchmarks and visual regression | `python -m copycat.bench run|compare|ceiling|golden|verify ...` |
 
 ## Open items for the owner
-1. **Where the sprint goes.** This session may push only to `ccr-3c48c771-jp052b` (the production branch), and the brief says
-   not to modify production branches without approval. Pushes of the sprint branch were refused by the session's permission
-   rules. The sprint is therefore local commits on `claude/engine-vnext-jp052b`; the container is temporary, so they need a
-   home soon. Options: (a) approve pushing the sprint to `ccr-3c48c771-jp052b`; (b) allow a separate branch.
+1. Where the sprint goes: decided, on production (see the top of this file).
 2. Caption colours: every accepted master uses the legacy caption palette, not the speaker colours CONTRACT section 31
    describes. Unchanged here; a creative decision.
 3. Creative recommendations (`docs/CREATIVE_REVIEW.md`): none was applied, because each changes the look. The first to try is
