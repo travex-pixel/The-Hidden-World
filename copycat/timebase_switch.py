@@ -35,4 +35,9 @@ def project_timebase(pid: str, root: Path | None = None) -> str:
     load = lambda n: json.loads((proj / n).read_text()) if (proj / n).exists() else {}
     ov = load("shot_overrides.json")
     cfg = project_config(proj, load("curation.json"), ov)
-    return timebase_of(cfg.get("timebase", ov.get("timebase")))
+    v = cfg.get("timebase", ov.get("timebase"))
+    if v is None:
+        # CLAUDE.md rule 13 puts the switch in plan/cfg_base.json BEFORE voicing, when plan/gen.py may not have written
+        # shot_overrides.json yet (gen.py copies cfg_base's _config there, so the two agree once it has run)
+        v = load("plan/cfg_base.json").get("_config", {}).get("timebase")
+    return timebase_of(v)
