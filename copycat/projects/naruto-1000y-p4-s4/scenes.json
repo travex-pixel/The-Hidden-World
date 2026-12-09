@@ -1,0 +1,406 @@
+{
+ "_note": "naruto-1000y-p4-s4: scene-builder shots (copycat/scene.py), ids sc_0360-sc_0379. Every scene is an edit of real frames.",
+ "scenes": [
+  {
+   "id": "sc_0360",
+   "name": "a07_dinner_farewell_doorway",
+   "note": "A07 dinner farewell: the real teen Naruto face nr_2794 (unaltered, not mirrored) in front of a warm open doorway (real warm light nr_1870 as the lit door) in a dark real Konoha street at dusk (nr_0255); parents out of frame",
+   "subjects": [
+    "naruto"
+   ],
+   "mood": [
+    "emotional",
+    "quiet"
+   ],
+   "time": "dusk",
+   "location": "konoha_village",
+   "shotType": "closeup",
+   "bg": {
+    "asset": "nr_0255",
+    "z": 10,
+    "blur": 3.0,
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "zoom": 1.1,
+    "grade": {
+     "exp": -0.7,
+     "sat": 0.7,
+     "tint": [
+      0.85,
+      0.9,
+      1.05
+     ]
+    }
+   },
+   "layers": [
+    {
+     "type": "inset",
+     "asset": "nr_1870",
+     "crop": [
+      0.45,
+      0.04,
+      0.58,
+      0.6
+     ],
+     "rect": [
+      0.27,
+      0.47,
+      0.34,
+      0.0
+     ],
+     "fade": [
+      -2.0,
+      -1.0
+     ],
+     "z": 6.5,
+     "feather": 0.5,
+     "grade": {
+      "exp": -0.2,
+      "sat": 0.8,
+      "tint": [
+       1.15,
+       0.8,
+       0.5
+      ]
+     }
+    },
+    {
+     "type": "inset",
+     "asset": "nr_1870",
+     "crop": [
+      0.45,
+      0.04,
+      0.58,
+      0.6
+     ],
+     "rect": [
+      0.27,
+      0.44,
+      0.16,
+      0.0
+     ],
+     "fade": [
+      -2.0,
+      -1.0
+     ],
+     "z": 6,
+     "feather": 0.07,
+     "grade": {
+      "exp": 0.25,
+      "sat": 0.8,
+      "tint": [
+       1.12,
+       0.85,
+       0.58
+      ]
+     }
+    },
+    {
+     "asset": "nr_2794",
+     "matte": {
+      "method": "isnet",
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true,
+      "cut": [
+       [
+        [
+         0.32,
+         0.55
+        ],
+        [
+         0.38,
+         0.59
+        ],
+        [
+         0.44,
+         0.676
+        ],
+        [
+         0.484,
+         0.69
+        ],
+        [
+         0.498,
+         0.73
+        ],
+        [
+         0.515,
+         0.772
+        ],
+        [
+         0.45,
+         0.784
+        ],
+        [
+         0.4,
+         0.798
+        ],
+        [
+         0.32,
+         0.798
+        ]
+       ]
+      ],
+      "feather": 1.2,
+      "add": [
+       [
+        [
+         0.9,
+         0.0
+        ],
+        [
+         1.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.66
+        ],
+        [
+         0.9,
+         0.66
+        ]
+       ]
+      ]
+     },
+     "x": 0.86,
+     "y": 0.8,
+     "h": 0.8,
+     "anchor": [
+      0.6,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.15,
+      "exp": -0.05
+     },
+     "rim": {
+      "k": 0.85,
+      "width": 6,
+      "color": [
+       1.0,
+       0.72,
+       0.4
+      ]
+     },
+     "wrap": 0.35
+    },
+    {
+     "type": "plate",
+     "asset": "nr_0255",
+     "crop": [
+      0,
+      0.72,
+      1,
+      1
+     ],
+     "top": 0.71,
+     "fade": [
+      0,
+      0.09
+     ],
+     "z": 0.8,
+     "blur": 6.0,
+     "grade": {
+      "exp": -1.4,
+      "sat": 0.5,
+      "tint": [
+       0.85,
+       0.9,
+       1.0
+      ]
+     }
+    }
+   ],
+   "light": {
+    "dir": [
+     -1,
+     -0.2
+    ],
+    "color": [
+     1.0,
+     0.75,
+     0.45
+    ],
+    "k": 0.7
+   },
+   "atmosphere": {
+    "dust": {
+     "count": 14
+    }
+   },
+   "grade": {
+    "preset": "dusk",
+    "k": 0.3
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.6
+   },
+   "still_t": 0.5
+  },
+  {
+   "id": "sc_0361",
+   "name": "a08_relay_lands_faces",
+   "note": "A08 the relay lands: the real Sage Mode Naruto face nr_3023 and the real war-era Sasuke face nr_3009 (both unaltered crops) in tight parallel composition before the real red ringed moon nr_3163, gold rim on Naruto, violet rim on Sasuke",
+   "subjects": [
+    "naruto",
+    "sasuke",
+    "moon"
+   ],
+   "mood": [
+    "epic"
+   ],
+   "time": "night",
+   "location": "battlefield",
+   "shotType": "closeup",
+   "bg": {
+    "asset": "nr_3163",
+    "z": 30,
+    "blur": 1.0,
+    "focus": [
+     0.5,
+     0.47
+    ],
+    "zoom": 1.15,
+    "grade": {
+     "exp": -0.1
+    }
+   },
+   "layers": [
+    {
+     "asset": "nr_3023",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.15,
+       0.0,
+       0.85,
+       1.0
+      ],
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "x": 0.27,
+     "y": 1.0,
+     "h": 0.92,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.2
+     },
+     "rim": {
+      "k": 1.0,
+      "width": 7,
+      "color": [
+       1.0,
+       0.8,
+       0.3
+      ]
+     },
+     "wrap": 0.3
+    },
+    {
+     "asset": "nr_3009",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.15,
+       0.0,
+       0.85,
+       1.0
+      ],
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "x": 0.73,
+     "y": 0.93,
+     "h": 0.8,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.2
+     },
+     "rim": {
+      "k": 1.0,
+      "width": 7,
+      "color": [
+       0.75,
+       0.55,
+       1.0
+      ]
+     },
+     "wrap": 0.3
+    },
+    {
+     "type": "plate",
+     "asset": "nr_3050",
+     "crop": [
+      0,
+      0.6,
+      1,
+      1
+     ],
+     "top": 0.84,
+     "fade": [
+      0,
+      0.1
+     ],
+     "z": 0.8,
+     "blur": 3.0,
+     "grade": {
+      "exp": -0.6,
+      "tint": [
+       1.0,
+       0.55,
+       0.55
+      ]
+     }
+    }
+   ],
+   "light": {
+    "dir": [
+     0,
+     -1
+    ],
+    "color": [
+     1.0,
+     0.45,
+     0.35
+    ],
+    "k": 0.6
+   },
+   "atmosphere": {
+    "embers": {
+     "count": 30
+    }
+   },
+   "grade": {
+    "preset": "night",
+    "k": 0.25,
+    "tint": [
+     1.06,
+     0.94,
+     0.92
+    ]
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.7
+   },
+   "still_t": 0.5
+  }
+ ]
+}
