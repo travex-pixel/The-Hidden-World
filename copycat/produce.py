@@ -104,10 +104,10 @@ def status(pid, crf=PROD_CRF):
     todo = [j for j in fj if not store.valid(j["key"], j["frames"])]
     shots = sorted({j["shot"]["id"] for j in todo})
     fps = edit.get("fps", 30)
-    rep = ROOT / f"build/copycat/{pid}/video/picture_render_report.json"
+    from .pipeline import last_render_report
+    r = last_render_report(ROOT / f"build/copycat/{pid}/video")
     est = ""
-    if rep.exists():
-        r = json.loads(rep.read_text())
+    if r:
         if r.get("render_fps"):
             est = f", about {_fmt(sum(j['frames'] for j in todo) / r['render_fps'])} at the last run's {r['render_fps']} fps"
     print(f"[status] {pid}: {len(fj)} segments / {sum(j['frames'] for j in fj)} frames at crf {crf}: "

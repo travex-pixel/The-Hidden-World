@@ -590,7 +590,7 @@ def run(project: str, script_path: Path | None = None, only_chapter: str | None 
     synth_s = time.time() - t0
 
     # 2. timeline
-    from copycat.mapper import project_timebase, TIMEBASE_FPS           # the one switch: _config.timebase "shot" (CONTRACT section 34)
+    from copycat.timebase_switch import project_timebase, TIMEBASE_FPS  # the one switch: _config.timebase "shot" (CONTRACT section 34)
     snap = TIMEBASE_FPS if project_timebase(project) == "shot" else None
     tl = build_timeline(chapters, {bid: v[1] for bid, v in lines.items()}, prof=prof, snap_fps=snap)
     total = tl["duration"]

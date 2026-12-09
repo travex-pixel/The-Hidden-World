@@ -348,6 +348,37 @@ def check_speakers(R: Report, pid, script, fr):
         elif not usable[role].get("pinned"):
             R.add("SPEAKER_VOICE_UNPINNED", "warning", "script", loc, f"speaker {sp!r} ({n}) would be voiced by role {role!r}, whose voice in {cfg_name} is not pinned: an unpinned voice can change between runs (re-audition / --refresh)",
                   f"{cfg_name} (`pinned: true` keeps a voice across --refresh)", f"listen to the {role} candidates and set pinned: true on the one to keep")
+    _check_voice_count(R, f, by, cast_cfg, fr, cfg_name)
+
+
+QA_MIN_VOICES = 8          # qa_verify's hard gate "audio cast: distinct Fish voices >= 8" (tests/test_preflight_voices.py keeps them equal)
+
+
+def _check_voice_count(R: Report, f, by: dict, cast_cfg: dict, fr: dict, cfg_name: str):
+    """The master's QA gate counts distinct Fish voice ids; a script whose speakers resolve to fewer fails it after the whole
+    render.  Say so at script time (before any voicing is paid for).  Report only: the fix is the writer's or the owner's."""
+    from . import audio_profile as AP, voicecast as VC
+    usable = {k: v for k, v in cast_cfg.items() if isinstance(v, dict) and v.get("_id")}
+    if not usable:
+        return
+    fb = AP.profile_for(fr.get("id")).get("role_fallback")
+    voice_of = {}
+    for sp in by:
+        role = VC.resolve_role(usable, sp, None, fb)
+        if role in usable:
+            voice_of[sp] = usable[role]["_id"]
+    ids = set(voice_of.values())
+    if len(ids) < QA_MIN_VOICES:
+        shared = {}
+        for sp, v in voice_of.items():
+            shared.setdefault(v, []).append(sp)
+        share = "; ".join("/".join(sorted(s)) for s in shared.values() if len(s) > 1)
+        R.add("CAST_FEWER_VOICES_THAN_QA", "warning", "script", {"file": f},
+              f"the script's {len(by)} speakers resolve to {len(ids)} distinct Fish voices in {cfg_name}"
+              f"{' (shared: ' + share + ')' if share else ''}; qa_verify's hard gate 'distinct Fish voices >= {QA_MIN_VOICES}' "
+              f"will fail on the finished master",
+              f"copycat/qa_verify.py gate 'audio cast: distinct Fish voices >= {QA_MIN_VOICES}'",
+              "decide before voicing: a cast change is the writer's / owner's call, and so is accepting the segment with this QA failure")
 
 
 # ----------------------------------------------------------------------------- script stage: script_tools (+ registers + beast) mapped to findings

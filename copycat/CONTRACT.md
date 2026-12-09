@@ -794,6 +794,9 @@ before (same caps, same pixels, same segment hashes; tested).  Re-run the mapper
   fades only for shots they reach, frame range, W/H/fps, encoder (crf, preset), env knobs (`COPYCAT_GRAIN`, `COPYCAT_NOGRAIN`,
   `COPYCAT_PRESET`, `COPYCAT_WHITELIST`), speaker colours, and the content of the renderer's import closure + `assets/fonts/copycat`.
   No mtimes: a fresh clone or re-downloaded images reuse a byte-identical cache.
+* `video/picture_render_report.json` is rewritten by every driver run, the all-reused mux pass included; the scheduler's render stage
+  copies a report that rendered frames to `video/picture_render_report_last.json` (`pipeline.last_render_report`), which ETAs
+  and `produce status` read.
 * A segment is published atomically (packet count == frames, rename, then sidecar). Interrupted runs resume: verified segments are kept,
   `.part` files ignored. Failed jobs retry twice (a crashed / OOM-killed worker rebuilds the pool). `--workers auto` (default) = CPU budget
   (affinity + cgroup quota) divided by the other renders running (`copycat.renders`), capped by memory.
@@ -817,7 +820,8 @@ before (same caps, same pixels, same segment hashes; tested).  Re-run the mapper
 Purpose: after a one-line dialogue edit only the shots under the edited beat (and the few that really depend on it) are mapped, aligned
 and rendered again; everything else is reused from cache.  Proof on a project: `python -m copycat.shift_test <project>`.
 * **Switch**: `_config.timebase` = `"shot"` | `"absolute"` (default; any other value is an error).  Read in one place,
-  `mapper.project_timebase(pid)`: the audio engine and the mapper call it, the mapper copies it to edit.json `"timebase": "shot"`, the
+  `mapper.project_timebase(pid)` (= `timebase_switch.project_timebase`; the audio engine imports `timebase_switch` directly so its
+  stage fingerprint does not include the mapper and the renderer): the audio engine and the mapper call it, the mapper copies it to edit.json `"timebase": "shot"`, the
   compositor reads only that.  Without the key nothing changes: old edits keep their keys and their pixels bit for bit
   (`tests/test_timebase.py` holds recorded keys; `bench verify --tol 0` the golden frames).
 * **Grid**: `render_cache.Timebase(fps)`: integer units of 1/U s, U = lcm(1000, fps) (30 fps: U = 3000, a frame = 100 units, a ms = 3).

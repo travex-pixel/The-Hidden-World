@@ -20,6 +20,7 @@ from . import franchise as franchise_mod
 from . import whitelist as wl_mod
 from .domain_gate import AssetDomainGate
 from .render_cache import Timebase
+from . import timebase_switch as TS
 
 ROOT = Path(__file__).resolve().parent.parent
 VAULT = ROOT / "assets/cache/black-clover/vault.json"    # legacy default; run() resolves the vault per franchise
@@ -98,15 +99,7 @@ NARUTO_SPEAKERS = {
 }
 
 
-def project_config(proj: Path, curation: dict, ov_all: dict) -> dict:
-    """Optional per-project mapper knobs: curation.json['_config'] / shot_overrides.json['_config'] / mapper_config.json."""
-    cfg = {}
-    f = proj / "mapper_config.json"
-    if f.exists():
-        cfg.update(json.loads(f.read_text()))
-    cfg.update(curation.get("_config", {}))
-    cfg.update(ov_all.get("_config", {}))
-    return cfg
+project_config = TS.project_config          # lives in timebase_switch.py (the audio engine reads it without the mapper)
 
 
 def configure(fr_id: str, script: dict, cfg: dict, pid: str):
@@ -168,25 +161,17 @@ def _ins(b):
 
 
 # --------------------------------------------------------------------------- shot timebase (CONTRACT section 34)
-TIMEBASE_FPS = 30              # the picture frame rate the audio engine snaps beat and card starts to
+TIMEBASE_FPS = TS.TIMEBASE_FPS  # the picture frame rate the audio engine snaps beat and card starts to
 TB = None                      # render_cache.Timebase while run() maps a "timebase": "shot" project, else None
 TIE = 1e-9                     # see exact_timing
 
 
 def project_timebase(pid: str) -> str:
-    """"shot" or "absolute": the project's ``_config.timebase`` (shot_overrides.json / curation.json / mapper_config.json).
-    THE switch: the audio engine and the mapper read it here; the compositor reads the mapper's copy, edit.json "timebase"."""
-    proj = ROOT / "copycat/projects" / pid
-    load = lambda n: json.loads((proj / n).read_text()) if (proj / n).exists() else {}
-    ov = load("shot_overrides.json")
-    cfg = project_config(proj, load("curation.json"), ov)
-    return _timebase_of(cfg.get("timebase", ov.get("timebase")))
+    """The project's timebase switch (timebase_switch.project_timebase, read under this module's ROOT)."""
+    return TS.project_timebase(pid, ROOT)
 
 
-def _timebase_of(v) -> str:
-    if v not in (None, "absolute", "shot"):
-        raise ValueError(f"_config.timebase must be \"shot\" or \"absolute\" (got {v!r})")
-    return v or "absolute"
+_timebase_of = TS.timebase_of
 
 
 def _rt(x):
@@ -629,7 +614,9 @@ def _beat_spans(script, timing):
     out = {}
     for i, (ch, b) in enumerate(flat):
         first = i == 0 or flat[i - 1][0]["id"] != ch["id"]
-        s = 0.0 if i == 0 else (cards[ch["id"]]["end"] if first and ch["id"] in cards else tb[b["id"]]["start"])
+        # as build_skeleton: a chapter's first beat starts when its card ends, also when the segment opens on a card
+        # (the skeleton moves beat 1 to the card's end); only a segment that opens without a card starts at 0.0
+        s = cards[ch["id"]]["end"] if first and ch["id"] in cards else (0.0 if i == 0 else tb[b["id"]]["start"])
         if i + 1 < len(flat):
             nch, nb = flat[i + 1]
             e = cards[nch["id"]]["start"] if nch["id"] != ch["id"] and nch["id"] in cards else tb[nb["id"]]["start"]

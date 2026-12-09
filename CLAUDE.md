@@ -44,7 +44,7 @@ segments). Do not pass `--workers 2` out of habit: the default `auto` already sh
 7. **Legacy renderer = fallback only.** `--legacy` (compositor or produce) exists for debugging/regression recovery. If you use it,
    say why in your report. Never fall back silently.
 8. **Performance regressions are bugs.** Each render writes `build/copycat/<p>/video/picture_render_report.json` (fps, workers,
-   reuse, memory). If throughput drops well below PERFORMANCE.md's numbers on the same container size, investigate.
+   reuse, memory; the mux pass rewrites it, so the last run that rendered frames is kept as `picture_render_report_last.json`). If throughput drops well below PERFORMANCE.md's numbers on the same container size, investigate.
 9. **Disk.** After a segment is accepted: `python -m copycat.compositor <p> --gc` keeps only the current (+ previous) manifest's segments;
    delete the whole `build/copycat/<p>/video` only when the segment will not be revised again.
 10. **Caption palette is pinned** to the accepted masters' look (legacy table; see PERFORMANCE.md "Known issues"). Changing it

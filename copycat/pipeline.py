@@ -1458,8 +1458,19 @@ def _words_digest(ctx):
     return rc().file_digest(p) if p.exists() else "none"
 
 
+LAST_RENDER_REPORT = "picture_render_report_last.json"
+
+
+def last_render_report(video_dir) -> dict:
+    """The report of the last render that drew frames.  The mux pass re-runs the driver with every segment reused and
+    rewrites ``picture_render_report.json`` (0 frames rendered), so throughput, workers and memory of the real render are
+    kept in ``picture_render_report_last.json`` by the render stage (``_render_on_ok``)."""
+    video_dir = Path(video_dir)
+    return _read(video_dir / LAST_RENDER_REPORT) or _read(video_dir / "picture_render_report.json") or {}
+
+
 def _render_eta(ctx, c):
-    rep = _read(ctx.video / "picture_render_report.json") or {}
+    rep = last_render_report(ctx.video)
     fps = rep.get("render_fps") or FALLBACK_RENDER_FPS
     return (c.get("units") or 0) / fps if c.get("units") is not None else None
 
@@ -1526,9 +1537,13 @@ def _render_satisfied(ctx, rec):
 
 
 def _render_on_ok(ctx, state, rec):
-    rep = _read(ctx.video / "picture_render_report.json") or {}
+    src = ctx.video / "picture_render_report.json"
+    rep = _read(src) or {}
     if rep.get("rendered_frames"):
         rec["units"], rec["unit"] = rep["rendered_frames"], "frames"
+        tmp = ctx.video / (LAST_RENDER_REPORT + ".tmp")
+        tmp.write_bytes(src.read_bytes())
+        os.replace(tmp, ctx.video / LAST_RENDER_REPORT)
 
 
 def _setup_satisfied(ctx, rec):
