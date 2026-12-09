@@ -184,6 +184,10 @@ class FishOffline(RuntimeError):
     status = 0
 
 
+class FishBudget(RuntimeError):
+    """The run reached COPYCAT_FISH_MAX_CALLS (set by `copycat.ship`): a hard ceiling on billed synthesis calls per run."""
+
+
 def offline() -> bool:
     return os.environ.get("COPYCAT_FISH_OFFLINE", "") not in ("", "0")
 
@@ -280,6 +284,10 @@ class FishClient:
                 with self.stats.lock:
                     self.stats.flagged.append(json.loads(flag.read_text()))
             return path
+        cap = os.environ.get("COPYCAT_FISH_MAX_CALLS", "")
+        if cap and self.stats.api_calls >= int(cap):
+            raise FishBudget(f"{beat_id}: COPYCAT_FISH_MAX_CALLS={cap} API calls already made in this run; stopping before another billed call "
+                             f"(clips made so far are cached; re-run with a higher cap to continue)")
         if offline():
             raise FishOffline(f"{beat_id} is not in the Fish cache ({path.name}) and COPYCAT_FISH_OFFLINE is set: the API is not called "
                               f"(`produce run` only calls Fish with --audio)")

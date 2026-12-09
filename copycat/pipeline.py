@@ -1642,6 +1642,8 @@ def project_stages(ctx: Ctx) -> list:
             d["vault.json"] = vault
         for other in ((_read(c.proj / "shot_overrides.json") or {}).get("_config", {}).get("avoid_assets_from") or []):
             d[f"edit.json of {other}"] = c.root / "copycat/projects" / other / "edit.json"
+        if (c.proj / "repairs.json").exists():                # copycat.ship's QA repairs (absent: fingerprint unchanged)
+            d["repairs.json"] = c.proj / "repairs.json"
         return d
 
     stages += [

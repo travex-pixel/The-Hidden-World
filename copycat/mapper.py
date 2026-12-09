@@ -1368,6 +1368,26 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
     return shots
 
 
+REPAIR_KEYS = ("cam_amp",)                                # what copycat.ship may change automatically (QA freeze repairs)
+
+
+def apply_repairs(proj, overrides):
+    """`repairs.json` (written by `copycat.ship` after a QA failure): {shot key: {"cam_amp": 1.0, "_why": "..."}} merged over the
+    editor's shot_overrides (only REPAIR_KEYS; `_` keys are notes).  Kept apart from shot_overrides.json because `plan/gen.py`
+    regenerates that file.  No file = no change (edit.json byte-identical)."""
+    rp = Path(proj) / "repairs.json"
+    if not rp.exists():
+        return overrides
+    out = {k: dict(v) for k, v in overrides.items()}
+    for k, v in json.loads(rp.read_text()).items():
+        if k.startswith("_") or not isinstance(v, dict):
+            continue
+        fix = {kk: vv for kk, vv in v.items() if kk in REPAIR_KEYS}
+        if fix:
+            out.setdefault(k, {}).update(fix)
+    return out
+
+
 def living_profile(shots, cfg) -> int:
     """`_config.camera_profile: "living"` (opt-in, CREATIVE_REVIEW.md item 3): every still shot longer than
     `_config.camera_profile_min_s` (default 6 s) that has a camera move and no profile of its own gets `cam_profile: "living"`.
@@ -1672,6 +1692,7 @@ def _run(pid, estimate, write, previous):
     ov_all = json.loads(ov_p.read_text()) if ov_p.exists() else {}
     overrides = {k: v for k, v in ov_all.items() if not k.startswith("_") and isinstance(v, dict)}
     stray = {k: v for k, v in ov_all.items() if not k.startswith("_") and not isinstance(v, dict)}
+    overrides = apply_repairs(proj, overrides)
     cfg = project_config(proj, curation, ov_all)
     for k, v in stray.items():                           # a top-level setting (e.g. "captions": "kinetic") is config, not a shot
         cfg.setdefault(k, v)

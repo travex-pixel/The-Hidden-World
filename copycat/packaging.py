@@ -46,10 +46,12 @@ def ts(sec: float) -> str:
 def chapter_items(timing: dict | None) -> list[dict]:
     if not timing or not timing.get("cards"):
         return []
-    items = [{"time": "0:00", "title": "Cold open"}]
+    items = []
     for c in timing["cards"]:
         t = (c.get("title") or "").title()
         items.append({"time": ts(c["start"]), "title": f"{c.get('numeral') or ''}. {t}".strip(". ").replace("..", ".")})
+    if not items or items[0]["time"] != "0:00":            # YouTube needs the first chapter at 0:00 and no two at the same time
+        items.insert(0, {"time": "0:00", "title": "Cold open"})
     return items
 
 
@@ -203,7 +205,8 @@ def main(argv=None):
         i = argv.index("--out")
         outdir = Path(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
-    argv = [a for a in argv if a != "--dry-run"]
+    force = "--force" in argv
+    argv = [a for a in argv if a not in ("--dry-run", "--force")]
     pid = argv[0] if argv else "bc-whatif-ep01"
     p = build(pid)
     if dry:                                                 # print only: nothing is written (use before the release folder exists)
@@ -217,7 +220,13 @@ def main(argv=None):
           "hashtags": p["hashtags"], "pinned_comment": p["pinned_comment"]}
     if p.get("upload_checklist"):
         yt.update(category=p["category"], upload_checklist=p["upload_checklist"])
-    (out / "youtube_metadata.json").write_text(json.dumps(yt, indent=2, ensure_ascii=False))
+    ym = out / "youtube_metadata.json"
+    if ym.exists() and not force:
+        # a curated youtube_metadata.json (hand-written titles / description / pinned comment) is never overwritten by the generic
+        # packaging; the generated copy goes next to it for comparison.  --force replaces it.
+        ym = out / "youtube_metadata.generated.json"
+        print(f"kept the existing {out / 'youtube_metadata.json'} (curated); generated copy -> {ym.name} (--force to replace)")
+    ym.write_text(json.dumps(yt, indent=2, ensure_ascii=False))
     print("wrote", out / "packaging.md", "timestamps_filled=", p["timestamps_filled"])
 
 

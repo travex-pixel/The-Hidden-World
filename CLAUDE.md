@@ -20,6 +20,8 @@ The optimised production pipeline is the default. Follow these rules in every se
 | Whole film: segments, join, delivery encode | `python -m copycat.produce film <prefix> run --join --encode` |
 | Check the cache / reclaim disk safely / diagnose | `produce verify <p> [--deep]`, `produce clean <p> [--dry-run] [--accepted]`, `produce disk`, `produce recover <p>` |
 | Continuity for the next segment or writer | `python -m copycat.handover build|check <project>`, `handover film <prefix>` |
+| **One command: script -> QA-passed, delivered, packaged release** (auto QA freeze repair, Fish call cap, resumable) | `python -m copycat.ship <project> --audio` (report: `releases/copycat/<p>/ship_report.json`; checklist `docs/PRODUCTION_CHECKLIST.md`) |
+| Receive a package from the pre-production factory | `python -m copycat.intake check|install <package> [--as <prefix>]` (contract: `docs/FACTORY_INTEGRATION.md`) |
 | Benchmarks and pixel regression | `python -m copycat.bench run|compare|ceiling|golden|verify` (records in `benchmarks/`) |
 | Benchmark (and optionally deliver) the YouTube delivery encode of a QA-passed master | `python -m copycat.encode_bench <p> [--full] [--alternatives] [--deliver segmentN_1080p.mp4] [--out benchmarks/x.json]` |
 
