@@ -73,13 +73,36 @@ def ease_io(p: float) -> float:
 CAMERAS = ("slow_push_in", "slow_pull_out", "pan_lr", "pan_rl", "drift_up", "impact_punch_zoom")
 
 
-def camera_path(name, i, n, fps, seed=0, amp=1.0, cap=None):
+# ---- camera profile "living" (opt-in, docs/CREATIVE_REVIEW.md item 3).  A shot carries it as `cam_profile: "living"`; the mapper
+# writes it on still shots longer than `_config.camera_profile_min_s` (6 s) when `_config.camera_profile` is "living".
+# Without the field nothing below is used and every frame is bit-identical to the default camera.
+LIVING_MIN_S = 6.0
+
+
+def living_amp(dur_s: float) -> float:
+    """Move size scales with the hold: 0.7 + 0.1 x seconds, clamped to 0.7..1.5 (a 6 s hold moves 1.3x, 8 s and longer 1.5x)."""
+    return min(max(0.7 + 0.1 * float(dur_s), 0.7), 1.5)
+
+
+def cam_ease(name, p: float, profile=None) -> float:
+    """The progress curve of a move.  Default: ease_io (starts and ends slow).  "living": a pull eases IN only (it leaves the shot
+    still moving), every other move eases OUT only (it is already moving when the cut lands), blended with linear like ease_io
+    so the speed never reaches zero."""
+    if profile != "living":
+        return ease_io(p)
+    p = min(max(p, 0.0), 1.0)
+    c = p * p if name == "slow_pull_out" else 1 - (1 - p) ** 2
+    return 0.55 * p + 0.45 * c
+
+
+def camera_path(name, i, n, fps, seed=0, amp=1.0, cap=None, profile=None):
     """Return dict(z, px, py, sx, sy): zoom, pan progress offsets in [-.5,.5] (x: right+, y: down+),
-    and shake in 1080p pixels. Frame i of n; p runs exactly 0..1 across the shot."""
+    and shake in 1080p pixels. Frame i of n; p runs exactly 0..1 across the shot.  `profile` "living" changes the
+    curve (cam_ease); the punch zoom ignores it."""
     if name not in CAMERAS:
         name = "slow_push_in"
     p = i / max(n - 1, 1)
-    e = ease_io(p)
+    e = cam_ease(name, p, profile)
     z, px, py, sx, sy = 1.0, 0.0, 0.0, 0.0, 0.0
     if name == "slow_push_in":
         z = 1.0 + 0.10 * amp * e
@@ -406,6 +429,9 @@ class StillScene:
         self.base_zoom = float((shot.get("crop") or {}).get("zoom", 1.0))
         self.cam_amp = float(shot.get("cam_amp", 1.0))
         self.cam_cap = shot.get("punch_cap_s")
+        self.cam_profile = "living" if shot.get("cam_profile") == "living" and self.cam != "impact_punch_zoom" else None
+        if self.cam_profile:                                            # before the pre-scale below: a bigger move needs the pixels
+            self.cam_amp *= living_amp(float(shot.get("end", 0.0)) - float(shot.get("start", 0.0)))
         self.grade_name = shot.get("grade") if shot.get("grade") in GRADES else None
         self.gvig = grade_vignette(W, H, self.grade_name) if self.grade_name else None
         src = load_rgb(shot["_abs_path"])
@@ -439,7 +465,7 @@ class StillScene:
     def _fill_geom(self, i, n):
         """(left, top, ww, wh): the crop window of frame i inside the image.  Camera maths only, nothing is drawn."""
         W, H, r = self.W, self.H, self.r
-        cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp, self.cam_cap)
+        cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp, self.cam_cap, self.cam_profile)
         sh = (cam["sx"] * r / W, cam["sy"] * r / H)
         return fill_window(self.src_aspect, W / H, self.focus, cam, self.cam, sh, self.base_zoom)
 
@@ -507,8 +533,8 @@ class StillScene:
         """(e, dx, dy, L, R, T, B, rw, rh): the eased progress, the drift and the foreground rectangle of frame i (float
         geometry).  Camera maths only, nothing is drawn."""
         W, H, r = self.W, self.H, self.r
-        cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp, self.cam_cap)
-        e = ease_io(i / max(n - 1, 1))
+        cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp, self.cam_cap, self.cam_profile)
+        e = cam_ease(self.cam, i / max(n - 1, 1), self.cam_profile)
         z = cam["z"]
         if self.cam in ("pan_lr", "pan_rl"):
             dx, dy = cam["px"] * 0.07 * W, 0.0
