@@ -1,0 +1,196 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "domain",
+    "franchise",
+    "title",
+    "part",
+    "segment",
+    "registers",
+    "beast",
+    "target_wpm",
+    "targets",
+    "loops_carried",
+    "revision",
+    "cast",
+    "chapters"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "domain": {
+      "const": "anime_naruto"
+    },
+    "franchise": {
+      "const": "naruto"
+    },
+    "title": {
+      "type": "string"
+    },
+    "part": {
+      "type": "integer"
+    },
+    "segment": {
+      "type": "integer"
+    },
+    "registers": {
+      "type": "boolean"
+    },
+    "beast": {
+      "type": "boolean"
+    },
+    "target_wpm": {
+      "type": "integer"
+    },
+    "targets": {
+      "type": "object"
+    },
+    "loops_carried": {
+      "type": "array"
+    },
+    "revision": {
+      "type": "integer"
+    },
+    "cast": {
+      "type": "object"
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "numeral",
+          "title",
+          "music",
+          "music_changes",
+          "beats",
+          "card_seconds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "numeral": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "music": {
+            "type": "string"
+          },
+          "music_changes": {
+            "type": "array"
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "speaker",
+                "text",
+                "register",
+                "direction",
+                "emotion",
+                "pause_class",
+                "pause_after_ms",
+                "visuals",
+                "camera",
+                "vfx",
+                "sfx"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "speaker": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "register": {
+                  "type": "string"
+                },
+                "direction": {
+                  "type": "string"
+                },
+                "emotion": {
+                  "type": "string"
+                },
+                "pause_class": {
+                  "type": "string"
+                },
+                "pause_after_ms": {
+                  "type": "integer"
+                },
+                "visuals": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "subjects",
+                      "location",
+                      "mood",
+                      "shot",
+                      "query",
+                      "non_canon"
+                    ],
+                    "properties": {
+                      "subjects": {
+                        "type": "array"
+                      },
+                      "location": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      },
+                      "mood": {
+                        "type": "string"
+                      },
+                      "shot": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      },
+                      "query": {
+                        "type": "string"
+                      },
+                      "non_canon": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "minItems": 1
+                },
+                "camera": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "vfx": {
+                  "type": "array"
+                },
+                "sfx": {
+                  "type": "array"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "card_seconds": {
+            "type": "number"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}
