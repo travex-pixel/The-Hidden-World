@@ -129,8 +129,12 @@ def main(argv=None):
     master = ROOT / "releases/copycat" / a.project / "master.mp4"
     qa = json.loads((ROOT / "releases/copycat" / a.project / "qa_report.json").read_text())
     if not qa.get("pass"):
-        print(f"[encode_bench] REFUSED: {a.project}'s master has not passed QA", file=sys.stderr)
-        return 2
+        failed = [g.get("name") for g in qa.get("gates") or [] if g.get("hard", True) and not g.get("ok")]
+        if a.deliver:       # a delivery file is only ever made from a master that passed QA
+            print(f"[encode_bench] REFUSED --deliver: {a.project}'s master has not passed QA ({failed})", file=sys.stderr)
+            return 2
+        print(f"[encode_bench] WARNING: {a.project}'s master has not passed QA ({failed}); measuring only, nothing is "
+              f"delivered", file=sys.stderr)
     work = ROOT / "build/copycat" / a.project / "encode_bench"
     work.mkdir(parents=True, exist_ok=True)
     log = work / "ffmpeg.log"

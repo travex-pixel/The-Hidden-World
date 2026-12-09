@@ -48,6 +48,7 @@ nr_0783|memory|day|kushina|angry|medium|child Kushina's silhouette, red hair fly
 nr_1159|parents_flashback|day|kushina|gentle|closeup|young Kushina in the Leaf flak vest, soft smile (low-res: keep zoom low)
 nr_2377|parents_flashback|day|minato,kushina,kakashi,obito,rin|gentle|wide|Team Minato rests in the forest over Kushina's cooking
 nr_0322|parents_flashback|day|minato,kakashi,obito,rin|grin|medium|Team Minato's official photo (memory)
+nr_2730|ichiraku|interior|naruto|calm|closeup|teen Naruto's hand with chopsticks over a ramen bowl at Ichiraku (crop LEFT-LOW to the bowl and hand; Sakura out of frame)
 """
 out = {"_note": "naruto-1000y-p4-s2: hand-verified frames (picture editor pass, plan/wl_s2.py); labels per copycat/whitelist.py"}
 for k in REUSE.split():
