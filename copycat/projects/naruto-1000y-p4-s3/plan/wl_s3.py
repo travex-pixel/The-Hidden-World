@@ -32,15 +32,12 @@ nr_1818|neutral_portrait|day|iruka|gentle|closeup|Iruka smiling, the scar across
 nr_0846|neutral_portrait|interior|iruka|gentle|closeup|Iruka smiling, the scar across his nose, classroom window
 nr_1042|classroom_academy|day|iruka|gentle|closeup|Iruka touches his forehead protector (Part 1)
 nr_0303|forest_night_ep1|night|iruka,naruto|gentle|wide|Iruka hands Naruto the headband in the night forest (Shippuden retelling: Naruto drawn teen)
-nr_0900|village_day|day|jiraiya,naruto|neutral|wide|Jiraiya and child Naruto walk out of the Leaf gate, backs turned (the Tsunade search; Part 1 memory)
-nr_0831|bar_interior|interior|jiraiya,naruto,tsunade|neutral|wide|overhead: Jiraiya, child Naruto, Tsunade and Shizune at a bar table (the Tsunade search; Part 1 memory)
-nr_0167|road_day|day|jiraiya,naruto|smug|medium|Jiraiya smirks in the forest, child Naruto and Shizune tumbling top-left (the Tsunade search; Part 1 memory)
 nr_2546|neutral_portrait|day|jiraiya|gentle|closeup|Jiraiya smiling, forest (alive, warm)
 nr_1485|neutral_portrait|day|jiraiya|determined|closeup|Jiraiya portrait, pale sky (alive)
 nr_3016|myoboku|day|naruto,jiraiya|grin|medium|teen Naruto laughing and winking, Jiraiya writing on a rock behind (alive)
 nr_0549|neutral_portrait|day|neji|determined|closeup|Neji's Byakugan close-up, Leaf headband, war era (alive)
 nr_1307|battlefield|day|neji,hinata|determined|medium|Neji and Hinata side by side in war vests, green chakra (before any impact)
-nr_0008|classroom_academy|day|naruto,sasuke,sakura,iruka|intense|wide|academy spar: child Sasuke pins child Naruto, classmates and Iruka watch (Part 1 memory)
+nr_1331|battlefield|day|sasuke|determined|closeup|war-end Sasuke, low tilted face: Sharingan (right eye, top), Rinnegan (left eye) under the bangs, faint smirk (fix pass)
 sc_0340|seal_mindscape|night|kurama,naruto|calm|closeup|A05 composite: mirrored real Kurama profile (nr_2378) faces the real teen Naruto face (nr_2794), cool seal light
 sc_0341|neutral_portrait|dusk|naruto|calm|closeup|A06 composite: real teen Naruto face (nr_2794) before warm light, faint Sage-face echoes (nr_3023), cold blue seal edge
 """
@@ -59,8 +56,10 @@ for line in T.strip().splitlines():
               "ok_as_night": time in ("night",), "note": note, "w": a["width"], "h": a["height"]}
 # child frames serve only their memory beats (CONTRACT section 8 `only`)
 ONLY = {"nr_0623": ["b017..b022"], "nr_0869": ["b017..b022"], "nr_0954": ["b017..b022"], "nr_0949": ["b017..b022", "b048"],
-        "nr_0303": ["b048"], "nr_0900": ["b035..b038"], "nr_0831": ["b035..b038"], "nr_0167": ["b035..b038"], "nr_0008": ["b135"]}
+        "nr_0303": ["b048"]}
 for k, r in ONLY.items():
     out[k]["only"] = r
+# the brief allows child Naruto only in the Iruka memory: the Tsunade-search and academy frames (child Naruto) stay out
+out["nr_2731"]["who"] = ["naruto", "yamato", "kakashi"]   # Yamato and Kakashi stand behind: keeps it out of the clone grids
 json.dump(out, open(P / "whitelist.json", "w"), indent=1)
 print(len(out) - 1, "frames")

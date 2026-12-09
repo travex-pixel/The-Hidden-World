@@ -1,0 +1,67 @@
+{
+ "project": "naruto-1000y-p4-s3",
+ "master": {
+  "path": "releases/copycat/naruto-1000y-p4-s3/master.mp4",
+  "bytes": 323239997,
+  "seconds": 997.477,
+  "video_kbps": 2383.9,
+  "audio_kbps": 199.7,
+  "frames": 29924
+ },
+ "cpus": 4,
+ "loadavg_start": [
+  6.28955078125,
+  6.724609375,
+  4.48486328125
+ ],
+ "created": "2026-12-09 15:16:01",
+ "production": {
+  "name": "production (as segment 1)",
+  "vargs": [
+   "-c:v",
+   "libx264",
+   "-preset",
+   "slow",
+   "-tune",
+   "animation",
+   "-b:v",
+   "900k",
+   "-maxrate",
+   "5000k",
+   "-bufsize",
+   "10000k"
+  ],
+  "zones": "0,1200,b=3.0",
+  "aargs": [
+   "-c:a",
+   "aac",
+   "-b:a",
+   "128k"
+  ]
+ },
+ "runs": [
+  {
+   "kind": "full",
+   "spec": "production (as segment 1)",
+   "wall_s": 918.72,
+   "cpu_s": 3374.8,
+   "fps": 32.6,
+   "x_realtime": 1.09,
+   "bytes": 130529709,
+   "seconds": 997.482,
+   "video_kbps": 905.3,
+   "audio_kbps": 132.9,
+   "frames": 29924,
+   "psnr_avg_db": 46.651514,
+   "psnr_min_db": 36.427175,
+   "ssim_all": 0.991962,
+   "ssim_db": 20.94864,
+   "delivered_as": "releases/copycat/naruto-1000y-p4-s3/segment3_1080p.mp4"
+  }
+ ],
+ "loadavg_end": [
+  3.890625,
+  5.09716796875,
+  5.244140625
+ ]
+}

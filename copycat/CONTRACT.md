@@ -821,7 +821,9 @@ Purpose: after a one-line dialogue edit only the shots under the edited beat (an
 and rendered again; everything else is reused from cache.  Proof on a project: `python -m copycat.shift_test <project>`.
 * **Switch**: `_config.timebase` = `"shot"` | `"absolute"` (default; any other value is an error).  Read in one place,
   `mapper.project_timebase(pid)` (= `timebase_switch.project_timebase`; the audio engine imports `timebase_switch` directly so its
-  stage fingerprint does not include the mapper and the renderer): the audio engine and the mapper call it, the mapper copies it to edit.json `"timebase": "shot"`, the
+  stage fingerprint does not include the mapper and the renderer; it reads shot_overrides.json/curation.json, and falls back to
+  `plan/cfg_base.json` `_config` when gen.py has not written shot_overrides.json yet, so a switch set before voicing is honoured):
+  the audio engine and the mapper call it, the mapper copies it to edit.json `"timebase": "shot"`, the
   compositor reads only that.  Without the key nothing changes: old edits keep their keys and their pixels bit for bit
   (`tests/test_timebase.py` holds recorded keys; `bench verify --tol 0` the golden frames).
 * **Grid**: `render_cache.Timebase(fps)`: integer units of 1/U s, U = lcm(1000, fps) (30 fps: U = 3000, a frame = 100 units, a ms = 3).

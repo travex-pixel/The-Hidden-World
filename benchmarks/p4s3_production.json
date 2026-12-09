@@ -1,0 +1,82 @@
+{
+ "project": "naruto-1000y-p4-s3",
+ "date": "2026-12-09",
+ "machine": {
+  "vcpu": 4
+ },
+ "frames": 29924,
+ "shots": 263,
+ "audio": {
+  "fish_calls_first_voicing": 313,
+  "reassembly_shot_timebase_api_calls": 0,
+  "reassembly_wall_s": 300,
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -2.0,
+  "lra": 5.2,
+  "duration_s": 997.477,
+  "words_per_minute": 166.1,
+  "aligned_beats": "213/213",
+  "snap_fps": 30
+ },
+ "cold_render": {
+  "fps": 33.7,
+  "workers": 4,
+  "wall_s": 887.93,
+  "total_s": 898.14,
+  "mem_peak_gib": 7.48,
+  "chunk_boundaries_checked": 32,
+  "failed": 0,
+  "note": "Heavier edit than S2 (126 vfx shots vs 60, 1274 composite-scene frames vs 561, 11 living-camera shots). Early progress read 12-14 fps because the expensive shots are scheduled first; the run averaged 33.7 fps against S2's 35.1 on the same 4 vCPU."
+ },
+ "mux_s": 43,
+ "qa_first_master": {
+  "pass": false,
+  "failing_hard": [
+   "no frozen video >= 0.7 s (s164, 631.73 s, 0.97 s)"
+  ],
+  "loudness": -14.5,
+  "scoreboard": "6 / 6"
+ },
+ "fix_pass": {
+  "shots_changed": 26,
+  "frames_rendered": 3255,
+  "segments_rendered": 33,
+  "segments_reused": 262,
+  "render_fps": 31.34,
+  "render_wall_s": 113,
+  "mux_s": 42,
+  "note": "QA still FAILED on s164 (0.77 s): cam_amp 0.5 motion was flattened by x264 on the soft composite"
+ },
+ "fix_pass_2": {
+  "shots_changed": 1,
+  "frames_rendered": 266,
+  "render_wall_s": 33,
+  "mux_s": 42,
+  "qa": "PASS"
+ },
+ "qa_final": {
+  "pass": true,
+  "info_only": [
+   "blurry shots = tick-surge shots s105 s132 s179 s230 (intended)",
+   "first frame fade 1.6 (join info, as S2)"
+  ],
+  "loudness_lufs": -14.5,
+  "true_peak_dbtp": -2.3,
+  "scoreboard": "6/6",
+  "voices": "7/7, 0 fallbacks",
+  "max_single_frame_reuse": 4,
+  "duration_s": 997.477
+ },
+ "delivery_encode": {
+  "wall_s": 918.7,
+  "cpu_s": 3374.8,
+  "x_realtime": 1.09,
+  "bytes": 130529709,
+  "video_kbps": 905.3,
+  "audio_kbps": 132.9,
+  "psnr_db": 46.65,
+  "ssim": 0.992,
+  "note": "started at loadavg 6.3 (handover/adopt ran alongside); S2: 832 s wall, 3020 CPU-s",
+  "record": "benchmarks/delivery_encode_p4s3.json"
+ }
+}
