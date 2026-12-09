@@ -99,3 +99,15 @@ The creative review lists reusable improvements (`docs/CREATIVE_REVIEW.md`). Non
 look, and the brief keeps visual quality fixed unless an alternative is authorised. They are specified so that each can go in
 as an opt-in with a preview.
 
+## D15. A released master is not rebuilt because engine code changed
+Stage fingerprints include the code each stage imports, which is right for work in progress (a mapper fix must re-map). For a
+released segment it meant any engine edit, even telemetry, made `produce run` rebuild and replace an accepted master. The
+scheduler now separates the two: when a project has a QA-passed master and every stale stage is stale for code alone, `run`
+refuses and points to `adopt` (keep) or `--rebuild-released` (rebuild). A project edit of any kind lifts the refusal.
+
+## D16. Quote whole-render CPU, not the bench mix
+The performance review showed the per-class bench (one shot per class, first 90 frames) predicted 216 -> 136 ms of CPU per
+frame where the full render measured 178 -> 118. Totals in SPRINT.md are whole-render figures; `bench` stays as the tool
+for comparing one class before and after a change and for the golden-frame check. The cold-render gain is stated as 1.5x (CPU
+ratio), not the 1.57x wall-clock ratio, because the baseline ran with slightly less CPU available.
+

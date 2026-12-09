@@ -51,7 +51,8 @@ segments). Do not pass `--workers 2` out of habit: the default `auto` already sh
 11. **Branches.** Commit to your own session branch; never push to another session's branch.
 
 12. **Never rebuild a released segment by accident.** `produce run` refuses a project that has a QA-passed release master and no
-    pipeline state: `produce adopt <p>` first. Deliverables are only replaced by a finished, verified file.
+    pipeline state: `produce adopt <p>` first. It also refuses when a released project is stale only because engine code changed
+    (`adopt` again re-accepts it; `--rebuild-released` rebuilds on purpose). Deliverables are only replaced by a finished, verified file.
 13. **New segments use the shot timebase.** Put `"timebase": "shot"` in `_config` of `plan/cfg_base.json` BEFORE voicing a new
     segment (CONTRACT section 34): the audio engine then snaps beats to frames and a one-line dialogue change re-renders only the
     shots under that line (~0.4-4 % of frames) instead of everything after it. Never switch a released segment: its picture

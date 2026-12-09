@@ -111,6 +111,13 @@ started by any command) and at `build/copycat/.pipeline-heavy.lock` (other `prod
 instead.  Cheap stages (`plan`, `map`, `setup`, `mux`, preflight) run alongside a render.  The render gets `--workers` = CPU budget shared with the other renders.
 Two `produce run` on the same project are refused (`pipeline/run.lock`: pid + process start time, published atomically; a dead or recycled pid is a stale lock and is taken over; an empty lock younger than 10 s belongs to a run that is starting).
 
+### Released segments and engine updates
+A released segment (QA-passed `master.mp4`) is never rebuilt as a side effect. `produce run` refuses it (exit 7) in two cases:
+it has no recorded state (made before the scheduler), or its only stale reason is that engine code changed since it was
+accepted. In both cases `produce adopt <p>` records the existing outputs as accepted under the current code, and
+`produce run <p> --rebuild-released` rebuilds on purpose. Any real edit to the project (script, overrides, images, config)
+is not held back: it rebuilds what depends on it as usual.
+
 ## 8. Failure and resume
 A failing stage prints its name, the command, the last 20 log lines, the log path and the exact command to resume (it repeats the flags of the failed invocation: `--audio`, `--to`, `--no-preflight`, `--workers`, ...), and exits non-zero.  **Resume = the same command**:
 finished stages are skipped, the farm keeps every verified segment.  A run killed mid-stage (container restart, Ctrl-C) is detected through its pid + start time and shown as

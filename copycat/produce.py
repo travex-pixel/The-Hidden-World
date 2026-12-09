@@ -176,7 +176,8 @@ def final(pid, crf=PROD_CRF, workers="auto", legacy=False, run_audio=False, qa=T
         print(f"- Segments rendered      {rr.get('rendered')} ({rr.get('rendered_frames')} frames)")
         print(f"- Segments reused        {reused} ({rr.get('reused_frames')} frames), cache hit rate {100.0 * reused / max(1, segs):.0f}%")
         print(f"- Retries / failures     {rr.get('retries')} / {rr.get('failed')}")
-        print(f"- Peak extra memory      {rr.get('mem_peak_gib')} GiB")
+        print(f"- Peak extra memory      {rr.get('mem_peak_gib')} GiB system-wide"
+              + (f", {rr.get('tree_rss_peak_gib')} GiB in this render's own processes" if rr.get('tree_rss_peak_gib') is not None else ""))
         print(f"- Frame-integrity checks {len(rr.get('qa_warnings') or [])} warning(s), {rr.get('chunk_boundaries_checked', 0)} chunk boundaries checked")
     print(f"- Quality assurance      {'PASS' if qa_pass else ('FAIL' if qa_pass is False else 'skipped')}")
     print(f"- Report                 {out.relative_to(ROOT)}")

@@ -76,7 +76,38 @@ def mem_used() -> int:
     return m.get("MemTotal", 0) - m.get("MemAvailable", 0)
 
 
-def auto_workers(n_jobs: int, mem_per_worker: float = 1.2e9, others: int = 0) -> int:
+def tree_rss(root_pid: int | None = None) -> int:
+    """Resident memory (bytes) of this process and every descendant (workers and their ffmpeg children), from /proc.
+    Unlike ``mem_used`` it does not count other programs that happen to grow during the render; pages shared between forked
+    workers are counted once per process, so it is an upper bound.  0 where /proc is absent."""
+    root_pid = root_pid or os.getpid()
+    kids, rss = {}, {}
+    try:
+        page = os.sysconf("SC_PAGE_SIZE")
+        for name in os.listdir("/proc"):
+            if not name.isdigit():
+                continue
+            try:
+                with open(f"/proc/{name}/stat") as f:
+                    rest = f.read().rsplit(")", 1)[1].split()
+                kids.setdefault(int(rest[1]), []).append(int(name))
+                rss[int(name)] = int(rest[21]) * page
+            except (OSError, IndexError, ValueError):
+                continue
+    except (OSError, ValueError, AttributeError):
+        return 0
+    total, stack, seen = 0, [root_pid], set()
+    while stack:
+        p = stack.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        total += rss.get(p, 0)
+        stack += kids.get(p, [])
+    return total
+
+
+def auto_workers(n_jobs: int, mem_per_worker: float = 2.2e9, others: int = 0) -> int:
     """Worker processes for this run: one per CPU (frame generation is single-threaded Python/OpenCV and the per-segment x264
     encoders are light), shared fairly with `others` renders already running, capped by memory and by the job count."""
     cpus = cpu_budget()
@@ -185,12 +216,14 @@ class Telemetry:
         self.done_frames = self.done_cost = self.done_jobs = 0
         self.failures = self.retries = 0
         self.mem0 = mem_used()
-        self.mem_peak = 0
+        self.mem_peak = 0                       # system-wide growth since the start (includes other programs)
+        self.rss_peak = 0                       # this render's own process tree
         self.stream = stream
         self.last_beat = 0.0
 
     def sample_mem(self):
         self.mem_peak = max(self.mem_peak, mem_used() - self.mem0)
+        self.rss_peak = max(self.rss_peak, tree_rss())
 
     def eta(self):
         el = time.time() - self.t0
@@ -215,7 +248,7 @@ class Telemetry:
 
 
 def run(jobs, fn, store: SegmentStore, workers="auto", retries=2, label="render", fps=30, heartbeat=30.0, deep_verify=False,
-        others=0, mem_per_worker=1.2e9):
+        others=0, mem_per_worker=2.2e9):
     """Render every job whose segment is not in the store.  -> report dict (raises RuntimeError if a job still fails)."""
     todo, reused_f, reused_j = [], 0, 0
     for j in jobs:
@@ -291,7 +324,7 @@ def run(jobs, fn, store: SegmentStore, workers="auto", retries=2, label="render"
     report = dict(segments=len(jobs), reused=reused_j, reused_frames=reused_f, rendered=len(todo) - len(failed),
                   rendered_frames=tel.done_frames, failed=len(failed), retries=tel.retries, workers=w, cpu_budget=cpu_budget(),
                   seconds=round(el, 2), render_fps=round(tel.done_frames / el, 2) if el > 0 and tel.done_frames else None,
-                  mem_peak_gib=round(tel.mem_peak / 2**30, 2), job_seconds=secs, qa_warnings=warnings)
+                  mem_peak_gib=round(tel.mem_peak / 2**30, 2), tree_rss_peak_gib=round(tel.rss_peak / 2**30, 2), job_seconds=secs, qa_warnings=warnings)
     if failed:
         raise RuntimeError(f"{len(failed)} segment(s) failed after {retries} retries: " + ", ".join(j.get("label", j["key"]) for j in failed[:10]))
     return report

@@ -84,6 +84,27 @@ def atomic_write_json(path: Path, data):
     os.replace(tmp, path)
 
 
+def load_side_memo(path: Path) -> dict:
+    """The side memo: big-file digests and audio-clip probe results keyed by (size, mtime).  It is a cache, not state: every entry is
+    checked against the file before use, so `plan` (which never writes state.json) may write it and a lost write costs time only."""
+    m = read_json(path, None, quiet=True) if path.exists() else None
+    m = m if isinstance(m, dict) else {}
+    for k in ("digest", "clip"):
+        if not isinstance(m.get(k), dict):
+            m[k] = {}
+    return m
+
+
+def save_side_memo(path: Path, memo: dict):
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(memo, sort_keys=True))
+        os.replace(tmp, path)
+    except OSError:
+        pass
+
+
 _WARNED: set = set()
 
 
@@ -404,19 +425,31 @@ class CacheProbeClient:
     """Stands in for ``FishClient`` while ``audio_drama.synth_fish`` walks the script: same cache path and hit test as
     ``FishClient.synth`` (``fish_audio.cache_path`` of the request's cache key; hit = file exists and duration > MIN_CLIP_S), no API."""
 
-    def __init__(self, model):
+    def __init__(self, model, memo=None):
         self.model, self.seen = model, []
+        self.memo, self.dirty = (memo if memo is not None else {}), False
 
     def synth(self, beat_id, spoken_text, reference_id, speed=1.0, temperature=0.7, voice_label=None, use_cache=True, validate=True, extra=None):
         from . import fish_audio as FA
         extra = {k: v for k, v in (extra or {}).items() if k in ("top_p", "repetition_penalty", "volume") and v is not None} or None
         path = FA.cache_path(beat_id, FA.cache_key(self.model, reference_id, spoken_text, speed, temperature, extra))
-        hit = path.exists() and FA.ffprobe_duration(path) > FA.MIN_CLIP_S
-        if path.exists() and not hit:                                    # same rule as FishClient.synth: "ffprobe could not run" is not a miss
-            try:
-                hit = FA._probe_once(path) > FA.MIN_CLIP_S
-            except Exception:                                            # noqa: BLE001
-                hit = True
+        try:
+            stt = path.stat()
+        except OSError:
+            stt = None
+        m = self.memo.get(str(path)) if stt else None
+        if m and m[0] == stt.st_size and m[1] == stt.st_mtime_ns:        # the same file was probed before: one stat instead of one ffprobe
+            hit = bool(m[2])
+        else:
+            hit, sure = bool(stt) and FA.ffprobe_duration(path) > FA.MIN_CLIP_S, True
+            if stt and not hit:                                          # same rule as FishClient.synth: "ffprobe could not run" is not a miss
+                try:
+                    hit = FA._probe_once(path) > FA.MIN_CLIP_S
+                except Exception:                                        # noqa: BLE001
+                    hit, sure = True, False
+            if stt and sure:                                             # an unproven hit is never remembered
+                self.memo[str(path)] = [stt.st_size, stt.st_mtime_ns, hit]
+                self.dirty = True
         self.seen.append((beat_id, len(spoken_text), hit))
         return path
 
@@ -440,11 +473,17 @@ def probe_audio_cache(pid: str, root: Path = ROOT) -> dict:
         nbeats = sum(len(c["beats"]) for c in script["chapters"])
         if not fcast or gaps:
             return dict(ok=True, engine="piper", beats=nbeats, uncached=[], chars=0, calls=0, error=None, no_fish_voice=list(gaps), no_fish_cast=not fcast)
-        probe = CacheProbeClient(FA.model_name())
+        side_path = root / "build/copycat" / pid / "pipeline" / "memo.json"
+        side = load_side_memo(side_path)
+        probe = CacheProbeClient(FA.model_name(), side["clip"])
 
         with _Patch(AD, fish_line_48k=lambda *a, **k: (np.zeros(1, np.float32), 1), _take_measure=lambda p, t: {}), \
                 _Patch(AD.RG, choose_take=lambda reg, ms: (0, [])):
             AD.synth_fish(script["chapters"], fcast, probe, True, lambda *a: None, prof)
+        if probe.dirty:
+            fresh = load_side_memo(side_path)                            # keep digests another command wrote meanwhile
+            fresh["clip"] = side["clip"]
+            save_side_memo(side_path, fresh)
         miss = [(b, n) for b, n, hit in probe.seen if not hit]
         by_beat = {}
         for b, n in miss:
@@ -523,6 +562,7 @@ class Status:
     gated: str | None = None
     blocked_by: list = field(default_factory=list)
     own_reasons: list = field(default_factory=list)
+    code_only: bool = False                              # stale for one reason only: the engine's code changed (no input, no config)
 
     def as_dict(self):
         return dict(name=self.name, status=self.status, own=self.own, reasons=self.reasons, notes=self.notes, cost=self.cost,
@@ -583,6 +623,8 @@ class Pipeline:
         self.preflight_fn = preflight
         self.state_path = ctx.pipe / "state.json"
         self.state = self.load()
+        self.side_path, self.side_dirty = ctx.pipe / "memo.json", False
+        self.side = load_side_memo(self.side_path)
         ctx.state = self.state
         ctx.probe = probe
 
@@ -606,6 +648,13 @@ class Pipeline:
     def save(self):
         atomic_write_json(self.state_path, self.state)
 
+    def save_side(self):
+        if self.side_dirty:
+            fresh = load_side_memo(self.side_path)                      # keep clip results the audio probe wrote meanwhile
+            fresh["digest"].update(self.side["digest"])
+            save_side_memo(self.side_path, fresh)
+            self.side_dirty = False
+
     # ---- digests
     def digest(self, p: Path) -> str:
         p = Path(p)
@@ -616,11 +665,13 @@ class Pipeline:
         except OSError:
             return "missing"
         if stt.st_size >= BIG_FILE:
-            m = self.state["memo"].get(str(p))
-            if m and m[0] == stt.st_size and m[1] == stt.st_mtime_ns:
-                return m[2]
+            for memo in (self.state["memo"], self.side["digest"]):
+                m = memo.get(str(p))
+                if m and m[0] == stt.st_size and m[1] == stt.st_mtime_ns:
+                    return m[2]
             d = rc().file_digest(p)
-            self.state["memo"][str(p)] = [stt.st_size, stt.st_mtime_ns, d]
+            self.state["memo"][str(p)] = self.side["digest"][str(p)] = [stt.st_size, stt.st_mtime_ns, d]
+            self.side_dirty = True                                      # `plan` never saves state.json: the side memo keeps the hash
             return d
         return rc().file_digest(p)
 
@@ -716,10 +767,12 @@ class Pipeline:
         if mods or oldc.get("_digest") != S.code.get("_digest"):
             noun = "renderer code" if st.name == "render" else f"{st.name} code"
             out.append(f"{noun} changed" + (": " + ", ".join(Path(m).name for m in mods[:6]) + (f" (+{len(mods) - 6})" if len(mods) > 6 else "") if mods else ""))
+            S.code_only = len(out) == 1
         oldcfg = rec.get("config") or {}
         for k in sorted(set(oldcfg) | set(S.config)):
             if oldcfg.get(k) != S.config.get(k):
                 out.append(f"config {k}: {oldcfg.get(k)!r} -> {S.config.get(k)!r}")
+                S.code_only = False
         return out or ["inputs changed"]
 
     # ---- all stages, with the upstream overlay
@@ -789,6 +842,7 @@ class Pipeline:
             if S.status in ("stale", "failed") and any(res[u].gated for u in st.needs):
                 S.status = "blocked"
                 S.reasons = [f"waits for {[u for u in st.needs if res[u].gated][0]} (needs your OK to spend money)"] + S.reasons
+        self.save_side()
         return res
 
     def estimate(self, st, S):
@@ -884,6 +938,22 @@ class Pipeline:
         """A QA-passed release master with no pipeline state at all: a project accepted before the scheduler existed.  `run` would rebuild it."""
         return not self.state.get("stages") and qa_passed(self.ctx)
 
+    def code_only_release(self, res) -> list:
+        """Stale stages of a RELEASED project (QA-passed master, recorded state) when the only thing that changed is engine code:
+        nothing in the project was edited, so a `run` would rebuild and replace an accepted master because of an unrelated code
+        change.  [] when the project is not released, nothing is stale, or anything else changed too."""
+        if not self.state.get("stages") or not qa_passed(self.ctx):
+            return []
+        todo = [n for n, S in res.items() if S.own != "ok" and not self.by_name[n].optional]
+        return todo if todo and all(res[n].own == "stale" and res[n].code_only for n in todo) else []
+
+    def code_only_note(self, res, names) -> str:
+        p = self.ctx.pid
+        why = "; ".join(f"{n}: {res[n].own_reasons[0] if res[n].own_reasons else res[n].reasons[0]}" for n in names[:4])
+        return (f"{p} is released (its master passed QA) and nothing in the project changed, only engine code ({why}). `produce run` refuses to rebuild an "
+                f"accepted master for that. `produce adopt {p}` keeps the accepted outputs under the current code; "
+                f"`produce run {p} --rebuild-released` rebuilds on purpose (replaces releases/copycat/{p}/master.mp4)")
+
     def adopt_note(self) -> str:
         p = self.ctx.pid
         return (f"{p} has a release master that passed QA but no pipeline state: `produce run` refuses to rebuild it. `produce adopt {p}` records the current state "
@@ -895,6 +965,8 @@ class Pipeline:
         todo = [n for n, S in res.items() if S.status not in ("ok",) and not self.by_name[n].optional]
         if not todo:
             return None
+        if self.code_only_release(res):
+            return f"python -m copycat.produce adopt {self.ctx.pid}"
         flags = ""
         if any(S.gated for S in res.values()):
             flags = " --audio"
@@ -962,6 +1034,10 @@ class Pipeline:
             if not todo:
                 out(f"[run] {ctx.pid}: everything up to date" + (f" ({', '.join(names)})" if len(names) < len(self.stages) else ""))
                 return 0
+            held = [] if (rebuild_released or force) else self.code_only_release(res)
+            if held:
+                out(f"[run] REFUSED: {self.code_only_note(res, held)}")
+                return 7
             out(f"[run] {ctx.pid}: {len(todo)} stage(s) to run: {', '.join(todo)}")
             if preflight and not self.run_preflight(todo[0], resume_cmd):
                 return 3
@@ -1071,6 +1147,8 @@ class Pipeline:
         out(f"[dry-run] {self.ctx.pid}: {len(todo)} of {len(names)} stage(s) would run")
         if self.unadopted_release():
             out(f"[dry-run] `run` would REFUSE: {self.adopt_note()}")
+        elif not force and self.code_only_release(res):
+            out(f"[dry-run] `run` would REFUSE: {self.code_only_note(res, self.code_only_release(res))}")
         rc = 0
         for n in names:
             S = res[n]
@@ -1197,9 +1275,11 @@ class Pipeline:
         done = []
         for st in self.stages:
             S = self.eval_stage(st)
-            if st.optional or S.own == "missing" or not S.fp:
+            if S.own == "missing" or not S.fp:
                 continue
             outs = st.outputs(self.ctx)
+            if st.optional and not (outs and all(Path(p).exists() for p in outs.values())):
+                continue                                # an optional stage is adopted only when all it makes is there
             if any(k not in st.cleanable and not Path(p).exists() for k, p in outs.items()):
                 continue
             if st.satisfied and not st.satisfied(self.ctx, {})[0]:
@@ -2073,6 +2153,8 @@ def main(argv=None) -> int:
             nxt = pl.next_command(res)
             if pl.unadopted_release():
                 print(f"note: {pl.adopt_note()}")
+            elif pl.code_only_release(res):
+                print(f"note: {pl.code_only_note(res, pl.code_only_release(res))}")
             print(f"next: {nxt}" if nxt else "next: nothing to do")
         return 0
     if cmd == "run":
