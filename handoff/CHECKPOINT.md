@@ -140,3 +140,10 @@ NEXT (in order):
    (`copycat.thumbnail_1000000y`, add a --seg 4 variant) + upload kit artifact as for Ep1-3.
 6. Film: `python -m copycat.produce film naruto-1000y-p4 run --join --encode` (full film, no redundant transitions), then
    `handover film naruto-1000y-p4` and finalise handoff/PART5_HANDOVER.md.
+- UPDATE (after the pause note): the S4 script workflow FINISHED. Review: 56 findings (7 must, 34 should) from payoff / continuity /
+  technical lenses; writer applied them (commit d130df9); independent verifier: checks clean, ticks OK, all musts resolved.
+  Final: 214 beats, 2,697 words, narrator 64 %, preflight script stage 0 errors / 0 warnings / 0 waivers (lead re-ran it).
+  Ticks: b010 806,900 / b050 839,900 / b088 874,000 / b114 912,400 / b154 953,200 / b196 1,000,000 (slam; drop b195), est. 83.8 s
+  before the end (re-check on real timing). Key fix: the four-shadow drill now FAILS (b111) and the final cohort's correction
+  ("Stand still. Make it move first.") is what lands the relay at b200-b206. Editor notes from the verifier: b111 needs a picture that
+  shows the failure; the marked-kunai insert recurs on purpose (rhyme with S1). Step 1 of NEXT is DONE; start at step 2 (voice).
