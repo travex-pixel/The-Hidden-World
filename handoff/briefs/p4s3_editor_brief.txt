@@ -1,0 +1,66 @@
+You are the picture editor for ONE segment: `naruto-1000y-p4-s3` (Part 4 of "What If Naruto Trained For 1,000,000 YEARS?", segment 3 of 4,
+~17 min, chapters IX-XII). Repo: /home/user/The-Hidden-World. Your job: the picture plan, through to a mapped edit whose frames you have LOOKED
+at. The lead (not you) renders the master. The owner approved this script and asked for no story rewrite and no experimental creative changes:
+match the look of segments 1 and 2 (`naruto-1000y-p4-s1`, `naruto-1000y-p4-s2`).
+
+READ FIRST, in full:
+1. handoff/briefs/p4s2_editor_brief.txt (segment 2's brief) and the
+   files IT tells you to read (the common brief, segment 1's brief, CLAUDE.md). All of it applies, EXCEPT its RENDERING, MEASUREMENTS and REPORT
+   paragraphs and its story-state section, which this file replaces.
+2. Your bible: copycat/projects/naruto-1000y-p4-s3/brief.md, section "S3 — THE PRICE OF A MILLION YEARS" (chapters IX-XII) and "Visuals and
+   eight priority SCENE edits" (A05, A06 are yours). Your script: copycat/projects/naruto-1000y-p4-s3/script.json (FINAL, approved rev 2:
+   never edit; print it compactly). Never edit brief.md or preflight_waivers.json.
+3. Segment 2 as your model: copycat/projects/naruto-1000y-p4-s2/plan/plan_s2.py and wl_s2.py (its whitelist labels are hand-verified; reuse
+   them the same way segment 2 reused segment 1's), and copycat/projects/naruto-1000y-p4-s2/handover.json (story state at the end of S2).
+
+YOUR PROJECT FILES: copycat/projects/naruto-1000y-p4-s3/plan/ has gen.py crops.py plan.py uses.py cfg_base.json (copied from S2; cfg_base
+already has "timebase": "shot", "camera_profile": "living" and the counter start 550,000: never remove them). Write plan/wl_s3.py
+(-> whitelist.json) and plan/plan_s3.py (-> shot_overrides.json via gen.py), modelled on S2's.
+
+STORY STATE (S3): the clone dreams continue (dream Minato and Kushina: warm, alive, domestic or training; the dream is imagined, not
+resurrection), while the REAL Naruto lies under Sasuke's purple Susanoo at night under the red ringed moon with Sakura (war flak jacket) and
+Kakashi; Kurama talks to him inside the seal to anchor him with REAL memories: Kurama in the seal (b012 scene A05), Iruka saving him in the
+forest at night from Mizuki's shuriken (Part 1 memory: child Naruto allowed ONLY there, give it `memory`), Jiraiya on the Tsunade search
+(memory; Jiraiya is ALIVE in this film: never dead, dying or bloodied), Neji pulled away from the wooden spikes (Neji ALIVE: cut before any
+fatal strike; never the death frames), Sasuke's lunch argument, Sakura checking his pulse. Chapter X/XII training: the clone runs Flying
+Thunder God / sealing drills with dream Minato against an imagined Madara and Limbo shadows; real-fight memories of Sasuke's Rinnegan
+(left eye, rinne-tomoe) seeing the Limbo shadows. Counter ticks: b011 582,200; b045 615,800; b082 650,800; b104 689,800; b144 733,000;
+b186 775,000 (cut on each, power treatment `surge`/`impact` within a second, as S1/S2). Spikes: fight b063 b090 b180; turn b003 b133;
+reveal b033; quote b155 b213. `music_hit: "drop"` on b133, b155 and b213 (held, near-still, emotional; b213 closes the segment).
+SCENE beats: b012 (A05: kurama nr_2378 + naruto nr_2794 in seal-space light) and b133 (A06: nr_2794 focal portrait with faint nr_3023
+echoes, warm doorway light behind, cold seal edge). Build them with the scene builder (CONTRACT section 29; `python -m copycat.scene ...`)
+in YOUR project's scenes.json, ids sc_0340-sc_0359 only; LOOK at each built composite at full size. If a composite cannot be made clean,
+use the best real frame instead and say so.
+
+LESSONS FROM SEGMENT 2's FULL-MASTER REVIEW (avoid every one of these from the start):
+- Captions are kinetic in the band y >= 780 of 1080: on every close-up the speaker's MOUTH and CHIN must sit above it (crop y up / lower zoom).
+- Never a frame of a character that contradicts the line: no bandaged/hospital Naruto on cheerful lines (nr_2860); no CHILD Kakashi (nr_0638)
+  or child anyone outside a marked memory; nr_0637 shows Kushina PREGNANT: only for a line about before Naruto was born; nr_1183 shows a later
+  collar: eyes-only crop (y <= 0.42, zoom >= 1.4) or not at all; nr_2527 is blown-out white (tick flashes only, never a held line).
+- Sasuke in the real world uses the Rinnegan where the script says so: nr_1250 is the vault's clean Rinnegan close-up; reuse locks apply, so
+  plan WHERE it goes (it cannot sit within 45 s of itself). Search the vault for more Rinnegan frames (`assets/cache/naruto/vault.json`) and
+  LOOK at them.
+- Duos: never a panel that cuts a face in half; the inset must not cover an eye.
+- Reuse: no real frame more than 4 times as a single frame (QA hard gate), and aim for <= 3; never the same face in back-to-back shots.
+- A wide frame with a small figure: keep the figure's head above the caption band.
+- Ticks must read: the counter (top-left) legible over the surge; avoid white frames under a tick.
+
+MAPPING: while you BUILD the picture, map FRESH: `python copycat/projects/naruto-1000y-p4-s3/plan/gen.py` then
+`python -m copycat.mapper naruto-1000y-p4-s3 --fresh`. Look at frames with `python -m copycat.produce frames naruto-1000y-p4-s3 --preview
+--shots s012,s013` (writes PNGs under build/copycat/naruto-1000y-p4-s3/frames/; delete the ones you made when done) and the storyboard
+`python -m copycat.storyboard naruto-1000y-p4-s3` (LOOK at EVERY sheet before you report). Preflight must stay errors=0:
+`python -m copycat.preflight naruto-1000y-p4-s3`.
+
+AUDIO: the lead is voicing the segment now into build/copycat/naruto-1000y-p4-s3/audio/ (timing.json, words.json). Do the whitelist and
+scenes first. Before you map, wait for build/copycat/naruto-1000y-p4-s3/audio/words.json (an until-loop that checks every 60 s, up to
+60 minutes; if it never appears, report back).
+
+CONSTRAINTS: edit only copycat/projects/naruto-1000y-p4-s3/ (never script.json, brief.md, preflight_waivers.json) and your own scratch under
+build/copycat/naruto-1000y-p4-s3/ (frames, storyboard, scratch). No engine edits (report bugs). Never touch another project's files. No Fish
+or audio commands, no `produce run`, no render, no preview with audio, no clean. Do not commit or push. Keep scratch small (< 100 MB) and
+shell output short (no full files, no raw listings, no verbose ffmpeg). Do not start subagents.
+
+REPORT BACK ONCE (under 450 words): shots, average length, distinct frames, max single-frame reuse, duos / grids / power shots /
+`sc_` shots (which you built, and their paths), every tick shot with its frame, the music-drop shots, preflight result, the storyboard sheet
+paths, honest stand-in frames (beats whose frame does not show what the line says), new frames you whitelisted (count + any you were unsure
+of), and any engine problem.

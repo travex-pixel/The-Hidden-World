@@ -110,3 +110,33 @@ p4-s1 (released) shows `render` stale only because renderer code changed (segmen
   output was rebuilt byte-identical. youtube_metadata.json thumbnail notes updated. Upload kits (one-file MP4 save, sha-checked):
   Ep1 https://claude.ai/artifact/M9vUCyqyLe4UC9hqdc835U, Ep2 https://claude.ai/artifact/S1J1EqhHf6CY2biRCKeDBz,
   Ep3 https://claude.ai/artifact/G993HZ1f5sma2sw7YdrezW.
+
+## SPRINT 2026-12-09 (autonomous production sprint) — PAUSED for a model change. Resume here.
+DONE (pushed):
+- `copycat.ship <p> --audio`: one command, script -> QA-passed, delivered, packaged release. Resumable; QA freeze on a still ->
+  repairs.json cam_amp ladder 1.0/1.3/1.6 (mapper.apply_repairs overlay; edit.json byte-identical without it, verified on S3);
+  Fish hard cap COPYCAT_FISH_MAX_CALLS (default 2 x beats); stops only for preflight errors / unrepairable gates / the cap.
+  Report: releases/copycat/<p>/ship_report.json. Tests: tests/test_ship.py.
+- `copycat.intake check|install <package> [--as prefix]` for factory packages (tests/test_intake.py). Contract docs/FACTORY_INTEGRATION.md.
+- Bug fixed: copycat.packaging overwrote curated youtube_metadata.json (it did on S3; restored from git). Now writes
+  youtube_metadata.generated.json beside a curated one (--force replaces); no duplicate 0:00 chapter.
+- docs/PRODUCTION_CHECKLIST.md; handoff/PART5_HANDOVER.md (draft: confirm against final S4); CLAUDE.md command table.
+- pytest 752 passed (+4 intake). S1-S3 re-adopted (code-only staleness from mapper/fish_audio/pipeline edits).
+- Disk (owner approved): deleted S3 video cache + S3 audio/master.wav + S2 audio stems (all rebuildable, 0 Fish calls). ~2.2 GB free.
+  Note: S3 render inputs differ from the released master on 11 shots (sc_0264-0266 were rebuilt by vault_fetch after release); adopted as is.
+IN PROGRESS: S4 finale script `copycat/projects/naruto-1000y-p4-s4/` (draft committed: 213 beats, 2,672 words, ticks b010 806,900 /
+  b050 839,900 / b088 874,000 / b114 912,400 / b153 953,200 / b195 1,000,000 (84.5 s before the end), preflight script stage 0 errors,
+  0 waivers; WRITER_NOTES.md maps the relay setup/failure/payoff). Workflow run wf_7c5f0761-13f (review: payoff / continuity / technical ->
+  writer fix -> independent verify). If it did not finish, resume: Workflow({scriptPath:
+  "/root/.claude/projects/-home-user-The-Hidden-World/34309135-d8a6-5aa6-94f3-9e908abc2fc8/workflows/scripts/p4-s4-script-wf_7c5f0761-13f.js",
+  resumeFromRunId: "wf_7c5f0761-13f"}) (same session only); otherwise re-run the review lenses by hand against the committed draft.
+NEXT (in order):
+1. Confirm the final script: `python -m copycat.preflight naruto-1000y-p4-s4 --stage script` = 0 errors; ticks as above; commit.
+2. Voice: `python -m copycat.produce run naruto-1000y-p4-s4 --audio --to words` (Fish, cached, ~300 calls; or `copycat.ship ... --audio`).
+3. In parallel: picture editor (Opus) with handoff/briefs/p4s4_editor_brief.txt (payoff = visual rhyme of S1's relay failure frames; A07/A08
+   scenes sc_0360-0379; no Eternal Mangekyo; cam_amp >= 1.0 on soft composites).
+4. `python -m copycat.ship naruto-1000y-p4-s4` (render, QA + auto repair, segment4_1080p.mp4, packaging, handover). LOOK at frames.
+5. Curate releases/copycat/naruto-1000y-p4-s4/youtube_metadata.json (bible Stage 4: pinned question, 10,000,000 teaser) + thumbnails
+   (`copycat.thumbnail_1000000y`, add a --seg 4 variant) + upload kit artifact as for Ep1-3.
+6. Film: `python -m copycat.produce film naruto-1000y-p4 run --join --encode` (full film, no redundant transitions), then
+   `handover film naruto-1000y-p4` and finalise handoff/PART5_HANDOVER.md.
