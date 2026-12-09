@@ -52,7 +52,9 @@ You work on your own branch. A separate Claude Code session is producing the epi
    - An explicit waiver goes in `preflight_waivers.json`, and every waiver needs a reason.
 7. **Domain isolation.** This repo also holds a true-crime series (`series/five-messages/`, `episodes/`) and Black
    Clover projects (`bc-*`).
-   - Everything the factory makes is tagged `domain: "anime_whatif"` plus a `franchise`.
+   - Everything the factory makes uses the engine's own domain and franchise values: `domain: "anime_naruto"`,
+     `franchise: "naruto"` for Naruto (preflight and the mapper require them). The "What If" format is a separate
+     package field, `format: "whatif"`. Do not invent a new domain value. (Decision 2026-12-09, see `handoff/codex/README.md`.)
    - Never mix assets or vocabulary across domains (see `copycat/domain_gate.py` and `copycat/franchise.py`).
    - Do not delete or move existing data.
 8. **Read CLAUDE.md first.** All 15 rules apply to you as well as to the production session.
