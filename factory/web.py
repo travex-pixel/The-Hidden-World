@@ -22,6 +22,10 @@ def serve(p,port):
             self.wfile.write(data)
 
         def do_GET(self):
+            if self.path=="/export.zip":
+                try: data=w.export(p).read_bytes()
+                except (ValueError,OSError,KeyError): return self.reply("Approve a reviewed package first",409)
+                return self.reply(data,kind="application/zip")
             if self.path.startswith("/media/"):
                 name=self.path.removeprefix("/media/")
                 if name not in {"s1.jpg","s2.jpg","s3.jpg","s4.jpg","thumbnail-1.jpg","thumbnail-2.jpg"}:
@@ -34,6 +38,7 @@ def serve(p,port):
             m=read(p/"package.json") if (p/"package.json").exists() else {"stage":"new"}
             stage=m["stage"]
             body="<h1>What If production desk</h1><p>"+e(stage)+" · Manual provider · $0</p>"
+            body+="<p>Model-assisted: manual story answers. Deterministic: picture selection, packaging and validation.</p>"
             if stage=="new":
                 series=sorted({x.parent.name.rsplit("-s",1)[0] for x in PROJECTS.glob("naruto-*/handover.json")})
                 body+='<label>Series <input form="action" name="series" list="series" required></label><datalist id="series">'+''.join('<option>'+e(x)+'</option>' for x in series)+'</datalist>'
@@ -46,6 +51,9 @@ def serve(p,port):
                     body+="<details><summary>"+e(f.parent.name)+" Shorts</summary><pre>"+e(f.read_text())+"</pre></details>"
                 for name in ["s1.jpg","s2.jpg","s3.jpg","s4.jpg","thumbnail-1.jpg","thumbnail-2.jpg"]:
                     body+=f'<img width="350" alt="{name}" src="/media/{name}">'
+            if stage=="approved": body+='<p><a href="/export.zip" download>Export approved ZIP</a></p>'
+            if stage in ("premise","draft"):
+                body+=f'<form method="post" action="/reject"><input type="hidden" name="token" value="{token}"><label>Requested changes <input required name="reason"></label><button>Request revision</button></form>'
             if stage in labels:
                 body+=f'<form id="action" method="post" action="/{stage}"><input type="hidden" name="token" value="{token}">'
                 if stage!="draft":
@@ -69,7 +77,14 @@ def serve(p,port):
                             w.generate(p,file.name)
                             from factory.common import write
                             write(p/"reports/validators.json",w.check(p))
-                elif self.path=="/draft": w.review(p)
+                elif self.path=="/reject":
+                    from factory.common import write
+                    m=read(p/"package.json")
+                    if m["stage"] not in ("premise","draft"): raise ValueError("Revision unavailable at this stage")
+                    m.setdefault("revision_requests",[]).append({"reason":fields["reason"][0],"at":w.timestamp()})
+                    if m["stage"]=="draft": m["stage"]="direction"
+                    write(p/"package.json",m)
+                elif self.path=="/draft": w.review(p,actor="local review operator")
                 else: return self.reply("Missing",404)
                 self.send_response(303); self.send_header("Location","/"); self.end_headers()
             except (ValueError,KeyError,OSError,TypeError) as err: self.reply(html.escape(str(err)),400)

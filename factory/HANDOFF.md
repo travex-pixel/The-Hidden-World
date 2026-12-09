@@ -19,3 +19,7 @@ The offline provider uses structured human answers. New serials use compact thre
 ## Pilot production decisions
 
 Chosen premise: Naruto hears a hospital alarm that only birds respond to. The four short chapters of the serial each open one seal. Manual answers are authored in examples/. Both approval events in the example are demonstration operator actions. Sixteen tracked reference stills matched their vault dimensions and dHashes exactly. Restore them with python -m factory.assets_restore. Portrait chin measurements drive crop selection; tight portraits use the native upper inset. Use the production S3 four-shot lock and a 45-second minimum so estimated native mapping agrees with the picture plan.
+
+## Browser acceptance
+
+System Chromium and Playwright exercised both approval forms on a fresh local package. Screenshots are in factory/reports/browser/ and are intentionally local binaries. Rebuild them with node factory/examples/browser-check.cjs against a fresh factory serve directory. The review desk binds loopback and verifies a per-process form token.
