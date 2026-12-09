@@ -50,12 +50,19 @@ class Timebase:
     (``seconds``); ``units`` recovers the integer.  Everything between the two (rebasing to a shot, frame boundaries, ties)
     is integer arithmetic: no result can depend on float fuzz or on where in the programme a value sits."""
 
+    MAX_U = 500_000         # seconds() keeps 6 decimals, cut downwards: it loses less than 1e-6 s = U / 1e6 units, and units()
+    #                         rounds that back only while it stays under half a unit
+
     def __init__(self, fps):
         if int(fps) != fps or fps <= 0:
             raise ValueError(f"shot timebase needs an integer frame rate (got {fps!r})")
         self.fps = int(fps)
         self.U = math.lcm(1000, self.fps)
         self.fu = self.U // self.fps                    # units per frame
+        if self.U > self.MAX_U:                         # e.g. 999 or 1001 fps: every rate up to 500 fps passes
+            raise ValueError(f"shot timebase cannot carry {self.fps} fps exactly: its grid has {self.U} units per second and the "
+                             f"6-decimal seconds written to edit.json only round-trip up to {self.MAX_U} (use a rate whose "
+                             "lcm with 1000 is at most that; every integer rate up to 500 fps is)")
 
     def units(self, x) -> int:
         """Grid value written as seconds -> integer units."""

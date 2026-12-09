@@ -73,7 +73,7 @@ def _why(ja, jb, under, mapper_why):
         diff.append("captions")
     if lb["shot"].get("transition_in") == "dissolve" and (RC._clean(la["prev"]) != RC._clean(lb["prev"]) or la["pcaps"] != lb["pcaps"] or la["pf1"] != lb["pf1"]):
         diff.append("prev")
-    if (la.get("sb"), C.badge_mode(la["shot"]), C.badge_mode(la.get("prev"))) != (lb.get("sb"), C.badge_mode(lb["shot"]), C.badge_mode(lb.get("prev"))):
+    if (la.get("sb"), C._badge_key(la)) != (lb.get("sb"), C._badge_key(lb)):
         diff.append("scoreboard")
     if la.get("ff") != lb.get("ff"):
         diff.append("flash_forward")

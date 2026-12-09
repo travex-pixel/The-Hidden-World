@@ -33,7 +33,7 @@ from .cards import CardScene
 from . import franchise as franchise_mod
 from .fonts import font
 from .stamp import StampPainter
-from .scoreboard import ScoreboardPainter, badge_mode, compact_blend
+from .scoreboard import ScoreboardPainter, badge_mode, badge_modes, compact_blend
 from .inserts import InsertScene
 from .vfx import ACCENTS, Atmosphere, Power, dissolve, flash, seed_of, smoothstep, whip, DISSOLVE_FRAMES, GRADES, grade_vignette
 from .render_cache import Timebase
@@ -436,15 +436,24 @@ class StillScene:
         ps = min(1.0, s0 * 1.12 * max(1.0, self.base_zoom) * (1.0 + 0.1 * (self.cam_amp - 1.0)))   # never keep more pixels than the biggest zoom needs
         self.img = self._grade(resize_to(src, w0 * ps, h0 * ps))
 
-    def _frame_fill(self, i, n):
+    def _fill_geom(self, i, n):
+        """(left, top, ww, wh): the crop window of frame i inside the image.  Camera maths only, nothing is drawn."""
         W, H, r = self.W, self.H, self.r
         cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp, self.cam_cap)
         sh = (cam["sx"] * r / W, cam["sy"] * r / H)
-        l, t, ww, wh = fill_window(self.src_aspect, W / H, self.focus, cam, self.cam, sh, self.base_zoom)
+        return fill_window(self.src_aspect, W / H, self.focus, cam, self.cam, sh, self.base_zoom)
+
+    def _fill_map(self, l, t, ww, wh):
+        W, H = self.W, self.H
+        return lambda sx, sy, l=l, t=t, ww=ww, wh=wh: ((sx - l) / ww * W, (sy - t) / wh * H)
+
+    def _frame_fill(self, i, n):
+        W, H = self.W, self.H
+        l, t, ww, wh = self._fill_geom(i, n)
         iw, ih = self.img.size
         box = (l * iw, t * ih, (l + ww) * iw, (t + wh) * ih)
         box = (max(box[0], 0.0), max(box[1], 0.0), min(box[2], float(iw)), min(box[3], float(ih)))
-        self._map = lambda sx, sy, l=l, t=t, ww=ww, wh=wh: ((sx - l) / ww * W, (sy - t) / wh * H)
+        self._map = self._fill_map(l, t, ww, wh)
         return np.array(self.img.resize((W, H), Image.BICUBIC, box=box))
 
     # depth frame --------------------------------------------------------
@@ -494,7 +503,9 @@ class StillScene:
             self.bgW, self.bgH = self.bg.size
         self.bw = max(2, round(3 * r))
 
-    def _frame_depth(self, i, n):
+    def _depth_geom(self, i, n):
+        """(e, dx, dy, L, R, T, B, rw, rh): the eased progress, the drift and the foreground rectangle of frame i (float
+        geometry).  Camera maths only, nothing is drawn."""
         W, H, r = self.W, self.H, self.r
         cam = camera_path(self.cam, i, n, self.fps, self.seed, self.cam_amp, self.cam_cap)
         e = ease_io(i / max(n - 1, 1))
@@ -507,6 +518,26 @@ class StillScene:
             dx, dy = (e - 0.5) * 0.026 * W, (e - 0.5) * -0.012 * H
         dx += cam["sx"] * r
         dy += cam["sy"] * r
+        rw, rh = self.fw * z, self.fh * z
+        cxr, cyr = W / 2 + dx, H / 2 + dy
+        L, R, T, B = cxr - rw / 2, cxr + rw / 2, cyr - rh / 2, cyr + rh / 2
+        return e, dx, dy, L, R, T, B, rw, rh
+
+    @staticmethod
+    def _depth_map(L, T, rw, rh):
+        return lambda sx, sy, L=L, T=T, rw=rw, rh=rh: (L + sx * rw, T + sy * rh)
+
+    def map_at(self, i, n):
+        """src_map of frame i (source-image fraction -> output px) without drawing the frame: exactly the map frame(i, n)
+        leaves in self._map.  vfx.Power asks it for the frame a tracked treatment is anchored to."""
+        if self.layout == "fill":
+            return self._fill_map(*self._fill_geom(i, n))
+        _e, _dx, _dy, L, _R, T, _B, rw, rh = self._depth_geom(i, n)
+        return self._depth_map(L, T, rw, rh)
+
+    def _frame_depth(self, i, n):
+        W, H, r = self.W, self.H, self.r
+        e, dx, dy, L, R, T, B, rw, rh = self._depth_geom(i, n)
         # background drifts slowly opposite to the foreground, with a gentle zoom
         if self.bg_static:
             bgm = np.array(self.bg.resize((W, H), Image.BICUBIC))
@@ -519,11 +550,8 @@ class StillScene:
             box = (cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2)
             box = (max(box[0], 0), max(box[1], 0), min(box[2], self.bgW), min(box[3], self.bgH))
             bgm = np.array(self.bg.resize((W, H), Image.BICUBIC, box=box))
-        # foreground rectangle (float geometry)
-        rw, rh = self.fw * z, self.fh * z
-        cxr, cyr = W / 2 + dx, H / 2 + dy
-        L, R, T, B = cxr - rw / 2, cxr + rw / 2, cyr - rh / 2, cyr + rh / 2
-        self._map = lambda sx, sy, L=L, T=T, rw=rw, rh=rh: (L + sx * rw, T + sy * rh)
+        # foreground rectangle (float geometry: _depth_geom)
+        self._map = self._depth_map(L, T, rw, rh)
         self._shadow(bgm, L, R, T, B)
         bwid = self.bw
         # accent border = analytic coverage of the expanded rect
@@ -580,7 +608,7 @@ class StillScene:
             cv2.multiply(fr, self.gvig, dst=fr, scale=1 / 255.0)
         self.atm.apply(fr, i, n)
         if self.power:
-            fr = self.power.apply(fr, i, n, self._map)
+            fr = self.power.apply(fr, i, n, self._map, lambda j: self.map_at(j, n))
         return fr
 
 
@@ -685,12 +713,21 @@ def shot_hash(job):
         h.update(repr(job["ff"]).encode())
     if job.get("sb"):
         from .scoreboard import signature
-        h.update(repr((signature(job["sb"], job["f0"] / job["fps"], job["f1"] / job["fps"]), badge_mode(shot), badge_mode(job.get("prev")))).encode())
+        h.update(repr((signature(job["sb"], job["f0"] / job["fps"], job["f1"] / job["fps"]),) + _badge_key(job)).encode())
     h.update(repr((job.get("fade_in"), job.get("fade_out"))).encode())
     h.update(code_stamp().encode())
     h.update(f"crf{CRF[0]}".encode())
     h.update(json.dumps(sorted(SPEAKER_COLORS.items())).encode())
     return h.hexdigest()[:16]
+
+
+def _badge_key(job):
+    """The key term of the badge's compact blend: exactly the pair SegmentContext draws with (scoreboard.badge_modes), written
+    (this shot's mode, the mode it comes from).  That order is the one the keys have always had, so every key whose pair was
+    right keeps its value; a first shot with a compact badge (insert / clone grid) used to be keyed as coming from 0.0 while
+    it is drawn as (mode, mode)."""
+    m_from, m_cur = badge_modes(job.get("prev"), job["shot"])
+    return m_cur, m_from
 
 
 def ffmpeg_writer(out, W, H, fps, threads):
@@ -780,7 +817,7 @@ class SegmentContext:
             scene = FlashForwardScene(scene, job["ff"], f0, fps) if job.get("ff") else scene
         self.scene = scene
         self.sb = scoreboard_painter(g, W, H, job.get("sb"))
-        self.sb_modes = (badge_mode(prev), badge_mode(shot)) if prev else (badge_mode(shot), badge_mode(shot))
+        self.sb_modes = badge_modes(prev, shot)                   # the same pair the cache key carries (_badge_key)
         self.fade_in, self.fade_out = job.get("fade_in", FADE_IN_F), job.get("fade_out", FADE_OUT_F)
         prev_last = None
         if shot.get("transition_in") == "dissolve" and prev and not is_card and int(job.get("i0", 0)) < DISSOLVE_FRAMES:
@@ -1131,9 +1168,9 @@ def segment_jobs(jobs):
         lj = localise(j)                                          # what the key describes (j itself outside the shot timebase)
         extra = []
         if j.get("sb") and lj is not j:                           # shot timebase: the rebased spec is what the painter gets
-            extra.append(repr((json.dumps(lj["sb"], sort_keys=True), badge_mode(shot), badge_mode(j.get("prev")))))
+            extra.append(repr((json.dumps(lj["sb"], sort_keys=True),) + _badge_key(j)))
         elif j.get("sb"):
-            extra.append(repr((signature(j["sb"], j["f0"] / j["fps"], j["f1"] / j["fps"]), badge_mode(shot), badge_mode(j.get("prev")))))
+            extra.append(repr((signature(j["sb"], j["f0"] / j["fps"], j["f1"] / j["fps"]),) + _badge_key(j)))
         extra.append(json.dumps(sorted(SPEAKER_COLORS.items())))
         if lj is not j:
             extra.append("timebase=shot")
@@ -1355,8 +1392,17 @@ def mux(pid, picture, fps=30, captions=True):
                 "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
     else:
         cmd += ["-c:v", "copy"]
-    cmd += ["-map", "0:v:0", "-map", "1:a:0", "-af", mux_audio_filter(pid), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
-    subprocess.run(cmd, check=True)
+    tmp = out.with_name(out.stem + ".tmp" + out.suffix)                 # never write onto an existing (possibly accepted) master
+    cmd += ["-map", "0:v:0", "-map", "1:a:0", "-af", mux_audio_filter(pid), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(tmp)]
+    try:
+        subprocess.run(cmd, check=True)
+        os.replace(tmp, out)
+    except BaseException:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        raise
     print(f"[compositor] muxed {out}  video={vd:.3f}s audio={ad:.3f}s", flush=True)
     return out
 
@@ -1590,7 +1636,7 @@ def main(argv=None):
             print(f"[compositor] gc: freed {gc_segments(a.project_id) / 2**20:.0f} MiB of unused segments", flush=True)
     if not (a.preview or a.shots or a.range):
         write_srt(a.project_id, edit)
-    if a.mux:
+    if a.mux and ok:
         if a.preview or a.shots or a.range:
             print("[compositor] --mux needs a full-quality, full-length render; skipping", file=sys.stderr)
         else:

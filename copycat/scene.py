@@ -1193,15 +1193,14 @@ class CrowdLayer:
             _over_patch(out, w, xa[j], ya[j])
 
 
-_WHITE: dict = {}
-
-
 def _white_sprite(spr):
-    k = id(spr)
-    if k not in _WHITE:
+    """The sprite's silhouette in white, made once and kept ON the sprite (it used to sit in a dict keyed by id(spr), which
+    outlives the sprite: the next sprite allocated at that address would have been given this one's silhouette)."""
+    w = getattr(spr, "_white", None)
+    if w is None:
         a = spr.levels[0][..., 3]
-        _WHITE[k] = Sprite(np.ones(a.shape + (3,), np.float32), a)
-    return _WHITE[k]
+        w = spr._white = Sprite(np.ones(a.shape + (3,), np.float32), a)
+    return w
 
 
 # ============================================================================================================ atmosphere
@@ -1879,7 +1878,7 @@ class SceneShot:
         self.atm.apply(fr, i, n)
         if self.power:
             self._map = self.scene.src_map(p, i / self.fps)
-            fr = self.power.apply(fr, i, n, self._map)
+            fr = self.power.apply(fr, i, n, self._map, lambda j: self.scene.src_map(j / max(n - 1, 1), j / self.fps))
         return fr
 
 

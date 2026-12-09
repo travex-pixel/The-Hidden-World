@@ -353,6 +353,15 @@ def badge_mode(shot):
     return 0.0
 
 
+def badge_modes(prev, shot):
+    """(compact factor the badge comes from, compact factor of this shot): the pair compact_blend eases between on the shot's
+    first frames.  The programme's first shot has nothing to come from: it starts in its own mode.  THE definition of what a
+    shot's badge depends on besides the scoreboard spec: the renderer (compositor.SegmentContext) and the segment cache key
+    (compositor.segment_jobs) both take it from here, so they cannot drift apart."""
+    cur = badge_mode(shot)
+    return (badge_mode(prev) if prev else cur), cur
+
+
 def compact_blend(mode_prev, mode_cur, i):
     """Compact factor on frame i of a shot: eases from the previous shot's mode to this shot's over COMPACT_BLEND_FRAMES."""
     return mode_prev + (mode_cur - mode_prev) * sstep((i + 1) / COMPACT_BLEND_FRAMES)
@@ -530,7 +539,7 @@ class ScoreboardPainter:
         self._bars = {}
         self._cv_memo = []                     # [(key, (cv_rgb, cv_a))], newest last; pure memo of _canvas (never mutated by callers)
         self._small_memo = []                  # [(key, small)], the premultiplied + resized badge
-        self._glow_memo = {}                   # (pw, f) -> resized glow kernel
+        self._glow_memo = {}                   # (K, plate width in hi-res px, f) -> resized glow kernel (values, never id())
 
     # ---- column model -------------------------------------------------------------------------------------------
     def _columns(self, st, t):
@@ -812,7 +821,10 @@ class ScoreboardPainter:
             return
         P = S.plate(pose.get("pw", PW))
         f = pose["scale"] * self.r / S.K
-        gk = (id(P), f)
+        # The kernel is resize(P.glow, f) and P.glow is a function of the sprite scale K and the plate's hi-res width only
+        # (_plate_parts: the plate mask, the pad and the blur radius all follow from them).  Keyed by those VALUES: plates are
+        # evicted (_Sprites.plate), and an object's id() is handed to the next object allocated at its address.
+        gk = (S.K, P.pw, f)
         g = None if _NO_CACHE else self._glow_memo.get(gk)
         if g is None:
             g = cv2.resize(P.glow, None, fx=f, fy=f, interpolation=cv2.INTER_LINEAR)

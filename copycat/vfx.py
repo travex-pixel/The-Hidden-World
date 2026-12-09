@@ -420,6 +420,10 @@ def grade_vignette(W, H, name):
 #                 dur       seconds it lasts (default: to the end of the shot; impact / memory have their own length)
 #                 at        [x, y] centre in OUTPUT-frame fractions (0..1), default = the shot's focus point
 #                 src_at    [x, y] centre in SOURCE-image fractions: follows the camera move of a still (wins over `at`)
+#                           (impact's speed lines and a speed_burst's line layers do NOT follow it frame by frame: they sit where
+#                           the centre was on an earlier frame of the treatment.  That frame's centre is computed from the scene's
+#                           camera (`map_at`), never remembered from the frames drawn so far: a frame is the same picture whether
+#                           it is rendered alone, in a chunk or in a whole-shot render)
 #                 k         strength multiplier (default 1.0)
 #   rasengan      r (radius, fraction of the frame height, 0.13) grow (s, 0.45) pulse (Hz, 1.9) arms (6) wrap (0..1, 1.0)
 #   impact        flash (frames, 3) punch (zoom, 0.04) lines (bool, True) lines_s (0.7) hue ("blue" | "white")
@@ -626,6 +630,19 @@ class _Fx:
         self.src_at = spec.get("src_at")
         self.seed = seed_of(shot_id, spec["kind"], spec.get("t", 0))
         self.rng = np.random.default_rng(self.seed)
+        self.map_at = None                                # Power.apply: frame index -> that frame's src_map (camera maths only)
+        self._cen = {}                                    # frame index -> centre on that frame (a pure memo of centre_on)
+
+    def tracked(self):
+        """True when the centre moves with the camera AND the scene can say where it is on any frame of the shot."""
+        return self.src_at is not None and self.map_at is not None
+
+    def centre_on(self, j):
+        """The centre on frame j of the shot, from the scene's camera (only meaningful when tracked())."""
+        c = self._cen.get(j)
+        if c is None:
+            c = self._cen[j] = self.centre(self.map_at(j))
+        return c
 
     def centre(self, src_map):
         if self.src_at is not None and src_map is not None:
@@ -740,6 +757,22 @@ class Impact(_Fx):
         self.sl = None
         self._solid = None
 
+    def first_frame(self):
+        """The first frame of the shot the treatment acts on: the first one apply() does not return early on (its own test,
+        frame by frame, so no rounding can disagree with it)."""
+        j = max(0, int(math.floor((self.t0 - 1e-6) * self.fps)) - 1)
+        while j / self.fps - self.t0 < -1e-6:
+            j += 1
+        return j
+
+    def lines_centre(self, cx, cy):
+        """Where the speed lines converge.  They are built once per shot and do not follow the camera: they sit where the
+        centre is on the treatment's FIRST frame, which is what a whole-shot render has always drawn.  That point is computed
+        from the camera (centre_on), not taken from whichever frame happens to be asked for first, so a frame rendered alone
+        or in a chunk that starts inside the treatment gets the same lines.  Without map_at (a caller that only knows the
+        current frame's map) the centre of the first frame asked for is all there is: equal for a render in frame order."""
+        return self.centre_on(self.first_frame()) if self.tracked() else (cx, cy)
+
     def zoom_point(self, t, src_map):
         tt = t - self.t0
         if tt < 0 or tt > 0.8:
@@ -755,7 +788,8 @@ class Impact(_Fx):
         cx, cy = self.centre(src_map)
         if self.lines and tt < self.lines_s + 0.1:
             if self.sl is None:
-                self.sl = SpeedLines(self.seed, W, H, self.r, (cx / W, cy / H), self.fps)
+                lx, ly = self.lines_centre(cx, cy)
+                self.sl = SpeedLines(self.seed, W, H, self.r, (lx / W, ly / H), self.fps)
             k = max(0.0, 1.0 - max(0.0, tt - 0.12) / self.lines_s) ** 1.4 * self.k
             if k > 0.02:
                 layer = self.sl.variants[(fi // 2) % 3]
@@ -1488,8 +1522,11 @@ def normalize_power(spec):
 
 
 class Power:
-    """All power treatments of one shot.  ``apply(frame, i, n, src_map)`` returns the treated frame (in place); ``src_map(sx, sy)``
-    maps a source-image fraction to output pixels (StillScene provides it; None for scenes without a source image)."""
+    """All power treatments of one shot.  ``apply(frame, i, n, src_map, map_at)`` returns the treated frame (in place);
+    ``src_map(sx, sy)`` maps a source-image fraction to output pixels on frame i (StillScene provides it; None for scenes
+    without a source image) and ``map_at(j)`` gives the src_map of any other frame j of the shot without drawing it.  A scene
+    whose camera moves must pass map_at: the treatments that anchor something to an earlier frame of a tracked centre (impact,
+    speed_burst) are pure functions of the frame index only with it."""
 
     def __init__(self, specs, shot_id, W, H, fps, focus=(0.5, 0.4)):
         self.fx = [_FX[s["kind"]](s, shot_id, W, H, fps, focus) for s in normalize_power(specs)]
@@ -1498,10 +1535,11 @@ class Power:
     def __bool__(self):
         return bool(self.fx)
 
-    def apply(self, fr, i, n, src_map=None):
+    def apply(self, fr, i, n, src_map=None, map_at=None):
         t = i / self.fps
         zoom = None
         for f in self.fx:
+            f.map_at = map_at
             if isinstance(f, Impact):
                 zp = f.zoom_point(t, src_map)
                 if zp:

@@ -235,7 +235,8 @@ _NO_CACHE = bool(os.environ.get("COPYCAT_NO_OVERLAY_CACHE"))     # debugging esc
 
 
 _MEMO_CAP = 48 * 1024 * 1024         # bytes of blend memos kept (most recently used sprites; the sprite itself is never evicted)
-_MEMO_LRU = {}                       # id(sprite) -> sprite, oldest first (dict order)
+_MEMO_LRU = {}                       # sprite -> None, oldest first (dict order).  The memo itself lives ON its sprite (spr.memo) and
+#                                      this dict holds the sprite, not its id(): nothing here can be mistaken for another object
 
 
 def _memo_bytes(m) -> int:
@@ -246,13 +247,12 @@ def _memo_bytes(m) -> int:
 
 def _memo_touch(spr) -> None:
     """Mark spr's memo most recently used, then evict the oldest memos while the total exceeds the cap (always keeping spr's)."""
-    k = id(spr)
-    _MEMO_LRU.pop(k, None)
-    _MEMO_LRU[k] = spr
-    total = sum(_memo_bytes(v.memo) for v in _MEMO_LRU.values())
+    _MEMO_LRU.pop(spr, None)
+    _MEMO_LRU[spr] = None
+    total = sum(_memo_bytes(v.memo) for v in _MEMO_LRU)
     while total > _MEMO_CAP and len(_MEMO_LRU) > 1:
-        ok = next(iter(_MEMO_LRU))
-        old = _MEMO_LRU.pop(ok)
+        old = next(iter(_MEMO_LRU))
+        del _MEMO_LRU[old]
         total -= _memo_bytes(old.memo)
         old.memo = None
 
@@ -633,8 +633,7 @@ def review(pid: str, t0: float, t1: float, out_dir: Path, stills: list[float] | 
         shot, n = j["shot"], j["f1"] - j["f0"]
         scene = C.make_scene(shot, W, H, fps, g["vig"])
         sb = C.scoreboard_painter(g, W, H, j.get("sb"))
-        prev = j["prev"]
-        modes = (C.badge_mode(prev), C.badge_mode(shot)) if prev else (C.badge_mode(shot), C.badge_mode(shot))
+        modes = C.badge_modes(j["prev"], shot)
         for i in range(n):
             gfr = j["f0"] + i
             if not (f_lo <= gfr < f_hi):

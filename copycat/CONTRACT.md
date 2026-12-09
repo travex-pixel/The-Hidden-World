@@ -332,6 +332,9 @@ never the same crop twice - the mapper and `qa_verify` both check).  Storyboard 
 0.7, `hue` blue|white) | `surge` (`count` 110 motes, `ramp` 0.35, `glow` 0.7, `tone` gold|blue) | `memory` (`times [s]`, `len` 0.55, `echoes` 4, `spread` px,
 `tint`) | `seal` (`r` 0.26, `rings` 3, `glyphs` 16, `draw` 1.1 s, `color` ink|gold|blue, `spin`).  Common: `t` start (s after the shot start), `dur`, `k` strength,
 `at [x, y]` centre as OUTPUT-frame fractions or `src_at [x, y]` as SOURCE-image fractions (follows the camera move; use it for hands / glows in the picture).
+A treatment is a pure function of (shot, frame index): the scene hands `Power.apply` its camera (`map_at(j)` = the `src_at` map of any frame j, no drawing;
+`StillScene.map_at`, `Scene.src_map`), so what `impact` (speed lines) and `speed_burst` (line layers, one per 8 px cell of the centre) anchor to an earlier
+frame of a tracked centre is computed, not remembered: a frame rendered alone, in a chunk or in the whole shot is the same picture.
 Everything stays out of the caption band (y > 72 %) and the scoreboard corner, is deterministic, and never leaves the frame static.
 `python -m copycat.power_demo [project] [--only kind|duo] [--clips]` renders review stills to `build/copycat/<id>/fx_test/`.
 
@@ -821,29 +824,44 @@ and rendered again; everything else is reused from cache.  Proof on a project: `
   A time in a shot-timebase edit.json is a whole number of units written as 6-decimal seconds, cut downwards (`seconds()`: frame 2 is
   0.066666, so a time on a frame boundary acts on that frame); readers recover the integer with `units()`.  Not ms: a frame is
   33.333 ms, so ms-rounded seconds of a programme moved by K frames differ by 1 ms from place to place.  Nearest frame of a time =
-  ties up, everywhere.
+  ties up, everywhere.  Six decimals carry a unit only while U <= 500,000: `Timebase` refuses any other rate (ValueError; every
+  integer rate up to 500 fps passes).
 * **Audio** (`audio_drama.build_timeline(snap_fps=)`): every beat start and card start is padded UP to the next frame boundary (1,600
   samples at 48 kHz / 30 fps; < 1 frame of extra silence per start, nothing shortened); an `end` = ms-rounded start + ms-rounded clip
   length; timing.json carries `"snap_fps": 30`.  A longer line moves everything after it by whole frames.  Off = the timeline as before.
-* **Words** (`words.py`): the cache key of a beat is its text + clip length in ms (+ the clip's file name when known), not its place;
-  a cached row is re-timed from its whole-ms offsets to the beat start (`_reuse`).  Rows with the old key (text, start, end) stay
-  valid and are re-keyed on the next run; VERSION is unchanged.  After a one-beat edit one beat is aligned again.  (This replaces
+* **Words** (`words.py`): the cache key of a beat is its text + clip length in ms, not its place; a cached row is re-timed from its
+  whole-ms offsets to the beat start (`_reuse`).  A row is the timing of ONE take: it carries the take's file name (`clip`) and the
+  content digest of that file (`clip_sha`), and `same_take` reuses it only for that take (digest against digest; the name alone only
+  when the file is gone, i.e. a cleaned Fish cache).  A re-voiced take of the same length, also one written over the same file name,
+  is aligned again.  A row whose take is unknown (written before the digest existed, or no beats export for this audio build) is
+  never read as "the same": it is aligned again as soon as its clip is on disk (once per project: about 1 s per beat, same result),
+  and kept with a WARNING, not replaced by an estimate, while there is nothing to align it with.  Rows with the old key (text, start,
+  end) stay valid for the text / length test; VERSION is unchanged.  After a one-beat edit one beat is aligned again.  (This replaces
   "key = version, text, start, end" in section 31.)
 * **Mapper**: `exact_timing` reads timing.json structurally (a start = its frame, refused when timing.json has no matching `snap_fps`;
   every other time = whole ms after the start it belongs to), so K frames later is exactly the same numbers + K frames.  Inside the
   mapper those values carry a relative bias of 1e-9 (`TIE`) so a duration that lands exactly on a threshold (3.4 s, a half frame ...)
   falls the same way wherever the beat sits; `_rt` removes it on the way out.  `snap_slots` puts every cut on a frame.  edit.json gets
-  `"timebase": "shot"`, `"anchors"` (0.0 + every beat and card start, sorted; all frame boundaries) and a `key` (`beat#cut[.sub]`) on
-  every non-card shot.  An estimated timing is snapped the same way (`snap_timing`).  The clone-grid plan is seeded by project, beat and
-  cut, not by the positional id.
+  `"timebase": "shot"`, `"anchors"` (0.0 + every beat and card start, sorted; all frame boundaries), a `key` (`beat#cut[.sub]`) on
+  every non-card shot and `"script_sig"` (`{key: 10 hex}`, `mapper.slot_sig`: what the script said the cut shows when it was mapped;
+  top level, not a render input, so not in any segment key).  An estimated timing is snapped the same way (`snap_timing`).  The
+  clone-grid plan is seeded by project, beat and cut, not by the positional id.
 * **Sticky assignments**: `python -m copycat.mapper <id> [--previous <edit.json> | --fresh]` (default: the project's own edit.json).  A
-  slot whose `key` is in the previous edit with the same kind of shot and the same length in frames is kept as if pinned: its frame is
-  held for the solver (after the explicit pins, which win) and crop / layout / focus / grade / camera / effects / transition / insert
-  backdrop / grid panels are carried over; a field an override sets explicitly, and everything derived from script, config or beat
-  timing, is fresh.  Every other slot is solved again.  `mapper_report.json` `sticky` = `{previous, kept, resolved, detail:[{key, shot,
-  why}]}`, judged on the result (the shot equals the previous one apart from its place); a held frame the lock no longer allows or that
-  left the approved set is dropped with a WARNING and its reason in `detail`.  Kept means kept: to let the solver reconsider a kept
-  shot, pin it or run `--fresh`.  End-scene shots are always solved again.
+  slot is UNCHANGED when its `key` is in the previous edit with the same kind of shot, the same length in frames and the same script
+  content: `slot_sig` = the beat's text, speaker, visuals, camera and emotion, the beats the cut absorbed or covers, a designed
+  insert's own spec, compared with the previous edit's `script_sig`.  (A previous edit without `script_sig`: a real-frame cut is
+  still a candidate, its frame being checked against the cut's current visuals below; an insert backdrop and a clone grid have no
+  such check and are solved again once.)  An unchanged slot is kept as if pinned: its frame is held for the solver (after the explicit
+  pins and the `prefer` lists) and crop / layout / focus / grade / camera / insert backdrop / grid panels are carried over; a field
+  an override sets explicitly, and everything derived from script, config or beat timing, is fresh.  A frame is held only where a
+  fresh map could put it: still in the approved set, still a candidate of this cut (`Assigner.base`: `acceptable()` for the cut's
+  visuals and the frame's current tags), allowed by the lock; otherwise the cut is solved again with a WARNING and the reason in
+  `detail` ("no longer fits the cut: ...").  `transition_in` and `vfx` are NEVER carried: they follow from the neighbours and from
+  programme-wide ranks and caps (dissolve after a card, whips, embers), so `finish_shots` decides them for every shot of every map
+  and a kept shot whose neighbour changed gets what a fresh map gives it.  Every other slot is solved again.  `mapper_report.json`
+  `sticky` = `{previous, kept, resolved, detail:[{key, shot, why}]}`, judged on the result (the shot equals the previous one apart
+  from its place).  Kept means kept: to let the solver reconsider a kept shot, pin it or run `--fresh`.  End-scene shots are always
+  solved again.
 * **Compositor**: `build_jobs` keeps jobs in programme form (`f0`/`f1`, positional ids: `--shots`, labels, manifests, reports and
   `frame_qa` are unchanged) and adds `timebase`, `skey` (stable key: the shot's `key`, `card#<chapter>`, else `<beat>@<n>`), `pskey`.
   `localise(job)` rebases a job to its shot: `f0 = 0`, shot `id` = stable key (every seed follows it; positional id in `_sid`, outside

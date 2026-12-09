@@ -19,7 +19,10 @@ The aligner lives outside git: ``build/asr/sherpa-onnx-nemo-ctc-en-conformer-med
 ``tokens.txt`` from the GitHub release ``k2-fsa/sherpa-onnx`` ``asr-models``) and ``build/asr/pylib``
 (``pip install --target build/asr/pylib kaldi-native-fbank``); override with ``COPYCAT_ASR_DIR``.  Without them every
 beat is estimated.  Cached per beat (key = text, clip length, version; not the beat's place in the programme: a row is
-re-timed from its offsets to the beat start, so after a one-line dialogue edit only that beat is aligned again).
+re-timed from its offsets to the beat start, so after a one-line dialogue edit only that beat is aligned again).  A cached
+row is the timing of ONE take: it carries the take's file name (``clip``) and the content digest of that file
+(``clip_sha``) and is reused only for that take (``same_take``); a row whose take cannot be told (written before the
+digest existed, or no beats export for this audio build) is aligned again as soon as its clip is there to align.
 """
 from __future__ import annotations
 
@@ -421,9 +424,40 @@ def clip_name(beat: dict, row: dict | None) -> str | None:
     return Path(row["cache_file"]).name
 
 
-def _reuse(o: dict | None, b: dict, clip: str | None) -> dict | None:
+def clip_sha(beat: dict, row: dict | None) -> str | None:
+    """Content digest of the take the timeline placed at this beat (the Fish file of the beats export), or None when it
+    cannot be told: no export, an export from another audio build, or the file is gone (a cleaned cache)."""
+    if clip_name(beat, row) is None:
+        return None
+    try:
+        return hashlib.sha1((ROOT / row["cache_file"]).read_bytes()).hexdigest()[:16]
+    except OSError:
+        return None
+
+
+def same_take(o: dict, clip: str | None, sha: str | None):
+    """Is cached row ``o`` the timing of the take (file name ``clip``, content digest ``sha``)?  True, False or None = unknown.
+
+    The content decides when both sides have a digest.  Else the file name does, in the two cases it can: another name is
+    another take; the same name with the file gone is the cleaned-cache case the name is kept for (the take cannot have
+    been replaced without its file being there).  Everything else is unknown: a row without ``clip`` / ``clip_sha``
+    (written before they existed), a take whose file is here while the row has no digest of it, or no identity for the
+    beat at all.  Unknown is never read as "the same": build() aligns such a beat again when it can."""
+    if sha and o.get("clip_sha"):
+        return sha == o["clip_sha"]
+    if clip and o.get("clip"):
+        if clip != o["clip"]:
+            return False
+        if not sha:
+            return True
+    return None
+
+
+def _reuse(o: dict | None, b: dict, clip: str | None, sha: str | None = None) -> dict | None:
     """The cached row ``o`` as the row of beat ``b`` (words re-timed to where the beat sits now), or None when it was not
-    made from this text and clip.  Offsets are whole ms from the beat start, so a moved beat keeps exactly its word timing."""
+    made from this text and clip.  Offsets are whole ms from the beat start, so a moved beat keeps exactly its word timing.
+    A row whose take is unknown (same_take None) is returned too, unchanged in what it says about its take: whether that is
+    good enough is build()'s decision (it is not, when the beat can be aligned again)."""
     if not o or "start" not in o or "end" not in o:
         return None
     own = dict(b, start=o["start"], end=o["end"])                      # the beat as the row saw it: same text, the row's placement
@@ -431,12 +465,16 @@ def _reuse(o: dict | None, b: dict, clip: str | None) -> dict | None:
         return None                                                    # other text / aligner version
     if abs(_ms(o) - _ms(b)) > 1:                                       # another take (1 ms: start and end are rounded separately)
         return None
-    if clip and o.get("clip") and o["clip"] != clip:                   # a re-voiced take that happens to have the same length
+    same = same_take(o, clip, sha)
+    if same is False:                                                  # a re-voiced take that happens to have the same length
         return None
     at = lambda x: round(min(b["start"] + round((x - o["start"]) * 1000) / 1000, b["end"]), 3)
     row = dict(o, start=b["start"], end=b["end"], key=beat_key(b), words=[dict(w, start=at(w["start"]), end=at(w["end"])) for w in o.get("words", [])])
-    if clip or o.get("clip"):
-        row["clip"] = clip or o["clip"]
+    if same:                                                           # verified: the row keeps / learns both names of its take
+        if clip or o.get("clip"):
+            row["clip"] = clip or o["clip"]
+        if sha or o.get("clip_sha"):
+            row["clip_sha"] = sha or o["clip_sha"]
     return row
 
 
@@ -451,18 +489,25 @@ def build(pid: str, estimate_only: bool = False, force: bool = False, log=print)
         except Exception:
             old = {}
     rows = beat_rows(pid)
-    beats, n_al, n_est, n_cached = [], 0, 0, 0
+    beats, n_al, n_est, n_cached, n_again, n_blind = [], 0, 0, 0, 0, 0
     for b in timing["beats"]:
         clip = None if estimate_only else find_clip(b, rows.get(b["id"]))
-        name = clip_name(b, rows.get(b["id"]))
+        name, sha = clip_name(b, rows.get(b["id"])), clip_sha(b, rows.get(b["id"]))
         key = beat_key(b)
-        o = _reuse(old.get(b["id"]), b, name)            # the same text and clip, wherever the beat sat when it was aligned
-        if o and (o["method"] == "align" or "conf" in o or clip is None or estimate_only or aligner() is None):
+        o = _reuse(old.get(b["id"]), b, name, sha)       # the same text and take, wherever the beat sat when it was aligned
+        can_align = clip is not None and aligner() is not None
+        known = o is not None and same_take(old[b["id"]], name, sha) is True
+        # A cached row stands when it is the timing of THIS take (and alignment was done or tried on it), or when nothing can
+        # be aligned anyway.  A row whose take is unknown is not trusted while the clip is here: a re-voiced take can have
+        # the same length to the ms, and its words do not start where the old take's did.
+        if o and ((known and (o["method"] == "align" or "conf" in o)) or not can_align):
             beats.append(o)
             n_cached += 1
+            n_blind += o["method"] == "align" and not known and not estimate_only
             n_al += o["method"] == "align"
             n_est += o["method"] != "align"
             continue
+        n_again += bool(o) and not known
         words, method, conf = None, "estimate", None
         if clip is not None and aligner() is not None:
             words, conf = align_words(b["text"], aligner(), load_clip(clip), b["start"], b["end"])
@@ -473,6 +518,8 @@ def build(pid: str, estimate_only: bool = False, force: bool = False, log=print)
         row = {"id": b["id"], "speaker": b["speaker"], "start": b["start"], "end": b["end"], "method": method, "key": key, "words": words}
         if name:
             row["clip"] = name
+        if sha and clip is not None:                      # the digest of the take this row was aligned (or tried) on
+            row["clip_sha"] = sha
         if conf is not None:
             row["conf"] = round(conf, 3)
         beats.append(row)
@@ -485,6 +532,11 @@ def build(pid: str, estimate_only: bool = False, force: bool = False, log=print)
     op.parent.mkdir(parents=True, exist_ok=True)
     op.write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
     log(f"[words] {pid}: {len(beats)} beats, aligned {n_al}, estimated {n_est} ({n_cached} cached) -> {op.relative_to(ROOT)}")
+    if n_again:
+        log(f"[words] {pid}: {n_again} cached rows did not say which take they were made from: aligned again on the clip that is there now")
+    if n_blind:
+        log(f"[words] {pid}: WARNING {n_blind} aligned rows reused without knowing their take (no clip to align again: cleaned Fish "
+            "cache or no beats export for this audio build); they are checked as soon as the clips are back")
     return res
 
 

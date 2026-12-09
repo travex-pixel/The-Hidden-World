@@ -5,7 +5,8 @@
   shake        t, dur (.45 s), k (px at 1080p, 16), rot (deg, .5): decaying camera shake on an impact; the frame is zoomed just
                enough that no border shows
   speed_burst  t, dur (.7 s), at / src_at (centre), count (110), r0 (inner radius, frame-height fraction, .16), k: radial speed
-               lines that burst out of the centre + a short radial zoom blur of the picture
+               lines that burst out of the centre + a short radial zoom blur of the picture (the blur follows a tracked centre
+               every frame; a line layer stays put while the centre is inside one 8 px cell: see SpeedBurst.layer_centre)
   chroma       t, dur (.35 s), k (px at 1080p, 9): chromatic split on a big hit (red out, blue in, from the centre)
   ray_sweep    t, dur (1.6 s), at / src_at (light source), from / to (deg, -60 / 60, 0 = straight down), width (deg, 9), rays (5),
                color ([255, 236, 200]), k (.55): a fan of light rays sweeping across the frame
@@ -67,6 +68,25 @@ class SpeedBurst(_Fx):
         self.cache = {}
         self._bufs = None
 
+    def layer_centre(self, i, v, cx, cy):
+        """Where line layer v is drawn on frame i.  A layer is made once per (variant, 8 px cell of the centre) and reused
+        while the centre stays in the cell, so it sits where the centre was on the FIRST frame of the burst that showed this
+        variant in this cell: what a whole-shot render has always drawn.  That frame is found from the camera (centre_on),
+        not from which frames were drawn before, so frame i is the same picture alone, in a chunk or in the whole shot.
+        Without map_at the first frame asked for decides (equal for a render in frame order)."""
+        if not self.tracked():
+            return cx, cy
+        cell = (int(cx) // 8, int(cy) // 8)
+        j = max(0, int(math.floor(self.t0 * self.fps)) - 1)
+        while j < i:
+            tt = j / self.fps - self.t0
+            if _env(tt, self.dur_, 0.04) * self.k > 0.01 and int(round(tt * self.fps)) // 2 % 3 == v:      # apply() draws a layer on j
+                c = self.centre_on(j)
+                if (int(c[0]) // 8, int(c[1]) // 8) == cell:
+                    return c
+            j += 1
+        return self.centre_on(i)                                           # frame i is the first (the same value as cx, cy)
+
     def _layer(self, v, cx, cy):
         key = (v, int(cx) // 8, int(cy) // 8)
         if key in self.cache:
@@ -97,9 +117,11 @@ class SpeedBurst(_Fx):
             return fr
         cx, cy = self.centre(src_map)
         W, H = self.W, self.H
+        v = int(round(tt * self.fps)) // 2 % 3
+        lx, ly = self.layer_centre(i, v, cx, cy)
         if not (_plain_u8(fr) and fr.shape[:2] == (H, W) and type(e) is float and self.col.dtype == np.float32
                 and self.col.shape == (3,)):
-            return self._apply_ref(fr, tt, e, cx, cy)
+            return self._apply_ref(fr, tt, e, cx, cy, v, lx, ly)
         if self._bufs is None:
             self._bufs = [np.empty((H, W, 3), np.float32) for _ in range(4)]
         f = self._bufs[0]
@@ -107,7 +129,7 @@ class SpeedBurst(_Fx):
         for k, z in enumerate((1.015, 1.03, 1.045)):                       # radial zoom blur: three zoomed copies of the frame
             M = np.float32([[z, 0, cx - z * cx], [0, z, cy - z * cy]])
             cv2.warpAffine(f, M, (W, H), dst=self._bufs[k + 1], borderMode=cv2.BORDER_REPLICATE)
-        L = self._layer(int(round(tt * self.fps)) // 2 % 3, cx, cy)
+        L = self._layer(v, lx, ly)
         sm = safe_mask(W, H)
         la = min(1.0, e * 1.2)
         # the reference maths (see _apply_ref), a strip of rows at a time: same float32 operations in the same order
@@ -141,7 +163,7 @@ class SpeedBurst(_Fx):
             np.copyto(frv[y:y1], b, casting="unsafe")
         return fr
 
-    def _apply_ref(self, fr, tt, e, cx, cy):
+    def _apply_ref(self, fr, tt, e, cx, cy, v, lx, ly):
         """The reference expression of ``apply`` (whole-frame float32 arrays); the strip loop above computes exactly this."""
         f = fr.astype(np.float32)
         acc = f.copy()
@@ -149,7 +171,7 @@ class SpeedBurst(_Fx):
             M = np.float32([[z, 0, cx - z * cx], [0, z, cy - z * cy]])
             acc += cv2.warpAffine(f, M, (self.W, self.H), borderMode=cv2.BORDER_REPLICATE)
         f = f * (1 - 0.6 * e) + acc / 4.0 * (0.6 * e)
-        L = self._layer(int(round(tt * self.fps)) // 2 % 3, cx, cy)
+        L = self._layer(v, lx, ly)
         a = (L * min(1.0, e * 1.2) * safe_mask(self.W, self.H))[..., None]
         f = f * (1 - a) + self.col * a
         fr[:] = np.clip(f, 0, 255).astype(np.uint8)

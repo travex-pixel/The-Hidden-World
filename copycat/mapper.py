@@ -8,6 +8,7 @@ and sticky assignments (``--previous``).  Without it nothing here changes.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import math
@@ -305,24 +306,73 @@ def _nframes(t0, t1, fps):
     return math.floor(t1 * fps + 0.5) - math.floor(t0 * fps + 0.5)
 
 
-def sticky_slots(slots, prev_edit, fps):
-    """{slot index: previous shot} for every slot whose key is in the previous edit with the same kind of shot and the same
-    length in frames.  These are kept "as if pinned"; every other slot is solved again."""
+SIG_BEAT = ("text", "speaker", "visuals", "camera", "emotion")   # what the mapper reads from a beat to choose (and frame) its picture
+
+
+def slot_sig(sl) -> str:
+    """A short hash of the script content a slot's picture is chosen from: the beat's text, speaker and visuals (and its camera
+    and emotion: a kept still keeps its camera and its re-crop), the beats it absorbed or covers (their speakers are scored,
+    a clone grid lights their panels) and a designed insert's own spec (its backdrop follows it).  Times are not in it: the
+    place and the length of the cut are compared separately."""
+    b = sl["beat"]
+    d = [[b.get(k) for k in SIG_BEAT], [[x.get("id"), x.get("speaker"), x.get("text")] for x in sl.get("also") or []],
+         [[x.get("id"), x.get("speaker")] for x in sl.get("beats") or []] if sl["type"] == "grid" else None,
+         {k: v for k, v in sl["insert"].items() if k not in ("beat_start", "beat_end")} if sl["type"] == "insert" else None]
+    return hashlib.sha1(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:10]
+
+
+def script_sigs(slots) -> dict:
+    """edit.json "script_sig": {shot key: slot_sig} of every keyed slot.  Top level, not in the shots: it is no input of a
+    render, so it stays out of the segment cache keys."""
+    return {slot_key(sl): slot_sig(sl) for sl in slots if sl["type"] != "card"}
+
+
+def _prev_by_key(prev_edit):
     prev = {}
     for s in (prev_edit or {}).get("shots") or []:
         if s.get("key"):
             prev.setdefault(s["key"], s)
+    return prev
+
+
+def _changed_slot(sl, p, sigs, fps):
+    """Why slot sl is NOT the slot previous shot p was mapped for (None: it is unchanged and keeps what p had).
+
+    Unchanged = the same kind of shot, the same length in frames and the same script content (slot_sig against the previous
+    edit's "script_sig").  A previous edit written before the signatures existed (``sigs`` None) cannot say what its script
+    was: a real-frame cut stays a candidate all the same, because pin_sticky verifies its frame against the cut's CURRENT
+    visuals (the Assigner's candidate set), and a duo carries nothing over; a designed insert's backdrop and a clone grid's
+    panels have no such test, so those are solved again once."""
+    if p.get("type") != PREV_TYPE[sl["type"]]:
+        return f"was a {p.get('type')}, now a {PREV_TYPE[sl['type']]}"
+    a, b = _nframes(p["start"], p["end"], fps), _nframes(sl["start"], sl["end"], fps)
+    if a != b:
+        return f"length {a} -> {b} frames"
+    if sigs is None:
+        return "script unknown: the previous edit has no script signatures" if sl["type"] in ("insert", "grid") else None
+    if sigs.get(slot_key(sl)) != slot_sig(sl):
+        return "script changed: the beat's text, speaker or visuals"
+    return None
+
+
+def sticky_slots(slots, prev_edit, fps):
+    """{slot index: previous shot} for every slot whose key is in the previous edit and that did not change since
+    (_changed_slot: kind of shot, length in frames, script content).  These are kept "as if pinned"; every other slot is
+    solved again."""
+    prev, sigs = _prev_by_key(prev_edit), (prev_edit or {}).get("script_sig")
     out = {}
     for i, sl in enumerate(slots):
         p = prev.get(slot_key(sl))
-        if p and p.get("type") == PREV_TYPE[sl["type"]] and _nframes(p["start"], p["end"], fps) == _nframes(sl["start"], sl["end"], fps):
+        if p and _changed_slot(sl, p, sigs, fps) is None:
             out[i] = p
     return out
 
 
 def pin_sticky(A, slots, sticky, pinned, by_id, scorer):
-    """Hold the previous frame of every kept cut for the solver (after the explicit pins, which win).  A frame that is gone
-    from the approved set or that the repetition lock no longer allows is not held.
+    """Hold the previous frame of every kept cut for the solver (after the explicit pins, which win).  A frame is held only
+    where a fresh map could put it: it is still in the approved set, it is still a candidate of THIS cut (Assigner.base: the
+    frames acceptable() passes for the cut's current visuals and the frame's current tags, plus the cut's "prefer" list) and
+    the repetition lock allows it.  Otherwise the cut is solved again.
     -> (slot indices held, {slot index: why its frame was not kept})."""
     held, lost = set(), {}
     for i in sorted(sticky):
@@ -331,10 +381,11 @@ def pin_sticky(A, slots, sticky, pinned, by_id, scorer):
             continue
         if aid not in by_id:
             lost[i] = "no longer in the approved set"
+        elif aid not in A.base[i]:
+            lost[i] = "no longer fits the cut: " + misfit(slots[i], by_id[aid], scorer)
         elif not A.feasible(i, aid):
             lost[i] = A.blocker(i, aid) or "repetition lock/cap"
         else:
-            A.base[i].setdefault(aid, scorer.score(slots[i], by_id[aid])[0])
             A.cand[i] = [aid] + [c for c in A.cand[i] if c != aid]
             A.pinned[i] = aid
             A._set(i, aid)
@@ -348,18 +399,21 @@ def _hl_times(shot):
 
 def apply_sticky(shots, overrides, sticky):
     """Kept slots take what the solver chose last time from the previous shot: crop / layout / grade (whitelist re-crops depend
-    on every other use of the asset), effects (the embers cap is global), the transition (whips are ranked over the whole
-    programme), a clone grid's panels.  A field the overrides set explicitly is always the fresh one, and so is everything
-    derived from the script, the config or the beat's timing.  The camera is carried inside build_shots (it feeds the next shot)."""
+    on every other use of the asset) and a clone grid's panels.  A field the overrides set explicitly is always the fresh one,
+    and so is everything derived from the script, the config or the beat's timing.  The camera is carried inside build_shots
+    (it feeds the next shot).
+
+    NOT carried: ``transition_in`` and ``vfx``.  They follow from the NEIGHBOURS and from the whole programme (a still after
+    a card dissolves, an insert after a real frame dissolves, whips are ranked and capped over the programme, so are the
+    embers), so finish_shots decides them for every shot of every map, kept or not: a kept shot whose neighbour changed gets
+    the transition a fresh map gives it, and the caps hold over kept and new shots together."""
     for n, p in sticky.items():
         s = shots[n]
         ov = overrides.get(s.get("key"), {})
         if s["type"] == "still" and s.get("asset_id") and s["asset_id"] == p.get("asset_id"):
-            carry = [f for f in ("transition_in", "vfx", "layout", "grade") if f not in ov]
+            carry = [f for f in ("layout", "grade") if f not in ov]
             if "crop" not in ov:
                 carry += ["crop", "crop_kind", "focus"]
-        elif s["type"] == "insert" and s.get("bg_asset_id") == p.get("bg_asset_id"):
-            carry = [f for f in ("transition_in",) if f not in ov]
         elif s["type"] == "clone_grid" and _hl_times(s) == _hl_times(p):
             s["panels"] = p["panels"]
             s["grid"] = dict(p["grid"], **(ov.get("grid") or {}))
@@ -390,11 +444,9 @@ def _portable(shot, tb):
 
 def sticky_report(shots, slots, sticky, prev_edit, lost, tb, source):
     """mapper_report.json "sticky": how many keyed shots came out exactly as in the previous edit (kept) and, for every other
-    one, why it was solved again.  Judged on the result, not on the intent: a kept slot whose pin was dropped is listed."""
-    prev = {}
-    for s in (prev_edit or {}).get("shots") or []:
-        if s.get("key"):
-            prev.setdefault(s["key"], s)
+    one, why it was solved again.  Judged on the result, not on the intent: a kept slot whose pin was dropped is listed, and
+    a slot that was solved again and came out the same is not."""
+    prev, sigs = _prev_by_key(prev_edit), (prev_edit or {}).get("script_sig")
     kept, again = 0, []
     for n, sl in enumerate(slots):
         if sl["type"] == "card":
@@ -403,18 +455,17 @@ def sticky_report(shots, slots, sticky, prev_edit, lost, tb, source):
         p = prev.get(s.get("key"))
         if p is None:
             why = "new cut" if prev_edit else "no previous edit"
-        elif n not in sticky:
-            a, b = _nframes(p["start"], p["end"], tb.fps), _nframes(s["start"], s["end"], tb.fps)
-            why = f"length {a} -> {b} frames" if a != b else f"was a {p.get('type')}, now a {s['type']}"
         else:
             x, y = _portable(p, tb), _portable(s, tb)
             diff = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k))
             if not diff:
                 kept += 1
                 continue
-            why = "changed: " + ", ".join(diff)
-            if n in lost:
-                why += f" (previous frame {p.get('asset_id')} not kept: {lost[n]})"
+            why = _changed_slot(sl, p, sigs, tb.fps) if n not in sticky else None
+            if why is None:
+                why = "changed: " + ", ".join(diff)
+                if n in lost:
+                    why += f" (previous frame {p.get('asset_id')} not kept: {lost[n]})"
         again.append(dict(key=s.get("key"), shot=s["id"], why=why))
     return dict(previous=source, kept=kept, resolved=len(again), detail=again)
 
@@ -788,10 +839,21 @@ class Scorer:
         return s, sem
 
 
+def accept_bar():
+    """(lowest score, lowest subject match) of a frame the solver may put on a cut."""
+    return (4.0, 1.0) if P["wl"] is not None else (MIN_SCORE, 1.2)
+
+
 def acceptable(sem, score):
-    if P["wl"] is not None:
-        return score >= 4.0 and sem >= 1.0
-    return score >= MIN_SCORE and sem >= 1.2
+    lo, lo_sem = accept_bar()
+    return score >= lo and sem >= lo_sem
+
+
+def misfit(slot, a, scorer) -> str:
+    """Why asset a is no candidate of the cut (for the sticky report): its score against the bar acceptable() sets."""
+    s, sem = scorer.score(slot, a)
+    lo, lo_sem = accept_bar()
+    return f"score {s:.1f} / subject match {sem:.1f} for {slot['spec'].get('subjects') or slot['spec'].get('query')!r}, a cut needs {lo:g} / {lo_sem:g}"
 
 
 # --------------------------------------------------------------------------- assignment
@@ -1682,22 +1744,6 @@ def _run(pid, estimate, write, previous):
             for pn in sl["duo"].get("panels_in", []) or [sl["duo"].get(q) for q in ("a", "b", "c") if sl["duo"].get(q)]:
                 if pn["asset_id"] in by_id:
                     A.uses.setdefault(pn["asset_id"], set()).add(i)
-    # shot timebase, sticky assignments: an unchanged slot keeps the previous edit's frame as if pinned (after the explicit pins,
-    # which win; a frame the lock no longer allows is dropped, with the reason in the report)
-    prev_edit, prev_src, sticky = None, None, {}
-    if TB is None and previous not in (None, "none"):
-        print(f"mapper: --previous {previous} ignored: sticky assignments need _config.timebase \"shot\"", file=sys.stderr)
-    if TB is not None and previous != "none":
-        pp = Path(previous) if previous else proj / "edit.json"
-        if previous and not pp.exists():
-            raise FileNotFoundError(f"--previous {pp}: no such edit")
-        if pp.exists():
-            prev_edit, prev_src = json.loads(pp.read_text()), str(pp)
-            sticky = sticky_slots(slots, prev_edit, TB.fps)
-    sticky_pins, lost = pin_sticky(A, slots, sticky, pinned, by_id, scorer)
-    for i in sorted(lost):
-        warnings.append(f"sticky {slot_key(slots[i])}: previous frame {sticky[i].get('asset_id')} not kept ({lost[i]})")
-        print(f"WARNING [mapper] sticky {slot_key(slots[i])}: previous frame {sticky[i].get('asset_id')} NOT KEPT: {lost[i]}; the cut is solved again")
     A.soft = set()
     for k, ov in overrides.items():                      # editorial preferences: first feasible frame of the list wins; never breaks the lock/cap
         i = key_slot.get(k)
@@ -1711,7 +1757,26 @@ def _run(pid, estimate, write, previous):
             if aid not in A.cand[i]:
                 A.cand[i].append(aid)
             A.soft.add(i)
+    # shot timebase, sticky assignments: an unchanged slot keeps the previous edit's frame as if pinned (after the explicit pins,
+    # which win, and after the preferences, which make a frame a candidate of its cut; a frame that is no candidate of the cut
+    # any more or that the lock no longer allows is dropped, with the reason in the report)
+    prev_edit, prev_src, sticky = None, None, {}
+    if TB is None and previous not in (None, "none"):
+        print(f"mapper: --previous {previous} ignored: sticky assignments need _config.timebase \"shot\"", file=sys.stderr)
+    if TB is not None and previous != "none":
+        pp = Path(previous) if previous else proj / "edit.json"
+        if previous and not pp.exists():
+            raise FileNotFoundError(f"--previous {pp}: no such edit")
+        if pp.exists():
+            prev_edit, prev_src = json.loads(pp.read_text()), str(pp)
+            sticky = sticky_slots(slots, prev_edit, TB.fps)
+    sticky_pins, lost = pin_sticky(A, slots, sticky, pinned, by_id, scorer)
     A.run()
+    for i in sorted(lost):                                # (a frame the solver itself puts back where it was is not news)
+        if A.assign.get(i) == sticky[i].get("asset_id"):
+            continue
+        warnings.append(f"sticky {slot_key(slots[i])}: previous frame {sticky[i].get('asset_id')} not kept ({lost[i]})")
+        print(f"WARNING [mapper] sticky {slot_key(slots[i])}: previous frame {sticky[i].get('asset_id')} NOT KEPT: {lost[i]}; the cut was solved again")
     for i in sticky_pins:                                 # held for the solver only: the report judges a kept frame like any solved one
         A.pinned.pop(i, None)
     assign = A.assign
@@ -1738,6 +1803,7 @@ def _run(pid, estimate, write, previous):
                 captions=build_captions(script, timing))
     if TB is not None:                                              # the compositor's switch + every beat / card start (all frame boundaries)
         edit["timebase"] = "shot"
+        edit["script_sig"] = script_sigs(slots)                     # what each cut was mapped for (sticky: slot_sig; not a render input)
         edit["anchors"] = [TB.seconds(u) for u in timing["_anchors"]]
     ffs = flash_forward_spans(script, timing)
     if ffs:                                                         # cold-open flash-forward: the compositor's "future" look
