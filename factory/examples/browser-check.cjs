@@ -24,6 +24,8 @@ const path = require("node:path");
     await page.getByRole("button", { name: "Approve review" }).click({timeout:120000});
     await page.getByText("approved · Manual provider · $0").waitFor({timeout:120000});
     await page.screenshot({ path: path.join(out, "approved.png") });
-    console.log("Both browser gates passed");
+    const exported = await page.request.get(new URL("/export.zip", page.url()).href);
+    if (!exported.ok() || (await exported.body()).readUInt16LE(0) !== 0x4b50) throw new Error("ZIP export failed");
+    console.log("Both browser gates and approved ZIP download passed");
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });

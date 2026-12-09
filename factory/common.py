@@ -33,5 +33,8 @@ def sha(path):
 
 
 def files(folder):
-    return {p.relative_to(folder).as_posix(): sha(p) for p in sorted(folder.rglob("*"))
-            if p.is_file() and p != folder / "package.json"}
+    return {
+        p.relative_to(folder).as_posix(): sha(p)
+        for p in sorted(folder.rglob("*"))
+        if p.is_file() and p != folder / "package.json"
+    }

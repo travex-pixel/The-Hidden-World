@@ -25,3 +25,5 @@ Production base `fad8a70e42f177bd91d74738e049273ee07b9b9f`. The reference projec
 ## Contract differences affecting acceptance
 
 The real Naruto vault stores its assets in a list with an id per entry. A sidecar dictionary needs an explicit adapter. Native preflight compares the script domain directly to the franchise configuration. Package-level domain tags and engine-facing script tags therefore need an agreed mapping. S3 retains a project-local audio timeline but native preflight looks for the build timing file.
+
+The production handoff resolved the domain decision. Both the package and scripts use anime_naruto and franchise naruto. The package also records format whatif. Native timing fixtures are available in handoff/codex/build_json.tgz.

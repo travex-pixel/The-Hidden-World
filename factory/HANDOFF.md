@@ -23,3 +23,18 @@ Chosen premise: Naruto hears a hospital alarm that only birds respond to. The fo
 ## Browser acceptance
 
 System Chromium and Playwright exercised both approval forms on a fresh local package. Screenshots are in factory/reports/browser/ and are intentionally local binaries. Rebuild them with node factory/examples/browser-check.cjs against a fresh factory serve directory. The review desk binds loopback and verifies a per-process form token.
+
+## Estimated mapper acceptance
+
+Native dry-run mapping initially exposed a missing wl.chapters object and the default eight-shot lock. Added the chapter map and used the released editor's four-shot lock together with the factory's full 45-second minimum. All four scratch projects then passed estimated native mapping as well as script, all-stage preflight and handover checks. The production CLI remains responsible for final timing.
+
+## Final evidence and environment decisions
+
+- Use the engine domain anime_naruto with format whatif because the production domain gate recognizes it.
+- Keep unvoiced timing explicitly estimated. The four-segment compact pilot exercises installation and both gates within the zero-dollar budget.
+- Replay the recorded operator approval timestamps as inputs so package and export hashes can be compared exactly.
+- Exclude clone-grid tiles from standalone shot-lock counts to match the native lock checker. Record the genuine 33.1-second historical reuse under the newer 45-second rule.
+- Store contact sheets, browser screenshots and thumbnails as local outputs to keep git text-only. Regenerate with factory.examples.replay and examples/browser-check.cjs.
+- Leave the thirteen failing or errored native cases visible. All were present at baseline and the source-host proxy prevents rebuilding the full media cache. Exact names are in reports/EVIDENCE.md.
+- The cloud setup draft includes the supplied timing fixtures and native vault restoration at cold start. Publication is an owner action. This instance validated the workflow with the 16 available reference originals.
+- Ready for owner review: factory/packages/naruto-bell/silent-alarm/. Scratch verification and hashes are in reports/scratch_install.json and reports/replay.json.

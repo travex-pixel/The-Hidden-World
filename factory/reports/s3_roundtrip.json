@@ -44,13 +44,28 @@
       "spoken": 775000
     }
   ],
-  "findings": [],
+  "findings": [
+    [
+      "C5",
+      "s180"
+    ]
+  ],
   "limitations": [
     "Historical spoken increments transcribed from the six tick lines",
     "Missing source frames preclude fresh face and x264 probes",
     "C5 compares shot starts including consecutive uses"
   ],
+  "released_lock": {
+    "over_cap": [],
+    "seconds": 15,
+    "violations": 0
+  },
   "released_qa_pass": true,
+  "seed_source_shots": {
+    "caption_over_chin": "s077",
+    "encoded_hold": "s164",
+    "eternal_eye": "s077"
+  },
   "seeded": {
     "caption_over_chin": [
       "C3"
