@@ -43,7 +43,25 @@ def audit(out):
     original=next(s for s in edit["shots"] if s["id"]=="s164")
     seeds={"eternal_eye":dict(id="nr_1245",who=["sasuke"]),"encoded_hold":dict(id=original["asset_id"],duration=original["end"]-original["start"],cam_amp=.3),"caption_over_chin":dict(id="nr_0925",speaking=True,chin_y=.75)}
     detected={k:shot_checks(dict(v,start=0),story,[]) for k,v in seeds.items()}
-    report=dict(sha256=sha(segment/"script.json"),shots=len(edit["shots"]),counter_proof=rows,counter_ok=ok,findings=issues,seeded=detected,
+    from PIL import Image
+    import re
+    release=ROOT/"releases/copycat"/source.name
+    metadata=read(release/"youtube_metadata.json")
+    chapters=[dict(seconds=int(m)*60+int(sec)) for m,sec in re.findall(r"^(\d+):(\d+) ",metadata["description"],re.M)]
+    # The released comment has one question followed by a statement.
+    question=next((q+"?" for q in metadata["pinned_comment"].split("?")[:-1]),"")
+    issues.extend((code,"metadata") for code in packaging_checks(metadata["titles"],chapters,997.477,question,[{"text":"4 SECONDS LEFT"},{"text":"1,000,000"}]))
+    thumb_evidence={}
+    for f in sorted(release.glob("thumbnail_*.*")):
+        with Image.open(f) as im:
+            thumb_evidence[f.name]=dict(size=list(im.size),bytes=f.stat().st_size,format=im.format)
+            if im.size!=(1280,720) or f.stat().st_size>=2000000: issues.append(("C10",f.name))
+    for chapter in script["chapters"]:
+        for beat in chapter["beats"]:
+            if "counter" in beat:
+                index=[bid for bid,_,_ in ticks].index(beat["id"])
+                if increments[index] not in spoken_numbers(beat["text"]): issues.append(("C6",beat["id"]))
+    report=dict(released_qa_pass=read(release/"qa_report.json")["pass"],thumbnails=thumb_evidence,sha256=sha(segment/"script.json"),shots=len(edit["shots"]),counter_proof=rows,counter_ok=ok,findings=issues,seeded=detected,
                 limitations=["Historical spoken increments transcribed from the six tick lines","Missing source frames preclude fresh face and x264 probes","C5 compares shot starts including consecutive uses"])
     write(out/"reports/release.json",report)
     return report

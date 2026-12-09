@@ -22,7 +22,8 @@ def shot_checks(shot, story, history):
     who = shot.get("who", [])
     if "sasuke" in who and story.get("itachi_alive") and (eye == "eternal_mangekyo" or shot["id"] == "nr_1245"):
         issues.append("C1")
-    if (shot.get("age") in ("baby", "infant") and not shot.get("infancy_line")
+    if (shot.get("required_outfit") and shot.get("outfit") != shot["required_outfit"]
+            or shot.get("age") in ("baby", "infant") and not shot.get("infancy_line")
             or shot.get("required_era") and shot.get("era") != shot["required_era"]):
         issues.append("C2")
     if shot.get("speaking") and shot.get("chin_y") is not None:
@@ -65,3 +66,44 @@ def packaging_checks(titles, chapters, duration, question, concepts):
            or question.count("?") != 1 or not question.endswith("?")
            or any(len(c["text"].split()) > 3 for c in concepts))
     return ["C10"] if bad else []
+
+SMALL = dict(zip("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), range(20)))
+SMALL.update(dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20,100,10))))
+
+
+def spoken_numbers(text):
+    """Integer phrases in spoken order, including 'thirty-two hundred'."""
+    values=[]
+    subtotal=group=0
+    active=False
+    for word in re.findall(r"[a-z]+|[.!?,]",text.lower())+["."]:
+        if word in SMALL:
+            active=True
+            group+=SMALL[word]
+        elif active and word=="hundred":
+            group*=100
+        elif active and word in ("thousand","million"):
+            subtotal+=group*({"thousand":1000,"million":1000000}[word])
+            group=0
+        else:
+            if active: values.append(subtotal+group)
+            active=False
+            subtotal=group=0
+    return values
+
+
+def state_checks(before,after):
+    """A writer must record why an outstanding promise or running joke ended."""
+    for key in ("promises","running_jokes"):
+        removed=set(before.get(key,[]))-set(after.get(key,[]))
+        if removed-set(after.get("resolved",[])):
+            return ["C7"]
+    return []
+
+
+def live_chapters(timing):
+    from copycat.packaging import ts
+    cards=timing["cards"]
+    return [dict(title=c["title"],seconds=0 if i==0 else int(c["start"]),
+                 timestamp=ts(0 if i==0 else c["start"]),source="voiced")
+            for i,c in enumerate(cards)]

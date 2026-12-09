@@ -17,13 +17,23 @@ def render(package, out):
     paths = []
     for seg in sorted((package/"segments").iterdir()):
         shots = read(seg/"picture_plan.json")
-        sheet = Image.new("RGB",(720, ((len(shots)+1)//2)*270),"#141719")
+        sheet = Image.new("RGB",(900, ((len(shots)+1)//2)*340),"#141719")
         draw = ImageDraw.Draw(sheet)
         import textwrap
         for i,s in enumerate(shots):
-            x,y=(i%2)*360,(i//2)*270
-            sheet.paste(ImageOps.contain(source(s["id"]),(350,170)),(x,y))
-            draw.multiline_text((x+4,y+175),s["beat"]+"   "+s["id"]+"\n"+"\n".join(textwrap.wrap(s["text"],38)[:3]),font=font)
+            x,y=(i%2)*450,(i//2)*340
+            tile=ImageOps.fit(source(s.get("listener",s["id"])),(442,210))
+            if s.get("listener"):
+                tile.paste(ImageOps.fit(source(s["id"]),(132,77)),(291,15))
+            elif isinstance(s.get("crop"),dict):
+                crop=s["crop"]
+                im=source(s["id"])
+                w,h=im.size
+                z=crop["zoom"]
+                im=im.crop(((1-1/z)*w/2,(1-1/z)*h,(1+1/z)*w/2,h))
+                tile=ImageOps.fit(im,(442,210))
+            sheet.paste(tile,(x,y))
+            draw.multiline_text((x+4,y+215),s["beat"]+"   "+s["id"]+"\n"+"\n".join(textwrap.wrap(s["text"],47)),font=font)
         path = out/(seg.name+".jpg")
         sheet.save(path,quality=87)
         paths.append(path)

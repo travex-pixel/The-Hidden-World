@@ -1,4 +1,5 @@
 from itertools import combinations
+from factory.framing import framing
 from copycat import handover
 from factory.common import *
 from factory.checks import *
@@ -18,7 +19,7 @@ def compile_segments(p, direction, answers):
         number, clock = 0, 0.
         start = direction["counter_start"] + sum(direction["increments"][:i])
         expected = start + direction["increments"][i]
-        cfg={"_config":{"timebase":"shot","camera_profile":"living","scoreboard":{"label":direction["counter_label"],"start":start,"end":expected}}}
+        cfg={"_config":{"timebase":"shot","camera_profile":"living","lock_shots":4,"lock_seconds":45,"wl":{"chapters":{},"reuse_cap":4,"min_gap_s":45},"scoreboard":{"label":direction["counter_label"],"start_years":start,"progress":{"from":direction["counter_start"],"to":direction["counter_start"]+sum(direction["increments"])}}}}
         for j,ch in enumerate(entry["chapters"]):
             times.append(dict(title=ch["title"],seconds=round(clock),source="estimated"))
             clock+=2
@@ -28,32 +29,59 @@ def compile_segments(p, direction, answers):
                 bid=f"b{number:03}"
                 sp=line["speaker"]
                 subject=line["subject"]
-                visual=dict(subjects=[subject],location="konoha_village",mood="quiet",shot="medium",query=line.get("query",subject+" quiet portrait"),non_canon=False)
+                visual=dict(subjects=[subject],location="konoha_village",mood=line.get("mood","emotional"),shot="medium",query=line.get("query",subject+" quiet portrait"),non_canon=False)
                 beat=dict(id=bid,text=line["text"],speaker=sp,register="low",direction="[softly]" if number%2 else "",emotion="softly",pause_class="turn",pause_after_ms=300,visuals=[visual],camera=None,vfx=[],sfx=[])
                 if "counter" in line: beat["counter"]={"years":line["counter"]}
                 beats.append(beat)
                 cast[sp]=dict(description=direction["cast"][sp])
                 duration=len(line["text"].split())*60/direction["wpm"]+.3
                 picks=search(visual["query"],available=True,history=history,start=clock,story=direction["story"],subject=subject)
+                picks=[r for r in picks if not shot_checks(dict(r,start=clock,required_era=line.get("era"),required_outfit=line.get("outfit"),infancy_line=line.get("infancy",False)),direction["story"],history)]
                 if not picks: raise ValueError(f"{folder.name}/{bid}: no eligible local {subject} reference")
                 pick=picks[0]
                 key=pick["id"]
                 assets[key]={k:pick[k] for k in ("id","path","source_url","dhash")}
                 assets[key].update(DOMAIN,sha256=sha(ROOT/pick["path"]),provenance="Repository reference still; underlying anime artwork belongs to its rights holders.",crop="contain")
                 whitelist[key]=pick["label"] or dict(who=pick["who"],scene="neutral_portrait",time="neutral")
+                cfg["_config"].setdefault("cut_n",{})[bid]=1
                 pins[bid+"#0"]=dict(asset_id=key,cam_amp=1.0)
                 shot=dict(id=key,beat=bid,start=round(clock,3),duration=round(duration,3),text=line["text"],dhash=pick["dhash"],who=pick["who"],crop="contain",cam_amp=1.0,composition="Full reference frame; verify speaking face at final crop.",candidates=[dict(id=r["id"],reason=r["reason"]) for r in picks[:4]])
                 history.append(shot)
                 plan.append(shot)
                 clock+=duration
             chapters.append(dict(id=f"ch{j+1}",numeral=NUMERALS[3*i+j],title=ch["title"],card_seconds=2,music="archive_hushed",music_changes=[],beats=beats))
+        reactions=[]
+        for shot in plan:
+            beat=next(b for ch in chapters for b in ch["beats"] if b["id"]==shot["beat"])
+            if beat["speaker"]=="NARRATOR": continue
+            label=whitelist[shot["id"]]
+            frame=framing(shot["id"],label.get("w",1920)/label.get("h",1080))
+            if frame is None: raise ValueError(f"Label the speaking chin for {shot['id']}")
+            shot.update(frame,speaking=True)
+            override=pins[shot["beat"]+"#0"]
+            if not frame.get("inset"):
+                override.update(crop=frame["crop"],camera="slow_push_in",layout="fill_force")
+                continue
+            members=[sp.lower() for sp in direction["cast"] if sp!="NARRATOR"]
+            listeners=search(" ".join(members),available=True,history=plan+reactions,start=shot["start"],story=direction["story"])
+            listener=next((r for r in listeners if set(r["who"]) & set(members) and
+                           not set(r["who"]) & set(shot["who"])),None)
+            if not listener: raise ValueError(f"No fresh reaction panel for {shot['beat']}")
+            rid=listener["id"]
+            reactions.append(dict(listener,start=shot["start"]))
+            shot["listener"]=rid
+            whitelist[rid]=listener["label"]
+            assets[rid]={k:listener[k] for k in ("id","path","source_url","dhash")}
+            assets[rid].update(DOMAIN,sha256=sha(ROOT/listener["path"]),provenance="Tracked handoff still; underlying artwork belongs to its rights holders.",crop="reaction background")
+            pins[shot["beat"]+"#0"]={"duo":{"variant":"inset","big":0,"react":0,"tilt":0,
+                "a":{"asset_id":rid},"b":{"asset_id":shot["id"],"speaker":beat["speaker"]}}}
         script=dict(id=f"{direction['series']}-s{i+1}",domain="anime_naruto",franchise="naruto",title=direction["titles"][0],part=1,segment=i+1,registers=False,beast=False,target_wpm=direction["wpm"],targets=direction["targets"],loops_carried=[],revision=2,cast=cast,chapters=chapters)
         write(folder/"script.json",script)
         write(folder/"plan/cfg_base.json",cfg)
         write(folder/"shot_overrides.json",dict(cfg,**pins))
         write(folder/"whitelist.json",whitelist)
         write(folder/"picture_plan.json",plan)
-        (folder/"brief.md").write_text(entry["summary"]+"\n")
+        (folder/"brief.md").write_text(entry["summary"]+f"\n\n| {i+1} | {start} -> {expected} | 1 |\n| S{i+1} | closing beat | {expected} |\n")
         intervals=[]
         for a,b in combinations(range(len(plan)+1),2):
             seconds=plan[b-1]["start"]+plan[b-1]["duration"]-plan[a]["start"]+2.5
@@ -68,6 +96,15 @@ def compile_segments(p, direction, answers):
         chapters_by_seg.append(dict(segment=i+1,duration=round(clock,2),chapters=times))
         ticks=[v for _,v,_ in handover.counter_events(script,start)]
         proofs.append(dict(segment=i+1,start=start,increments=[direction["increments"][i]],spoken=entry["spoken_values"],ticks=ticks))
+    for concept in direction["concepts"]:
+        key=concept["asset"]
+        if key not in assets:
+            matches=[a for a in search(key,available=True) if a["id"]==key]
+            if not matches: raise ValueError(f"Missing thumbnail source {key}")
+            a=matches[0]
+            assets[key]={k:a[k] for k in ("id","path","source_url","dhash")}
+            assets[key].update(DOMAIN,sha256=sha(ROOT/a["path"]),provenance="Repository reference still; underlying artwork belongs to its rights holders.",crop="thumbnail right column")
+    write(p/"reports/image_matches.json",{f"s{k}":read(p/"segments"/f"s{k}"/"picture_plan.json") for k in range(1,5)})
     write(p/"assets/manifest.json",dict(DOMAIN,assets=assets))
     write(p/"handover/series_state.json",states)
     write(p/"reports/counter_proof.json",proofs)

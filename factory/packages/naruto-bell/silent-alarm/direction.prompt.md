@@ -1,0 +1,1 @@
+Expand this premise into a logline, stakes, ending, four-segment arc, cast, counter increments, three to five titles and two thumbnail concepts. See factory/examples/direction.json for the answer format. Use the supplied series continuity.

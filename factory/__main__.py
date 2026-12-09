@@ -36,7 +36,8 @@ def main():
             render(segment.parents[1],w.review_dir(segment.parents[1]))
         return
     if a.cmd=="vault":
-        print(json.dumps(read(FACTORY/"assets/vault_additions.json")["assets"]))
+        from factory.vault import dry_run
+        print(json.dumps(dry_run()))
         return
     p=a.package.resolve()
     if a.cmd=="new": w.new(p,a.premise,a.series)

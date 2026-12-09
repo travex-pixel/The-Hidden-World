@@ -32,7 +32,7 @@ def new(path, premise, series):
 def direction(path, answer, at=None, actor="operator"):
     m=read(path/"package.json")
     if m["stage"]!="premise": raise ValueError("Direction already frozen")
-    d,usage=Manual().generate_text(answer)
+    d,usage=Manual().generate_text(answer,run=str(path))
     if d["series"]!=m["series"] or len(d["arc"])!=4 or len(d["increments"])!=4:
         raise ValueError("Direction must match the selected series and four segments")
     write(path/"direction.json",d)
@@ -55,8 +55,11 @@ def generate(p,answer):
     m=read(p/"package.json")
     if m["stage"] not in ("direction","draft"): raise ValueError("Requires direction approval")
     frozen(p,m)
-    answers,usage=Manual().generate_text(answer)
+    answers,usage=Manual().generate_text(answer,run=str(p))
     compile_segments(p,read(p/"direction.json"),answers)
+    from factory.checks.measure import measure
+    write(p/"reports/motion.json",measure(p))
+    native(p,save_handovers=True)
     write(p/"reports/media_hashes.json",render(p,review_dir(p)))
     m.update(stage="draft",provider_usage=[m["provider_usage"][0],usage])
     write(p/"package.json",m)
@@ -66,7 +69,7 @@ def review_dir(p):
     return ROOT/".cache/factory/review"/slug(p.name)
 
 
-def native(p):
+def native(p, *, save_handovers=False):
     # The production CLIs resolve their checkout relative to __file__.
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
@@ -79,20 +82,28 @@ def native(p):
             shutil.copytree(folder,root/"copycat/projects"/pid)
         for folder in sorted((p/"segments").iterdir()):
             pid=read(folder/"script.json")["id"]
+            story=read(p/"handover/series_state.json")[int(folder.name[1:])-1]["story"]
+            dest=root/"copycat/projects"/pid/"handover.json"
+            write(dest,dict(story=dict(story,curated=True)))
+            subprocess.run([sys.executable,"-m","copycat.handover","build",pid],cwd=root,capture_output=True,check=True)
+            if save_handovers: shutil.copyfile(dest,folder/"handover.json")
             cli=subprocess.run([sys.executable,"-m","copycat.preflight",pid,"--stage","all","--json"],cwd=root,capture_output=True,text=True)
             if not cli.stdout.strip(): raise ValueError(cli.stderr[-500:])
             report=json.loads(cli.stdout)
             continuity=subprocess.run([sys.executable,"-m","copycat.handover","check",pid],cwd=root,capture_output=True,text=True)
-            reports[pid]=dict(counts=report["counts"],ok=report["ok"] and continuity.returncode==0,findings=[f for f in report["findings"] if f["severity"]=="error"],skipped=report["skipped"],handover_exit=continuity.returncode)
+            mapper=subprocess.run([sys.executable,"-m","copycat.mapper",pid,"--estimate-timing","--dry-run"],cwd=root,capture_output=True,text=True)
+            reports[pid]=dict(mapper_exit=mapper.returncode,counts=report["counts"],ok=report["ok"] and continuity.returncode==0 and mapper.returncode==0,findings=[f for f in report["findings"] if f["severity"]=="error"],skipped=report["skipped"],handover_exit=continuity.returncode)
         return reports
 
 
 def check(p):
     m=read(p/"package.json")
     frozen(p,m)
-    issues=[]
+    issues=["C4" for sample in read(p/"reports/motion.json") if sample["frozen"]]
     d=read(p/"direction.json")
     state=d["story"]
+    imported=read(p/"context.json").get("story",{})
+    issues.extend(state_checks(imported,state))
     packaging=read(p/"packaging/titles.json")
     from jsonschema import validate as schema_validate
     for i,folder in enumerate(sorted((p/"segments").iterdir())):
@@ -107,10 +118,16 @@ def check(p):
         for ch in script["chapters"]:
             for b in ch["beats"]: issues.extend(spoken_checks(b,state))
         row=read(p/"reports/counter_proof.json")[i]
+        beats=[b for ch in script["chapters"] for b in ch["beats"] if "counter" in b]
+        values=[b["counter"]["years"] for b in beats]
+        if values != row["ticks"] or any(y not in spoken_numbers(b["text"]) for b,y in zip(beats,values)):
+            issues.append("C6")
         if not counter_proof(row["start"],row["increments"],row["spoken"],row["ticks"])[1]: issues.append("C6")
         times=read(p/"packaging/chapters.json")[i]
         issues.extend(packaging_checks(packaging["titles"],times["chapters"],times["duration"],packaging["question"],packaging["concepts"]))
-        state=read(p/"handover/series_state.json")[i]["story"]
+        next_state=read(p/"handover/series_state.json")[i]["story"]
+        issues.extend(state_checks(state,next_state))
+        state=next_state
     reports=native(p)
     return dict(ok=not issues and all(r["ok"] for r in reports.values()),issues=issues,native=reports)
 
@@ -145,6 +162,9 @@ def export(p):
 def install(p,prefix,projects=PROJECTS):
     verified(p)
     if not slug(prefix).startswith("naruto-"): raise ValueError("Expected Naruto project prefix")
+    from copycat.handover import parse_pid
+    parsed=parse_pid(prefix+"-s1")
+    if parsed is None: raise ValueError("Project prefix does not follow the engine naming convention")
     dirs=[projects/f"{prefix}-s{k}" for k in range(1,5)]
     if any(f.exists() or f.is_symlink() for f in dirs): raise FileExistsError("Project already exists")
     claimed=[]
@@ -154,8 +174,12 @@ def install(p,prefix,projects=PROJECTS):
             claimed.append(dest)
             shutil.copytree(p/"segments"/f"s{k}",dest,dirs_exist_ok=True)
             script=read(dest/"script.json")
-            script["id"]=dest.name
+            script.update(id=dest.name,part=parsed[1])
             write(dest/"script.json",script)
+            from copycat.handover import script_hash
+            hand=read(dest/"handover.json")
+            hand["auto"].update(id=dest.name,film=prefix,part=parsed[1],script_hash=script_hash(script))
+            write(dest/"handover.json",hand)
     except Exception:
         for f in claimed: shutil.rmtree(f)
         raise

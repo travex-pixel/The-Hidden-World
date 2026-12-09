@@ -15,3 +15,7 @@ Merged the production branch and adopted its engine domain anime_naruto, franchi
 ## Factory implementation and S3 milestone
 
 The offline provider uses structured human answers. New serials use compact three-chapter segments so the independent pilot can be reviewed without voice synthesis. Native checks run in a disposable checkout. The read-only S3 round-trip copies the project into .cache/factory and records seed outcomes and actual findings, including differences between the requested reuse rules and the shipped cut. Reproduce with python -m factory.release /tmp/new-audit-directory.
+
+## Pilot production decisions
+
+Chosen premise: Naruto hears a hospital alarm that only birds respond to. The four short chapters of the serial each open one seal. Manual answers are authored in examples/. Both approval events in the example are demonstration operator actions. Sixteen tracked reference stills matched their vault dimensions and dHashes exactly. Restore them with python -m factory.assets_restore. Portrait chin measurements drive crop selection; tight portraits use the native upper inset. Use the production S3 four-shot lock and a 45-second minimum so estimated native mapping agrees with the picture plan.

@@ -1,0 +1,226 @@
+{
+  "issues": [],
+  "native": {
+    "naruto-bell-s1": {
+      "counts": {
+        "errors": 0,
+        "info": 0,
+        "skipped": 8,
+        "waived": 0,
+        "warnings": 0
+      },
+      "findings": [],
+      "handover_exit": 0,
+      "mapper_exit": 0,
+      "ok": true,
+      "skipped": [
+        {
+          "check": "handover.previous",
+          "reason": "naruto-bell-s1 has no previous segment (first segment of the first part)",
+          "stage": "script"
+        },
+        {
+          "check": "audio.timing",
+          "reason": "build/copycat/naruto-bell-s1/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.dialogue",
+          "reason": "build/copycat/naruto-bell-s1/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.words",
+          "reason": "build/copycat/naruto-bell-s1/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.voice_report",
+          "reason": "build/copycat/naruto-bell-s1/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "picture.never_use",
+          "reason": "copycat/projects/naruto-bell-s1/frame_inventory.json does not exist or has no never_use_in_this_film list",
+          "stage": "picture"
+        },
+        {
+          "check": "picture.scenes",
+          "reason": "copycat/projects/naruto-bell-s1/scenes.json does not exist: sc_* ids were only checked against the vault",
+          "stage": "picture"
+        },
+        {
+          "check": "picture.edit",
+          "reason": "copycat/projects/naruto-bell-s1/edit.json does not exist (run the mapper): shot timing, captions and provenance were not checked",
+          "stage": "picture"
+        }
+      ]
+    },
+    "naruto-bell-s2": {
+      "counts": {
+        "errors": 0,
+        "info": 3,
+        "skipped": 8,
+        "waived": 0,
+        "warnings": 0
+      },
+      "findings": [],
+      "handover_exit": 0,
+      "mapper_exit": 0,
+      "ok": true,
+      "skipped": [
+        {
+          "check": "handover.dead",
+          "reason": "no story.dead facts recorded (previous handover has curated: false or an empty dead list)",
+          "stage": "script"
+        },
+        {
+          "check": "audio.timing",
+          "reason": "build/copycat/naruto-bell-s2/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.dialogue",
+          "reason": "build/copycat/naruto-bell-s2/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.words",
+          "reason": "build/copycat/naruto-bell-s2/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.voice_report",
+          "reason": "build/copycat/naruto-bell-s2/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "picture.never_use",
+          "reason": "copycat/projects/naruto-bell-s2/frame_inventory.json does not exist or has no never_use_in_this_film list",
+          "stage": "picture"
+        },
+        {
+          "check": "picture.scenes",
+          "reason": "copycat/projects/naruto-bell-s2/scenes.json does not exist: sc_* ids were only checked against the vault",
+          "stage": "picture"
+        },
+        {
+          "check": "picture.edit",
+          "reason": "copycat/projects/naruto-bell-s2/edit.json does not exist (run the mapper): shot timing, captions and provenance were not checked",
+          "stage": "picture"
+        }
+      ]
+    },
+    "naruto-bell-s3": {
+      "counts": {
+        "errors": 0,
+        "info": 3,
+        "skipped": 8,
+        "waived": 0,
+        "warnings": 0
+      },
+      "findings": [],
+      "handover_exit": 0,
+      "mapper_exit": 0,
+      "ok": true,
+      "skipped": [
+        {
+          "check": "handover.dead",
+          "reason": "no story.dead facts recorded (previous handover has curated: false or an empty dead list)",
+          "stage": "script"
+        },
+        {
+          "check": "audio.timing",
+          "reason": "build/copycat/naruto-bell-s3/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.dialogue",
+          "reason": "build/copycat/naruto-bell-s3/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.words",
+          "reason": "build/copycat/naruto-bell-s3/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.voice_report",
+          "reason": "build/copycat/naruto-bell-s3/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "picture.never_use",
+          "reason": "copycat/projects/naruto-bell-s3/frame_inventory.json does not exist or has no never_use_in_this_film list",
+          "stage": "picture"
+        },
+        {
+          "check": "picture.scenes",
+          "reason": "copycat/projects/naruto-bell-s3/scenes.json does not exist: sc_* ids were only checked against the vault",
+          "stage": "picture"
+        },
+        {
+          "check": "picture.edit",
+          "reason": "copycat/projects/naruto-bell-s3/edit.json does not exist (run the mapper): shot timing, captions and provenance were not checked",
+          "stage": "picture"
+        }
+      ]
+    },
+    "naruto-bell-s4": {
+      "counts": {
+        "errors": 0,
+        "info": 3,
+        "skipped": 8,
+        "waived": 0,
+        "warnings": 0
+      },
+      "findings": [],
+      "handover_exit": 0,
+      "mapper_exit": 0,
+      "ok": true,
+      "skipped": [
+        {
+          "check": "handover.dead",
+          "reason": "no story.dead facts recorded (previous handover has curated: false or an empty dead list)",
+          "stage": "script"
+        },
+        {
+          "check": "audio.timing",
+          "reason": "build/copycat/naruto-bell-s4/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.dialogue",
+          "reason": "build/copycat/naruto-bell-s4/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.words",
+          "reason": "build/copycat/naruto-bell-s4/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "audio.voice_report",
+          "reason": "build/copycat/naruto-bell-s4/audio/timing.json does not exist (audio not built yet)",
+          "stage": "audio"
+        },
+        {
+          "check": "picture.never_use",
+          "reason": "copycat/projects/naruto-bell-s4/frame_inventory.json does not exist or has no never_use_in_this_film list",
+          "stage": "picture"
+        },
+        {
+          "check": "picture.scenes",
+          "reason": "copycat/projects/naruto-bell-s4/scenes.json does not exist: sc_* ids were only checked against the vault",
+          "stage": "picture"
+        },
+        {
+          "check": "picture.edit",
+          "reason": "copycat/projects/naruto-bell-s4/edit.json does not exist (run the mapper): shot timing, captions and provenance were not checked",
+          "stage": "picture"
+        }
+      ]
+    }
+  },
+  "ok": true
+}

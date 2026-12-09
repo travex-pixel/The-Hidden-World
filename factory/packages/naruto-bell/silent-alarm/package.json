@@ -1,0 +1,314 @@
+{
+  "approvals": [
+    {
+      "actor": "Codex manual-provider demonstration",
+      "at": "2026-12-09T21:14:22.853470+00:00",
+      "direction": "26b0125c056e081c15ddc7831446d98d3ee57a61d574aec2a1cff8cd11662991",
+      "gate": "direction",
+      "premise": "cc660dff910aa4a842d36bc86a1e5fedb76b75a0ef2801c55c863c46b470de3c"
+    },
+    {
+      "actor": "Codex manual-provider demonstration",
+      "at": "2026-12-09T21:14:34.116521+00:00",
+      "gate": "review"
+    }
+  ],
+  "cost": 0,
+  "domain": "anime_naruto",
+  "format": "whatif",
+  "franchise": "naruto",
+  "hashes": {
+    "assets/manifest.json": "42635b6e88ff6bba60195638b9de52e1857dc929468de5453d10db6dd7cdf5d3",
+    "bible_delta.json": "24d94f9b98a7e369476085fb6ae013129a37243597f09b4a181485b8a0bff996",
+    "context.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "direction.json": "26b0125c056e081c15ddc7831446d98d3ee57a61d574aec2a1cff8cd11662991",
+    "direction.prompt.md": "764151f0469c13bf4c6400c59d16441e72130a915497ca53ad52861772ad75c6",
+    "generation.prompt.md": "d3e8889647032cfd24c5dadaf27d8139288e1f6d20efd2256d32daaf883326d2",
+    "handover/series_state.json": "003125b63e8945f1542f36f17b4bbfe4c9d32c965e711b32db5a544bebb7e73b",
+    "packaging/chapters.json": "b56a4eca33631ed71003d9b96dd9be6c4c488243d335c34e114d74602aeef900",
+    "packaging/hooks.md": "0cab7f41492f154932f71c01ee19a41f155d344a5de1686add3abcc30048ec4a",
+    "packaging/thumbnail_concepts.md": "6f908b7944888032bb6adb9bf6c1c3d804ffdd5e456d7881a3e6198ce47af9f7",
+    "packaging/titles.json": "cf25d6760ede000798e6693171ba927efbba521ff454544123815c1a4836e93b",
+    "premise.md": "cc660dff910aa4a842d36bc86a1e5fedb76b75a0ef2801c55c863c46b470de3c",
+    "reports/counter_proof.json": "e68d64e66d30f52982370d851bdca443b2558c0efc6a7d87f41e9c9c4a968fab",
+    "reports/image_matches.json": "4396d5f75eee630886860cda58eb37d1f914df03fdf14a001140c14141cb57f6",
+    "reports/media_hashes.json": "f7abe5cfc23fcea0a04feac0732948cb297979f8d1b3340b29bfea5164f1fda2",
+    "reports/motion.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "reports/validators.json": "bcbbc47e41ae88b9b30af07c03f7efeac24dd1d5a026402dff79a2747f610bad",
+    "segments/s1/brief.md": "cd6a713f7ca1980e726af19a33560c96e551a24841b75d4617d02732aebc02d3",
+    "segments/s1/handover.json": "68df4d38640144d55cb09b7996adcf164f89df5425e65ab03a2762e175a6a19f",
+    "segments/s1/picture_plan.json": "cb66fece5400b4bbd32334f955736eb8d99648a5b949451c4c675316a981fd2d",
+    "segments/s1/plan/cfg_base.json": "2aafbd951a7ba505e9700e3a22ce5782e93e170abf6a5e23da6a7ddd0200d232",
+    "segments/s1/script.json": "fe1efbca195ee41f092a6bb71c0622dc9aae660993ae88e1e96a736c69a7bad3",
+    "segments/s1/shorts.json": "96371c1fdfe2172ae29b8546952033c628db5eeab753f88faafad24439e3054b",
+    "segments/s1/shot_overrides.json": "7052c894daa4fee9f3cd0871405ff02e663dc508c5ad2a3cd274b7c490c8fe1d",
+    "segments/s1/whitelist.json": "253c5c6a30e267a941232a7c02548b6650ccc8654eb1ecbfa14200a7003ca115",
+    "segments/s2/brief.md": "c696ec0232d87cb95bbb1a8d14ae2b82ef05b1231c447124a71c631ea8b7a555",
+    "segments/s2/handover.json": "dd4bcbd5ba1023063cce9c9e6be86366a0bf327499af35c33f370a8db014a1e7",
+    "segments/s2/picture_plan.json": "0bfc3734be06eeac7816e0aab77903921931b8018fa057e328c9fde364812d7d",
+    "segments/s2/plan/cfg_base.json": "a1ea626c6c045bbdc70b15ddc8046e9f03925d67e996680e33fb998d0de1063d",
+    "segments/s2/script.json": "52ace54646b14f91b9cafd2e65d0e9c7914a78e832b5230962eb35b4ea72b343",
+    "segments/s2/shorts.json": "d8e6519c7c2098ee2667a82839d1889855a6d2cf596655494716839baef583ae",
+    "segments/s2/shot_overrides.json": "8d76b1777e58ab810c1bbe19e30d7965599cfc5a3c3c73acdc94a61afb2170fc",
+    "segments/s2/whitelist.json": "253c5c6a30e267a941232a7c02548b6650ccc8654eb1ecbfa14200a7003ca115",
+    "segments/s3/brief.md": "b96d20637ba50607bc6ae48b36883defef2412a1293d92b66bc70d6be2cfa494",
+    "segments/s3/handover.json": "690ac22c4c2fb9c0edfee8348ee7432a428f861a57895716f72cf4b4a27bfe6b",
+    "segments/s3/picture_plan.json": "257cea008b62f8810f9e547cf4eca51ac05d21d6130838a79b16cb71a8387692",
+    "segments/s3/plan/cfg_base.json": "2bcc819d0f82f1695406e9b1322a397f13bb3c0573da0ec81cde1006969c7fc1",
+    "segments/s3/script.json": "b2af7f5852d55e99b259308943d23111549dd1c2d6dd364c32f6e9f7601de541",
+    "segments/s3/shorts.json": "3e0da6a45189de10e4de189f92e1ddcaeb58afa6eb785b88efad93b47b39347d",
+    "segments/s3/shot_overrides.json": "35ad958db529cd2475c192de60ab0b97fdc4f6b72c240a7a3260288d42c5a55f",
+    "segments/s3/whitelist.json": "253c5c6a30e267a941232a7c02548b6650ccc8654eb1ecbfa14200a7003ca115",
+    "segments/s4/brief.md": "856a90030f35799e6404ccb7007d340bb63ff2cf3ddbb5093428a82a31f66ccd",
+    "segments/s4/handover.json": "0f4be240d2c15e799a3054e35edddda12892759ec13225c2f98deb4f4a872dbc",
+    "segments/s4/picture_plan.json": "c599ea4f69ad5c5759b4e1b8282a2d90b403dc39b4bd61af993ae0a5a41986bc",
+    "segments/s4/plan/cfg_base.json": "962d4403a5497005ec0767775b2f6baf8e25dd1fa790aede768836833b821ee6",
+    "segments/s4/script.json": "872920a7ebdda6ffbe95e011cfb1382eda72e70d523affb1050a6e377f44caa5",
+    "segments/s4/shorts.json": "6876efaf1dcab0f32855f514d8ff3835d58bb8d5d81aa1de4de42fb8432cfe93",
+    "segments/s4/shot_overrides.json": "401865ddda12457631883d0fb90eae6d6e1cdbc13da471eb2840529e41ce9213",
+    "segments/s4/whitelist.json": "709a6ac6f2701761f2dae963636343ae84a17a9506adfe8722649603dac18ed5"
+  },
+  "provider_usage": [
+    {
+      "cost_actual": 0,
+      "operation": "generate_text",
+      "provider": "manual",
+      "units": 1
+    },
+    {
+      "cost_actual": 0,
+      "operation": "generate_text",
+      "provider": "manual",
+      "units": 1
+    }
+  ],
+  "series": "naruto-bell",
+  "stage": "approved",
+  "validator_results": {
+    "issues": [],
+    "native": {
+      "naruto-bell-s1": {
+        "counts": {
+          "errors": 0,
+          "info": 0,
+          "skipped": 8,
+          "waived": 0,
+          "warnings": 0
+        },
+        "findings": [],
+        "handover_exit": 0,
+        "mapper_exit": 0,
+        "ok": true,
+        "skipped": [
+          {
+            "check": "handover.previous",
+            "reason": "naruto-bell-s1 has no previous segment (first segment of the first part)",
+            "stage": "script"
+          },
+          {
+            "check": "audio.timing",
+            "reason": "build/copycat/naruto-bell-s1/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.dialogue",
+            "reason": "build/copycat/naruto-bell-s1/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.words",
+            "reason": "build/copycat/naruto-bell-s1/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.voice_report",
+            "reason": "build/copycat/naruto-bell-s1/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "picture.never_use",
+            "reason": "copycat/projects/naruto-bell-s1/frame_inventory.json does not exist or has no never_use_in_this_film list",
+            "stage": "picture"
+          },
+          {
+            "check": "picture.scenes",
+            "reason": "copycat/projects/naruto-bell-s1/scenes.json does not exist: sc_* ids were only checked against the vault",
+            "stage": "picture"
+          },
+          {
+            "check": "picture.edit",
+            "reason": "copycat/projects/naruto-bell-s1/edit.json does not exist (run the mapper): shot timing, captions and provenance were not checked",
+            "stage": "picture"
+          }
+        ]
+      },
+      "naruto-bell-s2": {
+        "counts": {
+          "errors": 0,
+          "info": 3,
+          "skipped": 8,
+          "waived": 0,
+          "warnings": 0
+        },
+        "findings": [],
+        "handover_exit": 0,
+        "mapper_exit": 0,
+        "ok": true,
+        "skipped": [
+          {
+            "check": "handover.dead",
+            "reason": "no story.dead facts recorded (previous handover has curated: false or an empty dead list)",
+            "stage": "script"
+          },
+          {
+            "check": "audio.timing",
+            "reason": "build/copycat/naruto-bell-s2/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.dialogue",
+            "reason": "build/copycat/naruto-bell-s2/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.words",
+            "reason": "build/copycat/naruto-bell-s2/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.voice_report",
+            "reason": "build/copycat/naruto-bell-s2/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "picture.never_use",
+            "reason": "copycat/projects/naruto-bell-s2/frame_inventory.json does not exist or has no never_use_in_this_film list",
+            "stage": "picture"
+          },
+          {
+            "check": "picture.scenes",
+            "reason": "copycat/projects/naruto-bell-s2/scenes.json does not exist: sc_* ids were only checked against the vault",
+            "stage": "picture"
+          },
+          {
+            "check": "picture.edit",
+            "reason": "copycat/projects/naruto-bell-s2/edit.json does not exist (run the mapper): shot timing, captions and provenance were not checked",
+            "stage": "picture"
+          }
+        ]
+      },
+      "naruto-bell-s3": {
+        "counts": {
+          "errors": 0,
+          "info": 3,
+          "skipped": 8,
+          "waived": 0,
+          "warnings": 0
+        },
+        "findings": [],
+        "handover_exit": 0,
+        "mapper_exit": 0,
+        "ok": true,
+        "skipped": [
+          {
+            "check": "handover.dead",
+            "reason": "no story.dead facts recorded (previous handover has curated: false or an empty dead list)",
+            "stage": "script"
+          },
+          {
+            "check": "audio.timing",
+            "reason": "build/copycat/naruto-bell-s3/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.dialogue",
+            "reason": "build/copycat/naruto-bell-s3/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.words",
+            "reason": "build/copycat/naruto-bell-s3/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.voice_report",
+            "reason": "build/copycat/naruto-bell-s3/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "picture.never_use",
+            "reason": "copycat/projects/naruto-bell-s3/frame_inventory.json does not exist or has no never_use_in_this_film list",
+            "stage": "picture"
+          },
+          {
+            "check": "picture.scenes",
+            "reason": "copycat/projects/naruto-bell-s3/scenes.json does not exist: sc_* ids were only checked against the vault",
+            "stage": "picture"
+          },
+          {
+            "check": "picture.edit",
+            "reason": "copycat/projects/naruto-bell-s3/edit.json does not exist (run the mapper): shot timing, captions and provenance were not checked",
+            "stage": "picture"
+          }
+        ]
+      },
+      "naruto-bell-s4": {
+        "counts": {
+          "errors": 0,
+          "info": 3,
+          "skipped": 8,
+          "waived": 0,
+          "warnings": 0
+        },
+        "findings": [],
+        "handover_exit": 0,
+        "mapper_exit": 0,
+        "ok": true,
+        "skipped": [
+          {
+            "check": "handover.dead",
+            "reason": "no story.dead facts recorded (previous handover has curated: false or an empty dead list)",
+            "stage": "script"
+          },
+          {
+            "check": "audio.timing",
+            "reason": "build/copycat/naruto-bell-s4/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.dialogue",
+            "reason": "build/copycat/naruto-bell-s4/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.words",
+            "reason": "build/copycat/naruto-bell-s4/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "audio.voice_report",
+            "reason": "build/copycat/naruto-bell-s4/audio/timing.json does not exist (audio not built yet)",
+            "stage": "audio"
+          },
+          {
+            "check": "picture.never_use",
+            "reason": "copycat/projects/naruto-bell-s4/frame_inventory.json does not exist or has no never_use_in_this_film list",
+            "stage": "picture"
+          },
+          {
+            "check": "picture.scenes",
+            "reason": "copycat/projects/naruto-bell-s4/scenes.json does not exist: sc_* ids were only checked against the vault",
+            "stage": "picture"
+          },
+          {
+            "check": "picture.edit",
+            "reason": "copycat/projects/naruto-bell-s4/edit.json does not exist (run the mapper): shot timing, captions and provenance were not checked",
+            "stage": "picture"
+          }
+        ]
+      }
+    },
+    "ok": true
+  },
+  "version": 1
+}

@@ -34,8 +34,9 @@ def build():
             path = ROOT / a["path"] if a.get("path") else ROOT
             if not path.is_file():
                 path = refs.get(key)
+            path = refs.get(key,path)
             row = dict(id=key, who=who, era=tags.get("era"), label=label, tags=tags,
-                       quality=a.get("quality",0), uses=uses[key], dhash=a.get("dhash"),
+                       quality=a.get("quality",0), uses=uses[key], outfit=tags.get("outfit"), dhash=a.get("dhash"),
                        source_url=a.get("source_url"), path=str(path.relative_to(ROOT)) if path else None,
                        age="infant" if "baby" in desc.lower() or "infant" in desc.lower() else None,
                        eye="eternal_mangekyo" if key=="nr_1245" else None)

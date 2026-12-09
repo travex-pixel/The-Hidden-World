@@ -1,0 +1,78 @@
+{
+  "_config": {
+    "camera_profile": "living",
+    "cut_n": {
+      "b001": 1,
+      "b002": 1,
+      "b003": 1,
+      "b004": 1,
+      "b005": 1,
+      "b006": 1
+    },
+    "lock_seconds": 45,
+    "lock_shots": 4,
+    "scoreboard": {
+      "label": "SEALS OPENED",
+      "progress": {
+        "from": 0,
+        "to": 4
+      },
+      "start_years": 3
+    },
+    "timebase": "shot",
+    "wl": {
+      "chapters": {},
+      "min_gap_s": 45,
+      "reuse_cap": 4
+    }
+  },
+  "b001#0": {
+    "asset_id": "nr_3009",
+    "cam_amp": 1.0
+  },
+  "b002#0": {
+    "asset_id": "nr_3023",
+    "cam_amp": 1.0,
+    "camera": "slow_push_in",
+    "crop": {
+      "x": 0.5,
+      "y": 1.0,
+      "zoom": 1.0
+    },
+    "layout": "fill_force"
+  },
+  "b003#0": {
+    "asset_id": "nr_2424",
+    "cam_amp": 1.0
+  },
+  "b004#0": {
+    "duo": {
+      "a": {
+        "asset_id": "nr_3009"
+      },
+      "b": {
+        "asset_id": "nr_2665",
+        "speaker": "KAKASHI"
+      },
+      "big": 0,
+      "react": 0,
+      "tilt": 0,
+      "variant": "inset"
+    }
+  },
+  "b005#0": {
+    "asset_id": "nr_2649",
+    "cam_amp": 1.0,
+    "camera": "slow_push_in",
+    "crop": {
+      "x": 0.5,
+      "y": 1.0,
+      "zoom": 1.55
+    },
+    "layout": "fill_force"
+  },
+  "b006#0": {
+    "asset_id": "nr_2424",
+    "cam_amp": 1.0
+  }
+}

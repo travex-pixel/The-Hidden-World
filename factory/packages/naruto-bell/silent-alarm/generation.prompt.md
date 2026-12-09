@@ -1,0 +1,1 @@
+Write four original segments matching direction.json and context.json. Each segment has a summary, three titled chapters with speaker/text/subject lines, spoken_values and the resulting state. Use the format of factory/examples/answers.json.
