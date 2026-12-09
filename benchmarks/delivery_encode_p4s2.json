@@ -1,0 +1,170 @@
+{
+ "project": "naruto-1000y-p4-s2",
+ "master": {
+  "path": "releases/copycat/naruto-1000y-p4-s2/master.mp4",
+  "bytes": 300156346,
+  "seconds": 979.2,
+  "video_kbps": 2243.8,
+  "audio_kbps": 199.6,
+  "frames": 29376
+ },
+ "cpus": 4,
+ "loadavg_start": [
+  4.38037109375,
+  4.1748046875,
+  3.6904296875
+ ],
+ "created": "2026-12-09 02:48:15",
+ "production": {
+  "name": "production (as segment 1)",
+  "vargs": [
+   "-c:v",
+   "libx264",
+   "-preset",
+   "slow",
+   "-tune",
+   "animation",
+   "-b:v",
+   "900k",
+   "-maxrate",
+   "5000k",
+   "-bufsize",
+   "10000k"
+  ],
+  "zones": "0,1200,b=3.0",
+  "aargs": [
+   "-c:a",
+   "aac",
+   "-b:a",
+   "128k"
+  ]
+ },
+ "runs": [
+  {
+   "kind": "full",
+   "spec": "production (as segment 1)",
+   "wall_s": 831.77,
+   "cpu_s": 3019.56,
+   "fps": 35.3,
+   "x_realtime": 1.18,
+   "bytes": 126979807,
+   "seconds": 979.2,
+   "video_kbps": 896.2,
+   "audio_kbps": 132.5,
+   "frames": 29376,
+   "psnr_avg_db": 47.016988,
+   "psnr_min_db": 35.704781,
+   "ssim_all": 0.992364,
+   "ssim_db": 21.171427
+  },
+  {
+   "kind": "windows",
+   "spec": "production (as segment 1)",
+   "windows": [
+    [
+     0.0,
+     40.0
+    ],
+    [
+     469.6,
+     40.0
+    ],
+    [
+     919.2,
+     40.0
+    ]
+   ],
+   "wall_s": 114.39,
+   "cpu_s": 404.93,
+   "bytes": 18714700,
+   "seconds": 120.0,
+   "total_kbps": 1247.6,
+   "psnr_avg_db": 47.421,
+   "psnr_min_db": 39.096539,
+   "ssim_all": 0.9927
+  },
+  {
+   "kind": "windows",
+   "spec": "preset medium, same rate",
+   "windows": [
+    [
+     0.0,
+     40.0
+    ],
+    [
+     469.6,
+     40.0
+    ],
+    [
+     919.2,
+     40.0
+    ]
+   ],
+   "wall_s": 78.2,
+   "cpu_s": 278.16,
+   "bytes": 18757005,
+   "seconds": 120.0,
+   "total_kbps": 1250.5,
+   "psnr_avg_db": 47.2,
+   "psnr_min_db": 38.861239,
+   "ssim_all": 0.99244
+  },
+  {
+   "kind": "windows",
+   "spec": "two-pass slow, same rate",
+   "windows": [
+    [
+     0.0,
+     40.0
+    ],
+    [
+     469.6,
+     40.0
+    ],
+    [
+     919.2,
+     40.0
+    ]
+   ],
+   "wall_s": 150.93,
+   "cpu_s": 466.02,
+   "bytes": 15639513,
+   "seconds": 120.0,
+   "total_kbps": 1042.6,
+   "psnr_avg_db": 46.961,
+   "psnr_min_db": 39.192416,
+   "ssim_all": 0.9922
+  },
+  {
+   "kind": "windows",
+   "spec": "preset veryslow, same rate",
+   "windows": [
+    [
+     0.0,
+     40.0
+    ],
+    [
+     469.6,
+     40.0
+    ],
+    [
+     919.2,
+     40.0
+    ]
+   ],
+   "wall_s": 334.95,
+   "cpu_s": 1193.78,
+   "bytes": 18815109,
+   "seconds": 120.0,
+   "total_kbps": 1254.3,
+   "psnr_avg_db": 48.089,
+   "psnr_min_db": 39.387679,
+   "ssim_all": 0.99352
+  }
+ ],
+ "loadavg_end": [
+  5.126953125,
+  5.25634765625,
+  5.12255859375
+ ]
+}

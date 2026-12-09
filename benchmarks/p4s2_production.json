@@ -1,0 +1,75 @@
+{
+ "project": "naruto-1000y-p4-s2",
+ "date": "2026-12-09",
+ "machine": {
+  "vcpu": 4
+ },
+ "timebase": "shot",
+ "frames": 29376,
+ "segments": 266,
+ "shots": 252,
+ "duration_s": 979.196,
+ "cold_render": {
+  "source": "build/copycat/vnext/logs/s2_render_1.log (the mux pass overwrote picture_render_report.json)",
+  "render_stage_s": 837,
+  "fps": 35.1,
+  "realtime_x": 1.17,
+  "workers": 4,
+  "mem_growth_gib": 4.8,
+  "compare": {
+   "p4-s1_vnext_cold": {
+    "frames": 31584,
+    "wall_s": 951.3,
+    "fps": 33.2
+   }
+  }
+ },
+ "incremental_crop_fix": {
+  "source": "build/copycat/vnext/logs/s2_render_2.log",
+  "changed_shots": [
+   "s008",
+   "s186"
+  ],
+  "segments_rendered": 2,
+  "frames_rendered": 202,
+  "render_s": 17,
+  "mux_s": 39,
+  "qa_s": 145,
+  "wall_s": 203
+ },
+ "audio": {
+  "voice_stage_s": 1240,
+  "words_s": 42,
+  "fish_api_calls": 342,
+  "retries": 0,
+  "http_429": 0,
+  "best_of_three_beats": 60,
+  "words_aligned": "215/215"
+ },
+ "delivery_encode": {
+  "file_mbit_total": 1.037,
+  "video_kbps": 896,
+  "audio_kbps": 133,
+  "size_mib": 121.1,
+  "full_wall_s": 832,
+  "full_cpu_s": 3020,
+  "psnr_db": 47.02,
+  "ssim": 0.9924,
+  "compare": {
+   "p4-s1_segment1_1080p": {
+    "kbps_total": 1040.7,
+    "size_mib": 130.6
+   }
+  },
+  "record": "benchmarks/delivery_encode_p4s2.json"
+ },
+ "qa": {
+  "gates": 23,
+  "hard_fail": [
+   "audio cast: distinct Fish voices >= 8 (7: script has 7 speaking voices, CLONE = NARUTO by design)"
+  ],
+  "qa_warnings": 0,
+  "ticks": "6/6",
+  "preflight": "PASS errors=0 (204 waived)"
+ }
+}
