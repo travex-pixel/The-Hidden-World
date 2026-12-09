@@ -12,12 +12,17 @@ an image re-download in a new session must not invalidate a cache whose inputs a
 * the job description itself (shot, captions, neighbour for dissolves, scoreboard signature, flash-forward spans, fades),
   the frame range, resolution, fps, encoder settings and the environment knobs the renderer reads.
 
+``"timebase": "shot"`` edits (CONTRACT section 34) are keyed on the job as ``compositor.localise`` rebases it to the shot's
+first frame, so a shot keeps its key when the programme before it gets longer or shorter; ``Timebase`` is the exact time
+arithmetic that makes this hold.
+
 ``KEY_VERSION`` is bumped whenever the key scheme or the segment container changes.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 from functools import lru_cache
@@ -34,6 +39,48 @@ NOT_RENDER = {"mapper.py", "render_cache.py", "render_farm.py", "renders.py", "v
               "frame_qa.py"}                    # frame_qa only reads finished segments (warnings), never draws a pixel
 ENV_KNOBS = ("COPYCAT_GRAIN", "COPYCAT_NOGRAIN", "COPYCAT_PRESET", "COPYCAT_WHITELIST")
 _IMPORT_RE = re.compile(r"^\s*from\s+(\.+)([\w.]*)\s+import\s+([^\n#]+)", re.M)
+
+
+class Timebase:
+    """Exact time for ``"timebase": "shot"`` edits (CONTRACT section 34).
+
+    A time is an integer count of 1/U s with U = lcm(1000, fps): at 30 fps U = 3000, a frame is 100 units and a millisecond
+    3, so "a frame-grid anchor plus a millisecond offset" is exact, and making the programme K frames longer before a point
+    adds exactly K * ``fu`` units to every time after it.  Such edits store their times as 6-decimal seconds of grid values
+    (``seconds``); ``units`` recovers the integer.  Everything between the two (rebasing to a shot, frame boundaries, ties)
+    is integer arithmetic: no result can depend on float fuzz or on where in the programme a value sits."""
+
+    MAX_U = 500_000         # seconds() keeps 6 decimals, cut downwards: it loses less than 1e-6 s = U / 1e6 units, and units()
+    #                         rounds that back only while it stays under half a unit
+
+    def __init__(self, fps):
+        if int(fps) != fps or fps <= 0:
+            raise ValueError(f"shot timebase needs an integer frame rate (got {fps!r})")
+        self.fps = int(fps)
+        self.U = math.lcm(1000, self.fps)
+        self.fu = self.U // self.fps                    # units per frame
+        if self.U > self.MAX_U:                         # e.g. 999 or 1001 fps: every rate up to 500 fps passes
+            raise ValueError(f"shot timebase cannot carry {self.fps} fps exactly: its grid has {self.U} units per second and the "
+                             f"6-decimal seconds written to edit.json only round-trip up to {self.MAX_U} (use a rate whose "
+                             "lcm with 1000 is at most that; every integer rate up to 500 fps is)")
+
+    def units(self, x) -> int:
+        """Grid value written as seconds -> integer units."""
+        return int(round(float(x) * self.U))
+
+    def quantise(self, x) -> int:
+        """Writer side: nearest grid point of a computed time (half-way goes up)."""
+        return math.floor(float(x) * self.U + 0.5)
+
+    def frame(self, u: int) -> int:
+        """Nearest frame of a time in units; exactly half-way goes up."""
+        return (u + self.fu // 2) // self.fu
+
+    def seconds(self, u: int) -> float:
+        """Units -> the 6-decimal seconds written to edit.json, jobs and keys.  Rounded DOWN: a frame boundary k / fps is
+        then never read a frame late by code that compares it with the float k / fps (2 / 30 = 0.0666666..., written
+        0.066666, not 0.066667); units() still recovers u exactly."""
+        return (u * 1_000_000 // self.U) / 1e6
 
 
 def _resolve(base: Path, dots: str, mod: str, names: str):
@@ -154,7 +201,7 @@ def shot_inputs(shot: dict) -> list:
 def _clean(shot):
     if shot is None:
         return None
-    d = {k: v for k, v in shot.items() if k != "_abs_path"}
+    d = {k: v for k, v in shot.items() if k not in ("_abs_path", "_sid")}     # _sid: positional id of a shot-timebase job (labels only)
     if "panels" in d:
         d["panels"] = [{k: v for k, v in p.items() if k != "_abs_path"} for p in d["panels"]]
     for k in ("start", "end"):
@@ -169,8 +216,9 @@ def segment_key(job: dict, extra=()) -> str:
     dissolve = shot.get("transition_in") == "dissolve"
     f0, f1, total = job["f0"], job["f1"], job["total"]
     fade_in, fade_out = job.get("fade_in"), job.get("fade_out")
-    fade = (f0 if f0 < (fade_in or 0) else None,                          # only shots the fades reach depend on their place
-            (total - f0) if fade_out and f1 > total - fade_out else None, fade_in, fade_out)
+    a0 = job.get("abs_f0", f0)                                            # shot timebase: f0 is 0, the programme position is abs_f0
+    fade = (a0 if a0 < (fade_in or 0) else None,                          # only shots the fades reach depend on their place
+            (total - a0) if fade_out and a0 + (f1 - f0) > total - fade_out else None, fade_in, fade_out)
     body = dict(v=KEY_VERSION, shot=_clean(shot), inputs=shot_inputs(shot),
                 prev=_clean(prev) if dissolve else None, prev_inputs=shot_inputs(prev) if dissolve else None,
                 pcaps=job.get("pcaps") if dissolve else None,

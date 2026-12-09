@@ -1,10 +1,14 @@
 """Shot mapper: script.json + vault.json + timing.json -> edit.json (+ mapper_report.json).
 
-    python -m copycat.mapper <project_id> [--estimate-timing]
+    python -m copycat.mapper <project_id> [--estimate-timing] [--previous <edit.json> | --fresh]
+
+``_config.timebase: "shot"`` (CONTRACT section 34) is the one switch of the shot timebase: exact frame-grid times, ``anchors``
+and sticky assignments (``--previous``).  Without it nothing here changes.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import math
@@ -15,6 +19,8 @@ from pathlib import Path
 from . import franchise as franchise_mod
 from . import whitelist as wl_mod
 from .domain_gate import AssetDomainGate
+from .render_cache import Timebase
+from . import timebase_switch as TS
 
 ROOT = Path(__file__).resolve().parent.parent
 VAULT = ROOT / "assets/cache/black-clover/vault.json"    # legacy default; run() resolves the vault per franchise
@@ -93,15 +99,7 @@ NARUTO_SPEAKERS = {
 }
 
 
-def project_config(proj: Path, curation: dict, ov_all: dict) -> dict:
-    """Optional per-project mapper knobs: curation.json['_config'] / shot_overrides.json['_config'] / mapper_config.json."""
-    cfg = {}
-    f = proj / "mapper_config.json"
-    if f.exists():
-        cfg.update(json.loads(f.read_text()))
-    cfg.update(curation.get("_config", {}))
-    cfg.update(ov_all.get("_config", {}))
-    return cfg
+project_config = TS.project_config          # lives in timebase_switch.py (the audio engine reads it without the mapper)
 
 
 def configure(fr_id: str, script: dict, cfg: dict, pid: str):
@@ -160,6 +158,301 @@ def toks(s: str) -> set:
 
 def _ins(b):
     return (P.get("holds") or {}).get(b["id"]) or b.get("insert") or (P.get("extra_inserts") or {}).get(b["id"])
+
+
+# --------------------------------------------------------------------------- shot timebase (CONTRACT section 34)
+TIMEBASE_FPS = TS.TIMEBASE_FPS  # the picture frame rate the audio engine snaps beat and card starts to
+TB = None                      # render_cache.Timebase while run() maps a "timebase": "shot" project, else None
+TIE = 1e-9                     # see exact_timing
+
+
+def project_timebase(pid: str) -> str:
+    """The project's timebase switch (timebase_switch.project_timebase, read under this module's ROOT)."""
+    return TS.project_timebase(pid, ROOT)
+
+
+_timebase_of = TS.timebase_of
+
+
+def _rt(x):
+    """A programme time as edit.json carries it: ms in the absolute timebase (as always); in the shot timebase the exact grid
+    value, 6 decimals of a whole number of 1/U s (render_cache.Timebase), which the compositor reads back as an integer."""
+    return round(x, 3) if TB is None else TB.seconds(TB.quantise(x))
+
+
+def _grid(u: int, tb) -> float:
+    return u / tb.U * (1.0 + TIE)
+
+
+def exact_timing(timing: dict, tb) -> dict:
+    """Shot timebase: timing.json (ms) -> the same timing on the exact grid.
+
+    Every beat and card start must be a frame boundary (timing.json "snap_fps", written by the audio engine; refused
+    otherwise) and is read as that frame; every other time keeps its whole-ms distance from the start it belongs to (a beat's
+    end, a counter or stamp of that beat, the programme end after the last start).  So a programme moved by K frames converts
+    to exactly the same numbers + K frames, which ms-rounded absolute seconds cannot give (a frame is 33.33 ms).
+
+    The floats returned are the grid values times (1 + TIE).  The skeleton compares durations with round thresholds
+    (3.4 s, 5.0 s, half a frame ...) and a duration of whole frames lands exactly on one a few times per programme; plain
+    float subtraction would then decide by the last bit, i.e. by where the beat sits.  The bias (1e-9: far above float
+    noise at programme scale, 1e-13; far below half a grid unit) makes every such tie fall the same way everywhere.  _rt
+    removes it again on the way out."""
+    fps = tb.fps
+    if timing.get("snap_fps") != fps:
+        raise ValueError(f"timebase \"shot\" needs a timing.json assembled on the {fps} fps frame grid (snap_fps={timing.get('snap_fps')!r}): "
+                         "run the audio engine again with _config.timebase \"shot\" (cached clips are reused)")
+    ms = lambda x, ref: int(round((float(x) - float(ref)) * 1000)) * (tb.U // 1000)
+    out, at, starts = dict(timing), {}, [(0.0, 0)]
+    for kind in ("beats", "cards"):
+        rows = []
+        for r in timing.get(kind) or []:
+            f = int(round(r["start"] * fps))
+            if abs(r["start"] * fps - f) > fps * 0.00051:
+                raise ValueError(f"timing.json: {kind[:-1]} {r.get('id') or r.get('chapter')} starts at {r['start']} s, not on a frame")
+            u = f * tb.fu
+            rows.append(dict(r, start=_grid(u, tb), end=_grid(u + ms(r["end"], r["start"]), tb)))
+            starts.append((r["start"], u))
+            if kind == "beats":
+                at[r["id"]] = (r["start"], u)
+        out[kind] = rows
+    for kind in ("stamps", "counters"):
+        if timing.get(kind):
+            out[kind] = [dict(r, **{k: _grid(at[r["beat"]][1] + ms(r[k], at[r["beat"]][0]), tb) for k in ("time", "roll_start")
+                                    if r.get(k) is not None}) if r.get("beat") in at else r for r in timing[kind]]
+    ref, u = max(starts)
+    out["duration"] = _grid(u + ms(timing["duration"], ref), tb)
+    out["_anchors"] = sorted({u for _, u in starts})
+    return out
+
+
+def snap_timing(timing: dict, fps: int = TIMEBASE_FPS, longer: dict | None = None) -> dict:
+    """A timing.json re-timed the way the audio engine places clips with the frame snap on: in start order, every beat and
+    card start is padded UP to the next frame boundary and everything after it moves along; lengths are kept in whole ms.
+    ``longer`` {beat id: seconds} lengthens (negative: shortens) those beats first.  Used for estimated timings and by
+    copycat.shift_test; a real project gets its snapped timing.json from the audio engine itself."""
+    tb = Timebase(fps)
+    k = tb.U // 1000
+    ms = lambda x: int(round(float(x) * 1000))
+    items = sorted([("beats", i, r) for i, r in enumerate(timing.get("beats") or [])] +
+                   [("cards", i, r) for i, r in enumerate(timing.get("cards") or [])], key=lambda q: (q[2]["start"], q[0] == "beats"))
+    out = dict(timing, beats=list(timing.get("beats") or []), cards=list(timing.get("cards") or []), snap_fps=fps)
+    # where a start is now: a timing that is already snapped holds frames (their ms rounding may sit a hair past the boundary)
+    at = (lambda x: int(round(x * fps)) * tb.fu) if timing.get("snap_fps") == fps else (lambda x: ms(x) * k)
+    shift, moved, last = 0, {}, (0.0, 0.0, 0)
+    for kind, i, r in items:
+        u = -(-(at(r["start"]) + shift) // tb.fu) * tb.fu
+        shift = u - at(r["start"])
+        extra = ms((longer or {}).get(r.get("id"), 0.0)) if kind == "beats" else 0
+        start = round(u / tb.U, 3)
+        out[kind][i] = dict(r, start=start, end=round(start + (ms(r["end"]) - ms(r["start"]) + extra) / 1000, 3))
+        if kind == "beats":
+            moved[r["id"]] = (r["start"], r["end"], start, extra)
+        last = (r["start"], start, extra)
+        shift += extra * k
+    for kind in ("stamps", "counters"):                   # a beat's cues keep their distance from its start (from its end when after it)
+        if timing.get(kind):
+            rows = []
+            for r in timing[kind]:
+                if r.get("beat") in moved:
+                    s0, e0, s1, extra = moved[r["beat"]]
+                    r = dict(r, **{q: round(s1 + (ms(r[q]) - ms(s0) + (extra if ms(r[q]) >= ms(e0) else 0)) / 1000, 3)
+                                   for q in ("time", "roll_start") if r.get(q) is not None})
+                rows.append(r)
+            out[kind] = rows
+    out["duration"] = round(last[1] + (ms(timing["duration"]) - ms(last[0]) + last[2]) / 1000, 3)
+    return out
+
+
+def snap_slots(slots, tb):
+    """Shot timebase: every cut on a frame boundary, here and not in the compositor, so a shot's length in frames is a fact of
+    the edit.  Nearest frame, ties up (TIE makes "up" hold wherever the beat sits).  The programme end keeps its own value."""
+    for a, b in zip(slots, slots[1:]):
+        a["end"] = b["start"] = _grid(math.floor(b["start"] * tb.fps + 0.5) * tb.fu, tb)
+    for sl in slots:
+        if sl["end"] - sl["start"] < 0.5 / tb.fps:
+            raise ValueError(f"shot timebase: the cut of {sl.get('beat_id') or sl.get('chapter')} at {sl['start']:.3f} s is shorter than a frame")
+        for b in sl.get("beats") or []:                    # clone-grid speaker windows stay inside the shot
+            b["start"], b["end"] = max(b["start"], sl["start"]), min(b["end"], sl["end"])
+    return slots
+
+
+# --- sticky assignments: a slot that did not change keeps what the previous edit gave it
+PREV_TYPE = {"cut": "still", "insert": "insert", "grid": "clone_grid", "duo": "duo"}
+
+
+def slot_key(sl):
+    """The override / stable key of a slot: beat#cut[.sub] (cards have none)."""
+    if sl["type"] == "card":
+        return None
+    return f"{sl['beat_id']}#{sl['cut_index']}" + (f".{sl['sub']}" if sl["sub"] and sl["type"] != "grid" else "")
+
+
+def _nframes(t0, t1, fps):
+    return math.floor(t1 * fps + 0.5) - math.floor(t0 * fps + 0.5)
+
+
+SIG_BEAT = ("text", "speaker", "visuals", "camera", "emotion")   # what the mapper reads from a beat to choose (and frame) its picture
+
+
+def slot_sig(sl) -> str:
+    """A short hash of the script content a slot's picture is chosen from: the beat's text, speaker and visuals (and its camera
+    and emotion: a kept still keeps its camera and its re-crop), the beats it absorbed or covers (their speakers are scored,
+    a clone grid lights their panels) and a designed insert's own spec (its backdrop follows it).  Times are not in it: the
+    place and the length of the cut are compared separately."""
+    b = sl["beat"]
+    d = [[b.get(k) for k in SIG_BEAT], [[x.get("id"), x.get("speaker"), x.get("text")] for x in sl.get("also") or []],
+         [[x.get("id"), x.get("speaker")] for x in sl.get("beats") or []] if sl["type"] == "grid" else None,
+         {k: v for k, v in sl["insert"].items() if k not in ("beat_start", "beat_end")} if sl["type"] == "insert" else None]
+    return hashlib.sha1(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:10]
+
+
+def script_sigs(slots) -> dict:
+    """edit.json "script_sig": {shot key: slot_sig} of every keyed slot.  Top level, not in the shots: it is no input of a
+    render, so it stays out of the segment cache keys."""
+    return {slot_key(sl): slot_sig(sl) for sl in slots if sl["type"] != "card"}
+
+
+def _prev_by_key(prev_edit):
+    prev = {}
+    for s in (prev_edit or {}).get("shots") or []:
+        if s.get("key"):
+            prev.setdefault(s["key"], s)
+    return prev
+
+
+def _changed_slot(sl, p, sigs, fps):
+    """Why slot sl is NOT the slot previous shot p was mapped for (None: it is unchanged and keeps what p had).
+
+    Unchanged = the same kind of shot, the same length in frames and the same script content (slot_sig against the previous
+    edit's "script_sig").  A previous edit written before the signatures existed (``sigs`` None) cannot say what its script
+    was: a real-frame cut stays a candidate all the same, because pin_sticky verifies its frame against the cut's CURRENT
+    visuals (the Assigner's candidate set), and a duo carries nothing over; a designed insert's backdrop and a clone grid's
+    panels have no such test, so those are solved again once."""
+    if p.get("type") != PREV_TYPE[sl["type"]]:
+        return f"was a {p.get('type')}, now a {PREV_TYPE[sl['type']]}"
+    a, b = _nframes(p["start"], p["end"], fps), _nframes(sl["start"], sl["end"], fps)
+    if a != b:
+        return f"length {a} -> {b} frames"
+    if sigs is None:
+        return "script unknown: the previous edit has no script signatures" if sl["type"] in ("insert", "grid") else None
+    if sigs.get(slot_key(sl)) != slot_sig(sl):
+        return "script changed: the beat's text, speaker or visuals"
+    return None
+
+
+def sticky_slots(slots, prev_edit, fps):
+    """{slot index: previous shot} for every slot whose key is in the previous edit and that did not change since
+    (_changed_slot: kind of shot, length in frames, script content).  These are kept "as if pinned"; every other slot is
+    solved again."""
+    prev, sigs = _prev_by_key(prev_edit), (prev_edit or {}).get("script_sig")
+    out = {}
+    for i, sl in enumerate(slots):
+        p = prev.get(slot_key(sl))
+        if p and _changed_slot(sl, p, sigs, fps) is None:
+            out[i] = p
+    return out
+
+
+def pin_sticky(A, slots, sticky, pinned, by_id, scorer):
+    """Hold the previous frame of every kept cut for the solver (after the explicit pins, which win).  A frame is held only
+    where a fresh map could put it: it is still in the approved set, it is still a candidate of THIS cut (Assigner.base: the
+    frames acceptable() passes for the cut's current visuals and the frame's current tags, plus the cut's "prefer" list) and
+    the repetition lock allows it.  Otherwise the cut is solved again.
+    -> (slot indices held, {slot index: why its frame was not kept})."""
+    held, lost = set(), {}
+    for i in sorted(sticky):
+        aid = sticky[i].get("asset_id")
+        if slots[i]["type"] != "cut" or not aid or i in pinned:
+            continue
+        if aid not in by_id:
+            lost[i] = "no longer in the approved set"
+        elif aid not in A.base[i]:
+            lost[i] = "no longer fits the cut: " + misfit(slots[i], by_id[aid], scorer)
+        elif not A.feasible(i, aid):
+            lost[i] = A.blocker(i, aid) or "repetition lock/cap"
+        else:
+            A.cand[i] = [aid] + [c for c in A.cand[i] if c != aid]
+            A.pinned[i] = aid
+            A._set(i, aid)
+            held.add(i)
+    return held, lost
+
+
+def _hl_times(shot):
+    return [(h["t0"], h["t1"]) for h in (shot.get("grid") or {}).get("hl") or []]
+
+
+def apply_sticky(shots, overrides, sticky):
+    """Kept slots take what the solver chose last time from the previous shot: crop / layout / grade (whitelist re-crops depend
+    on every other use of the asset) and a clone grid's panels.  A field the overrides set explicitly is always the fresh one,
+    and so is everything derived from the script, the config or the beat's timing.  The camera is carried inside build_shots
+    (it feeds the next shot).
+
+    NOT carried: ``transition_in`` and ``vfx``.  They follow from the NEIGHBOURS and from the whole programme (a still after
+    a card dissolves, an insert after a real frame dissolves, whips are ranked and capped over the programme, so are the
+    embers), so finish_shots decides them for every shot of every map, kept or not: a kept shot whose neighbour changed gets
+    the transition a fresh map gives it, and the caps hold over kept and new shots together."""
+    for n, p in sticky.items():
+        s = shots[n]
+        ov = overrides.get(s.get("key"), {})
+        if s["type"] == "still" and s.get("asset_id") and s["asset_id"] == p.get("asset_id"):
+            carry = [f for f in ("layout", "grade") if f not in ov]
+            if "crop" not in ov:
+                carry += ["crop", "crop_kind", "focus"]
+        elif s["type"] == "clone_grid" and _hl_times(s) == _hl_times(p):
+            s["panels"] = p["panels"]
+            s["grid"] = dict(p["grid"], **(ov.get("grid") or {}))
+            continue
+        else:
+            continue
+        for f in carry:
+            if f in p:
+                s[f] = p[f]
+            else:
+                s.pop(f, None)
+        if "crop" not in ov and "focus" in ov and p.get("crop_kind") == "natural" and (p.get("crop") or {}).get("zoom", 1.0) <= 1.0:
+            s["focus"] = ov["focus"]
+    return shots
+
+
+def _portable(shot, tb):
+    """A shot without its place in the programme: what must be equal for "the same shot as last time"."""
+    u = tb.units(shot["start"])
+    d = {k: v for k, v in shot.items() if k not in ("id", "start", "end")}
+    d["_frames"] = _nframes(shot["start"], shot["end"], tb.fps)
+    if isinstance(d.get("stamp"), dict) and d["stamp"].get("time") is not None:
+        d["stamp"] = dict(d["stamp"], time=tb.units(d["stamp"]["time"]) - u)
+    if isinstance(d.get("insert"), dict):
+        d["insert"] = dict(d["insert"], **{k: tb.units(d["insert"][k]) - u for k in ("beat_start", "beat_end") if d["insert"].get(k) is not None})
+    return d
+
+
+def sticky_report(shots, slots, sticky, prev_edit, lost, tb, source):
+    """mapper_report.json "sticky": how many keyed shots came out exactly as in the previous edit (kept) and, for every other
+    one, why it was solved again.  Judged on the result, not on the intent: a kept slot whose pin was dropped is listed, and
+    a slot that was solved again and came out the same is not."""
+    prev, sigs = _prev_by_key(prev_edit), (prev_edit or {}).get("script_sig")
+    kept, again = 0, []
+    for n, sl in enumerate(slots):
+        if sl["type"] == "card":
+            continue
+        s = shots[n]
+        p = prev.get(s.get("key"))
+        if p is None:
+            why = "new cut" if prev_edit else "no previous edit"
+        else:
+            x, y = _portable(p, tb), _portable(s, tb)
+            diff = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k))
+            if not diff:
+                kept += 1
+                continue
+            why = _changed_slot(sl, p, sigs, tb.fps) if n not in sticky else None
+            if why is None:
+                why = "changed: " + ", ".join(diff)
+                if n in lost:
+                    why += f" (previous frame {p.get('asset_id')} not kept: {lost[n]})"
+        again.append(dict(key=s.get("key"), shot=s["id"], why=why))
+    return dict(previous=source, kept=kept, resolved=len(again), detail=again)
 
 
 # --------------------------------------------------------------------------- timeline
@@ -238,7 +531,7 @@ def build_skeleton(script: dict, timing: dict):
                 for vi, vw in enumerate(views):
                     cs, ce = s0 + (e0 - s0) * vi / len(views), s0 + (e0 - s0) * (vi + 1) / len(views)
                     spec = {k: v for k, v in ins.items() if k not in ("views", "at")}
-                    spec.update(view=vw, beat_text=b["text"], beat_start=round(tbt["start"], 3), beat_end=round(tbt["end"], 3))
+                    spec.update(view=vw, beat_text=b["text"], beat_start=_rt(tbt["start"]), beat_end=_rt(tbt["end"]))
                     out.append(dict(type="insert", start=cs, end=ce, chapter=ch["id"], beat=b, beat_id=b["id"], cut_index=len(vis) + vi if at > 0 else vi,
                                     sub=0, spec=dict(vis[0], subjects=[], mood=vis[0].get("mood")), first=(first_flag and vi == 0), last_of_ch=False,
                                     prev_beat=flat[i - 1][1] if i else None, insert=spec,
@@ -321,7 +614,9 @@ def _beat_spans(script, timing):
     out = {}
     for i, (ch, b) in enumerate(flat):
         first = i == 0 or flat[i - 1][0]["id"] != ch["id"]
-        s = 0.0 if i == 0 else (cards[ch["id"]]["end"] if first and ch["id"] in cards else tb[b["id"]]["start"])
+        # as build_skeleton: a chapter's first beat starts when its card ends, also when the segment opens on a card
+        # (the skeleton moves beat 1 to the card's end); only a segment that opens without a card starts at 0.0
+        s = cards[ch["id"]]["end"] if first and ch["id"] in cards else (0.0 if i == 0 else tb[b["id"]]["start"])
         if i + 1 < len(flat):
             nch, nb = flat[i + 1]
             e = cards[nch["id"]]["start"] if nch["id"] != ch["id"] and nch["id"] in cards else tb[nb["id"]]["start"]
@@ -531,10 +826,21 @@ class Scorer:
         return s, sem
 
 
+def accept_bar():
+    """(lowest score, lowest subject match) of a frame the solver may put on a cut."""
+    return (4.0, 1.0) if P["wl"] is not None else (MIN_SCORE, 1.2)
+
+
 def acceptable(sem, score):
-    if P["wl"] is not None:
-        return score >= 4.0 and sem >= 1.0
-    return score >= MIN_SCORE and sem >= 1.2
+    lo, lo_sem = accept_bar()
+    return score >= lo and sem >= lo_sem
+
+
+def misfit(slot, a, scorer) -> str:
+    """Why asset a is no candidate of the cut (for the sticky report): its score against the bar acceptable() sets."""
+    s, sem = scorer.score(slot, a)
+    lo, lo_sem = accept_bar()
+    return f"score {s:.1f} / subject match {sem:.1f} for {slot['spec'].get('subjects') or slot['spec'].get('query')!r}, a cut needs {lo:g} / {lo_sem:g}"
 
 
 # --------------------------------------------------------------------------- assignment
@@ -784,7 +1090,7 @@ def _stamp(sl):
     out = {"label": st.get("label", "CANON"), "note": st.get("note", "")}
     t = STAMP_TIMES.get(sl.get("beat_id"))
     if t is not None:
-        out["time"] = round(t, 3)
+        out["time"] = _rt(t)
     return {"stamp": out}
 
 
@@ -900,7 +1206,8 @@ def build_grid_shot(sid, sl, ov, by_id, rng_seed, used):
     tctx = t if t in ("night", "lamp", "mist") else "day"
     bids = [b["id"] for b in sl.get("beats", [])] or [sl["beat_id"]]
     ok = lambda L: all(wl.only_ok(L, b) for b in bids)
-    rng = random.Random(f"{rng_seed}:{sid}:{sl['beat_id']}:{sl['cut_index']}")
+    # shot timebase: the plan may not depend on the positional id (a cut added earlier renumbers every later shot)
+    rng = random.Random(f"{rng_seed}:{sid}:{sl['beat_id']}:{sl['cut_index']}" if TB is None else f"{rng_seed}:{sl['beat_id']}:{sl['cut_index']}")
     D = sl["end"] - sl["start"]
     n, mode = sl["grid"]["n"], sl["grid"]["mode"]
     if mode == "mosaic":
@@ -956,22 +1263,23 @@ def build_duo_shot(sid, sl, key, by_id):
             if pn.get("speaker") and pn["speaker"] == b["speaker"]:
                 sched.append(dict(t0=round(max(b["start"], t0) - t0, 3), t1=round(min(b["end"], t1) - t0, 3), panel=k))
     d.setdefault("speakers", sched)
-    return dict(id=sid, start=round(t0, 3), end=round(t1, 3), type="duo", asset_id=None, asset_path=None, layout="duo", focus=[0.5, 0.4],
+    return dict(id=sid, start=_rt(t0), end=_rt(t1), type="duo", asset_id=None, asset_path=None, layout="duo", focus=[0.5, 0.4],
                 camera="slow_push_in", vfx=[], transition_in="cut", treatment="anime", accent=None, beat_id=sl["beat_id"],
                 speaker=sl["beat"]["speaker"], chapter=sl["chapter"], card=None, duo=d, panels=pans, provenance="duo", _key=key)
 
 
-def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="grid"):
+def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="grid", sticky=None):
     shots, prev_cam = [], None
     bgs = bgs or {}
     wlmap = wlmap or {}
+    sticky = sticky or {}                                  # {slot index: previous shot} (sticky_slots): a kept still keeps its camera
     gused = {}
     for n, sl in enumerate(slots):
         sid = f"s{n + 1:03d}"
         if sl["type"] == "grid":
             key = f"{sl['beat_id']}#{sl['cut_index']}"
             grid, panels = build_grid_shot(sid, sl, overrides.get(key, {}), by_id, seed, gused)
-            shots.append(dict(id=sid, start=round(sl["start"], 3), end=round(sl["end"], 3), type="clone_grid", asset_id=None, asset_path=None,
+            shots.append(dict(id=sid, start=_rt(sl["start"]), end=_rt(sl["end"]), type="clone_grid", asset_id=None, asset_path=None,
                               layout="clone_grid", focus=[0.5, 0.4], camera="slow_push_in", vfx=[], transition_in=overrides.get(key, {}).get("transition_in", "cut"),
                               treatment="anime", accent=None, beat_id=sl["beat_id"], speaker=sl["beat"]["speaker"], chapter=sl["chapter"],
                               card=None, grid=grid, panels=panels, provenance="clone_grid", **_stamp(sl), _key=key, _slot=n))
@@ -983,7 +1291,7 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
             prev_cam = "slow_push_in"
             continue
         if sl["type"] == "card":
-            shots.append(dict(id=sid, start=round(sl["start"], 3), end=round(sl["end"], 3), type="card", asset_id=None,
+            shots.append(dict(id=sid, start=_rt(sl["start"]), end=_rt(sl["end"]), type="card", asset_id=None,
                               asset_path=None, layout="fill", focus=[0.5, 0.4], camera="slow_push_in", vfx=[],
                               transition_in="cut", treatment="anime", accent=None, beat_id=None, speaker=None,
                               chapter=sl["chapter"], card=sl["card"]))
@@ -997,7 +1305,7 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
             ins = dict(sl["insert"])
             if ov.get("view"):
                 ins["view"] = dict(ins.get("view") or {}, **ov["view"])
-            shots.append(dict(id=sid, start=round(sl["start"], 3), end=round(sl["end"], 3), type="insert", asset_id=None, asset_path=None,
+            shots.append(dict(id=sid, start=_rt(sl["start"]), end=_rt(sl["end"]), type="insert", asset_id=None, asset_path=None,
                               bg_asset_id=bg["id"], bg_path=bg["path"], layout="fill", focus=[0.5, 0.4], camera="slow_push_in",
                               vfx=ov["vfx"] if "vfx" in ov else [v for v in beat.get("vfx", []) if v == "dust"],
                               transition_in=ov.get("transition_in", "cut"), treatment="anime", accent=None, beat_id=sl["beat_id"],
@@ -1007,12 +1315,13 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
             continue
         a = by_id.get(assign.get(n))
         if a is None:
-            shots.append(dict(id=sid, start=round(sl["start"], 3), end=round(sl["end"], 3), type="still", asset_id=None,
+            shots.append(dict(id=sid, start=_rt(sl["start"]), end=_rt(sl["end"]), type="still", asset_id=None,
                               asset_path=None, layout="fill", focus=[0.5, 0.4], camera=pick_camera(sl, prev_cam, None),
                               vfx=[], transition_in="cut", treatment="anime", accent=None, beat_id=sl["beat_id"],
                               speaker=beat["speaker"], chapter=sl["chapter"], card=None, **_stamp(sl), _key=key, _slot=n))
             continue
-        cam = ov.get("camera") or pick_camera(sl, prev_cam, a["tags"].get("shotType"))
+        kept_cam = sticky[n].get("camera") if n in sticky and sticky[n].get("asset_id") == a["id"] else None
+        cam = ov.get("camera") or kept_cam or pick_camera(sl, prev_cam, a["tags"].get("shotType"))
         prev_cam = cam
         vfx = [v for v in beat.get("vfx", []) if sl["first"] or v not in ("impact_flash", "speed_lines")]
         sp = set(sl["spec"].get("subjects") or []) | set(a["tags"]["subjects"])
@@ -1045,7 +1354,7 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
         elif ov.get("grade"):
             extra["grade"] = ov["grade"]
         shots.append(dict(
-            id=sid, start=round(sl["start"], 3), end=round(sl["end"], 3), type="still", asset_id=a["id"],
+            id=sid, start=_rt(sl["start"]), end=_rt(sl["end"]), type="still", asset_id=a["id"],
             asset_path=a["path"], layout=layout, focus=focus,
             camera=cam, vfx=ov["vfx"] if "vfx" in ov else vfx, transition_in=ov.get("transition_in", "cut"),
             treatment=treat, accent=acc, beat_id=sl["beat_id"], speaker=beat["speaker"], chapter=sl["chapter"],
@@ -1057,6 +1366,23 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
         if o.get("cam_amp") and sh["type"] == "still":
             sh["cam_amp"] = o["cam_amp"]
     return shots
+
+
+def living_profile(shots, cfg) -> int:
+    """`_config.camera_profile: "living"` (opt-in, CREATIVE_REVIEW.md item 3): every still shot longer than
+    `_config.camera_profile_min_s` (default 6 s) that has a camera move and no profile of its own gets `cam_profile: "living"`.
+    Scene composites (`sc_` assets) and parallax shots render through scene.py with their own camera and are left alone.
+    Without the switch nothing is written.  -> number of shots marked."""
+    if cfg.get("camera_profile") != "living":
+        return 0
+    lim = float(cfg.get("camera_profile_min_s", 6.0))
+    n = 0
+    for s in shots:
+        if s.get("type") == "still" and s.get("camera") not in ("impact_punch_zoom", "parallax") and "cam_profile" not in s \
+                and not str(s.get("asset_id") or "").startswith("sc_") and float(s["end"]) - float(s["start"]) > lim:
+            s["cam_profile"] = "living"
+            n += 1
+    return n
 
 
 def finish_shots(shots, slots, overrides):
@@ -1109,7 +1435,7 @@ def finish_shots(shots, slots, overrides):
     for k in chosen:
         shots[k]["transition_in"] = "whip"
     for s in shots:
-        if P["accent"] == "naruto" and s.get("_key"):
+        if (P["accent"] == "naruto" or TB is not None) and s.get("_key"):
             s["key"] = s["_key"]                       # override key (beat#cut[.sub]) so a reviewer can pin this exact shot
         for k in ("_key", "_slot", "_auto_ember"):
             s.pop(k, None)
@@ -1136,7 +1462,7 @@ def build_captions(script, timing):
         for b in ch["beats"]:
             t = tb[b["id"]]
             for txt, s, e in split_caption(t.get("text") or b["text"], t["start"], t["end"]):
-                out.append(dict(start=round(s, 3), end=round(e, 3), text=txt, speaker=b["speaker"]))
+                out.append(dict(start=_rt(s), end=_rt(e), text=txt, speaker=b["speaker"]))
     return out
 
 
@@ -1227,10 +1553,10 @@ def flash_forward_spans(script, timing):
                 cur = [float(tb[b["id"]]["start"]), None]
             cur[1] = float(tb[flat[i + 1]["id"]]["start"]) if i + 1 < len(flat) else float(timing["duration"])
         elif cur is not None:
-            spans.append([round(cur[0], 3), round(cur[1], 3)])
+            spans.append([_rt(cur[0]), _rt(cur[1])])
             cur = None
     if cur is not None:
-        spans.append([round(cur[0], 3), round(cur[1], 3)])
+        spans.append([_rt(cur[0]), _rt(cur[1])])
     return spans
 
 
@@ -1263,7 +1589,8 @@ def apply_punch_cap(shots, cap_s):
     """impact_punch_zoom shots longer than the cap get `punch_cap_s` (compositor.camera_path: the slow drift after the punch keeps the
     rate of a cap_s-long shot instead of stretching 0.03 zoom over the whole shot, which read as frozen video at the end)."""
     for s in shots:
-        if s.get("camera") == "impact_punch_zoom" and s["end"] - s["start"] > cap_s + 0.25:
+        D = s["end"] - s["start"] if TB is None else round(s["end"] - s["start"], 6)   # shot timebase: the exact length, not the last float bit
+        if s.get("camera") == "impact_punch_zoom" and D > cap_s + 0.25:
             s["punch_cap_s"] = float(cap_s)
     return shots
 
@@ -1287,7 +1614,7 @@ def scoreboard_block(script, timing, cfg):
                 first = not events and sbc.get("start_years") is None
                 lead = SLIDE_S if first else (FLIP_MID if flip else TICK_ROLL)     # a flip turns edge-on (swaps faces) on the click
                 t = t - lead + float(sbc.get("land_offset_s", 0.0))
-            ev = dict(t=round(t, 3), years=b["counter"]["years"], beat=b["id"])
+            ev = dict(t=_rt(t), years=b["counter"]["years"], beat=b["id"])
             if flip:                                # Counter 2.0: the badge turns over to a new label / mode / style
                 ev["flip"] = dict(flip)
             events.append(ev)
@@ -1317,12 +1644,23 @@ def scoreboard_block(script, timing, cfg):
         m = Timeline(blk).moment
         for e in blk["events"]:
             if m is not None and e["beat"] == m["beat"]:
-                e["t"] = round(e["t"] - (MOMENT_ROLL - TICK_ROLL), 3)
+                e["t"] = _rt(e["t"] - (MOMENT_ROLL - TICK_ROLL))
         blk["events"].sort(key=lambda e: e["t"])
     return blk
 
 
-def run(pid, estimate=False, write=True):
+def run(pid, estimate=False, write=True, previous=None):
+    """-> (edit, report).  ``previous`` (shot timebase only): the edit.json whose assignments stick (None = the project's own
+    edit.json, "none" = solve everything again)."""
+    global TB
+    try:
+        return _run(pid, estimate, write, previous)
+    finally:
+        TB = None                                          # the module switch never outlives the run that set it
+
+
+def _run(pid, estimate, write, previous):
+    global TB
     proj = ROOT / "copycat/projects" / pid
     script = json.loads((proj / "script.json").read_text())
     fr = franchise_mod.for_project(pid)
@@ -1339,6 +1677,7 @@ def run(pid, estimate=False, write=True):
         cfg.setdefault(k, v)
         print(f"mapper: top-level shot_overrides key {k!r} is not a shot; read as _config.{k}")
     configure(fr["id"], script, cfg, pid)
+    TB = Timebase(TIMEBASE_FPS) if _timebase_of(cfg.get("timebase")) == "shot" else None
     from . import clone_grid as _cg
     _cg.TOP_INSET = SCOREBOARD_TOP_INSET if (cfg.get("scoreboard") is not None or any("counter" in b for c in script["chapters"] for b in c["beats"])) else 0
     from . import inserts as inserts_mod
@@ -1353,11 +1692,15 @@ def run(pid, estimate=False, write=True):
     assets, missing, vault_n = load_assets(gate, curation, ov_all.get("_retag"), vault_p, wl)
     by_id = {a["id"]: a for a in assets}
     timing = load_timing(pid, estimate, script)
+    if TB is not None:                                     # exact frame-grid times from here on (an estimate is snapped like the audio engine would)
+        timing = exact_timing(snap_timing(timing, TB.fps) if timing.get("estimated") else timing, TB)
     STAMP_TIMES.clear()
     for st in timing.get("stamps") or []:
         STAMP_TIMES[st["beat"]] = float(st["time"])
     slots, notes = build_skeleton(script, timing)
     slots = apply_grid_plan(slots, script, timing, P.get("grid_plan") or [])
+    if TB is not None:
+        snap_slots(slots, TB)
     P["tbeats"] = timing["beats"]
     key_slot = {}
     for i, s in enumerate(slots):
@@ -1418,22 +1761,55 @@ def run(pid, estimate=False, write=True):
             if aid not in A.cand[i]:
                 A.cand[i].append(aid)
             A.soft.add(i)
+    # shot timebase, sticky assignments: an unchanged slot keeps the previous edit's frame as if pinned (after the explicit pins,
+    # which win, and after the preferences, which make a frame a candidate of its cut; a frame that is no candidate of the cut
+    # any more or that the lock no longer allows is dropped, with the reason in the report)
+    prev_edit, prev_src, sticky = None, None, {}
+    if TB is None and previous not in (None, "none"):
+        print(f"mapper: --previous {previous} ignored: sticky assignments need _config.timebase \"shot\"", file=sys.stderr)
+    if TB is not None and previous != "none":
+        pp = Path(previous) if previous else proj / "edit.json"
+        if previous and not pp.exists():
+            raise FileNotFoundError(f"--previous {pp}: no such edit")
+        if pp.exists():
+            prev_edit, prev_src = json.loads(pp.read_text()), str(pp)
+            sticky = sticky_slots(slots, prev_edit, TB.fps)
+    sticky_pins, lost = pin_sticky(A, slots, sticky, pinned, by_id, scorer)
     A.run()
+    for i in sorted(lost):                                # (a frame the solver itself puts back where it was is not news)
+        if A.assign.get(i) == sticky[i].get("asset_id"):
+            continue
+        warnings.append(f"sticky {slot_key(slots[i])}: previous frame {sticky[i].get('asset_id')} not kept ({lost[i]})")
+        print(f"WARNING [mapper] sticky {slot_key(slots[i])}: previous frame {sticky[i].get('asset_id')} NOT KEPT: {lost[i]}; the cut was solved again")
+    for i in sticky_pins:                                 # held for the solver only: the report judges a kept frame like any solved one
+        A.pinned.pop(i, None)
     assign = A.assign
-    bgs = pick_backgrounds(slots, assign, assets, overrides)
+    bg_ov = dict(overrides)
+    for i, p in sticky.items():                           # a kept insert keeps its backdrop (an explicit "bg" wins)
+        k = slot_key(slots[i])
+        if slots[i]["type"] == "insert" and p.get("bg_asset_id") in by_id and "bg" not in overrides.get(k, {}):
+            bg_ov[k] = dict(overrides.get(k, {}), bg=p["bg_asset_id"])
+    bgs = pick_backgrounds(slots, assign, assets, bg_ov)
     wlmap = wl.assign_crops(slots, assign, by_id) if wl else {}
-    shots = build_shots(slots, assign, by_id, overrides, bgs, wlmap, pid)
+    shots = build_shots(slots, assign, by_id, overrides, bgs, wlmap, pid, sticky)
     for i_ in A.exempt:
         if shots[i_].get("asset_id"):
             shots[i_]["lock_exempt"] = True
     shots = finish_shots(shots, slots, overrides)
+    apply_sticky(shots, overrides, sticky)
+    living_profile(shots, cfg)
     beast = bool(script.get("beast"))
     cap_s = cfg.get("punch_cap_s", PUNCH_CAP_S if beast else None)
     if cap_s:
         shots = apply_punch_cap(shots, float(cap_s))
+    sticky_rep = sticky_report(shots, slots, sticky, prev_edit, lost, TB, prev_src) if TB is not None else None
     final = end_scene_shots(shots, script, cfg)                   # (the report below still reads the slot-aligned `shots`)
-    edit = dict(id=pid, width=1920, height=1080, fps=30, duration=timing["duration"], shots=final,
+    edit = dict(id=pid, width=1920, height=1080, fps=30, duration=timing["duration"] if TB is None else _rt(timing["duration"]), shots=final,
                 captions=build_captions(script, timing))
+    if TB is not None:                                              # the compositor's switch + every beat / card start (all frame boundaries)
+        edit["timebase"] = "shot"
+        edit["script_sig"] = script_sigs(slots)                     # what each cut was mapped for (sticky: slot_sig; not a render input)
+        edit["anchors"] = [TB.seconds(u) for u in timing["_anchors"]]
     ffs = flash_forward_spans(script, timing)
     if ffs:                                                         # cold-open flash-forward: the compositor's "future" look
         edit["flash_forward"] = ffs
@@ -1462,6 +1838,8 @@ def run(pid, estimate=False, write=True):
     else:
         P["_duo_lock"] = None
     rep = report(slots, shots, assign, by_id, A, script, vault_n, len(assets), missing, warnings, notes, timing)
+    if sticky_rep is not None:
+        rep["sticky"] = sticky_rep
     if P.get("_duo_lock"):
         rep["duo_lock_violations"] = len(P["_duo_lock"]["violations"]) + len(P["_duo_lock"]["over_cap"])
         rep["duo_lock_detail"] = (P["_duo_lock"]["violations"] + [{"over_cap": a_} for a_ in P["_duo_lock"]["over_cap"]])[:10]
@@ -1572,7 +1950,7 @@ def report(slots, shots, assign, by_id, A, script, vault_n, usable, missing, war
                 pct_runtime_real_stills=round(100 * real / tot, 1), pct_runtime_cards=round(100 * cardt / tot, 1),
                 weak_matches=weak, unmatched_cuts=unmatched, speaker_unmet=spk, warnings=warnings + notes,
                 missing_files=missing, timing="estimated" if timing.get("estimated") else "audio", **wl_extra,
-                duration=timing["duration"], embers_pct=round(100 * sum(1 for s in shots if "embers" in s["vfx"]) / len(shots), 1),
+                duration=timing["duration"] if TB is None else _rt(timing["duration"]), embers_pct=round(100 * sum(1 for s in shots if "embers" in s["vfx"]) / len(shots), 1),
                 whips=sum(1 for s in shots if s["transition_in"] == "whip"))
 
 
@@ -1581,10 +1959,19 @@ def main(argv=None):
     ap.add_argument("project")
     ap.add_argument("--estimate-timing", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="do not write edit.json / mapper_report.json")
+    ap.add_argument("--previous", help="shot timebase: the edit.json whose assignments stick (default: the project's edit.json)")
+    ap.add_argument("--fresh", action="store_true", help="shot timebase: keep nothing, solve every cut again")
     a = ap.parse_args(argv)
-    edit, rep = run(a.project, a.estimate_timing, write=not a.dry_run)
-    brief = {k: v for k, v in rep.items() if k not in ("weak_matches", "unmatched_cuts", "repetition_detail")}
+    edit, rep = run(a.project, a.estimate_timing, write=not a.dry_run, previous="none" if a.fresh else a.previous)
+    brief = {k: v for k, v in rep.items() if k not in ("weak_matches", "unmatched_cuts", "repetition_detail", "sticky")}
     print(json.dumps(brief, indent=1))
+    if rep.get("sticky"):
+        st = rep["sticky"]
+        print(f"sticky (previous: {st['previous']}): kept {st['kept']}  solved again {st['resolved']}")
+        for d in st["detail"][:40]:
+            print(f"  AGAIN {d['shot']} {d['key']}: {d['why']}")
+        if st["resolved"] > 40:
+            print(f"  ... {st['resolved'] - 40} more in mapper_report.json")
     print(f"weak: {len(rep['weak_matches'])}  unmatched: {len(rep['unmatched_cuts'])}")
     for u in rep["unmatched_cuts"][:15]:
         print("  UNMATCHED", u)

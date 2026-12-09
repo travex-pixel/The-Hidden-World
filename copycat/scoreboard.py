@@ -41,6 +41,7 @@ put the badge in COMPACT mode (0.70x, docked closer to the corner); stills and c
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -352,6 +353,15 @@ def badge_mode(shot):
     return 0.0
 
 
+def badge_modes(prev, shot):
+    """(compact factor the badge comes from, compact factor of this shot): the pair compact_blend eases between on the shot's
+    first frames.  The programme's first shot has nothing to come from: it starts in its own mode.  THE definition of what a
+    shot's badge depends on besides the scoreboard spec: the renderer (compositor.SegmentContext) and the segment cache key
+    (compositor.segment_jobs) both take it from here, so they cannot drift apart."""
+    cur = badge_mode(shot)
+    return (badge_mode(prev) if prev else cur), cur
+
+
 def compact_blend(mode_prev, mode_cur, i):
     """Compact factor on frame i of a shot: eases from the previous shot's mode to this shot's over COMPACT_BLEND_FRAMES."""
     return mode_prev + (mode_cur - mode_prev) * sstep((i + 1) / COMPACT_BLEND_FRAMES)
@@ -492,6 +502,7 @@ class _Sprites:
         return self._lab[key]
 
 
+_NO_CACHE = bool(os.environ.get("COPYCAT_NO_OVERLAY_CACHE"))     # debugging escape hatch: bypass the overlay memos
 _SPR = {}
 _EDGE = {}
 
@@ -526,6 +537,9 @@ class ScoreboardPainter:
         self.spr = sprites(H, self.tl.label)
         self._last = None
         self._bars = {}
+        self._cv_memo = []                     # [(key, (cv_rgb, cv_a))], newest last; pure memo of _canvas (never mutated by callers)
+        self._small_memo = []                  # [(key, small)], the premultiplied + resized badge
+        self._glow_memo = {}                   # (K, plate width in hi-res px, f) -> resized glow kernel (values, never id())
 
     # ---- column model -------------------------------------------------------------------------------------------
     def _columns(self, st, t):
@@ -586,6 +600,26 @@ class ScoreboardPainter:
 
     # ---- badge canvas -------------------------------------------------------------------------------------------
     def _canvas(self, st, t, fx):
+        return self._canvas_k(st, t, fx)[:2]
+
+    def _canvas_k(self, st, t, fx):
+        """-> (cv_rgb, cv_a, key). The canvas is a pure function of the column model, the plate / style / label and the fx values;
+        a memo on exactly those (the cached arrays are shared: callers must not write to them) skips the rebuild on settled frames."""
+        cols, lay, nw, comma_a = self._columns(st, t)
+        if _NO_CACHE:
+            cv_rgb, cv_a = self._canvas_build(st, t, fx, (cols, lay, nw, comma_a))
+            return cv_rgb, cv_a, None
+        key = (tuple(cols), tuple(sorted(lay.items())), tuple(sorted(comma_a.items())), st.get("style"),
+               st.get("label") or self.tl.label, tuple(sorted(fx.items(), key=lambda kv: kv[0])))
+        for k, v in self._cv_memo:
+            if k == key:
+                return v[0], v[1], key
+        cv_rgb, cv_a = self._canvas_build(st, t, fx, (cols, lay, nw, comma_a))
+        self._cv_memo.append((key, (cv_rgb, cv_a)))
+        del self._cv_memo[:-2]
+        return cv_rgb, cv_a, key
+
+    def _canvas_build(self, st, t, fx, colmodel):
         S = self.spr
         P = S.plate(fx.get("pw", PW))                    # plate sprites (S itself at PW)
         cv_rgb = np.zeros((P.ch, P.cw, 3), np.float32)
@@ -597,7 +631,7 @@ class ScoreboardPainter:
         # plate
         _paste(cv_rgb, cv_a, P.fill_a, _blood_fill(P) if blood else P.fill_rgb, P.ox, P.oy)
         # tiles + digits
-        cols, lay, nw, comma_a = self._columns(st, t)
+        cols, lay, nw, comma_a = colmodel
         K = S.K
         cx = P.ox + P.pw / 2
         ty = P.oy + S.px(TILE_Y)
@@ -787,7 +821,17 @@ class ScoreboardPainter:
             return
         P = S.plate(pose.get("pw", PW))
         f = pose["scale"] * self.r / S.K
-        g = cv2.resize(P.glow, None, fx=f, fy=f, interpolation=cv2.INTER_LINEAR)
+        # The kernel is resize(P.glow, f) and P.glow is a function of the sprite scale K and the plate's hi-res width only
+        # (_plate_parts: the plate mask, the pad and the blur radius all follow from them).  Keyed by those VALUES: plates are
+        # evicted (_Sprites.plate), and an object's id() is handed to the next object allocated at its address.
+        gk = (S.K, P.pw, f)
+        g = None if _NO_CACHE else self._glow_memo.get(gk)
+        if g is None:
+            g = cv2.resize(P.glow, None, fx=f, fy=f, interpolation=cv2.INTER_LINEAR)
+            if not _NO_CACHE:
+                if len(self._glow_memo) > 8:
+                    self._glow_memo.clear()
+                self._glow_memo[gk] = g
         layer = (g[..., None] * np.asarray(color, np.float32) * amount).clip(0, 255).astype(np.uint8)
         pad = P.glow_pad * f
         self._add(frame, layer, int(round(pose["x"] - pad)), int(round(pose["y"] - pad)))
@@ -970,16 +1014,28 @@ class ScoreboardPainter:
                    sheen_a=pose["sheen_a"], pw=pose["pw"])
         if self.tl.progress:
             fx_.update(bar=self.tl.bar_frac(st), bar_a=1.0 - min(1.0, ce * 1.6))
-        cv_rgb, cv_a = self._canvas(st, t, fx_)
+        cv_rgb, cv_a, ckey = self._canvas_k(st, t, fx_)
         S = self.spr
         f = pose["scale"] * self.r / S.K
-        prem = np.dstack([cv_rgb * cv_a[..., None], cv_a])
         interp = cv2.INTER_AREA if f < 1 else cv2.INTER_LINEAR
         mx = MARGIN * pose["scale"] * self.r
         if abs(sx - 1.0) < 1e-6:
-            small = cv2.resize(prem, None, fx=f, fy=f, interpolation=interp)
+            small = None
+            skey = None if ckey is None else (ckey, f)
+            if skey is not None:
+                for k, v in self._small_memo:
+                    if k == skey:
+                        small = v
+                        break
+            if small is None:
+                prem = np.dstack([cv_rgb * cv_a[..., None], cv_a])
+                small = cv2.resize(prem, None, fx=f, fy=f, interpolation=interp)
+                if skey is not None:
+                    self._small_memo.append((skey, small))      # read-only from here on (the blit below only slices it)
+                    del self._small_memo[:-2]
             x0, y0 = int(round(pose["x"] - mx)), int(round(pose["y"] - mx))
         else:                                                           # flip: squashed about the plate's centre line
+            prem = np.dstack([cv_rgb * cv_a[..., None], cv_a])
             wq = max(1, int(round(prem.shape[1] * f * sx)))
             small = cv2.resize(prem, (wq, max(1, int(round(prem.shape[0] * f)))), interpolation=cv2.INTER_AREA)
             small[..., :3] *= 0.45 + 0.55 * min(1.0, sx)                  # the face darkens as it turns edge-on

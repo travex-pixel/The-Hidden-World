@@ -1,0 +1,127 @@
+{
+ "project": "naruto-1000y-p4-s1",
+ "machine": {
+  "vcpu": 4,
+  "ram_gib": 15,
+  "gpu": false,
+  "ffmpeg": "6.1"
+ },
+ "settings": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30,
+  "codec": "libx264",
+  "preset": "faster",
+  "crf": 20,
+  "grain": true,
+  "workers": 4
+ },
+ "frames": 31584,
+ "shots": 264,
+ "segments": 280,
+ "cold_render": {
+  "overdrive_f219a81": {
+   "wall_s": 1495.7,
+   "user_s": 5366.3,
+   "sys_s": 241.6,
+   "mem_peak_gib": 7.14,
+   "qa_warnings": 0,
+   "note": "niced helper processes were active during this run"
+  },
+  "vnext_68c47ab": {
+   "wall_s": 951.3,
+   "user_s": 3587.5,
+   "sys_s": 142.7,
+   "mem_peak_gib": 8.93,
+   "qa_warnings": 0,
+   "note": "quiet machine",
+   "mem_note": "system-wide meter; the second V-Next run peaked at 6.7 GiB"
+  },
+  "wall_speedup": 1.57,
+  "cpu_speedup": 1.5,
+  "picture_mp4_byte_identical": true,
+  "figure_to_rely_on": {
+   "speedup": 1.5,
+   "basis": "CPU-time ratio 5607.8/3730.2 s; baseline got 3.75 of 4 cores, V-Next 3.92"
+  }
+ },
+ "incremental_absolute_timebase_vnext": {
+  "no_change_rerun_s": 8.2,
+  "produce_status_s": 0.6,
+  "one_shot_crop_edit": {
+   "wall_s": 17.4,
+   "frames": 91,
+   "segments_rendered": 1
+  },
+  "chapter_camera_change_kill_and_resume": {
+   "shots": 19,
+   "frames": 3614,
+   "killed_after_s": 25,
+   "resume_wall_s": 52.4,
+   "segments_rendered_on_resume": 16,
+   "segments_reused_on_resume": 264
+  },
+  "revert_to_accepted_edit_s": 8.3,
+  "revert_byte_identical": true
+ },
+ "shot_timebase_vnext": {
+  "frames": 31691,
+  "cold_render": {
+   "wall_s": 949.8,
+   "user_s": 3558.6,
+   "sys_s": 129.6,
+   "qa_warnings": 0
+  },
+  "dialogue_edit_b114_plus_0.6s": {
+   "wall_s": 18.4,
+   "segments_rendered": 1,
+   "segments_reused": 279,
+   "frames_rendered": 121,
+   "frames_reused": 31588,
+   "frames_total": 31709,
+   "qa_warnings": 0
+  },
+  "same_edit_absolute_mode_computed": {
+   "share_of_frames_after_line": 0.5,
+   "vnext_s": 475,
+   "overdrive_s": 747,
+   "note": "computed from frame share x cold render time; not run"
+  }
+ },
+ "golden_verify": {
+  "shots": 81,
+  "frames": 567,
+  "tolerance": 0,
+  "identical": 567
+ },
+ "baseline_picture_vs_released_master": {
+  "frames": 31584,
+  "decode_identical": 13054,
+  "psnr_mean_db": 54.11,
+  "psnr_min_db": 39.27,
+  "note": "the released master predates the Overdrive merge (different encode chunking)"
+ },
+ "logs": "build/copycat/vnext/logs/ (not in git)",
+ "whole_render_cpu_per_frame_ms": {
+  "source": "independent performance review, /proc split of a cold render",
+  "before_total": 177.6,
+  "after_total": 118.1,
+  "python_before": 103,
+  "python_after": 41.0,
+  "children_after": 74.6,
+  "x264_and_scale_after": 67,
+  "qa_decode_after": 6.6,
+  "x264_share_of_cpu": 0.58
+ },
+ "bench_mix_caveat": "benchmarks/baseline_overdrive.json and vnext_prelim.json measure one shot per class (first 90 frames); the mix overstates the frame-maths gain (129.7 -> 42.3 ms) and vnext_prelim.json predates the final renderer commit",
+ "crowd_real_cost_ms_per_frame": {
+  "frame_maths": 274,
+  "with_chunk_setup": 570,
+  "share_of_render_time": 0.09
+ },
+ "plan_unadopted_project_p3s1_s": {
+  "first": 34.7,
+  "second_with_memo": 1.6
+ },
+ "tests_passed": 730
+}

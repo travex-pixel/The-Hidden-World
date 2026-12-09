@@ -15,6 +15,7 @@ of real stills (never generated characters), with a counter badge, kinetic capti
 script.json → `python -m copycat.audio_drama <project>` → `python -m copycat.words <project>` → picture (plan/gen.py from
 `plan/cfg_base.json` → shot_overrides.json → mapper → `python -m copycat.storyboard` → previews with `python -m copycat.produce preview <project> --changed`
 → final master + QA with `python -m copycat.produce <project>` (incremental, resumable, = `compositor --mux --crf 20` + `qa_verify`; see `CLAUDE.md`)).
+V-Next engine (see `SPRINT.md`, `docs/PRODUCTION.md`): validate with `python -m copycat.preflight <project>`, see what is stale with `python -m copycat.produce plan <project> --why`, do it with `produce run`; a NEW segment sets `"timebase": "shot"` in `_config` before voicing; the next writer reads `python -m copycat.handover film <prefix>`.
 In a fresh container run `python -m copycat.produce setup <project>` first (restores the vault images the edit uses). Then `python -m copycat.join <out_dir> <projects...> --intro-title "..."` and a
 1080p encode under 400 MiB:
 `ffmpeg -i master.mp4 -map 0:v -map 0:a -c:v libx264 -preset slow -tune animation -b:v 640k -maxrate 5000k -bufsize 10000k -pix_fmt yuv420p -c:a aac -b:a 112k -movflags +faststart full_movie_1080p.mp4`.

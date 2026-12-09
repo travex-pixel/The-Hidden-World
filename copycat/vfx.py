@@ -420,6 +420,10 @@ def grade_vignette(W, H, name):
 #                 dur       seconds it lasts (default: to the end of the shot; impact / memory have their own length)
 #                 at        [x, y] centre in OUTPUT-frame fractions (0..1), default = the shot's focus point
 #                 src_at    [x, y] centre in SOURCE-image fractions: follows the camera move of a still (wins over `at`)
+#                           (impact's speed lines and a speed_burst's line layers do NOT follow it frame by frame: they sit where
+#                           the centre was on an earlier frame of the treatment.  That frame's centre is computed from the scene's
+#                           camera (`map_at`), never remembered from the frames drawn so far: a frame is the same picture whether
+#                           it is rendered alone, in a chunk or in a whole-shot render)
 #                 k         strength multiplier (default 1.0)
 #   rasengan      r (radius, fraction of the frame height, 0.13) grow (s, 0.45) pulse (Hz, 1.9) arms (6) wrap (0..1, 1.0)
 #   impact        flash (frames, 3) punch (zoom, 0.04) lines (bool, True) lines_s (0.7) hue ("blue" | "white")
@@ -462,6 +466,142 @@ def _screen(base_f, glow_f):
     return 255.0 - (255.0 - base_f) * (255.0 - np.clip(glow_f, 0, 255)) / 255.0
 
 
+# ---- exact strip kernels ------------------------------------------------------------------------------------------------
+# The power treatments are float32 expressions over the whole frame (astype -> arithmetic -> clip -> astype).  Written as one
+# numpy expression each step allocates a 25 MB temporary and every pass runs at memory speed; a (H, W, 1) * (3,) broadcast is
+# worse still (numpy's inner loop is 3 elements long).  The kernels below evaluate THE SAME float32 operations, in the same
+# order, element by element, but a strip of rows at a time in work buffers that stay in the CPU cache, with the frame viewed
+# as (H, W * 3) so every inner loop is one long contiguous run.  Results are bit-identical to the reference expressions quoted
+# in each docstring (tests/test_copycat_fastpaths.py compares them); anything that is not plain uint8 / float32 falls back to
+# the reference expression itself.
+_STRIP_BYTES = 360_000                     # one float32 work buffer of a strip (a few of them fit in a 2 MB L2 cache)
+_SCR: dict = {}
+
+
+def _strip_rows(W):
+    return max(4, (_STRIP_BYTES // (W * 12)) // 4 * 4)
+
+
+def _scratch(W, k, dtype=np.float32):
+    """Work buffer k (flat, strip rows * W * 3 elements) for frames W wide.  A fixed handful of small arrays per process."""
+    b = _SCR.get((W, k))
+    if b is None:
+        b = _SCR[(W, k)] = np.empty(_strip_rows(W) * W * 3, dtype)
+    return b
+
+
+def _view(buf, n, w):
+    """A C-contiguous (n, w) window of a flat work buffer."""
+    return buf[:n * w].reshape(n, w)
+
+
+def _plain_u8(fr):
+    return (isinstance(fr, np.ndarray) and fr.dtype == np.uint8 and fr.ndim == 3 and fr.shape[2] == 3 and fr.flags.c_contiguous
+            and fr.flags.writeable)
+
+
+def _rgb3(src, dst):
+    """dst (n, w * 3) float32 <- src (n, w) float32 repeated per channel (g, g, g, g, g, g ..): a plain copy."""
+    n, w = src.shape
+    cv2.cvtColor(np.ascontiguousarray(src), cv2.COLOR_GRAY2BGR, dst=dst.reshape(n, w, 3))
+    return dst
+
+
+def _screen_mono(fr, gl, col, muls=(), mask=None, spans=None):
+    """In place, bit-identical to::
+
+        g = gl                                  # float32 (H, W)
+        for k in muls: g = g * k                # python floats
+        if mask is not None: g = g * mask       # float32 (H, W)
+        fr[:] = np.clip(_screen(fr.astype(np.float32), g[..., None] * col), 0, 255).astype(np.uint8)
+
+    ``spans`` = (lo, hi): per-row column ranges outside which the caller has PROVED the result equals the input (see
+    ``_SCREEN_ID``); those pixels are not touched.  Two steps of the reference are identities and are skipped: the outer clip
+    (255 - x with x in [0, 255] is already in range) and the float 255 - base (done exactly in uint8 before the conversion)."""
+    H, W = fr.shape[:2]
+    if not (_plain_u8(fr) and isinstance(gl, np.ndarray) and gl.dtype == np.float32 and gl.shape == (H, W)
+            and col.dtype == np.float32 and col.shape == (3,)
+            and (mask is None or (mask.dtype == np.float32 and mask.shape == (H, W)))
+            and all(type(k) is float for k in muls)):
+        g = gl
+        for k in muls:
+            g = g * k
+        if mask is not None:
+            g = g * mask
+        fr[:] = np.clip(_screen(fr.astype(np.float32), g[..., None] * col), 0, 255).astype(np.uint8)
+        return fr
+    S = _strip_rows(W)
+    frv = fr.reshape(H, W * 3)
+    colrow = np.tile(col, W)
+    Bf, Gf, Mf, Uf = _scratch(W, 0), _scratch(W, 1), _scratch(W, 2), _scratch(W, "u8", np.uint8)
+    for y in range(0, H, S):
+        y1 = min(H, y + S)
+        n = y1 - y
+        x0, x1 = 0, W
+        if spans is not None:
+            x0, x1 = int(spans[0][y:y1].min()), int(spans[1][y:y1].max())
+            if x1 <= x0:
+                continue
+        w = x1 - x0
+        src = gl[y:y1, x0:x1]
+        m = _view(Mf, n, w)
+        for k in muls:
+            np.multiply(src, k, out=m)
+            src = m
+        if mask is not None:
+            np.multiply(src, mask[y:y1, x0:x1], out=m)
+            src = m
+        g3 = _rgb3(src, _view(Gf, n, w * 3))
+        np.multiply(g3, colrow[:w * 3], out=g3)
+        np.clip(g3, 0, 255, out=g3)
+        np.subtract(255.0, g3, out=g3)
+        fs = frv[y:y1, x0 * 3:x1 * 3]
+        u = _view(Uf, n, w * 3)
+        np.bitwise_not(fs, out=u)                                    # 255 - base, exact
+        b = _view(Bf, n, w * 3)
+        np.copyto(b, u)
+        np.multiply(b, g3, out=b)
+        np.divide(b, 255.0, out=b)
+        np.subtract(255.0, b, out=b)
+        np.copyto(fs, b, casting="unsafe")
+    return fr
+
+
+def _add_scaled(fr, layer, s, mask):
+    """In place, bit-identical to::
+
+        fr[:] = np.clip(fr.astype(np.float32) + layer.astype(np.float32) * s * mask[..., None], 0, 255).astype(np.uint8)
+
+    (uint8 frame and layer, python float s, float32 (H, W) mask)."""
+    H, W = fr.shape[:2]
+    if not (_plain_u8(fr) and _plain_u8(layer) and layer.shape == fr.shape and type(s) is float
+            and mask.dtype == np.float32 and mask.shape == (H, W)):
+        fr[:] = np.clip(fr.astype(np.float32) + layer.astype(np.float32) * s * mask[..., None], 0, 255).astype(np.uint8)
+        return fr
+    S = _strip_rows(W)
+    frv, lav = fr.reshape(H, W * 3), layer.reshape(H, W * 3)
+    Bf, Af, Mf = _scratch(W, 0), _scratch(W, 1), _scratch(W, 2)
+    for y in range(0, H, S):
+        y1 = min(H, y + S)
+        n = y1 - y
+        a = _view(Af, n, W * 3)
+        np.copyto(a, lav[y:y1])
+        np.multiply(a, s, out=a)
+        np.multiply(a, _rgb3(mask[y:y1], _view(Mf, n, W * 3)), out=a)
+        b = _view(Bf, n, W * 3)
+        np.copyto(b, frv[y:y1])
+        np.add(b, a, out=b)
+        np.clip(b, 0, 255, out=b)
+        np.copyto(frv[y:y1], b, casting="unsafe")
+    return fr
+
+
+# A screen of a uint8 base b with a glow g < _SCREEN_ID leaves b unchanged: (255 - b) * (255 - g) / 255 lies in
+# [(255 - b) - 0.5 - eps, 255 - b] (float32 rounding is monotonic and (255 - b) * 255 / 255 is exact), so 255 - that is in
+# [b, b + 0.5 + eps] and truncates to b.  A glow <= 0 is clipped to 0 and is the exact identity.
+_SCREEN_ID = 0.5
+
+
 def _roi(W, H, cx, cy, rad):
     x0, x1 = int(max(0, cx - rad)), int(min(W, cx + rad))
     y0, y1 = int(max(0, cy - rad)), int(min(H, cy + rad))
@@ -490,6 +630,19 @@ class _Fx:
         self.src_at = spec.get("src_at")
         self.seed = seed_of(shot_id, spec["kind"], spec.get("t", 0))
         self.rng = np.random.default_rng(self.seed)
+        self.map_at = None                                # Power.apply: frame index -> that frame's src_map (camera maths only)
+        self._cen = {}                                    # frame index -> centre on that frame (a pure memo of centre_on)
+
+    def tracked(self):
+        """True when the centre moves with the camera AND the scene can say where it is on any frame of the shot."""
+        return self.src_at is not None and self.map_at is not None
+
+    def centre_on(self, j):
+        """The centre on frame j of the shot, from the scene's camera (only meaningful when tracked())."""
+        c = self._cen.get(j)
+        if c is None:
+            c = self._cen[j] = self.centre(self.map_at(j))
+        return c
 
     def centre(self, src_map):
         if self.src_at is not None and src_map is not None:
@@ -602,6 +755,23 @@ class Impact(_Fx):
         self.lines_s = float(s.get("lines_s", 0.7))
         self.col = np.array([226, 240, 255] if s.get("hue", "blue") == "blue" else [255, 250, 244], np.float32)
         self.sl = None
+        self._solid = None
+
+    def first_frame(self):
+        """The first frame of the shot the treatment acts on: the first one apply() does not return early on (its own test,
+        frame by frame, so no rounding can disagree with it)."""
+        j = max(0, int(math.floor((self.t0 - 1e-6) * self.fps)) - 1)
+        while j / self.fps - self.t0 < -1e-6:
+            j += 1
+        return j
+
+    def lines_centre(self, cx, cy):
+        """Where the speed lines converge.  They are built once per shot and do not follow the camera: they sit where the
+        centre is on the treatment's FIRST frame, which is what a whole-shot render has always drawn.  That point is computed
+        from the camera (centre_on), not taken from whichever frame happens to be asked for first, so a frame rendered alone
+        or in a chunk that starts inside the treatment gets the same lines.  Without map_at (a caller that only knows the
+        current frame's map) the centre of the first frame asked for is all there is: equal for a render in frame order."""
+        return self.centre_on(self.first_frame()) if self.tracked() else (cx, cy)
 
     def zoom_point(self, t, src_map):
         tt = t - self.t0
@@ -618,17 +788,19 @@ class Impact(_Fx):
         cx, cy = self.centre(src_map)
         if self.lines and tt < self.lines_s + 0.1:
             if self.sl is None:
-                self.sl = SpeedLines(self.seed, W, H, self.r, (cx / W, cy / H), self.fps)
+                lx, ly = self.lines_centre(cx, cy)
+                self.sl = SpeedLines(self.seed, W, H, self.r, (lx / W, ly / H), self.fps)
             k = max(0.0, 1.0 - max(0.0, tt - 0.12) / self.lines_s) ** 1.4 * self.k
             if k > 0.02:
                 layer = self.sl.variants[(fi // 2) % 3]
-                m = safe_mask(W, H)
-                add = (layer.astype(np.float32) * (0.78 * k) * m[..., None])
-                fr[:] = np.clip(fr.astype(np.float32) + add, 0, 255).astype(np.uint8)
+                _add_scaled(fr, layer, 0.78 * k, safe_mask(W, H))
         if 0 <= fi < self.nflash + 1:
             a = self.FLASH[min(fi, len(self.FLASH) - 1)] * (1.0 if fi < self.nflash else 0.4) * min(1.0, 0.6 + 0.4 * self.k)
-            solid = np.empty_like(fr)
-            solid[:] = self.col.astype(np.uint8)
+            solid = self._solid
+            if solid is None or solid.shape != fr.shape or solid.dtype != fr.dtype:      # the flat flash colour: one per shot
+                solid = np.empty_like(fr)
+                solid[:] = self.col.astype(np.uint8)
+                self._solid = solid
             cv2.addWeighted(fr, 1 - a, solid, a, 0, dst=fr)
         return fr
 
@@ -658,6 +830,20 @@ class Surge(_Fx):
         self.ramp = float(s.get("ramp", 0.35))
         self.glow = float(s.get("glow", 0.7))
         self.ybot = 0.74 * H
+        self._glo = None                                                     # (centre, exp(-d^2) at 1/8 resolution)
+        self._dots = {}                                                      # (size, colour) -> tinted float dot, <= 84 small sprites
+
+    def _glow_lo(self, cx, cy):
+        """The glow's exp(-d^2) at 1/8 resolution: a function of the centre only (one entry, recomputed when it moves)."""
+        key = (type(cx), type(cy), cx, cy)
+        if self._glo is None or self._glo[0] != key:
+            W, H = self.W, self.H
+            q = 8
+            hh, ww = H // q, W // q
+            yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+            d = np.hypot((xx + 0.5) * q - cx, (yy + 0.62 * q * 0 + 0.5) * q - cy) / (0.34 * H)
+            self._glo = (key, np.exp(-d ** 2))
+        return self._glo[1]
 
     def apply(self, fr, t, i, n, src_map=None):
         tt = self.local(t, n / self.fps)
@@ -668,15 +854,11 @@ class Surge(_Fx):
         D = max(n / self.fps - self.t0, 0.5)
         inten = (self.ramp + (1.0 - self.ramp) * float(_sm(tt / D))) * self.k * float(_sm(tt / 0.5))
         palette = self.COLS.get(self.tone, self.COLS["gold"])
-        if self.glow > 0:                                                    # warm light breathing behind the subject
-            q = 8
-            hh, ww = H // q, W // q
-            yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
-            d = np.hypot((xx + 0.5) * q - cx, (yy + 0.62 * q * 0 + 0.5) * q - cy) / (0.34 * H)
-            gl = np.exp(-d ** 2) * (0.30 + 0.07 * math.sin(2 * math.pi * 0.7 * tt)) * inten * self.glow
-            gl = cv2.resize(gl, (W, H), interpolation=cv2.INTER_LINEAR) * safe_mask(W, H)
-            col = np.array(palette[0], np.float32)
-            fr[:] = np.clip(_screen(fr.astype(np.float32), gl[..., None] * col), 0, 255).astype(np.uint8)
+        if self.glow > 0 and inten > 0:                                      # warm light breathing behind the subject
+            # (inten <= 0: the glow is <= 0 everywhere, the screen clips it to 0 and returns the frame unchanged)
+            gl = self._glow_lo(cx, cy) * (0.30 + 0.07 * math.sin(2 * math.pi * 0.7 * tt)) * inten * self.glow
+            gl = cv2.resize(gl, (W, H), interpolation=cv2.INTER_LINEAR)
+            _screen_mono(fr, gl, np.array(palette[0], np.float32), mask=safe_mask(W, H))
         cyc = (tt + self.off) % self.life
         u = cyc / self.life
         y = self.ybot - u * (self.ybot * 0.92) * (0.55 + 0.45 * self.speed / self.speed.max())
@@ -692,9 +874,12 @@ class Surge(_Fx):
             if ak < 0.04:
                 continue
             s = max(2, min(int(self.size[k] * (1.0 - 0.3 * u[k])), 22))
-            dot = soft_dot(s)
-            cc = np.array(palette[int(self.col[k])], np.float32) / np.array([238, 232, 218], np.float32)
-            spr = np.clip(dot.astype(np.float32) * cc * (0.95 * ak) * 2.1, 0, 255).astype(np.uint8)
+            ci = int(self.col[k])
+            dot = self._dots.get((s, ci))
+            if dot is None:                                                  # the mote in its colour: the same for every frame
+                cc = np.array(palette[ci], np.float32) / np.array([238, 232, 218], np.float32)
+                dot = self._dots[(s, ci)] = soft_dot(s).astype(np.float32) * cc
+            spr = np.clip(dot * (0.95 * ak) * 2.1, 0, 255).astype(np.uint8)
             blit_add(fr, spr, float(x[k]), yk)
         return fr
 
@@ -719,6 +904,60 @@ class Memory(_Fx):
         tt = t - x
         u = min(tt / self.len, 1.0)
         amp = (1.0 - float(_sm(u))) ** 1.4 * self.k
+        snap = max(0.0, 1.0 - abs(tt - self.len) / 0.07) * self.k            # a quick brightening where the echoes meet
+        W, H = self.W, self.H
+        if not (_plain_u8(fr) and fr.shape[:2] == (H, W) and type(amp) is float and type(snap) is float):
+            return self._apply_ref(fr, tt, amp, snap)
+        if not (amp > 0.01 or snap > 0.02):
+            return fr                                                         # the reference converts to float and straight back
+        cx, cy = W / 2, H * 0.42
+        warps = []
+        if amp > 0.01:                                                        # every echo is a warp of the UNTOUCHED frame
+            for e in range(self.echoes):
+                ox, oy = self.OFFS[e]
+                ph = e * 1.7
+                dx = ox * self.spread * amp + 0.25 * self.spread * amp * math.sin(tt * 18 + ph)
+                dy = oy * self.spread * 0.7 * amp
+                z = 1.0 + (0.018 if e % 2 else -0.012) * amp * 3
+                M = np.float32([[z, 0, dx + cx - z * cx], [0, z, dy + cy - z * cy]])
+                warps.append(cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).reshape(H, W * 3))
+            w = 0.62 * min(1.0, amp * 1.3)
+            tints = (np.tile(np.array([1.05, 0.98, 0.9], np.float32), W), np.tile(np.array([0.88, 0.97, 1.08], np.float32), W))
+        if snap > 0.02:                                                       # _screen(base, full(70 * snap)): one float32 factor
+            tv = (255.0 - np.clip(np.full(1, 70.0 * snap, np.float32), 0, 255))[0]
+        # the reference maths (see _apply_ref), a strip of rows at a time: same float32 operations in the same order
+        S = _strip_rows(W)
+        frv = fr.reshape(H, W * 3)
+        Bf, Af, Tf = _scratch(W, 0), _scratch(W, 1), _scratch(W, 2)
+        for y in range(0, H, S):
+            y1 = min(H, y + S)
+            m = y1 - y
+            b = _view(Bf, m, W * 3)
+            np.copyto(b, frv[y:y1])
+            if warps:
+                acc, tmp = _view(Af, m, W * 3), _view(Tf, m, W * 3)
+                for e, wp in enumerate(warps):
+                    dst = tmp if e else acc                                   # (0 + echo 0 is echo 0)
+                    np.copyto(dst, wp[y:y1])
+                    if self.tint:
+                        np.multiply(dst, tints[e % 2], out=dst)
+                    if e:
+                        np.add(acc, tmp, out=acc)
+                np.multiply(b, 1 - w, out=b)
+                np.divide(acc, self.echoes, out=acc)
+                np.multiply(acc, w, out=acc)
+                np.add(b, acc, out=b)
+            if snap > 0.02:
+                np.subtract(255.0, b, out=b)
+                np.multiply(b, tv, out=b)
+                np.divide(b, 255.0, out=b)
+                np.subtract(255.0, b, out=b)
+            np.clip(b, 0, 255, out=b)
+            np.copyto(frv[y:y1], b, casting="unsafe")
+        return fr
+
+    def _apply_ref(self, fr, tt, amp, snap):
+        """The reference expression of ``apply`` (whole-frame float32 arrays); the strip loop above computes exactly this."""
         W, H = self.W, self.H
         cx, cy = W / 2, H * 0.42
         base = fr.astype(np.float32)
@@ -737,7 +976,6 @@ class Memory(_Fx):
                 acc += ec
             w = 0.62 * min(1.0, amp * 1.3)
             base = base * (1 - w) + acc / self.echoes * w
-        snap = max(0.0, 1.0 - abs(tt - self.len) / 0.07) * self.k            # a quick brightening where the echoes meet
         if snap > 0.02:
             base = _screen(base, np.full_like(base, 70.0 * snap))
         fr[:] = np.clip(base, 0, 255).astype(np.uint8)
@@ -1143,6 +1381,59 @@ def flash_forward(fr, t, spans):
     if k <= 0.002 and skip <= 0.002:
         return fr
     H, W = fr.shape[:2]
+    if not (_plain_u8(fr) and type(k) is float and type(skip) is float):
+        return _flash_forward_ref(fr, t, k, skip)
+    # the reference maths (_flash_forward_ref), a strip of rows at a time: same float32 operations in the same order
+    rad = _radial(W, H)[..., 0]
+    flick = 1.0 + 0.025 * k * math.sin(t * 2 * math.pi * 11.3) * math.sin(t * 2 * math.pi * 3.1)
+    S = _strip_rows(W)
+    frv = fr.reshape(H, W * 3)
+    tint = np.tile(np.asarray((0.90, 0.99, 1.13), np.float32), W)
+    Bf, Af, Tf, Mf, Kf, Lf = (_scratch(W, j) for j in range(6))
+    for y in range(0, H, S):
+        y1 = min(H, y + S)
+        n = y1 - y
+        b = _view(Bf, n, W * 3)
+        np.copyto(b, frv[y:y1])
+        if k > 0.002:
+            m = _view(Mf, n, W)
+            np.clip(rad[y:y1], 0, 1, out=m)
+            kk = _view(Kf, n, W)                                      # k * (0.30 + 0.58 * m)
+            np.multiply(m, 0.58, out=kk)
+            np.add(kk, 0.30, out=kk)
+            np.multiply(kk, k, out=kk)
+            b3 = b.reshape(n, W, 3)
+            lum, tmp = _view(Lf, n, W), _view(Tf, n, W)
+            np.multiply(b3[..., 0], 0.299, out=lum)
+            np.multiply(b3[..., 1], 0.587, out=tmp)
+            np.add(lum, tmp, out=lum)
+            np.multiply(b3[..., 2], 0.114, out=tmp)
+            np.add(lum, tmp, out=lum)
+            a = _rgb3(lum, _view(Af, n, W * 3))                       # lum * tint * kk
+            np.multiply(a, tint, out=a)
+            t3 = _rgb3(kk, _view(Tf, n, W * 3))
+            np.multiply(a, t3, out=a)
+            np.subtract(1, t3, out=t3)                                # f32 * (1 - kk)
+            np.multiply(b, t3, out=b)
+            np.add(b, a, out=b)
+            np.multiply(b, 1 - 0.10 * k, out=b)
+            np.square(m, out=m)                                       # (34 * m ** 2 + 6) * k
+            np.multiply(m, 34, out=m)
+            np.add(m, 6, out=m)
+            np.multiply(m, k, out=m)
+            np.add(b, _rgb3(m, _view(Af, n, W * 3)), out=b)
+            np.multiply(b, flick, out=b)
+        if skip > 0.002:
+            np.multiply(b, 1 - skip, out=b)
+            np.add(b, 255 * skip, out=b)
+        np.clip(b, 0, 255, out=b)
+        np.copyto(frv[y:y1], b, casting="unsafe")
+    return fr
+
+
+def _flash_forward_ref(fr, t, k, skip):
+    """The reference expression of ``flash_forward`` (whole-frame float32 arrays); the strip loop computes exactly this."""
+    H, W = fr.shape[:2]
     m = np.clip(_radial(W, H), 0, 1)
     f32 = fr.astype(np.float32)
     if k > 0.002:
@@ -1231,8 +1522,11 @@ def normalize_power(spec):
 
 
 class Power:
-    """All power treatments of one shot.  ``apply(frame, i, n, src_map)`` returns the treated frame (in place); ``src_map(sx, sy)``
-    maps a source-image fraction to output pixels (StillScene provides it; None for scenes without a source image)."""
+    """All power treatments of one shot.  ``apply(frame, i, n, src_map, map_at)`` returns the treated frame (in place);
+    ``src_map(sx, sy)`` maps a source-image fraction to output pixels on frame i (StillScene provides it; None for scenes
+    without a source image) and ``map_at(j)`` gives the src_map of any other frame j of the shot without drawing it.  A scene
+    whose camera moves must pass map_at: the treatments that anchor something to an earlier frame of a tracked centre (impact,
+    speed_burst) are pure functions of the frame index only with it."""
 
     def __init__(self, specs, shot_id, W, H, fps, focus=(0.5, 0.4)):
         self.fx = [_FX[s["kind"]](s, shot_id, W, H, fps, focus) for s in normalize_power(specs)]
@@ -1241,10 +1535,11 @@ class Power:
     def __bool__(self):
         return bool(self.fx)
 
-    def apply(self, fr, i, n, src_map=None):
+    def apply(self, fr, i, n, src_map=None, map_at=None):
         t = i / self.fps
         zoom = None
         for f in self.fx:
+            f.map_at = map_at
             if isinstance(f, Impact):
                 zp = f.zoom_point(t, src_map)
                 if zp:

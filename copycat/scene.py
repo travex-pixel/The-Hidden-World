@@ -488,15 +488,23 @@ def _grade_night_px(x):
     return x + np.array([0.010, 0.026, 0.060], np.float32) * (1.0 - x) ** 2
 
 
-def night_rim(x):
-    """Moonlight rim of ``vfx.night_grade``, computed at quarter resolution (it is a wide soft glow)."""
+NIGHT_RIM_RGB = (0.10, 0.22, 0.40)
+
+
+def _night_rim1(x):
+    """The moonlight rim's strength (H, W), before its colour."""
     H, W = x.shape[:2]
     sm = cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     hi = np.clip(lum(sm) - 0.30, 0, 1)
     sig = max(0.5, W * 0.012 / 4)
     rim = np.clip(cv2.GaussianBlur(hi, (0, 0), sig) - 0.85 * cv2.GaussianBlur(hi, (0, 0), sig * 4.0), 0, 1)
-    rim = cv2.resize(rim, (W, H), interpolation=cv2.INTER_LINEAR)
-    return cv2.merge([rim * 0.10, rim * 0.22, rim * 0.40])
+    return cv2.resize(rim, (W, H), interpolation=cv2.INTER_LINEAR)
+
+
+def night_rim(x):
+    """Moonlight rim of ``vfx.night_grade``, computed at quarter resolution (it is a wide soft glow)."""
+    rim = _night_rim1(x)
+    return cv2.merge([rim * c for c in NIGHT_RIM_RGB])
 
 
 def _grade_night(x):
@@ -604,6 +612,28 @@ class Camera:
         return np.array([[Zl, 0, C[0] - C[0] * Zl + dx], [0, Zl, C[1] - C[1] * Zl + dy]], np.float64)
 
 
+    def matrices(self, cam, zs):
+        """``matrix`` for an array of depths -> (N, 2, 3): the same float64 arithmetic, element by element."""
+        W, H = self.W, self.H
+        C = (W / 2, H / 2)
+        zs = np.asarray(zs, np.float64)
+        out = np.zeros((len(zs), 2, 3), np.float64)
+        if cam["V"] is not None:
+            Z = cam["Z"]
+            V = cam["V"]
+            out[:, 0, 0] = out[:, 1, 1] = Z
+            out[:, 0, 2] = C[0] - V[0] * Z + cam["sx"]
+            out[:, 1, 2] = C[1] - V[1] * Z + cam["sy"]
+            return out
+        g = 1.0 / np.maximum(zs, 0.05)
+        Zl = 1.0 + (cam["Z"] - 1.0) * np.minimum(g, 2.5)
+        dx, dy = cam["Dx"] * g + cam["sx"], cam["Dy"] * g + cam["sy"]
+        out[:, 0, 0] = out[:, 1, 1] = Zl
+        out[:, 0, 2] = C[0] - C[0] * Zl + dx
+        out[:, 1, 2] = C[1] - C[1] * Zl + dy
+        return out
+
+
 def _compose(A, B):
     """A after B for 2x3 affines."""
     A3 = np.vstack([A, [0, 0, 1]])
@@ -612,6 +642,42 @@ def _compose(A, B):
 
 
 # ============================================================================================================ sprites
+_BAND_PX = 24_000                # pixels of a patch blended per step (the float32 temporaries stay in the CPU cache)
+
+
+def _reference_draw():
+    """COPYCAT_CROWD_REFERENCE=1: the plain numpy blends and the member-by-member crowd loop (to check the fast paths)."""
+    return bool(os.environ.get("COPYCAT_CROWD_REFERENCE"))
+
+
+def _over_patch(out, w, x0, y0, alpha=1.0):
+    """Premultiplied "over" of a warped float32 RGBA patch whose top-left is (x0, y0), exactly as ``Sprite.draw`` does it::
+
+        roi = out[y0:y0 + h, x0:x0 + w];  roi *= 1 - patch[..., 3:4] * alpha;  roi += patch[..., :3] * alpha
+
+    Same float32 operations per element (alpha 1.0 multiplies are exact and skipped), but on contiguous planes instead of
+    numpy's (h, w, 3) * (h, w, 1) broadcast whose inner loop is 3 elements long: bit-identical, 4-7x faster."""
+    h, wd = w.shape[:2]
+    step = max(1, _BAND_PX // max(wd, 1))
+    for r0 in range(0, h, step):
+        p = w[r0:r0 + step]
+        roi = out[y0 + r0:y0 + r0 + p.shape[0], x0:x0 + wd]
+        a = cv2.extractChannel(p, 3)
+        rgb = cv2.cvtColor(p, cv2.COLOR_BGRA2BGR)                  # the three colour planes, order kept
+        if alpha != 1.0:
+            np.multiply(a, alpha, out=a)
+            np.multiply(rgb, alpha, out=rgb)
+        np.subtract(1, a, out=a)
+        cv2.multiply(roi, cv2.cvtColor(a, cv2.COLOR_GRAY2BGR), dst=roi)
+        cv2.add(roi, rgb, dst=roi)
+
+
+def _fast_over(out, w, alpha):
+    return (type(alpha) in (float, int) and isinstance(out, np.ndarray) and out.dtype == np.float32 and out.ndim == 3
+            and out.shape[2] == 3 and out.strides[1:] == (12, 4) and w.dtype == np.float32 and w.ndim == 3 and w.shape[2] == 4
+            and w.flags.c_contiguous and not _reference_draw())
+
+
 class Sprite:
     """Premultiplied float32 RGBA with a mip chain; ``draw`` warps it into a frame with sub-pixel precision."""
 
@@ -670,6 +736,9 @@ class Sprite:
         Mc = Mr.copy()
         Mc[:, 2] += Mr[:, :2] @ np.array([0.5, 0.5]) - 0.5
         warped = cv2.warpAffine(src, Mc, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        if mode == "over" and _fast_over(out, warped, alpha):
+            _over_patch(out, warped, x0, y0, alpha)
+            return
         a = warped[..., 3:4] * alpha
         roi = out[y0:y1, x0:x1]
         if mode == "over":
@@ -914,7 +983,7 @@ class PlateLayer:
 
 
 # ============================================================================================================ crowd
-OCCLUSION_MIN = 40               # crowds with at least this many drawn members use the occlusion-culled draw (bit-identical)
+OCCLUSION_MIN = 40               # crowds with at least this many drawn members use the batched draw (bit-identical)
 
 
 class CrowdLayer:
@@ -1028,6 +1097,7 @@ class CrowdLayer:
             self.carpet_z = float(np.median([x["d"] for x in carpet_items])) * self.z
             self.carpet = self._bake(carpet_items, W, H, need)
         self.subjects = spec.get("subjects") or []
+        self._bt = None
 
     def _item_M(self, it):
         spr, fx, fy, pre, h0 = self.sprites[it["key"]]
@@ -1053,52 +1123,84 @@ class CrowdLayer:
         col = rgb / np.maximum(a, 1e-4)[..., None]
         return Sprite(np.clip(col, 0, 1), np.clip(a, 0, 1)), 1.0 / f
 
+    def _batch(self):
+        """Per-member constants of the draw loop: sprite, placement matrix (3 x 3), depth, the sizes of its mip levels."""
+        if self._bt is None:
+            items = self.items
+            N = len(items)
+            sprs = [self.sprites[it["key"]][0] for it in items]
+            M3 = np.zeros((N, 3, 3), np.float64)
+            for j, it in enumerate(items):
+                M3[j] = np.vstack([self._item_M(it), [0, 0, 1]])
+            nl = np.array([len(sp.levels) for sp in sprs], np.int64)
+            lw, lh = np.zeros((N, int(nl.max())), np.float64), np.zeros((N, int(nl.max())), np.float64)
+            for j, sp in enumerate(sprs):
+                for k, lev in enumerate(sp.levels):
+                    lh[j, k], lw[j, k] = lev.shape[:2]
+            zs = np.array([it["d"] * self.z for it in items], np.float64)
+            self._bt = (sprs, M3, nl, lw, lh, zs)
+        return self._bt
+
     def draw(self, out, cam, scene, t):
         if self.carpet is not None:
             spr, inv = self.carpet
             M = _compose(scene.camera.matrix(cam, self.carpet_z), np.array([[inv, 0, 0], [0, inv, 0]], np.float64))
             spr.draw(out, M)
-        if len(self.items) < OCCLUSION_MIN or os.environ.get("COPYCAT_CROWD_REFERENCE"):
+        if (len(self.items) < OCCLUSION_MIN or _reference_draw() or out.dtype != np.float32 or out.ndim != 3
+                or out.shape[2] != 3 or out.strides[1:] != (12, 4)):
             for it in self.items:
                 C = scene.camera.matrix(cam, it["d"] * self.z)
                 self._draw_item(out, it, C)
             return
-        # Occlusion culling, bit-identical to drawing every member far -> near: a pixel where a NEARER member's warped alpha is
-        # exactly 1.0 is multiplied by exactly 0 when that member is drawn, so nothing drawn there before can survive.  Pass 1
-        # (near -> far) warps each member exactly as Sprite.draw does and keeps only the bounding box of its still-visible pixels;
-        # pass 2 blends those boxes far -> near with Sprite.draw's arithmetic (alpha 1, "over").  2-3x faster on dense crowds.
+        # The member-by-member loop above (far -> near, Sprite.draw "over", alpha 1), bit for bit, with the Python work done
+        # once for the whole crowd: every matrix product of Sprite.draw / _compose / Camera.matrix is the same numpy routine
+        # applied to a stack of matrices, and the blend is _over_patch.  (An earlier version culled occluded members first;
+        # with the cheap blend that test costs more than it saves, and it held every warped patch in memory at once.)
+        sprs, M3, nl, lw, lh, zs = self._batch()
+        N = len(sprs)
         H, W = out.shape[:2]
-        opaque = np.zeros((H, W), bool)
-        keep = []
-        for it in reversed(self.items):
-            spr = self.sprites[it["key"]][0]
-            r = spr.warp(out.shape, _compose(scene.camera.matrix(cam, it["d"] * self.z), self._item_M(it)))
-            if r is None:
-                continue
-            w, x0, y0 = r
-            a = w[..., 3]
-            occ = opaque[y0:y0 + a.shape[0], x0:x0 + a.shape[1]]
-            vis = (a > 0) & ~occ
-            if vis.any():
-                rows, cols = np.flatnonzero(vis.any(1)), np.flatnonzero(vis.any(0))
-                r0, r1, c0, c1 = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
-                keep.append((np.ascontiguousarray(w[r0:r1, c0:c1]), x0 + c0, y0 + r0))
-            occ |= a == 1.0
-        for w, x0, y0 in reversed(keep):
-            roi = out[y0:y0 + w.shape[0], x0:x0 + w.shape[1]]
-            roi *= (1 - w[..., 3:4])
-            roi += w[..., :3]
-
-
-_WHITE: dict = {}
+        C3 = np.zeros((N, 3, 3), np.float64)
+        C3[:, :2] = scene.camera.matrices(cam, zs)
+        C3[:, 2, 2] = 1.0
+        M = (C3 @ M3)[:, :2]                                       # _compose(camera matrix, member matrix)
+        sc = np.sqrt(np.abs(M[:, 0, 0] * M[:, 1, 1] - M[:, 0, 1] * M[:, 1, 0]))
+        lv = np.zeros(N, np.int64)                                 # mip level: the last k with sc * 2 ** k <= 1
+        for k in range(1, lw.shape[1]):
+            lv += (k < nl) & (sc * (2 ** k) <= 1.0)
+        idx = np.arange(N)
+        Ml = M.copy()
+        Ml[:, :, :2] = M[:, :, :2] * (2.0 ** lv)[:, None, None]
+        corners = np.zeros((N, 4, 3), np.float64)
+        corners[:, :, 2] = 1.0
+        corners[:, 1, 0] = corners[:, 3, 0] = lw[idx, lv]
+        corners[:, 2, 1] = corners[:, 3, 1] = lh[idx, lv]
+        pts = corners @ Ml.transpose(0, 2, 1)
+        x0 = np.maximum(0, np.floor(pts[:, :, 0].min(axis=1)) - 1)
+        y0 = np.maximum(0, np.floor(pts[:, :, 1].min(axis=1)) - 1)
+        x1 = np.minimum(W, np.ceil(pts[:, :, 0].max(axis=1)) + 2)
+        y1 = np.minimum(H, np.ceil(pts[:, :, 1].max(axis=1)) + 2)
+        ok = (x1 > x0) & (y1 > y0)
+        Mr = Ml.copy()
+        Mr[:, 0, 2] -= x0
+        Mr[:, 1, 2] -= y0
+        Mc = Mr.copy()                                             # pixel-centre convention, as in Sprite.draw
+        Mc[:, :, 2] += Mr[:, :, :2] @ np.array([0.5, 0.5]) - 0.5
+        lvl, xa, ya = lv.tolist(), x0.astype(np.int64).tolist(), y0.astype(np.int64).tolist()
+        xb, yb = x1.astype(np.int64).tolist(), y1.astype(np.int64).tolist()
+        for j in np.flatnonzero(ok).tolist():
+            w = cv2.warpAffine(sprs[j].levels[lvl[j]], Mc[j], (xb[j] - xa[j], yb[j] - ya[j]), flags=cv2.INTER_LINEAR,
+                               borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+            _over_patch(out, w, xa[j], ya[j])
 
 
 def _white_sprite(spr):
-    k = id(spr)
-    if k not in _WHITE:
+    """The sprite's silhouette in white, made once and kept ON the sprite (it used to sit in a dict keyed by id(spr), which
+    outlives the sprite: the next sprite allocated at that address would have been given this one's silhouette)."""
+    w = getattr(spr, "_white", None)
+    if w is None:
         a = spr.levels[0][..., 3]
-        _WHITE[k] = Sprite(np.ones(a.shape + (3,), np.float32), a)
-    return _WHITE[k]
+        w = spr._white = Sprite(np.ones(a.shape + (3,), np.float32), a)
+    return w
 
 
 # ============================================================================================================ atmosphere
@@ -1315,6 +1417,7 @@ class Scene:
         self.camera = Camera(camera or spec.get("camera"), W, H, fps, seed=_seed(spec.get("id", "scene"), "cam"))
         self.bg = PlateLayer(spec["bg"], self, is_bg=True)
         self._bg_cache = None
+        self._acc = self._ybuf = self._dither = None               # work buffers of render_u8 (released with the scene)
         self.layers = [self.bg]
         atm = spec.get("atmosphere") or {}
         for L in spec.get("layers") or []:
@@ -1396,12 +1499,11 @@ class Scene:
             out = 1 - (1 - out) * (1 - g * self.bloom)
         return np.clip(out, 0, 1)
 
-    def _grade(self, out):
-        """The scene grade.  Pixel-wise presets run through a 64^3 LUT (ordered dither, ~10x faster than the float maths);
-        ``night`` has a spatial glow and runs in full."""
+    def _grade_lut(self):
+        """(64^3 LUT, preset, k) of the scene grade, or None when the scene has no grade."""
         g = self.spec.get("grade")
         if not g or g == "none" or (isinstance(g, dict) and g.get("preset", "none") == "none" and len(g) <= 1):
-            return out
+            return None
         preset = g if isinstance(g, str) else g.get("preset", "none")
         if getattr(self, "_lut", None) is None:
             n = 64
@@ -1409,22 +1511,108 @@ class Scene:
             r, gg, b = np.meshgrid(v, v, v, indexing="ij")
             cube = np.stack([r, gg, b], -1).reshape(-1, 1, 3)
             self._lut = np.clip(scene_grade(cube, g), 0, 1).reshape(-1, 3).astype(np.float32)
+        return self._lut, preset, (1.0 if isinstance(g, str) else float(g.get("k", 1.0)))
+
+    def _grade(self, out):
+        """The scene grade.  Pixel-wise presets run through a 64^3 LUT (ordered dither, ~10x faster than the float maths);
+        ``night`` has a spatial glow and runs in full."""
+        gl = self._grade_lut()
+        if gl is None:
+            return out
+        lut, preset, k = gl
         n = 64
         H, W = out.shape[:2]
         d = np.tile(_BAYER, (H // 4 + 1, W // 4 + 1))[:H, :W, None]
         q = np.clip((out * n + d).astype(np.int32), 0, n - 1)
         idx = (q[..., 0] << 12) | (q[..., 1] << 6) | q[..., 2]
-        y = self._lut[idx]
+        y = lut[idx]
         if preset == "night":                                      # the moonlight rim is spatial: added after the LUT
-            k = 1.0 if isinstance(g, str) else float(g.get("k", 1.0))
             y += night_rim(y) * k
         return y
 
     def render_u8(self, p, t=None, i=None):
-        fr = np.ascontiguousarray(np.clip(self.render(p, t, i) * 255 + 0.5, 0, 255).astype(np.uint8))
+        if self.bloom > 0 or _reference_draw():
+            fr = np.ascontiguousarray(np.clip(self.render(p, t, i) * 255 + 0.5, 0, 255).astype(np.uint8))
+        else:
+            fr = self._render_u8_strips(p, t)
         tt = p * 5.0 if t is None else t
         for fx in self.top:
             fx.draw(fr, tt)
+        return fr
+
+    def _render_u8_strips(self, p, t=None):
+        """``clip(render(p, t) * 255 + 0.5, 0, 255).astype(uint8)`` for a scene without bloom, bit for bit: the layers are drawn
+        as in ``render``; clip -> grade LUT (-> night rim) -> clip -> 8 bit are the same float32 / int32 operations, a strip of
+        rows at a time in cache-sized buffers (the whole-frame expressions allocate ~12 temporaries of 25 MB a frame)."""
+        from .vfx import _rgb3, _scratch, _strip_rows, _view
+        t = p * 5.0 if t is None else t
+        cam = self.camera.at(p, t)
+        H, W = self.H, self.W
+        if self._acc is None:
+            self._acc = np.empty((H, W, 3), np.float32)            # the float frame the layers are drawn into (per scene)
+        out = self._acc
+        out.fill(0.0)
+        for L in self.layers:
+            L.draw(out, cam, self, t)
+        gl = self._grade_lut()
+        night = gl is not None and gl[1] == "night"
+        S = _strip_rows(W)
+        if gl is not None and (self._dither is None or self._dither.shape != (S, W * 3)):
+            self._dither = np.repeat(np.tile(_BAYER, (S // 4, W // 4 + 1))[:, :W], 3, axis=1)     # the Bayer cell of each value
+        fr = np.empty((H, W, 3), np.uint8)
+        frv, ov = fr.reshape(H, W * 3), out.reshape(H, W * 3)
+        Bf, Tf = _scratch(W, 0), _scratch(W, 1)
+        Qf, If = _scratch(W, "i32", np.int32), _scratch(W, "idx", np.intp)
+        Y = None
+        if night:
+            if self._ybuf is None:
+                self._ybuf = np.empty((H, W, 3), np.float32)
+            Y = self._ybuf
+
+        def to_u8(y, y1, b):                                       # clip(x, 0, 1) * 255 + 0.5 -> clip(0, 255) -> uint8
+            np.clip(b, 0, 1, out=b)
+            np.multiply(b, 255, out=b)
+            np.add(b, 0.5, out=b)
+            np.clip(b, 0, 255, out=b)
+            np.copyto(frv[y:y1], b, casting="unsafe")
+
+        for y in range(0, H, S):
+            y1 = min(H, y + S)
+            m = y1 - y
+            b = _view(Bf, m, W * 3)
+            np.clip(ov[y:y1], 0, 1, out=b)
+            if gl is None:
+                to_u8(y, y1, b)
+                continue
+            np.multiply(b, 64, out=b)                               # q = clip(int32(x * 64 + dither), 0, 63)
+            np.add(b, self._dither[:m], out=b)
+            q = _view(Qf, m, W * 3)
+            np.copyto(q, b, casting="unsafe")
+            np.clip(q, 0, 63, out=q)
+            q3 = q.reshape(m, W, 3)
+            idx, tmp = _view(If, m, W), _view(If[S * W:], m, W)
+            np.left_shift(q3[..., 0], 12, out=idx)
+            np.left_shift(q3[..., 1], 6, out=tmp)
+            np.bitwise_or(idx, tmp, out=idx)
+            np.bitwise_or(idx, q3[..., 2], out=idx)
+            if night:
+                np.take(gl[0], idx, axis=0, out=Y[y:y1], mode="clip")
+            else:
+                np.take(gl[0], idx, axis=0, out=b.reshape(m, W, 3), mode="clip")
+                to_u8(y, y1, b)
+        if night:                                                  # y += rim * (0.10, 0.22, 0.40) * k, then to 8 bit
+            rim = _night_rim1(Y)
+            coef = np.tile(np.array(NIGHT_RIM_RGB, np.float32), W)
+            yv = Y.reshape(H, W * 3)
+            for y in range(0, H, S):
+                y1 = min(H, y + S)
+                m = y1 - y
+                r3 = _rgb3(rim[y:y1], _view(Tf, m, W * 3))
+                np.multiply(r3, coef, out=r3)
+                np.multiply(r3, gl[2], out=r3)
+                b = _view(Bf, m, W * 3)
+                np.add(yv[y:y1], r3, out=b)
+                to_u8(y, y1, b)
         return fr
 
     def src_map(self, p, t=None):
@@ -1690,7 +1878,7 @@ class SceneShot:
         self.atm.apply(fr, i, n)
         if self.power:
             self._map = self.scene.src_map(p, i / self.fps)
-            fr = self.power.apply(fr, i, n, self._map)
+            fr = self.power.apply(fr, i, n, self._map, lambda j: self.scene.src_map(j / max(n - 1, 1), j / self.fps))
         return fr
 
 

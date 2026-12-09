@@ -1,0 +1,130 @@
+{
+ "waivers": [
+  {
+   "code": "PAUSE_CLASS",
+   "where": "*",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Approved script rev 2, left byte-identical. The audio engine takes every pause from pause_class (picked per beat id inside the Naruto profile's banter/turn/reveal ranges) and ignores pause_after_ms whenever pause_class is set, which it is on all 213 beats; the mismatched pause_after_ms numbers (240/400/520/650) change nothing that is heard or seen. Writer: align them in a future revision."
+  },
+  {
+   "code": "SEGMENT_TARGET",
+   "where": "*",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Approved script rev 2: 31 reveal pauses against the script's own target of 24 (segment 2 had 35). Kept as written: the owner approved this revision and asked for no story or creative changes. Reported for the writer."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b002",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's whispered line plays over the living parents together (voice-over on the person he speaks to). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b045",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: Kurama announces the tick over the clones returning in smoke (voice-over from inside the seal; Kurama is never on screen for ticks). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b052",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's question plays over the marked kunai it is about. Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b064",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's cry plays over the sun seal he failed to place. Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b068",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone talks his father through the drill over the marked kunai. Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b070",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's shout plays over the training clearing (the run itself). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b097",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's frustration plays over the training clearing where he keeps landing early. Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b104",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: Kurama announces the tick over the clones returning in smoke (voice-over from inside the seal). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b111",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's question plays over the marked kunai it is about. Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b147",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's question plays over the parents he is asking about (voice-over). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b151",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's goodbye plays over the dream village he is leaving. Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b155",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's line plays over the lit doorway of the dream home (voice-over). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b171",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's line plays over the training clearing where the run failed. Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b181",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's line plays over the training clearing where the run failed. Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b186",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: Kurama announces the tick over the clones returning in smoke (voice-over from inside the seal). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b207",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's line plays over the training clearing before the next run. Kept as approved."
+  }
+ ]
+}

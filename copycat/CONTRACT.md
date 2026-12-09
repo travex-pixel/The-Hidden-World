@@ -332,6 +332,9 @@ never the same crop twice - the mapper and `qa_verify` both check).  Storyboard 
 0.7, `hue` blue|white) | `surge` (`count` 110 motes, `ramp` 0.35, `glow` 0.7, `tone` gold|blue) | `memory` (`times [s]`, `len` 0.55, `echoes` 4, `spread` px,
 `tint`) | `seal` (`r` 0.26, `rings` 3, `glyphs` 16, `draw` 1.1 s, `color` ink|gold|blue, `spin`).  Common: `t` start (s after the shot start), `dur`, `k` strength,
 `at [x, y]` centre as OUTPUT-frame fractions or `src_at [x, y]` as SOURCE-image fractions (follows the camera move; use it for hands / glows in the picture).
+A treatment is a pure function of (shot, frame index): the scene hands `Power.apply` its camera (`map_at(j)` = the `src_at` map of any frame j, no drawing;
+`StillScene.map_at`, `Scene.src_map`), so what `impact` (speed lines) and `speed_burst` (line layers, one per 8 px cell of the centre) anchor to an earlier
+frame of a tracked centre is computed, not remembered: a frame rendered alone, in a chunk or in the whole shot is the same picture.
 Everything stays out of the caption band (y > 72 %) and the scoreboard corner, is deterministic, and never leaves the frame static.
 `python -m copycat.power_demo [project] [--only kind|duo] [--clips]` renders review stills to `build/copycat/<id>/fx_test/`.
 
@@ -791,6 +794,9 @@ before (same caps, same pixels, same segment hashes; tested).  Re-run the mapper
   fades only for shots they reach, frame range, W/H/fps, encoder (crf, preset), env knobs (`COPYCAT_GRAIN`, `COPYCAT_NOGRAIN`,
   `COPYCAT_PRESET`, `COPYCAT_WHITELIST`), speaker colours, and the content of the renderer's import closure + `assets/fonts/copycat`.
   No mtimes: a fresh clone or re-downloaded images reuse a byte-identical cache.
+* `video/picture_render_report.json` is rewritten by every driver run, the all-reused mux pass included; the scheduler's render stage
+  copies a report that rendered frames to `video/picture_render_report_last.json` (`pipeline.last_render_report`), which ETAs
+  and `produce status` read.
 * A segment is published atomically (packet count == frames, rename, then sidecar). Interrupted runs resume: verified segments are kept,
   `.part` files ignored. Failed jobs retry twice (a crashed / OOM-killed worker rebuilds the pool). `--workers auto` (default) = CPU budget
   (affinity + cgroup quota) divided by the other renders running (`copycat.renders`), capped by memory.
@@ -809,3 +815,96 @@ before (same caps, same pixels, same segment hashes; tested).  Re-run the mapper
 `setup` (vault images via `vault_fetch`), `status`, `frames` (Mode A), `preview` (Mode B: `--changed | --shots | --chapter | --range`,
 `--audio-only`, `--full-res`), default = final (Modes C/D: plan check -> render -> captions.srt -> mux -> qa_verify -> production report
 `build/copycat/<id>/production_report.json`), `selftest`. Audio is never re-synthesised unless `--audio`.
+
+## 34. Shot timebase (opt-in: `_config.timebase: "shot"`; `mapper.py`, `compositor.py`, `render_cache.py`, `audio_drama.py`, `words.py`)
+Purpose: after a one-line dialogue edit only the shots under the edited beat (and the few that really depend on it) are mapped, aligned
+and rendered again; everything else is reused from cache.  Proof on a project: `python -m copycat.shift_test <project>`.
+* **Switch**: `_config.timebase` = `"shot"` | `"absolute"` (default; any other value is an error).  Read in one place,
+  `mapper.project_timebase(pid)` (= `timebase_switch.project_timebase`; the audio engine imports `timebase_switch` directly so its
+  stage fingerprint does not include the mapper and the renderer): the audio engine and the mapper call it, the mapper copies it to edit.json `"timebase": "shot"`, the
+  compositor reads only that.  Without the key nothing changes: old edits keep their keys and their pixels bit for bit
+  (`tests/test_timebase.py` holds recorded keys; `bench verify --tol 0` the golden frames).
+* **Grid**: `render_cache.Timebase(fps)`: integer units of 1/U s, U = lcm(1000, fps) (30 fps: U = 3000, a frame = 100 units, a ms = 3).
+  A time in a shot-timebase edit.json is a whole number of units written as 6-decimal seconds, cut downwards (`seconds()`: frame 2 is
+  0.066666, so a time on a frame boundary acts on that frame); readers recover the integer with `units()`.  Not ms: a frame is
+  33.333 ms, so ms-rounded seconds of a programme moved by K frames differ by 1 ms from place to place.  Nearest frame of a time =
+  ties up, everywhere.  Six decimals carry a unit only while U <= 500,000: `Timebase` refuses any other rate (ValueError; every
+  integer rate up to 500 fps passes).
+* **Audio** (`audio_drama.build_timeline(snap_fps=)`): every beat start and card start is padded UP to the next frame boundary (1,600
+  samples at 48 kHz / 30 fps; < 1 frame of extra silence per start, nothing shortened); an `end` = ms-rounded start + ms-rounded clip
+  length; timing.json carries `"snap_fps": 30`.  A longer line moves everything after it by whole frames.  Off = the timeline as before.
+* **Words** (`words.py`): the cache key of a beat is its text + clip length in ms, not its place; a cached row is re-timed from its
+  whole-ms offsets to the beat start (`_reuse`).  A row is the timing of ONE take: it carries the take's file name (`clip`) and the
+  content digest of that file (`clip_sha`), and `same_take` reuses it only for that take (digest against digest; the name alone only
+  when the file is gone, i.e. a cleaned Fish cache).  A re-voiced take of the same length, also one written over the same file name,
+  is aligned again.  A row whose take is unknown (written before the digest existed, or no beats export for this audio build) is
+  never read as "the same": it is aligned again as soon as its clip is on disk (once per project: about 1 s per beat, same result),
+  and kept with a WARNING, not replaced by an estimate, while there is nothing to align it with.  Rows with the old key (text, start,
+  end) stay valid for the text / length test; VERSION is unchanged.  After a one-beat edit one beat is aligned again.  (This replaces
+  "key = version, text, start, end" in section 31.)
+* **Mapper**: `exact_timing` reads timing.json structurally (a start = its frame, refused when timing.json has no matching `snap_fps`;
+  every other time = whole ms after the start it belongs to), so K frames later is exactly the same numbers + K frames.  Inside the
+  mapper those values carry a relative bias of 1e-9 (`TIE`) so a duration that lands exactly on a threshold (3.4 s, a half frame ...)
+  falls the same way wherever the beat sits; `_rt` removes it on the way out.  `snap_slots` puts every cut on a frame.  edit.json gets
+  `"timebase": "shot"`, `"anchors"` (0.0 + every beat and card start, sorted; all frame boundaries), a `key` (`beat#cut[.sub]`) on
+  every non-card shot and `"script_sig"` (`{key: 10 hex}`, `mapper.slot_sig`: what the script said the cut shows when it was mapped;
+  top level, not a render input, so not in any segment key).  An estimated timing is snapped the same way (`snap_timing`).  The
+  clone-grid plan is seeded by project, beat and cut, not by the positional id.
+* **Sticky assignments**: `python -m copycat.mapper <id> [--previous <edit.json> | --fresh]` (default: the project's own edit.json).  A
+  slot is UNCHANGED when its `key` is in the previous edit with the same kind of shot, the same length in frames and the same script
+  content: `slot_sig` = the beat's text, speaker, visuals, camera and emotion, the beats the cut absorbed or covers, a designed
+  insert's own spec, compared with the previous edit's `script_sig`.  (A previous edit without `script_sig`: a real-frame cut is
+  still a candidate, its frame being checked against the cut's current visuals below; an insert backdrop and a clone grid have no
+  such check and are solved again once.)  An unchanged slot is kept as if pinned: its frame is held for the solver (after the explicit
+  pins and the `prefer` lists) and crop / layout / focus / grade / camera / insert backdrop / grid panels are carried over; a field
+  an override sets explicitly, and everything derived from script, config or beat timing, is fresh.  A frame is held only where a
+  fresh map could put it: still in the approved set, still a candidate of this cut (`Assigner.base`: `acceptable()` for the cut's
+  visuals and the frame's current tags), allowed by the lock; otherwise the cut is solved again with a WARNING and the reason in
+  `detail` ("no longer fits the cut: ...").  `transition_in` and `vfx` are NEVER carried: they follow from the neighbours and from
+  programme-wide ranks and caps (dissolve after a card, whips, embers), so `finish_shots` decides them for every shot of every map
+  and a kept shot whose neighbour changed gets what a fresh map gives it.  Every other slot is solved again.  `mapper_report.json`
+  `sticky` = `{previous, kept, resolved, detail:[{key, shot, why}]}`, judged on the result (the shot equals the previous one apart
+  from its place).  Kept means kept: to let the solver reconsider a kept shot, pin it or run `--fresh`.  End-scene shots are always
+  solved again.
+* **Compositor**: `build_jobs` keeps jobs in programme form (`f0`/`f1`, positional ids: `--shots`, labels, manifests, reports and
+  `frame_qa` are unchanged) and adds `timebase`, `skey` (stable key: the shot's `key`, `card#<chapter>`, else `<beat>@<n>`), `pskey`.
+  `localise(job)` rebases a job to its shot: `f0 = 0`, shot `id` = stable key (every seed follows it; positional id in `_sid`, outside
+  the key), `start = 0`, captions switch on whole local frames, kinetic word times / stamp time / insert beat times local, grain
+  phase = `seed_of(key, "grain") % 8` + local frame, scoreboard and flash-forward rebased (below), `abs_f0` = the programme frame.  It
+  is called in exactly two places, `segment_jobs` (the key) and `SegmentContext` (the pixels): equal keys are equal pixels by
+  construction.  The dissolve's previous-shot frame is drawn in the current shot's local time (frame -1).  Fades read `abs_f0` / `total`;
+  the key carries them only for shots a fade reaches (as before).  Chunked == whole shot and keys independent of the worker count hold
+  as in section 32.
+* **Captions** (`exact_captions`): pages are planned per caption / per beat in local time by the same functions as the absolute path
+  and placed in units; words.json times = whole ms after the beat's frame (a beat off the grid is refused).  The two kinetic rules that
+  look across beats (hand-over within 0.6 s, snap to a picture cut) are restated in units; a test holds them to `captions_kinetic`.
+* **Scoreboard** (`rebase_scoreboard`): the painter gets the spec in shot-local seconds and draws at local time (the breathing glow
+  restarts at each cut).  Events and preview edges older than `SETTLE_S` = 32 s move to -33 s, -34 s ... (most recent first: order,
+  ties and values kept, which is all a settled event contributes); those more than 1 s after the shot's last frame move to rank-spaced
+  times after it.  The rebased spec replaces `signature()` in the key.  32 s, not 5: the finite animations end 4.5 s after an event, but
+  the tick glow is exp(-tau / 0.75) and is absorbed exactly (float64) only from 30.3 s; `tests/test_timebase.py` proves pixel equality
+  at tau = SETTLE vs SETTLE + 500 s for every event kind.  Cost: a shot that starts within 32 s after a counter event which sits before
+  the edit keeps the distance in its key and renders again.
+* **Flash-forward**: spans rebased; a span that cannot reach the shot (0.25 s margin) is dropped, an edge more than 1 s outside the shot
+  is written as exactly 1 s outside (the look is flat 0.2 s inside an edge).  The flicker phase runs on local time.
+* **What still follows an edit** (each listed by `shift_test` with its reason): shots under the edited beat; a shot that dissolves out of
+  a changed shot; shots within SETTLE of a scoreboard event (or preview edge) on the other side of the edit; shots a fade reaches when
+  the programme end moves relative to them; a flash-forward span whose near edge moved.
+* **`python -m copycat.shift_test <project> [--beat b0NN] [--delta 0.6] [--min-reuse 0.95] [--keep]`**: no audio; a temporary copy of
+  the project (removed afterwards) mapped twice, the second time with one beat longer and `--previous`; reports kept / re-solved shots,
+  reusable segments and frames with every miss put down to a reason, and compares frames of matching shots rendered from both job lists
+  bit for bit.  Report: `build/copycat/vnext/shift_test_<project>.json`.  Exit 0 = reuse above the floor, every miss explained, pixels equal.
+* **Turning it on for a project**: set the key, re-assemble the audio (`audio_drama`, cached clips: the timeline moves by < 1 frame per
+  beat), `words`, `mapper`.  The first shot-timebase render is a full render (other seeds, other keys than the absolute edit).
+
+## 35. Camera profile "living" (opt-in: `_config.camera_profile: "living"`; `mapper.living_profile`, `compositor.cam_ease`, `living_amp`)
+* **Config**: `_config.camera_profile: "living"` and optional `_config.camera_profile_min_s` (default 6.0).  Absent = off; off is bit-identical
+  to the engine before this section (golden 567/567, `--tol 0`).
+* **Mapper**: after the sticky pass, every still shot with `end - start > camera_profile_min_s` gets `cam_profile: "living"` unless its camera is
+  `impact_punch_zoom` or `parallax`, its asset is an `sc_` composite (rendered by `scene.py`), or the shot already carries `cam_profile`.
+  `shot_overrides.json` does not carry the field; to keep one long hold off the profile, give it `"camera": "parallax"` or raise the threshold.
+* **Compositor**: a shot with `cam_profile: "living"` multiplies its camera amplitude by `clamp(0.7 + 0.1 x dur_s, 0.7, 1.5)` and replaces
+  `ease_io` with `0.55 p + 0.45 c`, where `c = p^2` for `slow_pull_out` (eases in, still moving at the cut) and `c = 1 - (1 - p)^2` for every
+  other move (eases out, already moving at the first frame).  Punch zoom ignores the profile.
+* **Cache**: `cam_profile` is shot data, so it is part of the segment key; switching the profile on re-renders exactly the marked shots.
+* **Status**: creative proposal 3 in `docs/CREATIVE_REVIEW.md`; not enabled on any released or in-production project.

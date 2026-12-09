@@ -39,6 +39,13 @@ def draw_tracked(draw, xy, text, fnt, fill, track_px, anchor_center=True, **kw):
         x += fnt.getlength(c) + track_px
 
 
+def _rows_of(a):
+    """(first, last + 1) of the rows of a 2-D array that hold anything but 0;
+    (0, 0) when there are none."""
+    ys = np.flatnonzero(np.any(a != 0, axis=1))
+    return (int(ys[0]), int(ys[-1]) + 1) if len(ys) else (0, 0)
+
+
 class CardScene:
     def __init__(self, shot, W, H, fps):
         self.W, self.H, self.fps = W, H, fps
@@ -52,6 +59,8 @@ class CardScene:
         self.atm = Atmosphere(self.shot_id, ["embers"], W, H, fps, embers_count=34, embers_speed=0.55)
         self._lines = self._layout_title()
         self._cache = {}
+        self._trows = {}
+        self._label = None
 
     # -- background -------------------------------------------------------
     def _build_background(self):
@@ -124,7 +133,114 @@ class CardScene:
         return layer
 
     # -- frame ------------------------------------------------------------
+    def _label_mask(self):
+        """The label mask (uint8, frame-sized) and the rows it touches; it is
+        the same every frame, only its opacity changes."""
+        if self._label is None:
+            W, H, r = self.W, self.H, self.r
+            fnt = font("cinzel", 38 * r)
+            layer = Image.new("L", (W, H), 0)
+            ld = ImageDraw.Draw(layer)
+            draw_tracked(ld, (W / 2, H * 0.395), self.label, fnt, 255, 38 * r * 0.42)
+            a = np.array(layer)
+            self._label = (a, _rows_of(a))
+        return self._label
+
     def frame(self, i, n):
+        """Same picture as :meth:`_frame_ref`, bit for bit.  The divider, the
+        label and the title only touch a band of rows; outside it every float
+        step of the reference is an exact identity (mask 0), so those rows are
+        the background through a 256-entry table of the card fade, and the
+        float maths runs on the band alone."""
+        W, H, r, fps = self.W, self.H, self.r, self.fps
+        D = n / fps
+        t = i / fps
+        sc = min(1.0, D / 3.4)
+        out = self.bg.copy()
+        self.atm.apply(out, i, n)
+
+        cy = int(H * 0.455)
+        d0 = 0.45 * sc
+        dp = ease_out((t - d0) / (0.6 * sc))
+        half = int(250 * r * dp)
+        bands = []
+        if half > 1:
+            th = max(2, int(round(3 * r)))
+            y0 = cy - th // 2
+            gy0, gy1 = max(0, cy - int(14 * r)), cy + int(14 * r)
+            bands.append((min(y0, gy0), max(y0 + th, gy1)))
+        la = 0.0
+        if self.label:
+            la = ease_out((t - 0.25 * sc) / (0.6 * sc))
+            if la > 0.005:
+                bands.append(self._label_mask()[1])
+        ts = 0.95 * sc
+        tp = ease_out((t - ts) / (1.1 * sc))
+        title = None
+        if tp > 0.003 and self.title:
+            tf = 0.16 - 0.08 * ease_out((t - ts) / (2.0 * sc))
+            title = self._title_layer(tf, tp)
+            key = round(tf * 80)
+            if key not in self._trows:
+                if len(self._trows) > 40:
+                    self._trows.clear()
+                rws = [_rows_of(x) for x in title]
+                self._trows[key] = (min(a for a, _ in rws), max(b for _, b in rws))
+            bands.append(self._trows[key])
+
+        k = min(1.0, t / FADE_IN, max(0.0, (D - t - 1 / fps) / FADE_OUT))
+        k = max(0.0, min(1.0, k))
+        kk = (k * k * (3 - 2 * k))
+        lut = np.arange(256, dtype=np.uint8).astype(np.float32)
+        lut *= kk
+        lut = np.clip(lut, 0, 255).astype(np.uint8)
+        bands = [(a, b) for a, b in bands if b > a]
+        if not bands:
+            return cv2.LUT(out, lut)
+        ya = min(a for a, _ in bands)
+        yb = max(b for _, b in bands)
+        if ya < 0 or yb > H:
+            return self._frame_ref(i, n)
+        f = out[ya:yb].astype(np.float32)
+
+        if half > 1:
+            xs = np.arange(-half, half + 1, dtype=np.float32)
+            prof = np.clip(1 - (np.abs(xs) / max(half, 1)) ** 3, 0, 1) * 0.35 + 0.65
+            prof = prof * np.clip((half - np.abs(xs)) / (12 * r), 0, 1)
+            col = np.array(CRIMSON, np.float32)
+            line = prof[None, :, None] * col[None, None, :]
+            x0 = W // 2 - half
+            if x0 < 0:
+                return self._frame_ref(i, n)
+            a, b = y0 - ya, y0 + th - ya
+            f[a:b, x0:x0 + 2 * half + 1] = np.maximum(f[a:b, x0:x0 + 2 * half + 1], line)
+            g = np.exp(-(((np.arange(gy0, gy1) - cy) / (6 * r)) ** 2)).astype(np.float32)
+            f[gy0 - ya:gy1 - ya, x0:x0 + 2 * half + 1] += (g[:, None, None] * prof[None, :, None] * col * 0.28)
+
+        if self.label and la > 0.005:
+            lm = self._label_mask()[0][ya:yb].astype(np.float32)[..., None] / 255.0 * la
+            col = np.array([208, 198, 188], np.float32)
+            f = f * (1 - lm * 0.9) + col * lm * 0.9 + 0.0
+            f = np.maximum(f, 0)
+
+        if title is not None:
+            m, glow, shadow = (x[ya:yb] for x in title)
+            col = np.array([246, 240, 232], np.float32)
+            red = np.array([200, 20, 30], np.float32)
+            f = f * (1 - shadow[..., None] * tp * 0.7)
+            f += glow[..., None] * red * 0.22 * tp
+            f = f * (1 - m[..., None] * tp) + col * m[..., None] * tp
+
+        f *= kk
+        res = np.empty_like(out)
+        if ya > 0:
+            cv2.LUT(out[:ya], lut, dst=res[:ya])
+        if yb < H:
+            cv2.LUT(out[yb:], lut, dst=res[yb:])
+        res[ya:yb] = np.clip(f, 0, 255).astype(np.uint8)
+        return res
+
+    def _frame_ref(self, i, n):
         W, H, r, fps = self.W, self.H, self.r, self.fps
         D = n / fps
         t = i / fps

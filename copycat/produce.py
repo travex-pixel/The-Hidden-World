@@ -12,6 +12,8 @@
     python -m copycat.produce setup <project>            # fresh container: restore the project's vault images (+ scenes)
     python -m copycat.produce selftest <project> [--shots s001,s043]
                                                          # chunked == whole-shot frames, bit for bit, on this machine
+    python -m copycat.produce plan|run|film|verify|clean|disk|recover|adopt ...
+                                                         # dependency-aware, resumable scheduler (copycat/pipeline.py, docs/PRODUCTION.md)
 
 Every run reuses verified segments from ``build/copycat/<p>/video/seg/`` (content-addressed: a shot re-renders only when
 something that can change its pixels changed) and survives interruption: run the same command again and finished segments
@@ -31,6 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROD_CRF = 20                    # the production runbook's `compositor --mux --crf 20` (handoff/NEW_SESSION_PROMPT.md)
 SUBCOMMANDS = ("preview", "frames", "status", "setup", "selftest", "final")
+PIPELINE_COMMANDS = ("plan", "run", "film", "verify", "clean", "disk", "recover", "adopt")    # copycat/pipeline.py
 
 
 def _edit(pid):
@@ -92,7 +95,8 @@ def plan_jobs(pid, preview=False, captions=True, crf=PROD_CRF):
     C.apply_franchise(pid)
     vault = C.load_vault_index(pid)
     from .render_farm import SegmentStore
-    store = SegmentStore(ROOT / f"build/copycat/{pid}/video/seg")
+    store = SegmentStore.__new__(SegmentStore)                           # SegmentStore() creates its directory: planning / dry runs must write nothing
+    store.dir = ROOT / f"build/copycat/{pid}/video/seg"
     jobs, total = C.build_jobs(edit, W, H, store.dir, vault, None, None, captions)
     return C.segment_jobs(jobs), store, edit
 
@@ -110,10 +114,10 @@ def status(pid, crf=PROD_CRF):
     todo = [j for j in fj if not store.valid(j["key"], j["frames"])]
     shots = sorted({j["shot"]["id"] for j in todo})
     fps = edit.get("fps", 30)
-    rep = ROOT / f"build/copycat/{pid}/video/picture_render_report.json"
+    from .pipeline import last_render_report
+    r = last_render_report(ROOT / f"build/copycat/{pid}/video")
     est = ""
-    if rep.exists():
-        r = json.loads(rep.read_text())
+    if r:
         if r.get("render_fps"):
             est = f", about {_fmt(sum(j['frames'] for j in todo) / r['render_fps'])} at the last run's {r['render_fps']} fps"
     print(f"[status] {pid}: {len(fj)} segments / {sum(j['frames'] for j in fj)} frames at crf {crf}: "
@@ -187,7 +191,8 @@ def final(pid, crf=PROD_CRF, workers="auto", legacy=False, run_audio=False, qa=T
         print(f"- Segments rendered      {rr.get('rendered')} ({rr.get('rendered_frames')} frames)")
         print(f"- Segments reused        {reused} ({rr.get('reused_frames')} frames), cache hit rate {100.0 * reused / max(1, segs):.0f}%")
         print(f"- Retries / failures     {rr.get('retries')} / {rr.get('failed')}")
-        print(f"- Peak extra memory      {rr.get('mem_peak_gib')} GiB")
+        print(f"- Peak extra memory      {rr.get('mem_peak_gib')} GiB system-wide"
+              + (f", {rr.get('tree_rss_peak_gib')} GiB in this render's own processes" if rr.get('tree_rss_peak_gib') is not None else ""))
         print(f"- Frame-integrity checks {len(rr.get('qa_warnings') or [])} warning(s), {rr.get('chunk_boundaries_checked', 0)} chunk boundaries checked")
     print(f"- Quality assurance      {'PASS' if qa_pass else ('FAIL' if qa_pass is False else 'skipped')}")
     print(f"- Report                 {out.relative_to(ROOT)}")
@@ -351,6 +356,9 @@ def selftest(pid, shots=None, W=960, H=540):
 # ------------------------------------------------------------------------------------------------ CLI
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in PIPELINE_COMMANDS:                           # dependency-aware scheduler, verify / clean / disk / recover
+        from . import pipeline
+        return pipeline.main(argv)
     cmd = argv.pop(0) if argv and argv[0] in SUBCOMMANDS else "final"
     ap = argparse.ArgumentParser(prog=f"copycat.produce {cmd}")
     ap.add_argument("project")
