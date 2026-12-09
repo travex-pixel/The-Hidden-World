@@ -23,14 +23,10 @@ A/B of the proposed "living" camera on holds > 6 s.  Standing: a YouTube title +
 | Metadata | `releases/copycat/naruto-1000y-p4-s{1,2}/youtube_metadata.json` |
 | Handover for S3 | `copycat/projects/naruto-1000y-p4-s2/handover.json` (story curated), `handover check` PASS |
 
-## Waiting on the owner (do NOT do these without an explicit yes)
-1. **QA gate "distinct Fish voices >= 8" fails with 7.**  The approved script has seven speaking voices (CLONE shares NARUTO's
-   voice by design).  Proposed rule: `>= min(8, distinct cast voices of the roles used)` AND every role on its cast voice AND
-   0 fallbacks.  An attempt to edit `qa_verify.py` was blocked by the safety classifier as weakening oversight: it is the
-   owner's call.  Adding a speaker would rewrite the story (not allowed).
-2. After a yes: change the gate, `produce run naruto-1000y-p4-s2` (re-runs qa only), then
-   `python -m copycat.encode_bench naruto-1000y-p4-s2 --full --deliver segment2_1080p.mp4` (832 s) and send the file.
-3. Deleting `/tmp/claude-0/joined/` (634 MB stray test join from another session) frees disk; needs the owner's OK.
+## Waiting on the owner
+Nothing.  Decided 2026-12-09 ("Ok go please"): (1) cast-aware voice gate in qa_verify (min(8, cast voices), every role on its cast
+voice, 0 fallbacks) -> S2 QA OVERALL PASS and `segment2_1080p.mp4` delivered; (2) `/tmp/claude-0/joined/` deleted; (3) living
+camera ON for new segments from P4 S3 (CLAUDE.md rule 13; released segments unchanged).
 
 ## Open engine items (found in this production)
 All four were FIXED in d494b1d (744 tests pass; S2, p4-s1 and p3-s4 edit.json byte-identical):
@@ -44,12 +40,10 @@ All four were FIXED in d494b1d (744 tests pass; S2, p4-s1 and p3-s4 edit.json by
 - `produce clean` removes `build/copycat/<p>/preview/` wholesale: keep review artefacts under `review/`.
 
 ## Exact next action
-Nothing is in flight.  Segment 2 is finished apart from the owner's decisions above.  With a yes on item 1: change the gate,
-`python -m copycat.produce run naruto-1000y-p4-s2` (re-runs qa only), then `python -m copycat.encode_bench naruto-1000y-p4-s2 --full
---deliver segment2_1080p.mp4` (~14 min) and send the file.  Segment 3 starts when the owner sends its approved script (new segments
-use the shot timebase: CLAUDE.md rule 13).
-Note: `build/copycat/naruto-1000y-p4-s2/review/master_sheets/` show the PRE-fix master (regenerate with `scratchpad/master_sheets.py`
-if a new full review is wanted); the QA contact sheet and the review copy are current.
+Nothing in flight.  Segment 3 starts when the owner sends its approved script: new project with `"timebase": "shot"` and
+`"camera_profile": "living"` in cfg_base `_config`, preflight, voice, picture, `produce run`, QA, `encode_bench --full --deliver`.
+p4-s1 (released) shows `render` stale only because renderer code changed (segment keys): intended; do not rebuild it
+(`produce run` refuses; the master is accepted).  `review/master_sheets/` for S2 show the pre-fix master.
 
 ## Progress log
 - Opus continuation started: independent full-storyboard visual review of S2, then the open engine items, then docs.
@@ -80,3 +74,5 @@ if a new full review is wanted); the QA contact sheet and the review copy are cu
 - DONE: delivery encode of the new master (`benchmarks/delivery_encode_p4s2_fixpass.json`): 858 s wall, 896 kb/s video + 132.5 kb/s
   audio, SSIM 0.9924, PSNR 47.0 dB; review copy sent to the owner (replaces the earlier one).  `produce clean` reclaimed 45.7 MiB
   (superseded segments + old logs); `produce verify`: 266/266 segments valid.  ~0.6 GB free.
+- DONE (owner's go): voice gate changed (d7e414e, 744 tests), S2 QA OVERALL PASS (188dd88), `p4-s1` adopted after the code changes,
+  `releases/copycat/naruto-1000y-p4-s2/segment2_1080p.mp4` delivered (997 s encode, 121.1 MiB, SSIM 0.9924) and sent; ~1.1 GB free.
