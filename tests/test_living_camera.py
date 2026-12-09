@@ -38,14 +38,16 @@ def shots():
             dict(id="s3", type="still", camera="impact_punch_zoom", start=12.0, end=20.0),
             dict(id="s4", type="duo", camera="slow_push_in", start=20.0, end=28.0),
             dict(id="s5", type="still", camera="drift_up", start=28.0, end=34.0),
-            dict(id="s6", type="still", camera="slow_pull_out", start=34.0, end=41.0, cam_profile="none")]
+            dict(id="s6", type="still", camera="slow_pull_out", start=34.0, end=41.0, cam_profile="none"),
+            dict(id="s7", type="still", camera="slow_pull_out", start=41.0, end=49.3, asset_id="sc_0302"),
+            dict(id="s8", type="still", camera="parallax", start=49.3, end=57.0, asset_id="nr_0001")]
 
 
 def test_mapper_marks_only_long_still_holds_when_switched_on():
     sh = shots()
     assert M.living_profile(sh, {}) == 0 and all("cam_profile" not in s for s in sh[:5])
     assert M.living_profile(sh, {"camera_profile": "living"}) == 1
-    assert [s.get("cam_profile") for s in sh] == ["living", None, None, None, None, "none"]   # 6.0 s is not "exceeding six"
+    assert [s.get("cam_profile") for s in sh] == ["living", None, None, None, None, "none", None, None]   # 6.0 s is not "exceeding six"
     sh = shots()
     assert M.living_profile(sh, {"camera_profile": "living", "camera_profile_min_s": 4.0}) == 3
 

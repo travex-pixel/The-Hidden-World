@@ -1384,14 +1384,15 @@ def build_shots(slots, assign, by_id, overrides, bgs=None, wlmap=None, seed="gri
 def living_profile(shots, cfg) -> int:
     """`_config.camera_profile: "living"` (opt-in, CREATIVE_REVIEW.md item 3): every still shot longer than
     `_config.camera_profile_min_s` (default 6 s) that has a camera move and no profile of its own gets `cam_profile: "living"`.
+    Scene composites (`sc_` assets) and parallax shots render through scene.py with their own camera and are left alone.
     Without the switch nothing is written.  -> number of shots marked."""
     if cfg.get("camera_profile") != "living":
         return 0
     lim = float(cfg.get("camera_profile_min_s", 6.0))
     n = 0
     for s in shots:
-        if s.get("type") == "still" and s.get("camera") != "impact_punch_zoom" and "cam_profile" not in s \
-                and float(s["end"]) - float(s["start"]) > lim:
+        if s.get("type") == "still" and s.get("camera") not in ("impact_punch_zoom", "parallax") and "cam_profile" not in s \
+                and not str(s.get("asset_id") or "").startswith("sc_") and float(s["end"]) - float(s["start"]) > lim:
             s["cam_profile"] = "living"
             n += 1
     return n
