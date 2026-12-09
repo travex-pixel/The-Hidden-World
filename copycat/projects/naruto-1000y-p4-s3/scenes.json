@@ -1,0 +1,504 @@
+{
+ "_note": "naruto-1000y-p4-s3: scene-builder shots (copycat/scene.py), ids sc_0340-sc_0359. Every scene is an edit of real frames.",
+ "scenes": [
+  {
+   "id": "sc_0340",
+   "name": "a05_kurama_naruto_seal",
+   "note": "A05 memory anchor: the real Kurama profile nr_2378 (mirrored so he faces right) in the seal chamber and the real teen Naruto face nr_2794 (unaltered, not mirrored) facing him, cool seal-space light",
+   "subjects": [
+    "kurama",
+    "naruto"
+   ],
+   "mood": [
+    "emotional",
+    "quiet"
+   ],
+   "time": "night",
+   "location": "seal_mindscape",
+   "shotType": "closeup",
+   "bg": {
+    "asset": "nr_2378",
+    "crop": [
+     0,
+     0,
+     0.66,
+     1
+    ],
+    "flip": true,
+    "z": 8,
+    "blur": 0.8,
+    "focus": [
+     0.42,
+     0.46
+    ],
+    "zoom": 1.0,
+    "grade": {
+     "exp": -0.35,
+     "sat": 0.85,
+     "tint": [
+      0.92,
+      0.95,
+      1.08
+     ]
+    }
+   },
+   "layers": [
+    {
+     "asset": "nr_2794",
+     "matte": {
+      "method": "isnet",
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true,
+      "cut": [
+       [
+        [
+         0.32,
+         0.55
+        ],
+        [
+         0.38,
+         0.59
+        ],
+        [
+         0.44,
+         0.676
+        ],
+        [
+         0.484,
+         0.69
+        ],
+        [
+         0.498,
+         0.73
+        ],
+        [
+         0.515,
+         0.772
+        ],
+        [
+         0.45,
+         0.784
+        ],
+        [
+         0.4,
+         0.798
+        ],
+        [
+         0.32,
+         0.798
+        ]
+       ]
+      ],
+      "feather": 1.2,
+      "add": [
+       [
+        [
+         0.9,
+         0.0
+        ],
+        [
+         1.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.66
+        ],
+        [
+         0.9,
+         0.66
+        ]
+       ]
+      ]
+     },
+     "x": 0.8,
+     "y": 0.775,
+     "h": 0.78,
+     "anchor": [
+      0.6,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.2,
+      "exp": -0.05
+     },
+     "rim": {
+      "k": 0.7,
+      "width": 4,
+      "color": [
+       0.6,
+       0.8,
+       1.0
+      ]
+     },
+     "wrap": 0.3
+    },
+    {
+     "type": "plate",
+     "asset": "nr_2236",
+     "crop": [
+      0,
+      0.75,
+      0.3,
+      1
+     ],
+     "top": 0.63,
+     "fade": [
+      0,
+      0.13
+     ],
+     "z": 0.8,
+     "blur": 2.0,
+     "grade": {
+      "exp": -1.0,
+      "sat": 0.6,
+      "tint": [
+       0.8,
+       0.88,
+       1.05
+      ]
+     }
+    }
+   ],
+   "light": {
+    "dir": [
+     1,
+     -0.3
+    ],
+    "color": [
+     0.65,
+     0.82,
+     1.0
+    ],
+    "k": 0.6
+   },
+   "atmosphere": {
+    "dust": {
+     "count": 18
+    }
+   },
+   "grade": {
+    "preset": "night",
+    "k": 0.25,
+    "tint": [
+     0.95,
+     0.98,
+     1.06
+    ]
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.5
+   },
+   "still_t": 0.5
+  },
+  {
+   "id": "sc_0341",
+   "name": "a06_overlapping_homes",
+   "note": "A06 overlapping remembered homes: the real teen Naruto face nr_2794 (unaltered focal portrait) before warm evening light (real nr_1870, blurred), faint echoes of the real Sage Mode face nr_3023 behind him, a cold seal-blue rim at the far edge",
+   "subjects": [
+    "naruto"
+   ],
+   "mood": [
+    "emotional",
+    "quiet"
+   ],
+   "time": "dusk",
+   "location": "neutral_portrait",
+   "shotType": "closeup",
+   "bg": {
+    "asset": "nr_1870",
+    "z": 10,
+    "blur": 6.0,
+    "focus": [
+     0.45,
+     0.4
+    ],
+    "zoom": 1.1,
+    "grade": {
+     "exp": -0.2,
+     "tint": [
+      1.05,
+      0.88,
+      0.7
+     ]
+    }
+   },
+   "layers": [
+    {
+     "type": "plate",
+     "asset": "nr_3023",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.1,
+       0.0,
+       0.9,
+       1.0
+      ],
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "z": 4,
+     "blur": 2.5,
+     "focus": [
+      0.5,
+      0.4
+     ],
+     "zoom": 1.0,
+     "offset": [
+      -0.32,
+      0.0
+     ],
+     "fade": [
+      -6.0,
+      20.0
+     ],
+     "grade": {
+      "sat": 0.4,
+      "exp": 0.1,
+      "tint": [
+       1.0,
+       0.92,
+       0.8
+      ]
+     }
+    },
+    {
+     "type": "plate",
+     "asset": "nr_3023",
+     "matte": {
+      "method": "isnet",
+      "box": [
+       0.1,
+       0.0,
+       0.9,
+       1.0
+      ],
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true
+     },
+     "z": 5,
+     "blur": 3.5,
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "zoom": 1.7,
+     "offset": [
+      -0.1,
+      -0.05
+     ],
+     "fade": [
+      -8.0,
+      20.0
+     ],
+     "grade": {
+      "sat": 0.3,
+      "exp": 0.0,
+      "tint": [
+       0.85,
+       0.92,
+       1.05
+      ]
+     }
+    },
+    {
+     "asset": "nr_2794",
+     "matte": {
+      "method": "isnet",
+      "lo": 0.25,
+      "hi": 0.7,
+      "largest": true,
+      "cut": [
+       [
+        [
+         0.32,
+         0.55
+        ],
+        [
+         0.38,
+         0.59
+        ],
+        [
+         0.44,
+         0.676
+        ],
+        [
+         0.484,
+         0.69
+        ],
+        [
+         0.498,
+         0.73
+        ],
+        [
+         0.515,
+         0.772
+        ],
+        [
+         0.45,
+         0.784
+        ],
+        [
+         0.4,
+         0.798
+        ],
+        [
+         0.32,
+         0.798
+        ]
+       ]
+      ],
+      "feather": 1.2,
+      "add": [
+       [
+        [
+         0.9,
+         0.0
+        ],
+        [
+         1.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.66
+        ],
+        [
+         0.9,
+         0.66
+        ]
+       ]
+      ]
+     },
+     "x": 0.75,
+     "y": 0.775,
+     "h": 0.78,
+     "anchor": [
+      0.6,
+      1.0
+     ],
+     "z": 1.0,
+     "grade": {
+      "match": 0.1
+     },
+     "rim": {
+      "k": 0.75,
+      "width": 5,
+      "color": [
+       0.55,
+       0.75,
+       1.0
+      ]
+     },
+     "wrap": 0.35
+    },
+    {
+     "type": "plate",
+     "asset": "nr_1870",
+     "crop": [
+      0.2,
+      0.2,
+      0.8,
+      0.8
+     ],
+     "top": 0.63,
+     "fade": [
+      0,
+      0.13
+     ],
+     "z": 0.8,
+     "blur": 10.0,
+     "grade": {
+      "exp": -1.7,
+      "sat": 0.7,
+      "tint": [
+       1.0,
+       0.85,
+       0.75
+      ]
+     }
+    },
+    {
+     "type": "plate",
+     "asset": "nr_2381",
+     "matte": {
+      "method": "full",
+      "box": [
+       0.86,
+       0.0,
+       1.0,
+       1.0
+      ],
+      "feather": 70
+     },
+     "z": 0.9,
+     "blur": 3.0,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "grade": {
+      "exp": -0.6,
+      "sat": 0.2,
+      "tint": [
+       0.55,
+       0.75,
+       1.25
+      ]
+     }
+    }
+   ],
+   "light": {
+    "dir": [
+     1,
+     -0.2
+    ],
+    "color": [
+     0.55,
+     0.75,
+     1.0
+    ],
+    "k": 0.7
+   },
+   "atmosphere": {
+    "rays": {
+     "at": [
+      0.3,
+      0.2
+     ],
+     "z": 6,
+     "k": 0.3,
+     "count": 9,
+     "spread": [
+      -40,
+      40
+     ],
+     "sweep": 0.5,
+     "color": [
+      1.0,
+      0.82,
+      0.55
+     ]
+    },
+    "dust": {
+     "count": 20
+    }
+   },
+   "grade": {
+    "preset": "dusk",
+    "k": 0.3
+   },
+   "camera": {
+    "move": "push_in",
+    "amp": 0.45
+   },
+   "still_t": 0.5
+  }
+ ]
+}
