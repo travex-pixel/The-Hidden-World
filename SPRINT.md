@@ -16,7 +16,7 @@ Records: `benchmarks/*.json` (raw numbers), `docs/ENGINE_DECISIONS.md` (decision
 | 6 | Preflight validator + waivers + state handover | done: p4-s1 and the Part 3 film PASS (3 waived, all on released segments) |
 | 7 | Creative review, original-IP separation, rights notes | done as documents (`docs/CREATIVE_REVIEW.md`, `docs/ORIGINAL_IP.md`); nothing in the look was changed |
 | 8 | Before/after on a full segment, independent reviews, fixes | done: results below; three reviews, fixes in; 730 tests pass |
-| 9 | Production on the new engine: Part 4 segment 2 (shot timebase) | rendered 979 s at 35.1 fps (`benchmarks/p4s2_production.json`); four engine fixes from it in (744 tests); picture fix pass from a full-master review under way |
+| 9 | Production on the new engine: Part 4 segment 2 (shot timebase) | rendered 979 s at 35.1 fps (`benchmarks/p4s2_production.json`); four engine fixes from it in (744 tests); a full-master review led to a 46-shot picture fix pass, re-rendered incrementally (19 % of frames, 6m51s render+mux+QA) |
 
 ## Results (step 8) — measured on this container, project `naruto-1000y-p4-s1`
 Final settings throughout: 1920x1080, 30 fps, x264 `-preset faster -crf 20`, grain on, 4 workers. 31,584 frames, 264 shots,
