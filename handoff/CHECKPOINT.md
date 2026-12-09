@@ -76,3 +76,12 @@ p4-s1 (released) shows `render` stale only because renderer code changed (segmen
   (superseded segments + old logs); `produce verify`: 266/266 segments valid.  ~0.6 GB free.
 - DONE (owner's go): voice gate changed (d7e414e, 744 tests), S2 QA OVERALL PASS (188dd88), `p4-s1` adopted after the code changes,
   `releases/copycat/naruto-1000y-p4-s2/segment2_1080p.mp4` delivered (997 s encode, 121.1 MiB, SSIM 0.9924) and sent; ~1.1 GB free.
+
+## Segment 3 (started 2026-12-09)
+- Owner sent approved script rev 2 (213 beats, 2,761 words, chapters IX-XII, ticks 582,200 / 615,800 / 650,800 / 689,800 / 733,000 /
+  775,000 = the bible's table).  Project `naruto-1000y-p4-s3` from S2's scaffolding: `timebase: shot`, `camera_profile: living`, counter
+  start 550,000.  Preflight PASS errors=0 with 227 explicit waivers (210 PAUSE_CLASS: engine uses pause_class on all 213 beats;
+  SEGMENT_TARGET: 31 reveal pauses vs 24; 16 VISUAL_SPEAKER voice-overs, reasons per beat).
+- Disk (owner approved "Both"): deleted p4-s1's render cache (invalid after the renderer change) and ran `produce clean
+  naruto-1000y-p4-s2 --accepted` (812 MiB): ~3.0 GB free.  An S2 revision now needs a full render (~14 min) and an offline re-mix.
+- RUNNING: voicing (`build/copycat/vnext/logs/s3_audio.log`); Opus picture editor with brief `scratchpad/p4s3_editor_brief.txt`.
