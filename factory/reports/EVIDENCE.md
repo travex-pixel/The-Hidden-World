@@ -1,0 +1,12 @@
+# Released baseline
+
+Commands ran with the project Python environment on production base fad8a70. The target in each row was naruto-1000y-p4-s3.
+
+| Command | Exit | Observation |
+|---|---:|---|
+| python -m copycat.preflight TARGET --stage script --json | 0 | 0 active errors, 0 warnings, 227 existing waivers |
+| python -m copycat.handover check TARGET | 0 | 0 errors, warnings or skipped checks |
+| python -m copycat.preflight TARGET --json | 1 | 142 missing asset files, 5 skipped checks, 227 existing waivers |
+| python -m copycat.produce status TARGET | 1 | 142 vault images missing |
+
+The full baseline cannot yet establish a green picture stage. The image host returned HTTP 403 at the environment proxy. No new production package has passed acceptance. Provider spend so far is $0.
