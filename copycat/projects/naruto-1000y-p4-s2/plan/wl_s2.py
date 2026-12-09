@@ -30,12 +30,14 @@ nr_0445 nr_1589 nr_0560 nr_2203
 nr_0679 nr_0685 nr_1182 nr_0823 nr_0749 nr_0797 nr_0696 nr_1707 nr_0669 nr_0813 nr_1515 nr_1430 nr_0714 nr_0637 nr_0602
 nr_0635 nr_0706 nr_0692 nr_0921 nr_1087 nr_0678 nr_3098 nr_0634 nr_0636 nr_2286 nr_0590 nr_0711 nr_0681 nr_1009 nr_0597
 nr_0903 nr_0658 nr_0583
+nr_0925
 """
 REUSE_OLD = {   # frame: project whose label is copied
     "nr_0600": "naruto-1000y-p2-s4", "nr_0892": "naruto-1000y-p2-s2", "nr_0034": "naruto-1000y-p2-s4",
     "nr_2919": "naruto-1000y-p3-s1", "nr_2381": "naruto-1000y-p2-s1", "nr_0991": "naruto-1000y-p2-s1",
     "nr_2539": "naruto-1000y-p2-s3", "nr_2543": "naruto-1000y-p2-s3", "nr_2666": "naruto-1000y-p2-s4",
     "nr_0638": "naruto-1000y-p2-s1", "nr_1082": "naruto-1000y-s1",
+    "nr_1029": "naruto-1000y-p2-s4",                         # fix pass: whole-face Sakura in tears, dark (b009, b159)
 }
 T = """
 nr_2529|neutral_portrait|night|naruto|determined|closeup|Six Paths Sage Mode Naruto: orange eyes, cross pupils, war grey
@@ -49,6 +51,7 @@ nr_1159|parents_flashback|day|kushina|gentle|closeup|young Kushina in the Leaf f
 nr_2377|parents_flashback|day|minato,kushina,kakashi,obito,rin|gentle|wide|Team Minato rests in the forest over Kushina's cooking
 nr_0322|parents_flashback|day|minato,kakashi,obito,rin|grin|medium|Team Minato's official photo (memory)
 nr_2730|ichiraku|interior|naruto|calm|closeup|teen Naruto's hand with chopsticks over a ramen bowl at Ichiraku (crop LEFT-LOW to the bowl and hand; Sakura out of frame)
+nr_2854|forest|dusk|naruto,kakashi|gentle|closeup|teen Naruto's soft knowing smile, warm dusk; Kakashi beside him at LEFT (crop tight RIGHT to Naruto, zoom >= 2; a duo side panel at x 0.64 shows Naruto alone)
 """
 out = {"_note": "naruto-1000y-p4-s2: hand-verified frames (picture editor pass, plan/wl_s2.py); labels per copycat/whitelist.py"}
 for k in REUSE.split():
@@ -71,7 +74,8 @@ for line in T.strip().splitlines():
 # notes for this segment's purpose (labels unchanged otherwise)
 NOTE = {
     "nr_0892": "child Naruto alone on the academy swing (memory: 'when he was small')",
-    "nr_0034": "the ramen stand at sunset, tiny figures",
+    "nr_0034": "Ichiraku Ramen from the street at sunset (Part 1, low-res): tiny child Naruto and Iruka at the counter, bottom left, "
+               "backs turned; the upper half is only empty rooftops and a tower (no person, no house interior)",
     "nr_2919": "teen Naruto grinning at Ichiraku (crop RIGHT to Naruto; low-res)",
     "nr_0600": "two teen Narutos form a Rasengan (crop LEFT to the two; Sakura at right)",
     "nr_2539": "Fukasaku's kick knocks teen Naruto back (sage training)",
@@ -79,5 +83,6 @@ NOTE = {
 }
 for k, n in NOTE.items():
     out[k]["note"] = n
+out["nr_0034"].update(who=["naruto", "iruka"], expression="neutral")   # fix pass: the old label said no one / gentle
 json.dump(out, open(P / "whitelist.json", "w"), indent=1)
 print(len(out) - 1, "frames")

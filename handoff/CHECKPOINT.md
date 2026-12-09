@@ -62,3 +62,9 @@ See the "Progress log" below; the last line is the next action.
   `produce run naruto-1000y-p4-s2` (incremental render + mux + QA; expect only the voice gate to fail), LOOK at the frames, run
   `produce clean naruto-1000y-p4-s2 --dry-run` then clean, re-run the delivery encode benchmark on the new master, commit, push and report.
 
+- DONE: fix pass mapped (sticky; 46 of 252 shots changed, timing/captions/counter identical; `scratchpad/s2_editdiff.py` checks this
+  against `scratchpad/s2_edit_before.json`).  Lead review of every changed shot at 960x540 with the caption band drawn: two editor
+  choices corrected: s007 kept its approved nr_0597 (the editor's nr_0637 shows Kushina pregnant; b053/b197 use it on purpose:
+  "waiting for me", "a day before I was born"), s209 -> nr_2444 (Naruto above the Leaf, "favourite place"; nr_1183's label needs an
+  eyes crop for its later collar).  Preflight PASS errors=0.
+- RUNNING: `produce run naruto-1000y-p4-s2` (47 segments / 5580 frames), log `build/copycat/vnext/logs/s2_render_3.log`.
