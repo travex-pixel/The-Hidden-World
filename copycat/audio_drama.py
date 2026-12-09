@@ -7,7 +7,7 @@ Reads copycat/projects/<id>/script.json (CONTRACT §1) and writes, under build/c
   dialogue.wav music.wav sfx.wav (stems, pre-master, same length)   loudness.json (measurements)
 """
 from __future__ import annotations
-import argparse, hashlib, json, re, subprocess, sys, time
+import argparse, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 import numpy as np
 from scipy import ndimage
@@ -722,7 +722,10 @@ def main(argv=None):
     ap.add_argument("--out", help="output directory (default build/copycat/<id>/audio)")
     ap.add_argument("--cast", help="voicecast.json path (Piper engine)")
     ap.add_argument("--engine", choices=["fish", "piper"], help="default: fish when FISH_API_KEY is set, else piper")
+    ap.add_argument("--fish-offline", action="store_true", help="cache only: a Fish clip that is not cached raises instead of calling the API (COPYCAT_FISH_OFFLINE=1)")
     a = ap.parse_args(argv)
+    if a.fish_offline:
+        os.environ["COPYCAT_FISH_OFFLINE"] = "1"
     res = run(a.project, a.script, a.only_chapter, not a.no_cache, a.out, a.cast, engine=a.engine)
     print(json.dumps({k: v for k, v in res.items() if k != "loudnorm"}, indent=1))
     ok = all(res[k] for k in ("pass_integrated", "pass_true_peak", "pass_lra", "pass_silence"))
