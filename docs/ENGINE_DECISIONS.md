@@ -74,3 +74,28 @@ segment with its predecessor. The next writer reads ~4 KB per segment instead of
 | Memory-efficient transfer, backpressure | no change | the pipe costs ~4 ms of ~185 ms per frame; ffmpeg applies backpressure by blocking the write |
 | Process start-up | no change | ~1 s per worker per render; negligible against a 25-minute render, and single-shot edits render in ~20 s |
 | GPU / alternative renderer | no | no GPU in the environment; x264 would remain the floor |
+
+## D11. Everything landed in tier 1; tier 2 was not used
+Every fast path (badge, captions, effects, duo, crowd, cards) reproduces the reference frames bit for bit: 567 of 567 golden
+frames at tolerance 0, and the full-segment `picture.mp4` is byte-identical to the baseline's. No effect needed the "within one
+level" tier, so no visual sign-off is owed for the speed-ups. Each fast path keeps its reference implementation
+(`_apply_ref`, `_frame_ref`, `_flash_forward_ref`, `COPYCAT_NO_OVERLAY_CACHE=1`, `COPYCAT_CROWD_REFERENCE=1`) for rollback and
+for future regression checks.
+
+## D12. Released projects are adopted, never rebuilt implicitly
+Found by the reliability review: a project with a release master and no pipeline state looked "all stale" to the scheduler,
+and `produce run` would have rebuilt and replaced an accepted file. Now `run` refuses until `produce adopt <p>` records the
+release; mux, join and encode write to a temporary file and rename only after verification; `clean` deletes nothing when the
+manifest is missing. Deliverables are replaced only by a finished, verified file.
+
+## D13. Sticky mapping is keyed by script content, not position
+Found by the regression review: in shot timebase the mapper keeps unchanged slots across a re-map, and the first version
+kept a slot whose beat text had changed. A kept slot must now match on `script_sig` (a hash of the beat's text, speaker, visuals, camera and
+emotion, the beats it covers, and an insert's own spec) and carries no inherited `transition_in` or `vfx`. The same review closed a hole in the first shot's badge key and replaced an identity-keyed glow
+memo with a value key.
+
+## D14. Creative changes are recommendations until the owner picks one
+The creative review lists reusable improvements (`docs/CREATIVE_REVIEW.md`). None was applied: each one changes the accepted
+look, and the brief keeps visual quality fixed unless an alternative is authorised. They are specified so that each can go in
+as an opt-in with a preview.
+

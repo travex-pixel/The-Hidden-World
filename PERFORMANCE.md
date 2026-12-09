@@ -3,6 +3,11 @@
 Status: optimised pipeline is the default on branch `ccr-4fceea34-lz5gl2`. Benchmarks below are MEASURED in one Claude Code
 cloud container (4 vCPU, 15 GiB RAM, no GPU, ffmpeg 6.1 / libx264) unless marked *estimate*.
 
+> **Update (V-Next sprint, 2026-12):** the numbers below are Overdrive's, measured on p3-s1 in another container. `SPRINT.md`
+> has the re-measurement on p4-s1 and the further gains (cold render 1,496 s -> 951 s, byte-identical picture; shot timebase for
+> dialogue edits; scheduler, preflight, handover). The profile statement "x264 is about half the CPU" held for one still shot
+> only; on the programme mix frame maths was the larger share until V-Next, and x264 is the larger share now.
+
 ## Benchmarks (measured)
 Segment `naruto-1000y-p3-s1`: 1,055.9 s of video, 31,677 frames at 1920x1080 / 30 fps, 263 shots (272 farm segments), x264 crf 20
 (production settings). Same container for every row: 4 vCPU, 15 GiB, no GPU. "Before" = the previous driver exactly as production
