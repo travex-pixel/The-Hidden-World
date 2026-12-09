@@ -1,0 +1,39 @@
+{
+ "waivers": [
+  {
+   "code": "PAUSE_CLASS",
+   "where": "*",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Approved script rev 2, left byte-identical. The audio engine takes every pause from pause_class (Naruto profile ranges: banter 110-150, turn 160-210, reveal 400-520 ms, picked per beat id) and ignores pause_after_ms whenever pause_class is set, which it is on all 215 beats; the mismatched pause_after_ms numbers (240/400/650/700) change nothing that is heard or seen. Writer: align them to 190/300/650 in a future revision."
+  },
+  {
+   "code": "SEGMENT_TARGET",
+   "where": "*",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Approved script rev 2: 30 punch zooms and 35 reveal pauses against the script's own targets of 24 each (segment 1 used 22 and 23). Kept as written: the owner approved this revision and asked for no story or creative changes. Reported for the writer; the picture keeps every camera the script names."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b002",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's whispered line plays over the outside of his apartment (voice-over on the place he is talking about). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b040",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's question plays over the lit doorway of the dream home (voice-over). Kept as approved."
+  },
+  {
+   "code": "VISUAL_SPEAKER",
+   "where": "b053",
+   "by": "lead engineer",
+   "date": "2026-12-09",
+   "reason": "Written intent: the clone's line about having someone waiting plays over the parents he is talking about (voice-over). Kept as approved."
+  }
+ ]
+}
