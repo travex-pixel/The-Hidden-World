@@ -16,6 +16,7 @@ Records: `benchmarks/*.json` (raw numbers), `docs/ENGINE_DECISIONS.md` (decision
 | 6 | Preflight validator + waivers + state handover | done: p4-s1 and the Part 3 film PASS (3 waived, all on released segments) |
 | 7 | Creative review, original-IP separation, rights notes | done as documents (`docs/CREATIVE_REVIEW.md`, `docs/ORIGINAL_IP.md`); nothing in the look was changed |
 | 8 | Before/after on a full segment, independent reviews, fixes | done: results below; three reviews, fixes in; 730 tests pass |
+| 9 | Production on the new engine: Part 4 segment 2 (shot timebase) | rendered 979 s at 35.1 fps (`benchmarks/p4s2_production.json`); four engine fixes from it in (744 tests); picture fix pass from a full-master review under way |
 
 ## Results (step 8) — measured on this container, project `naruto-1000y-p4-s1`
 Final settings throughout: 1920x1080, 30 fps, x264 `-preset faster -crf 20`, grain on, 4 workers. 31,584 frames, 264 shots,
@@ -180,8 +181,12 @@ own timebase (step 4).
 1. Where the sprint goes: decided, on production (see the top of this file).
 2. Caption colours: every accepted master uses the legacy caption palette, not the speaker colours CONTRACT section 31
    describes. Unchanged here; a creative decision.
-3. Creative recommendations (`docs/CREATIVE_REVIEW.md`): none was applied, because each changes the look. The first to try is
-   the "living" camera profile on holds longer than six seconds; say the word and it goes in as an opt-in with a preview.
+3. Creative recommendations (`docs/CREATIVE_REVIEW.md`): none was applied to a master, because each changes the look. The
+   "living" camera on holds longer than six seconds now exists as an opt-in (`_config.camera_profile: "living"`) with A/B previews
+   (`python -m copycat.living_ab <p>`; p4-s1 and p4-s2 under `build/copycat/<p>/review/living_ab/`). Switching it on is the owner's call.
 4. Rights (`docs/ORIGINAL_IP.md`): the engine is general, the current projects use third-party characters and stills. That is
    the owner's risk to judge, not something the sprint settled.
-5. Delivery-encode economics were not measured.
+5. Delivery encode: measured on p4-s2 (`benchmarks/delivery_encode_p4s2.json`, `python -m copycat.encode_bench`).
+6. Segment 2 QA gate: p4-s2's cast resolves to 7 distinct Fish voices (CLONE shares Naruto's voice, as the script intends) and
+   qa_verify requires 8, so the master fails only that gate. Relaxing the gate, or recasting CLONE, is the owner's decision;
+   preflight now warns about this at script time (`CAST_FEWER_VOICES_THAN_QA`).
