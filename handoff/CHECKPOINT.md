@@ -104,3 +104,9 @@ p4-s1 (released) shows `render` stale only because renderer code changed (segmen
   dropped nr_1245 from the whitelist) + s164 cam_amp 1.0 (0.5 still froze after x264).  QA PASS.  segment3_1080p.mp4 124.5 MiB, PSNR 46.65,
   SSIM 0.992 (benchmarks/delivery_encode_p4s3.json).  Handover curated (HANDOVER PASS).  S1 and S2 re-adopted (code-only staleness from the
   timebase_switch fix + vault scenes).  Disk after: see `df`; S3 render cache can be gc'd once the owner accepts S3 (rule 9).
+
+- DONE 2026-12-09: Part 4 episodes 1 and 2 packaging completed. New thumbnails by `python -m copycat.thumbnail_1000000y --seg 1|2`
+  (S1: A 1,000,000 lead + C "18 SECONDS"; S2: B "DON'T WAKE UP" lead, from nr_0255 doorway + nr_2794 + nr_3163, + A). The Segment 3
+  output was rebuilt byte-identical. youtube_metadata.json thumbnail notes updated. Upload kits (one-file MP4 save, sha-checked):
+  Ep1 https://claude.ai/artifact/M9vUCyqyLe4UC9hqdc835U, Ep2 https://claude.ai/artifact/S1J1EqhHf6CY2biRCKeDBz,
+  Ep3 https://claude.ai/artifact/G993HZ1f5sma2sw7YdrezW.
