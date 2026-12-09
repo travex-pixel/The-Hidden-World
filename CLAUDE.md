@@ -57,7 +57,8 @@ segments). Do not pass `--workers 2` out of habit: the default `auto` already sh
 13. **New segments use the shot timebase.** Put `"timebase": "shot"` in `_config` of `plan/cfg_base.json` BEFORE voicing a new
     segment (CONTRACT section 34): the audio engine then snaps beats to frames and a one-line dialogue change re-renders only the
     shots under that line (~0.4-4 % of frames) instead of everything after it. Never switch a released segment: its picture
-    would change (seeds) and it would need one full render.
+    would change (seeds) and it would need one full render. Also put `"camera_profile": "living"` in the same `_config` (owner's
+    decision, 2026-12-09: the subtle living camera on still holds over 6 s, CONTRACT section 35); never add it to a released segment.
 14. **Validators report, they never rewrite.** `preflight` errors are fixed by the writer or editor, or waived explicitly in
     `preflight_waivers.json` with a reason. Do not edit a script to silence a check.
 15. **Renderer changes must stay pixel-exact.** Before committing a change to any renderer module, run `python -m copycat.bench

@@ -183,10 +183,10 @@ own timebase (step 4).
    describes. Unchanged here; a creative decision.
 3. Creative recommendations (`docs/CREATIVE_REVIEW.md`): none was applied to a master, because each changes the look. The
    "living" camera on holds longer than six seconds now exists as an opt-in (`_config.camera_profile: "living"`) with A/B previews
-   (`python -m copycat.living_ab <p>`; p4-s1 and p4-s2 under `build/copycat/<p>/review/living_ab/`). Switching it on is the owner's call.
+   (`python -m copycat.living_ab <p>`; p4-s1 and p4-s2 under `build/copycat/<p>/review/living_ab/`). The owner chose it for new segments from Part 4 segment 3 (CLAUDE.md rule 13); released segments are unchanged.
 4. Rights (`docs/ORIGINAL_IP.md`): the engine is general, the current projects use third-party characters and stills. That is
    the owner's risk to judge, not something the sprint settled.
 5. Delivery encode: measured on p4-s2 (`benchmarks/delivery_encode_p4s2.json`, `python -m copycat.encode_bench`).
-6. Segment 2 QA gate: p4-s2's cast resolves to 7 distinct Fish voices (CLONE shares Naruto's voice, as the script intends) and
-   qa_verify requires 8, so the master fails only that gate. Relaxing the gate, or recasting CLONE, is the owner's decision;
-   preflight now warns about this at script time (`CAST_FEWER_VOICES_THAN_QA`).
+6. Segment 2 QA gate (decided by the owner): the cast gate now asks for min(8, distinct cast voices of the speaking roles), every
+   role on its cast voice and no fallback voice, so p4-s2 (CLONE in Naruto's voice: 7 voices) passes; preflight notes shared voices
+   as info (`CAST_SHARED_VOICES`).

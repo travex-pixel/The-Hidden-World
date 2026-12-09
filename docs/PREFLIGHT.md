@@ -27,7 +27,7 @@ A check whose input does not exist yet (no `timing.json`, no `edit.json`, no bri
 | script | `CHAPTER_ID_DUP` `BEAT_ID_DUP` `BEAT_ID_INVALID` | error | ids not unique / not `bNNN` |
 | script | `BEAT_ID_ORDER` `BEAT_ID_GAP` | warning | ids not increasing / holes in b001.. (harmless to the build; two shipped Part 3 scripts have them) |
 | script | `SPEAKER_NOT_IN_CAST` `SPEAKER_NO_COLOUR` `SPEAKER_NO_VOICE` | error | speaker not in the script `cast`, without a `speaker_colours` entry, or without a **pinned** voice in `config/<franchise>-cast.json` |
-| script | `CAST_FEWER_VOICES_THAN_QA` | warning | the speakers resolve to fewer distinct Fish voices than qa_verify's hard gate (8): the master will fail QA |
+| script | `CAST_SHARED_VOICES` | info | two or more speakers resolve to one Fish voice (e.g. CLONE in NARUTO's voice); fine when intended |
 | script | `LINE_LENGTH` `TTS_PUNCTUATION` `TEXT_EMPTY` `TEXT_DIGITS` `NARRATOR_ATTRIBUTION` | error | `script_tools` text rules (narrator minimum, 260 max, no `; : ( ) [ ] dash ellipsis`, no digits, no "said") |
 | script | `CAMERA_REPEAT` `CAMERA_VALUE` `VFX_VALUE` `SFX_VALUE` `PAUSE_CLASS` `PAUSE_RANGE` `DIRECTION_FORMAT` `VISUAL_VALUE` `VISUAL_SPEAKER` `VISUALS_COUNT` `MUSIC_CUE` `MUSIC_HIT_VALUE` `STAMP` `STAMP_COUNT` `CAST_REQUIRED` | error | `script_tools` value sets and shape (the value is quoted, the valid set is in the fix) |
 | script | `REVISION_MARKER` | error | `revision` must be 2 for `script_tools` (PROMPT.md Stage 3 says 1: the engine wins) |
@@ -86,9 +86,9 @@ a person adds them, with the measured value against the limit in the reason.
 ## Voices
 `SPEAKER_NO_VOICE` (error) only when the audio engine cannot voice the speaker at all (`voicecast.resolve_role`: no cast entry with a voice id, no role fallback
 such as CLONE -> NARUTO, no DEFAULT). A resolvable but unpinned voice is `SPEAKER_VOICE_UNPINNED` (warning): it can change between runs.
-`CAST_FEWER_VOICES_THAN_QA` (warning, script stage): the speakers resolve to fewer distinct Fish voices than `qa_verify`'s hard gate
-"distinct Fish voices >= 8" (`preflight.QA_MIN_VOICES`, kept equal by a test), so the finished master will fail QA. Raised before voicing;
-the remedy (a cast change, or accepting the segment with that QA failure) is the writer's or owner's call.
+`CAST_SHARED_VOICES` (info, script stage): two or more speakers resolve to the same Fish voice in the cast config. `qa_verify`'s
+cast gate asks for min(8, distinct cast voices of the speaking roles), every role on its cast voice and no fallback voice, so a share
+the cast config makes on purpose (Part 4's CLONE speaks in Naruto's voice) passes QA. Reported so an unintended share is seen before voicing.
 
 ## Dead speakers (decision)
 A speaker under `story.dead` may speak only in beats carrying a truthy `flashback`, `dream` or `flash_forward` key, or when `story.dead_may_speak` names them with a reason (then `info`).

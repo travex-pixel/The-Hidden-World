@@ -310,15 +310,48 @@ def edge_luma(path, t):
 
 
 # ------------------------------------------------------------------ audio cast (Fish Audio)
+QA_MAX_VOICES = 8          # the cast gate asks for min(QA_MAX_VOICES, distinct cast voices of the roles that speak)
+
+
+def cast_expectation(pid, roles) -> dict:
+    """role -> the Fish voice id the franchise cast config gives it (resolved as the audio engine does: CHILD roles, the
+    franchise role fallback, DEFAULT); {} when the cast config cannot be read."""
+    from . import audio_profile as AP, voicecast as VC
+    try:
+        fr = franchise_mod.load(franchise_mod.id_for_project(pid))
+        cast = json.loads((ROOT / fr.get("cast_config", "")).read_text()).get("cast", {})
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+    usable = {k: v for k, v in cast.items() if isinstance(v, dict) and v.get("_id")}
+    fb = AP.profile_for(fr.get("id")).get("role_fallback")
+    out = {}
+    for r in roles:
+        role = VC.resolve_role(usable, r, None, fb)
+        if role in usable:
+            out[r] = usable[role]["_id"]
+    return out
+
+
 def audio_cast(pid):
-    """Distinct Fish voice ids, per-voice line counts and cache/API usage from the voice report + audio timeline."""
+    """Distinct Fish voice ids, per-voice line counts and cache/API usage from the voice report + audio timeline, and how the
+    voices compare with the cast config (expected distinct voices, roles off their cast voice, fallbacks)."""
     vr = load_json(ROOT / f"build/copycat/{pid}/audio/voice_report.json")
     tl = load_json(ROOT / f"copycat/projects/{pid}/episode1_timeline_audio.json")
     if not vr:
         return dict(available=False)
     counts = vr.get("per_voice_line_counts") or {}
     ids = sorted({k.split(":", 1)[1] for k in counts if ":" in k} | set(vr.get("voice_ids") or []))
+    used = {}
+    for k in counts:
+        if ":" in k:
+            r, v = k.split(":", 1)
+            used.setdefault(r, set()).add(v)
+    expect = cast_expectation(pid, sorted(used))
+    off_cast = sorted(r for r, vs in used.items() if r not in expect or vs != {expect[r]})
+    required = min(QA_MAX_VOICES, len(set(expect.values()))) if expect else QA_MAX_VOICES
     return dict(available=True, engine=vr.get("engine"), model=vr.get("model"), distinct_voice_ids=len(ids),
+                cast_distinct_voices=len(set(expect.values())), required_voices=required, off_cast_roles=off_cast,
+                fallbacks=len(vr.get("fallbacks") or []),
                 reported_distinct=vr.get("distinct_voice_ids"), per_voice_line_counts=counts,
                 lines=sum(counts.values()), cache_hits=vr.get("cache_hits"), api_calls=vr.get("api_calls"),
                 retries=vr.get("retries"), flagged_clips=len(vr.get("flagged_clips") or []),
@@ -489,8 +522,13 @@ def run(pid, video=None, edit_path=None, vault_path=None):
     else:
         gate("audio stream present", False, None)
     AC = rep["audio_cast"]
-    gate("audio cast: distinct Fish voices >= 8", AC.get("available") and AC["distinct_voice_ids"] >= 8,
-         AC.get("distinct_voice_ids"))
+    # every role on its cast voice, no fallback voice, and as many distinct voices as the cast gives the speaking roles (at most
+    # QA_MAX_VOICES): a script whose roles share a voice by design (a clone speaking in Naruto's voice) is not a failure
+    gate(f"audio cast: distinct Fish voices >= min({QA_MAX_VOICES}, cast), every role on its cast voice, 0 fallbacks",
+         bool(AC.get("available")) and AC["distinct_voice_ids"] >= AC["required_voices"] and not AC["off_cast_roles"]
+         and AC["fallbacks"] == 0,
+         f"{AC.get('distinct_voice_ids')} / {AC.get('required_voices')} required; off-cast {AC.get('off_cast_roles')}; "
+         f"fallbacks {AC.get('fallbacks')}" if AC.get("available") else None)
     badblack = [b for b in V["black"] if b["dur"] >= 0.6]
     gate("no black >= 0.6 s", not badblack, len(badblack))
     gate("no frozen video >= 0.7 s", not V["freezes"], len(V["freezes"]))

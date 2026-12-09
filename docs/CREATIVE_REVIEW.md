@@ -38,7 +38,7 @@ Cost baseline: plain still ~12 ms/frame. "Opt-in" = new `_config` flag; absent f
 - Now: every move is `ease_io` and +-6-10 % regardless of length, so each shot starts and ends stationary and a 6.7 s shot moves at 45 % of the speed of a 3 s one (`compositor.camera_path`). Mechanical metronome; cuts land on dead frames.
 - Change: `_config.camera_profile: "living"`: amp x clamp(0.7 + 0.1 x dur, 0.7, 1.5) and ease-out-only on pushes, ease-in-only on pulls (movement continues through the cut).
 - Cost: 0 (per-shot constant path). Risk: medium; changes every hash, hence opt-in per project. A/B: 8-shot preview, two versions.
-- **Status (2026-12): implemented, opt-in, NOT enabled on any project.** `_config.camera_profile: "living"` (+ `camera_profile_min_s`, default 6) makes the
+- **Status (2026-12): implemented, opt-in. Owner decision 2026-12-09 (after the p4-s1 / p4-s2 A/B): ON for new segments from Part 4 segment 3; released segments keep the current camera.** `_config.camera_profile: "living"` (+ `camera_profile_min_s`, default 6) makes the
   mapper write `cam_profile: "living"` on stills longer than the threshold (punch zoom, parallax and `sc_` composites are skipped); the compositor
   scales the amplitude and blends the easing `0.55 p + 0.45 c` (pulls ease in, everything else eases out).  Without the field every frame is
   bit-identical to before (golden 567/567).  A/B: `python -m copycat.living_ab <p> [--shots ...]` (default: every shot the profile
