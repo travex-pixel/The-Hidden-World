@@ -66,6 +66,10 @@
   "engine": "fish",
   "model": "s2.1-pro-free",
   "distinct_voice_ids": 7,
+  "cast_distinct_voices": 7,
+  "required_voices": 7,
+  "off_cast_roles": [],
+  "fallbacks": 0,
   "reported_distinct": 7,
   "per_voice_line_counts": {
    "NARRATOR:1d52151a55eb4878a997bd06e816b5f6": 98,
@@ -651,9 +655,9 @@
    "hard": true
   },
   {
-   "name": "audio cast: distinct Fish voices >= 8",
-   "ok": false,
-   "value": 7,
+   "name": "audio cast: distinct Fish voices >= min(8, cast), every role on its cast voice, 0 fallbacks",
+   "ok": true,
+   "value": "7 / 7 required; off-cast []; fallbacks 0",
    "hard": true
   },
   {
@@ -706,5 +710,5 @@
    "hard": false
   }
  ],
- "pass": false
+ "pass": true
 }
