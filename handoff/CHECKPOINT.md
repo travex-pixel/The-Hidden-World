@@ -44,7 +44,12 @@ All four were FIXED in d494b1d (744 tests pass; S2, p4-s1 and p3-s4 edit.json by
 - `produce clean` removes `build/copycat/<p>/preview/` wholesale: keep review artefacts under `review/`.
 
 ## Exact next action
-See the "Progress log" below; the last line is the next action.
+Nothing is in flight.  Segment 2 is finished apart from the owner's decisions above.  With a yes on item 1: change the gate,
+`python -m copycat.produce run naruto-1000y-p4-s2` (re-runs qa only), then `python -m copycat.encode_bench naruto-1000y-p4-s2 --full
+--deliver segment2_1080p.mp4` (~14 min) and send the file.  Segment 3 starts when the owner sends its approved script (new segments
+use the shot timebase: CLAUDE.md rule 13).
+Note: `build/copycat/naruto-1000y-p4-s2/review/master_sheets/` show the PRE-fix master (regenerate with `scratchpad/master_sheets.py`
+if a new full review is wanted); the QA contact sheet and the review copy are current.
 
 ## Progress log
 - Opus continuation started: independent full-storyboard visual review of S2, then the open engine items, then docs.
@@ -72,6 +77,6 @@ See the "Progress log" below; the last line is the next action.
   979.2 s; captions.srt byte-identical; QA: every hard gate passes except the owner-pending voice gate (7 < 8); single-frame reuse
   max 5 -> 4; 6/6 ticks; 0 QA WARNINGs; same info flags as before (tick-flash "blurry" shots, opening card fade).  Stills from
   the master itself checked (12 fixed shots).
-- RUNNING: delivery encode benchmark on the new master (`benchmarks/delivery_encode_p4s2_fixpass.json`, log
-  `build/copycat/vnext/logs/s2_encode_fixpass.log`).  NEXT: send the new review copy, `produce clean naruto-1000y-p4-s2` (dry run
-  showed 45.7 MiB of superseded segments + old logs only), commit, push, final report.
+- DONE: delivery encode of the new master (`benchmarks/delivery_encode_p4s2_fixpass.json`): 858 s wall, 896 kb/s video + 132.5 kb/s
+  audio, SSIM 0.9924, PSNR 47.0 dB; review copy sent to the owner (replaces the earlier one).  `produce clean` reclaimed 45.7 MiB
+  (superseded segments + old logs); `produce verify`: 266/266 segments valid.  ~0.6 GB free.

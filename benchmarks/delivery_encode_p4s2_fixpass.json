@@ -1,0 +1,66 @@
+{
+ "project": "naruto-1000y-p4-s2",
+ "master": {
+  "path": "releases/copycat/naruto-1000y-p4-s2/master.mp4",
+  "bytes": 300210874,
+  "seconds": 979.2,
+  "video_kbps": 2244.3,
+  "audio_kbps": 199.6,
+  "frames": 29376
+ },
+ "cpus": 4,
+ "loadavg_start": [
+  4.1474609375,
+  5.34423828125,
+  2.75341796875
+ ],
+ "created": "2026-12-09 04:57:33",
+ "production": {
+  "name": "production (as segment 1)",
+  "vargs": [
+   "-c:v",
+   "libx264",
+   "-preset",
+   "slow",
+   "-tune",
+   "animation",
+   "-b:v",
+   "900k",
+   "-maxrate",
+   "5000k",
+   "-bufsize",
+   "10000k"
+  ],
+  "zones": "0,1200,b=3.0",
+  "aargs": [
+   "-c:a",
+   "aac",
+   "-b:a",
+   "128k"
+  ]
+ },
+ "runs": [
+  {
+   "kind": "full",
+   "spec": "production (as segment 1)",
+   "wall_s": 857.87,
+   "cpu_s": 3121.62,
+   "fps": 34.2,
+   "x_realtime": 1.14,
+   "bytes": 126988089,
+   "seconds": 979.2,
+   "video_kbps": 896.3,
+   "audio_kbps": 132.5,
+   "frames": 29376,
+   "psnr_avg_db": 47.002032,
+   "psnr_min_db": 35.561752,
+   "ssim_all": 0.992373,
+   "ssim_db": 21.176436
+  }
+ ],
+ "loadavg_end": [
+  2.86328125,
+  4.740234375,
+  4.5009765625
+ ]
+}
