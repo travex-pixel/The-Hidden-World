@@ -86,7 +86,7 @@ pin("b005#1", "nr_3112", (0.5, 0.45, 1.25), **DR, power=MEM(0.1))          # the
 pin("b006#0", "nr_2787", (0.5, 0.42, 1.15), **NR)                          # "Tch." (no eye line: plain eyes)
 cn(b007=2)
 pin("b007#0", "nr_0669", (0.2, 0.4, 2.0), power=MEM(0.1))                   # the marked kunai in the floor
-pin("b007#1", "nr_3156", (0.5, 0.5, 1.05), **DR)                            # Madara floating before the moon
+pin("b007#1", "nr_3120", (0.5, 0.45, 1.05), **DR)                            # Six Paths Madara
 pin("b008#0", "nr_0959", (0.5, 0.5, 1.1))
 pin("b009#0", "nr_0349", (0.5, 0.5, 1.1), **NR, power=SP(0.0))
 cuts("b010", [0, tickf("b010"), 1])                                          # tick 806,900 (Kurama)
@@ -96,7 +96,7 @@ pin("b011#0", "nr_2513", (0.5, 0.5, 1.2), **NR, power=SG(0.4, ramp=0.6, glow=0.3
 pin("b012#0", "nr_2789", (0.5, 0.4, 1.25), **NR)
 cuts("b013", [0, .5, 1])
 pin("b013#0", "nr_2727", (0.5, 0.5, 1.05))
-pin("b013#1", "nr_2514", (0.5, 0.55, 1.2))
+pin("b013#1", "nr_2517", (0.5, 0.45, 1.2))
 pin("b014#0", "nr_3039", (0.5, 0.5, 1.1), **DR, power=MEM(0.1))            # the real fight, before the moon
 # --- the failure, replayed (S1's frames, S1's order) ---
 pin("b015#0", "nr_0706", (0.5, 0.5, 1.1), power=[SP(0.0), MEM(0.1)])       # kunai to Madara's right
@@ -128,7 +128,9 @@ pin("b030#0", "nr_2683", (0.5, 0.35, 1.15), power=SH(0.0, k=10))
 pin("b031#0", "nr_0639", (0.3, 0.42, 1.3))
 pin("b032#0", "nr_1589", (0.5, 0.5, 1.1), power=SG(0.3, ramp=0.5, glow=0.4))
 pin("b033#0", "nr_1749", (0.5, 0.45, 1.15), power=SG(0.2, ramp=0.4, glow=0.4))
-pin("b034#0", "nr_0669", (0.5, 0.5, 1.1), power=RAY(0.3, k=0.4))           # spike: reveal (the mark)
+cuts("b034", [0, .5, 1])                                                     # spike: reveal (the mark)
+pin("b034#0", "nr_0669", (0.5, 0.5, 1.1), power=RAY(0.3, k=0.4))
+pin("b034#1", "nr_0636", (0.45, 0.55, 1.2), power=SG(0.3, ramp=0.5, glow=0.3))
 pin("b035#0", "nr_0823", (0.5, 0.6, 1.1))
 pin("b036#0", "nr_3010", (0.5, 0.5, 1.05), **DR)
 pin("b037#0", "nr_3023", (0.5, 0.42, 1.2), **NR)
@@ -142,7 +144,7 @@ pin("b042#1", "nr_1087", (0.5, 0.5, 1.1), power=I(0.0, k=0.6))
 pin("b043#0", "nr_1182", (0.45, 0.6, 1.18), power=SG(0.2, ramp=0.4, glow=0.3))
 cn(b044=2)
 pin("b044#0", "nr_2516", (0.5, 0.45, 1.2))
-pin("b044#1", "nr_3121", (0.3, 0.6, 1.25), power=CH(0.1, k=5))
+pin("b044#1", "nr_3024", (0.5, 0.5, 1.1), power=CH(0.1, k=5))
 pin("b045#0", "nr_2528", (0.5, 0.55, 1.2))
 cuts("b046", [0, .33, .66, 1])
 pin("b046#0", "nr_2467", (0.4, 0.45, 1.3), power=SP(0.0))
@@ -184,9 +186,9 @@ pin("b066#0", "nr_0925", (0.5, 0.5, 1.15), **NR, power=RAY(0.2, k=0.35))
 pin("b066#1", "nr_2915", (0.22, 0.45, 1.7), **DR, power=CH(0.1, k=5))     # the black shape (Zetsu's black half only)
 pin("b067#0", "nr_2787", (0.5, 0.42, 1.25), **NR)
 pin("b068#0", "nr_3118", (0.5, 0.5, 1.05), **DR, power=MEM(0.1))          # it forced Obito to bring Madara back
-pin("b069#0", "nr_3120", (0.5, 0.55, 1.35), **DR)
+pin("b069#0", "nr_3132", (0.45, 0.55, 1.3), **DR)
 pin("b070#0", "nr_2992", (0.45, 0.9, 1.55), **NR, power=SH(0.0, k=10))
-duo("b071#0", "side", ("nr_2381", (0.5, 0.5, 1.1), "KURAMA"), ("nr_2513", (0.5, 0.45, 1.0), None, N), react=0.45)
+duo("b071#0", "side", ("nr_2381", (0.5, 0.5, 1.1), "KURAMA"), ("nr_3112", (0.45, 0.5, 1.6), None, N), react=0.45)
 pin("b072#0", "nr_3151", (0.5, 0.5, 1.05), power=MEM(0.1))
 pin("b073#0", "nr_3176", (0.5, 0.42, 1.05), power=MEM(0.1))
 pin("b074#0", "nr_3155", (0.5, 0.5, 1.05), power=MEM(0.1))
@@ -212,7 +214,7 @@ pin("b087#0", "nr_0598", (0.5, 0.45, 1.2), power=SH(0.1, k=8))
 grid(g("real", "b088", [0, .35]), g("g9", "b088", [.35, tickf("b088")]), g("real", "b088", [tickf("b088"), 1]))   # tick 874,000
 pin("b088#0", "nr_2830", (0.45, 0.5, 1.2), **NR, power=CH(0.1, k=5))
 pin("b088#2", "nr_3021", (0.45, 0.4, 1.4), **NR, power=TK())
-pin("b089#0", "nr_2506", (0.5, 0.5, 1.2), **NR)
+pin("b089#0", "nr_3034", (0.45, 0.4, 1.3), **NR)
 pin("b090#0", "nr_3153", (0.28, 0.38, 1.7), **NR)                          # Six Paths Madara's face (left of the frame)
 pin("b091#0", "nr_3141", (0.5, 0.5, 1.1), **DR)
 pin("b092#0", "nr_2969", (0.55, 0.6, 1.2), **NR, power=[IW(0.0), SH(0.0, k=12)])
@@ -223,7 +225,7 @@ pin("b095#0", "nr_2991", (0.5, 0.5, 1.25), **DR)
 pin("b095#1", "nr_3121", (0.5, 0.5, 1.05), **DR, power=CH(0.1, k=5))
 pin("b096#0", "nr_0925", (0.5, 0.45, 1.3), **NR)
 pin("b097#0", "nr_1250", (0.55, 0.45, 1.3), **NR, power=SH(0.2, k=5))     # his Rinnegan (2/3): the strain
-duo("b098#0", "side", ("nr_2666", (0.4, 0.45, 1.3), "SAKURA", N), ("nr_3009", (0.5, 0.45, 1.15), None, N), react=0.5)
+duo("b098#0", "side", ("nr_2666", (0.4, 0.45, 1.3), "SAKURA", N), ("nr_3009", (0.5, 0.4, 1.3), None, N), react=0.5)
 pin("b099#0", "nr_1325", (0.5, 0.45, 1.15), **NR)                          # "Leave it." (no eye line)
 cuts("b100", [0, .5, 1])
 pin("b100#0", "nr_3175", (0.45, 0.45, 1.2), **DR)
@@ -235,14 +237,14 @@ pin("b104#0", "nr_3118", (0.65, 0.65, 1.6), **DR)                          # the
 pin("b105#0", "nr_2649", (0.45, 0.6, 1.2), **NR, power=SH(0.0, k=8))
 pin("b106#0", "nr_2342", (0.5, 0.72, 1.7), **DR, power=SH(0.1, k=10))
 grid(g("g6", "b107", [0, 1]))
-pin("b108#0", "nr_2517", (0.5, 0.45, 1.2), power=SP(0.0))
+pin("b108#0", "nr_2517", (0.4, 0.45, 1.35), power=SP(0.0))
 cuts("b109", [0, .33, .66, 1])
 pin("b109#0", "nr_3014", (0.45, 0.45, 1.25), power=SP(0.0))
 pin("b109#1", "nr_2727", (0.5, 0.5, 1.2), power=I(0.0, k=0.6))
 pin("b109#2", "nr_0792", (0.55, 0.55, 1.35))                                # the fourth one never moves
 pin("b110#0", "nr_2528", (0.5, 0.5, 1.3), **HOLD)
 cuts("b111", [0, .3, .62, 1])                                                # the four-shadow drill FAILS
-pin("b111#0", "nr_2726", (0.5, 0.5, 1.05), power=SP(0.0))
+pin("b111#0", "nr_2726", (0.55, 0.45, 1.3), power=SP(0.0))
 pin("b111#1", "nr_3133", (0.4, 0.5, 1.3), power=[IW(0.0), SH(0.0, k=16), CH(0.1, k=8)])   # the waiting shadow turns: knocked away
 pin("b111#2", "nr_2999", (0.45, 0.7, 1.4), power=SH(0.0, k=12))
 pin("b112#0", "nr_0696", (0.45, 0.5, 1.1))
@@ -250,8 +252,8 @@ pin("b113#0", "nr_2533", (0.62, 0.45, 1.3))
 cuts("b114", [0, tickf("b114"), 1])                                          # tick 912,400 (Kurama)
 pin("b114#0", "nr_1189", (0.5, 0.5, 1.1), **D, power=CH(0.1, k=5))
 pin("b114#1", "sc_0302", **DR, **SOFT, power=TK())
-pin("b115#0", "nr_2969", (0.6, 0.6, 1.25), **NR)
-pin("b116#0", "nr_2513", (0.5, 0.5, 1.2), **NR, power=SH(0.1, k=8))
+pin("b115#0", "nr_2648", (0.5, 0.68, 2.2), **NR)
+pin("b116#0", "nr_2513", (0.5, 0.42, 1.35), **NR, power=SH(0.1, k=8))
 duo("b117#0", "side", ("nr_2379", (0.5, 0.28, 1.9), "KURAMA"), ("nr_2912", (0.25, 0.45, 1.6), None, N), react=0.45)
 cuts("b118", [0, .5, 1])
 pin("b118#0", "nr_2991", (0.5, 0.5, 1.15), **DR, power=CH(0.1, k=4))
@@ -276,7 +278,7 @@ pin("b128#0", "nr_3093", (0.5, 0.45, 1.1), **DR)                           # Ita
 pin("b128#1", "nr_0702", (0.5, 0.4, 1.1), **NR)                            # the Third in his robes
 pin("b129#0", "nr_2407", (0.5, 0.45, 1.1), **NR)                           # Obito, white hair
 pin("b130#0", "nr_2794", (0.5, 0.42, 1.2), **NR)
-duo("b131#0", "side", ("nr_2382", (0.5, 0.45, 1.15), "KURAMA"), ("nr_3022", (0.5, 0.45, 1.2), None, N), react=0.45)
+duo("b131#0", "side", ("nr_2382", (0.5, 0.45, 1.15), "KURAMA"), ("nr_3010", (0.5, 0.45, 1.5), None, N), react=0.45)
 pin("b132#0", "sc_0302", **DR, **SOFT, power=SG(0.3, ramp=0.6, glow=0.4))
 cuts("b133", [0, .5, 1])
 pin("b133#0", "nr_2224", (0.5, 0.5, 1.1))
@@ -285,17 +287,17 @@ pin("b134#0", "nr_2681", (0.5, 0.48, 1.15))
 pin("b135#0", "nr_3008", (0.5, 0.5, 1.1), power=RAY(0.3, k=0.35))
 pin("b136#0", "nr_0714", (0.28, 0.45, 1.8))                                 # the kitchen (Minato only: Kushina at right is cropped out)
 pin("b137#0", "nr_1430", (0.5, 0.4, 1.2))
-pin("b138#0", "nr_1749", (0.5, 0.45, 1.15), power=SG(0.2, ramp=0.4, glow=0.3))
+pin("b138#0", "nr_1749", (0.5, 0.42, 1.3), power=SG(0.2, ramp=0.4, glow=0.3))
 pin("b139#0", "nr_0749", (0.5, 0.8, 1.35))
-pin("b140#0", "nr_0597", (0.5, 0.5, 1.05))                                  # the family together (dream)
+pin("b140#0", "nr_0634", (0.6, 0.42, 1.2))                                   # Minato beside him (dream)
 pin("b141#0", "nr_1515", (0.5, 0.5, 1.1), power=RAY(0.3, k=0.3))
-pin("b142#0", "nr_3034", (0.45, 0.4, 1.3))
+pin("b142#0", "sc_0341", **D, **SOFT)                                        # S3's A06: his face before the warm light
 pin("b143#0", "nr_0681", (0.6, 0.45, 1.3))                                  # Kushina's arms around him
 pin("b144#0", "nr_0711", (0.5, 0.45, 1.15), power=SG(0.4, ramp=0.6, glow=0.3))
-pin("b145#0", "nr_2789", (0.5, 0.4, 1.25))
+pin("b145#0", "nr_2789", (0.48, 0.4, 1.35))
 pin("b146#0", "nr_1009", (0.6, 0.45, 1.2))
 pin("b147#0", "nr_0903", (0.25, 0.45, 1.6))                                 # Kushina (left of the frame)
-duo("b148#0", "side", ("nr_2534", (0.5, 0.45, 1.25), "CLONE"), ("nr_1325", (0.5, 0.45, 1.15), None), react=0.5)
+duo("b148#0", "side", ("nr_2534", (0.5, 0.42, 1.4), "CLONE"), ("nr_1325", (0.5, 0.4, 1.3), None), react=0.5)
 pin("b149#0", "nr_1159", (0.5, 0.45, 1.1), power=SH(0.1, k=6))
 pin("b150#0", "nr_2854", (0.7, 0.45, 2.0))
 pin("b151#0", "nr_0914", (0.5, 0.5, 1.1))
@@ -318,8 +320,8 @@ pin("b162#0", "nr_0797", (0.6, 0.35, 1.4))
 pin("b162#1", "nr_0679", (0.6, 0.5, 1.3), power=[SP(0.0), I(0.1, k=0.6)])
 cuts("b163", [0, .33, .66, 1])                                               # spike: fight (the last drill works)
 pin("b163#0", "nr_2485", (0.5, 0.45, 1.2), power=I(0.0, k=0.7))
-pin("b163#1", "nr_0639", (0.35, 0.42, 1.3))
-pin("b163#2", "nr_0445", (0.45, 0.5, 1.25), power=SEAL("gold"))
+pin("b163#1", "nr_0639", (0.3, 0.4, 1.5))
+pin("b163#2", "nr_0445", (0.5, 0.45, 1.4), power=SEAL("gold"))
 pin("b164#0", "nr_2528", (0.5, 0.5, 1.25), power=[SG(0.0, ramp=0.3, glow=0.5), SH(0.0, k=10)])
 duo("b165#0", "side", ("nr_1182", (0.5, 0.6, 1.2), "MINATO"), ("nr_2681", (0.5, 0.48, 1.2), None), react=0.5)
 cuts("b166", [0, .55, 1])
@@ -332,10 +334,10 @@ pin("b170#0", "nr_3034", (0.5, 0.4, 1.2))
 pin("b171#0", "nr_0903", (0.25, 0.42, 1.7))
 pin("b172#0", "sc_0341", **D, **SOFT)                                        # S3's A06: his face before the warm light
 pin("b173#0", "nr_3038", (0.5, 0.5, 1.1))
-duo("b174#0", "side", ("nr_0634", (0.7, 0.4, 1.4), "MINATO"), ("nr_2803", (0.5, 0.5, 1.2), None), react=0.5)
+pin("b174#0", "nr_0634", (0.7, 0.4, 1.4), cam_amp=0.6)
 pin("b175#0", "nr_0255", (0.5, 0.5, 1.1))
 pin("b176#0", "nr_2378", (0.5, 0.45, 1.15))
-pin("b177#0", "nr_3023", (0.5, 0.42, 1.2), **NR, power=SG(0.6, ramp=0.6, glow=0.4))   # spike quote
+pin("b177#0", "nr_3023", (0.48, 0.38, 1.35), **NR, power=SG(0.6, ramp=0.6, glow=0.4))   # spike quote
 
 # ============================================================ XVI  ONE MILLION YEARS: the last cohort, the relay lands, the world wakes
 grid(g("real", "b178", [0, .45]), g("g16z", "b178", [.45, 1]))
@@ -353,21 +355,23 @@ pin("b183#0", "nr_2787", (0.5, 0.42, 1.2), **NR)
 pin("b185#0", "nr_2506", (0.5, 0.45, 1.15), **NR, power=[IW(0.0), SH(0.0, k=12)])
 pin("b186#0", "nr_1803", (0.5, 0.45, 1.15), **NR, power=SH(0.0, k=8))
 cuts("b187", [0, .5, 1])
-pin("b187#0", "nr_3024", (0.5, 0.5, 1.1), **NR, power=SP(0.0))
+pin("b187#0", "nr_3024", (0.45, 0.45, 1.3), **NR, power=SP(0.0))
 pin("b187#1", "nr_2648", (0.55, 0.65, 2.2), **NR)
 duo("b188#0", "side", ("nr_1029", (0.5, 0.42, 1.25), "SAKURA", N), ("nr_2463", (0.45, 0.62, 1.2), None, N), react=0.5)
-pin("b189#0", "nr_2912", (0.25, 0.45, 1.6), **NR, power=SH(0.0, k=8))
+pin("b189#0", "nr_2912", (0.22, 0.4, 1.8), **NR, power=SH(0.0, k=8))
 pin("b190#0", "nr_2992", (0.55, 0.9, 1.6), **NR, power=[IW(0.0), SH(0.0, k=14)])
-pin("b191#0", "nr_2803", (0.5, 0.5, 1.05))                                  # the dark field (dream)
+pin("b191#0", "nr_2803", (0.45, 0.55, 1.25))                                  # the dark field (dream)
 pin("b192#0", "nr_2534", (0.5, 0.42, 1.2))
 duo("b193#0", "side", ("nr_3025", (0.5, 0.45, 1.15), "KURAMA"), ("nr_2342", (0.5, 0.7, 1.6), None), react=0.45)
-pin("b194#0", "nr_2529", (0.5, 0.42, 1.2), **NR)
-pin("b195#0", "nr_2969", (0.6, 0.62, 1.3), **NR, **HOLD)                  # music drop: he closes his hand, held
+pin("b194#0", "nr_2529", (0.5, 0.45, 1.35), **NR)
+cuts("b195", [0, .5, 1])                                                     # music drop: held, near-still
+pin("b195#0", "nr_2969", (0.6, 0.62, 1.3), **NR, **HOLD)                  # he closes his hand
+pin("b195#1", "nr_2830", (0.5, 0.5, 1.3), **NR, **HOLD)                   # twenty-six hundred clones coming home
 cuts("b196", [0, tickf("b196"), 1])                                          # THE tick: 1,000,000 (slam on the cut)
-pin("b196#0", "nr_1853", (0.5, 0.5, 1.1), **NR, power=[I(0.0, k=1.0), SH(0.0, k=16)])
+pin("b196#0", "nr_1853", (0.5, 0.5, 1.1), **NR, transition_in="cut", power=[I(0.0, k=0.9, flash=0), SH(0.0, k=16)])   # no white frame on the final tick (brief)
 pin("b196#1", "sc_0301", **DR, **SOFT, power=[SG(0.1, ramp=0.2, glow=1.0), I(0.5, k=0.8), SH(0.5, k=10)])
-pin("b197#0", "nr_2681", (0.5, 0.42, 1.2))
-duo("b198#0", "side", ("nr_2789", (0.5, 0.4, 1.25), "NARUTO", N), ("nr_1331", (0.45, 0.45, 1.05), None, N), react=0.5)
+pin("b197#0", "nr_2533", (0.6, 0.4, 1.45))
+duo("b198#0", "side", ("nr_2789", (0.5, 0.4, 1.25), "NARUTO", N), ("nr_1325", (0.5, 0.42, 1.25), None, N), react=0.5)
 pin("b199#0", "nr_3009", (0.5, 0.45, 1.15), **NR)                           # "Same signal." eyes shut ... (they open at b204)
 # --- the payoff: the same frames, the same order, faster, gold ---
 cuts("b200", [0, .33, .66, 1])                                               # SCENE (relay mirror) in real frames
@@ -375,7 +379,7 @@ pin("b200#0", "nr_0706", (0.5, 0.5, 1.15), **NR, power=[SP(0.0)] + GOLD)    # sa
 pin("b200#1", "nr_2968", (0.5, 0.5, 1.1), **NR, power=GOLD)                 # Sasuke to the left
 pin("b200#2", "nr_2683", (0.5, 0.35, 1.2), **NR, power=GOLD)                # three copies catch them
 cuts("b201", [0, .45, 1])
-pin("b201#0", "nr_3153", (0.3, 0.4, 1.3), **NR, power=MEM(0.1))             # "Before the moon, Naruto jumped right here."
+pin("b201#0", "nr_3153", (0.32, 0.35, 1.5), **NR, power=MEM(0.1))             # "Before the moon, Naruto jumped right here."
 pin("b201#1", "nr_3022", (0.5, 0.42, 1.2), **NR, **HOLD)                    # his feet stay still
 pin("b202#0", "nr_2506", (0.5, 0.45, 1.35), **NR, **HOLD)                   # "Not yet."
 cuts("b203", [0, .5, 1])                                                     # spike: fight (the commit, pinned)
@@ -385,8 +389,8 @@ pin("b204#0", "nr_1250", (0.47, 0.45, 1.2), **NR, power=SG(0.1, ramp=0.3, glow=0
 pin("b204#1", "nr_2641", (0.5, 0.4, 1.15), **NR, power=GOLD)                 # the finger goes up
 pin("b205#0", "nr_0635", (0.5, 0.5, 1.25), **NR, power=[SP(0.0)] + GOLD)     # Naruto flashes to his mark
 pin("b205#1", "nr_3039", (0.5, 0.5, 1.15), **DR, power=[SP(0.0)] + GOLD)     # Sasuke swaps to his
-pin("b206#0", "sc_0361", **D, **SOFT, power=[SG(0.0, ramp=0.15, glow=1.0), I(0.1, k=1.0), SH(0.1, k=12)])   # SCENE A08 (spike reveal)
-pin("b206#1", "nr_0445", (0.45, 0.5, 1.25), **DR, power=[SEAL("gold"), I(0.0, k=0.9)])   # sun palm (the one that stayed unused)
+pin("b206#0", "sc_0361", **D, **SOFT, transition_in="cut", vfx=["red_glow"], power=[SG(0.0, ramp=0.15, glow=0.75), I(0.1, k=0.8, flash=1), SH(0.1, k=12)])   # SCENE A08 (spike reveal)
+pin("b206#1", "nr_0445", (0.4, 0.55, 1.15), **DR, power=[SEAL("gold"), I(0.0, k=0.9)])   # sun palm (the one that stayed unused)
 pin("b206#2", "nr_1589", (0.5, 0.5, 1.2), **NR, power=[SG(0.0, ramp=0.2, glow=0.6), I(0.0, k=0.8)])   # both palms: no gap
 cuts("b207", [0, .5, 1])
 pin("b207#0", "nr_3156", (0.5, 0.5, 1.2), **DR, power=[I(0.0, k=0.9), SH(0.0, k=14)])
@@ -401,4 +405,4 @@ pin("b210#2", "nr_1328", (0.5, 0.45, 1.1), **NR)                           # Obi
 cuts("b211", [0, .5, 1])
 pin("b211#0", "nr_1870", (0.5, 0.45, 1.15), power=SG(0.2, ramp=0.6, glow=0.4))   # sunrise: the world is awake
 pin("b211#1", "nr_1749", (0.5, 0.45, 1.2))
-pin("b212#0", "nr_2916", (0.3, 0.5, 1.6), **DR)                            # END SCENE (held to the end): Black Zetsu still free
+pin("b212#0", "nr_2916", (0.28, 0.48, 1.7), **DR)                            # END SCENE (held to the end): Black Zetsu still free
