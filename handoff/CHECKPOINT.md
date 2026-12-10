@@ -164,3 +164,6 @@ NEXT (in order):
   naruto-1000y-part4/ (master 1:08:12, join verified: no gaps / black at the 3 joins; joins are hard cuts into the next chapter card, no
   redundant transitions). S1-S3 re-adopted first (stale only from vault.json gaining sc_0360). Metadata + description.txt + thumbnails
   (lead D, test C/B). handover film written (open loops: black_escape, six_worlds). PART5_HANDOVER.md confirmed against the final S4.
+- PART 4 FILM ENCODE DONE (after a container restart; `film run` resumed with only the encode, nothing re-rendered): full_movie_1080p.mp4
+  374 MiB (< 400 MiB), 1920x1080 30 fps, 1:08:12. Part 4 is COMPLETE. Nothing published. Remaining for the owner: upload (Ep4 kit link
+  above; film files in releases/copycat/naruto-1000y-part4/), Part 5 script (start from handoff/PART5_HANDOVER.md).
