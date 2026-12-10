@@ -1,19 +1,20 @@
-# Part 5 continuity handover: "What If Naruto Trained For 10,000,000 YEARS?" (draft)
+# Part 5 continuity handover: "What If Naruto Trained For 10,000,000 YEARS?" 
 
-Status: drafted 2026-12-09 from the approved Part 4 bible v2 (`copycat/projects/naruto-1000y-p4-s3/brief.md`) and the released
-segments 1–3. **Confirm against the final S4 script before writing Part 5.** Regenerate the machine version with
+Status: checked 2026-12-10 against the final S4 script (`copycat/projects/naruto-1000y-p4-s4/script.json`, rev 2, 214 beats) and the
+approved Part 4 bible v2. Regenerate the machine version with
 `python -m copycat.handover film naruto-1000y-p4` once S4 is released. That command rewrites `copycat/films/naruto-1000y-p4.handover.{md,json}`.
 
 ## Where Part 4 ends (bible XVI, the finale's contract)
-- **Counter:** YEARS TRAINED reaches **1,000,000** in the final 90 seconds. The bible ledger: 18 real seconds, 94,000 distinct clones, one subjective year per real second per clone. There is no extra training after the ledger.
+- **Counter:** YEARS TRAINED reaches **1,000,000** in the final 90 seconds. The ledger (S4 b178): 18 real seconds, 94,000 distinct clones (the last 2,600 come home at b196), one subjective year per real second per clone. There is no extra training after the ledger.
 - **The ZERO-GAP SEAL RELAY lands:**
   - the same kunai, the same split approach, the same shadow attack;
-  - the final cohort's correction: wait for the shadow to commit, pin it, jump, signal;
+  - the four-shadow drill fails once (b111); the final cohort's correction is "Stand still. Make it move first." (wait for the shadow to
+    commit, pin it, jump, signal);
   - Sasuke's seal lands at the same moment.
 - **Madara** is sealed and contained, and the beasts are released. Separately, Naruto (chakra from all nine beasts) and Sasuke (Rinnegan) form the joint rat sign, which ends the Infinite Tsukuyomi. The world is unambiguously awake.
 - **Neji wakes. Obito survives under care.** No new named deaths.
 - **Black Zetsu escapes** before containment. It has no voice in Part 4.
-- **The dream family:** Kushina's "Dinner's getting cold." Naruto thanks her and leaves. The real parents remain dead; the dream was not resurrection.
+- **The dream family:** Kushina's "Dinner's getting cold." (b167); the last clone says "Mom. Dad. Thank you for every dinner." (b170) and walks away with the light still on. The real parents remain dead; the dream was not resurrection.
 
 ## Open loops carried into Part 5 (the only two)
 - `black_escape`: Black Zetsu is free and seeking Kaguya's return.
