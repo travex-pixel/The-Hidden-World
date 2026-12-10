@@ -28,9 +28,76 @@
     "relay",
     "dream_family"
    ]
+  },
+  {
+   "id": "naruto-1000y-p4-s2",
+   "segment": 2,
+   "duration_s": 979.2,
+   "beats": 215,
+   "counter": {
+    "label": "YEARS TRAINED",
+    "start": 325000,
+    "end": 550000,
+    "ticks": 6,
+    "mode": "up"
+   },
+   "ticks": 6,
+   "new_speakers": [],
+   "open_loops": [
+    "million",
+    "moon_trap",
+    "relay",
+    "dream_family",
+    "anchor"
+   ]
+  },
+  {
+   "id": "naruto-1000y-p4-s3",
+   "segment": 3,
+   "duration_s": 997.5,
+   "beats": 213,
+   "counter": {
+    "label": "YEARS TRAINED",
+    "start": 550000,
+    "end": 775000,
+    "ticks": 6,
+    "mode": "up"
+   },
+   "ticks": 6,
+   "new_speakers": [],
+   "open_loops": [
+    "million",
+    "moon_trap",
+    "relay",
+    "dream_family",
+    "anchor"
+   ]
+  },
+  {
+   "id": "naruto-1000y-p4-s4",
+   "segment": 4,
+   "duration_s": 1062.2,
+   "beats": 214,
+   "counter": {
+    "label": "YEARS TRAINED",
+    "start": 775000,
+    "end": 1000000,
+    "ticks": 6,
+    "mode": "up"
+   },
+   "ticks": 6,
+   "new_speakers": [
+    "HAGOROMO",
+    "KAKASHI",
+    "MADARA"
+   ],
+   "open_loops": [
+    "black_escape",
+    "six_worlds"
+   ]
   }
  ],
- "alive_dead_source": "naruto-1000y-p4-s1",
+ "alive_dead_source": "naruto-1000y-p4-s3",
  "story": {
   "curated": true,
   "alive": [
@@ -38,7 +105,7 @@
    "Hiruzen: 72, remains Hokage",
    "Jiraiya: alive, writes one-handed",
    "Itachi: alive, illness medically managed",
-   "Sasuke: home, knows the massacre truth, no Mangekyo at frame one; never bitten, no curse mark, no defection",
+   "Sasuke: home, knows the massacre truth; his own Mangekyo since S1 (b064) and the Rinnegan from Hagoromo (S1 b077); NEVER the Eternal Mangekyo (Itachi lives); never bitten, no curse mark, no defection",
    "Sakura: a medic; Gaara and Chiyo live",
    "Neji and Obito survive the film; no new named deaths"
   ],
@@ -54,79 +121,110 @@
    "Madara's perfect dream (Infinite Tsukuyomi); the impostor is not historical Madara",
    "18 seconds of it become 899,000 years of practice: 94,000 distinct clones, one subjective year per real second per clone",
    "ZERO-GAP SEAL RELAY: Naruto's Flying Thunder God jump to a marked kunai plus Sasuke's Rinnegan swap, both seals landing at once",
-   "Pain destroyed the Leaf with zero deaths; no Film B powers or deaths"
+   "Pain destroyed the Leaf with zero deaths; no Film B powers or deaths",
+   "S2: the dream Kushina only knows what Naruto knows: she cannot tell him one story from her own life (b199-b209)",
+   "S2: the relay drill (practice blade = Minato's marked kunai) still fails; Naruto keeps arriving before his imagined Sasuke, and the dream 'lets him win' in VII",
+   "S3: memory overload: each returning cohort brings its own homecoming; Naruto struggles to tell which life is his, Kurama anchors him with their first meeting in the seal (b010-b015, b204)",
+   "S3: the relay correction is learned in the dream: wait until the shadow COMMITS, hold it with a Six Paths copy, then jump (b085-b088, b185, b191); the real failure (b061-b063): he jumped early and a second shadow knocked him away before Sasuke arrived",
+   "S3: Naruto must recall the last cohort himself (b164); the dream home tempts him at the doorway and he turns back to the training ground (b209)"
   ],
   "locations": [
-   "War battlefield; the moon rises by local 8:00 of segment 1",
-   "The dream: a training ground leading to a familiar front door and a warm home",
-   "Real Naruto stays awake under Sasuke's Rinnegan Susanoo with Sakura and Kakashi"
+   "The dream: the warm home (Kushina at the table, Minato's practice blade by the shoes), the training field, a lit window at dusk",
+   "Real world, night: Naruto under the red moon inside Sasuke's Rinnegan Susanoo wings with Sakura (medic; his hand grips her sleeve, searching for someone else, b153-b156) and Kakashi",
+   "S3 dream: many overlapping homes (one per copy), the dream training ground with marked kunai and footprints; real world: Sasuke's Susanoo under the red moon"
   ],
   "promises": [
-   "S1 cliffhanger: 'If the dream gives him his family, why would he ever leave?' S2 answers within 20 seconds and starts at 325,000",
-   "Every segment adds exactly 225,000 years (S2 ends 550,000, S3 775,000, S4 1,000,000)",
-   "Last 90 seconds of S4: the relay repeats the failed jump with one change; Sasuke lands the other seal",
+   "S3 cliffhanger (b213, NARRATOR): 'Four real seconds remain. Can he bear the last memories and still move in time?' S4 picks this up at 775,000",
+   "Every segment adds exactly 225,000 years (S4 ends at 1,000,000)",
+   "Last 90 seconds of S4: the relay repeats the failed jump with one change (he waits for the committed strike); Sasuke lands the other seal",
    "Part 5 tease: Black Zetsu stays free; one of Kaguya's six worlds runs on a different clock, next target 10,000,000 years"
   ],
   "running_jokes": [],
-  "notes": "Source: brief.md v2 and SERIES_STATE.md. Nagato's and Danzo's fates are unresolved: leave offstage. Kaguya does not appear in Part 4."
+  "notes": "Source: brief.md, script.json rev 2 (approved) and S2's handover. Counter ticks in S3: 582,200 / 615,800 / 650,800 / 689,800 / 733,000 / 775,000. Voices: 7 (CLONE shares NARUTO's voice). Kaguya does not appear in Part 4. Picture: shot timebase + living camera (cfg_base _config). Eye rule for the picture editor: Rinnegan / plain Sharingan / his own Mangekyo (nr_0925) only; nr_1245 (Eternal Mangekyo) is wrong for this story. Baby-Naruto stills only on lines about his birth or infancy."
  },
  "final_hook": [
   {
-   "id": "b220",
+   "id": "b212",
    "speaker": "NARRATOR",
-   "text": "Their promise stays with him through the next drill, and he can hardly wait for the sun to go down."
+   "text": "Under the roots, Black Zetsu is still free."
   },
   {
-   "id": "b221",
-   "speaker": "CLONE",
-   "text": "If this is a dream, why does it feel so good to be home?"
+   "id": "b213",
+   "speaker": "NARRATOR",
+   "text": "It wants Kaguya back, and her power could tear everyone they just saved across six worlds."
   },
   {
-   "id": "b222",
+   "id": "b214",
    "speaker": "NARRATOR",
-   "text": "If the dream gives him his family, why would he ever leave?"
+   "text": "If one of her six worlds runs on a different clock, could Naruto train for ten million years before Black Zetsu brings her back?"
   }
  ],
  "open_loops": [
-  "million",
-  "moon_trap",
-  "relay",
-  "dream_family"
+  "black_escape",
+  "six_worlds"
  ],
  "cast": [
   {
    "speaker": "NARRATOR",
-   "lines": 123,
+   "lines": 436,
    "voice": "alex",
    "voice_id": "1d52151a55eb4878a997bd06e816b5f6",
    "pinned": true
   },
   {
    "speaker": "CLONE",
-   "lines": 32,
+   "lines": 150,
    "voice": "naruto",
    "voice_id": "c658e20af0364df6b73bdcef998b6a8b",
    "pinned": true
   },
   {
    "speaker": "NARUTO",
-   "lines": 18,
+   "lines": 72,
    "voice": "naruto",
    "voice_id": "c658e20af0364df6b73bdcef998b6a8b",
    "pinned": true
   },
   {
+   "speaker": "MINATO",
+   "lines": 56,
+   "voice": "Minato Namikaze",
+   "voice_id": "efda16f67db3453ab0569fadcee33059",
+   "pinned": true
+  },
+  {
    "speaker": "KURAMA",
-   "lines": 9,
+   "lines": 54,
    "voice": "Kurama",
    "voice_id": "70f2d129460b445d8ec5abb8d906e640",
    "pinned": true
   },
   {
-   "speaker": "MINATO",
-   "lines": 9,
-   "voice": "Minato Namikaze",
-   "voice_id": "efda16f67db3453ab0569fadcee33059",
+   "speaker": "KUSHINA",
+   "lines": 31,
+   "voice": "Kushina",
+   "voice_id": "f38faaef3798400e839f125a083be66b",
+   "pinned": true
+  },
+  {
+   "speaker": "SASUKE",
+   "lines": 27,
+   "voice": "sasuke",
+   "voice_id": "e5feefedc15f416caca37523c949e6c5",
+   "pinned": true
+  },
+  {
+   "speaker": "SAKURA",
+   "lines": 12,
+   "voice": "sakura",
+   "voice_id": "1c8f6398d0314aad9e568ed188d67db6",
+   "pinned": true
+  },
+  {
+   "speaker": "KAKASHI",
+   "lines": 7,
+   "voice": "Kakashi Hatake",
+   "voice_id": "6fb91544d42b4d57a5b408c398459237",
    "pinned": true
   },
   {
@@ -137,31 +235,17 @@
    "pinned": true
   },
   {
-   "speaker": "KUSHINA",
+   "speaker": "MADARA",
    "lines": 6,
-   "voice": "Kushina",
-   "voice_id": "f38faaef3798400e839f125a083be66b",
+   "voice": "madara",
+   "voice_id": "db8c842265034fea9714addd75e99363",
    "pinned": true
   },
   {
-   "speaker": "SASUKE",
-   "lines": 6,
-   "voice": "sasuke",
-   "voice_id": "e5feefedc15f416caca37523c949e6c5",
-   "pinned": true
-  },
-  {
-   "speaker": "KAKASHI",
-   "lines": 4,
-   "voice": "Kakashi Hatake",
-   "voice_id": "6fb91544d42b4d57a5b408c398459237",
-   "pinned": true
-  },
-  {
-   "speaker": "SAKURA",
+   "speaker": "HAGOROMO",
    "lines": 3,
-   "voice": "sakura",
-   "voice_id": "1c8f6398d0314aad9e568ed188d67db6",
+   "voice": "hagoromo ōtsutsuki",
+   "voice_id": "0747e42c72b94d08895560251516cd78",
    "pinned": true
   },
   {
@@ -179,26 +263,12 @@
    "pinned": true
   },
   {
-   "speaker": "HAGOROMO",
-   "lines": 1,
-   "voice": "hagoromo ōtsutsuki",
-   "voice_id": "0747e42c72b94d08895560251516cd78",
-   "pinned": true
-  },
-  {
    "speaker": "HIRUZEN",
    "lines": 1,
    "voice": "Terceiro Hokage Sarutobi 🇧🇷",
    "voice_id": "9b81059ed90444c2b747433f38b78e69",
    "pinned": true
-  },
-  {
-   "speaker": "MADARA",
-   "lines": 1,
-   "voice": "madara",
-   "voice_id": "db8c842265034fea9714addd75e99363",
-   "pinned": true
   }
  ],
- "total_duration_s": 1052.8
+ "total_duration_s": 4091.7
 }
