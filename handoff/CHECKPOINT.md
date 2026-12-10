@@ -150,3 +150,9 @@ NEXT (in order):
 - S4 VOICED (2026-12-09): 17:45 (1065.0 s), -14.0 LUFS, TP -1.9, 152 wpm, 0 silences; 1,000,000 tick b196 at 978.8 s = 86.3 s before the
   end (inside 90 s). First run made 205 clips then hit a transient proxy reset; resumed run: 11 API calls, 315 cache hits. Picture editor
   (Opus, handoff/briefs/p4s4_editor_brief.txt) running. NEXT: lead check of the editor's frames -> `python -m copycat.ship naruto-1000y-p4-s4`.
+- S4 PICTURE (2026-12-10): editor's edit accepted after the lead check (storyboard sheets 21-24, payoff b197-b210, stand-ins). sc_0360
+  (b169 doorway) rebuilt without the painted door rectangle and the dark foreground plate (face + warm key light only). edit.json
+  unchanged by it; preflight PASS 0 errors / 2 warnings. Disk: deleted S3 audio stems (rebuildable, 0 Fish) + old scratch mixes.
+  Thumbnails D (lead) + A and youtube_metadata.json committed. RUNNING: `python -m copycat.ship naruto-1000y-p4-s4` (log:
+  build/copycat/naruto-1000y-p4-s4/ship.log). If interrupted, run the same command again. NEXT: LOOK at the QA sheet + frames, then
+  free S4 audio stems/video cache, then the film join (needs ~1.7 GB), handover film, PART5_HANDOVER, upload kit.
