@@ -283,18 +283,48 @@ def thumb_b(P=None):
     return im.convert("RGB")
 
 
+# ------------------------------------------------------------------------------------------------ D: 1,000,000 (episode 4 lead)
+RINNE_1250 = (1720, 1067)                          # the Rinnegan's pupil (nr_1250, 3483x1960); iris radius ~690 px
+
+
+def thumb_d(P=None):
+    """Episode 4 (the finale): the two halves of the seal.  Left, Sasuke's real Rinnegan close-up (nr_1250) fading into the
+    dark; right, the Sage Naruto face (nr_3023) lit crimson from the moon side; gold "1,000,000" low on the left, below the
+    eye.  The counter's last number is the hook; no plate (one number on the picture)."""
+    P = dict(dict(ex=300, ey=235, es=0.32, fx=968, fy=290, fs=0.76, badge=False), **(P or {}))
+    USED["d"] = ["nr_1250 (Sasuke's Rinnegan close-up)", "nr_3023 (Sage Naruto face)"] + (["badge 1,000,000"] if P["badge"] else [])
+    Xp, Yp = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    eye = still("nr_1250", RINNE_1250, (P["ex"], P["ey"]), P["es"])
+    eye = grade(eye, 1.05, 1.1) * rgbf((220, 200, 255))
+    fade = T.smooth((Xp - 430) / 320) * 0.95 + T.smooth((Yp - 430) / 200) * 0.75
+    out = eye * np.clip(1 - fade, 0, 1)[..., None]
+    out = glow_at(out, P["fx"] - 260 * P["fs"], P["fy"], 240, CRIMSON, 0.22, ry=300)
+    col, al, eyes = sage_face(P)
+    out = T.drop_shadow(out, al, 0.8, (14, 10), 26)
+    out = over(out, col, al)
+    out = rim(out, al, 5, 1, (255, 70, 60), 1.4, 1.8)
+    out = vignette(out, 0.3)
+    im = to_img(out)
+    text_block(im, [("1,000,000", YELLOW, 230, 700, EMBER)], (24, 702), angle=-3, gap=-60, stroke=13, ref="bl")
+    if P["badge"]:
+        years_badge(im, years=1000000)
+    return im.convert("RGB")
+
+
 # ------------------------------------------------------------------------------------------------ per episode
 SEGMENTS = {
     1: dict(out=ROOT / "releases/copycat/naruto-1000y-p4-s1", years=325000,
             builders={"a": thumb_a, "c": lambda: thumb_c(dict(seconds=18, years=325000, badge=False))}),
     2: dict(out=ROOT / "releases/copycat/naruto-1000y-p4-s2", years=550000, builders={"b": thumb_b, "a": thumb_a}),
     3: dict(out=OUT, years=YEARS_END, builders={"c": thumb_c, "a": thumb_a}),
+    4: dict(out=ROOT / "releases/copycat/naruto-1000y-p4-s4", years=1000000,
+            builders={"d": thumb_d, "a": lambda: thumb_a(dict(badge=False))}),
 }
 BUILDERS = SEGMENTS[3]["builders"]
 
 
 def main(argv=None):
-    """python -m copycat.thumbnail_1000000y [--seg 1|2|3] [keys]   (default: segment 3, as before)"""
+    """python -m copycat.thumbnail_1000000y [--seg 1|2|3|4] [keys]   (default: segment 3, as before)"""
     import sys
     argv = list(sys.argv[1:] if argv is None else argv)
     seg = 3
