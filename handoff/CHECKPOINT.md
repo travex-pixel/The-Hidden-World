@@ -156,3 +156,11 @@ NEXT (in order):
   Thumbnails D (lead) + A and youtube_metadata.json committed. RUNNING: `python -m copycat.ship naruto-1000y-p4-s4` (log:
   build/copycat/naruto-1000y-p4-s4/ship.log). If interrupted, run the same command again. NEXT: LOOK at the QA sheet + frames, then
   free S4 audio stems/video cache, then the film join (needs ~1.7 GB), handover film, PART5_HANDOVER, upload kit.
+- S4 SHIPPED (2026-12-10, `copycat.ship`, 39 min, 0 Fish calls, 0 repairs): master 17:42 (1062.2 s, frame-snapped shot timebase;
+  1,000,000 tick at 975.9 s = 86.3 s before the end), QA PASS (-14.5 LUFS, 0 freezes; one boundary warning at frame 29385 = the designed
+  1,000,000 slam flash, frames checked), segment4_1080p.mp4 133 MB. Render 31,866 frames at 37.0 fps (4 workers, 6.3 GiB peak).
+  Upload kit: https://claude.ai/artifact/EvSEXPxq9sfdXohWRWY2RJ. Freed: S4 video cache + master.wav (produce clean --accepted) and S4 stems.
+- PART 4 FILM: `produce film naruto-1000y-p4 run --join --encode --intro-title "One Million Years in Eighteen Seconds"` -> releases/copycat/
+  naruto-1000y-part4/ (master 1:08:12, join verified: no gaps / black at the 3 joins; joins are hard cuts into the next chapter card, no
+  redundant transitions). S1-S3 re-adopted first (stale only from vault.json gaining sc_0360). Metadata + description.txt + thumbnails
+  (lead D, test C/B). handover film written (open loops: black_escape, six_worlds). PART5_HANDOVER.md confirmed against the final S4.
