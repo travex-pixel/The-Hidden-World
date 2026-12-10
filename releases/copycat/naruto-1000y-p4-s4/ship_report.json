@@ -1,0 +1,87 @@
+{
+ "project": "naruto-1000y-p4-s4",
+ "started": "2026-12-10T00:09:13",
+ "steps": [
+  {
+   "cmd": [
+    "preflight",
+    "all"
+   ],
+   "exit": 0,
+   "counts": {
+    "errors": 0,
+    "warnings": 2,
+    "info": 8,
+    "waived": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "cmd": [
+    "/usr/local/bin/python",
+    "-m",
+    "copycat.produce",
+    "run",
+    "naruto-1000y-p4-s4"
+   ],
+   "exit": 0,
+   "seconds": 1434.0
+  },
+  {
+   "cmd": [
+    "/usr/local/bin/python",
+    "-m",
+    "copycat.encode_bench",
+    "naruto-1000y-p4-s4",
+    "--full",
+    "--deliver",
+    "segment4_1080p.mp4",
+    "--out",
+    "benchmarks/delivery_encode_naruto-1000y-p4-s4.json"
+   ],
+   "exit": 0,
+   "seconds": 907.2
+  },
+  {
+   "cmd": [
+    "/usr/local/bin/python",
+    "-m",
+    "copycat.packaging",
+    "naruto-1000y-p4-s4"
+   ],
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "cmd": [
+    "/usr/local/bin/python",
+    "-m",
+    "copycat.handover",
+    "build",
+    "naruto-1000y-p4-s4"
+   ],
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "cmd": [
+    "/usr/local/bin/python",
+    "-m",
+    "copycat.handover",
+    "check",
+    "naruto-1000y-p4-s4"
+   ],
+   "exit": 0,
+   "seconds": 0.0
+  }
+ ],
+ "repairs": {},
+ "stopped": null,
+ "delivery": "releases/copycat/naruto-1000y-p4-s4/segment4_1080p.mp4",
+ "exit": 0,
+ "finished": "2026-12-10T00:48:15",
+ "fish": {
+  "api_calls": 0,
+  "cache_hits": 326
+ }
+}
