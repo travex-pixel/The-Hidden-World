@@ -1,0 +1,864 @@
+{
+ "id": "tcv110-the-doors",
+ "number": 110,
+ "series": "THE HIDDEN WORLD: Case Files (cinematic)",
+ "title": "The Doors",
+ "central_question": "At Harwich in September 2025 Border Force X-rayed a lorry carrying 28 pallets of genuine Skims clothing. The cargo was clean; a hide in the skin of the rear trailer doors held 90 one-kilo packages of cocaine. The driver, Jakub Jan Konkel, said he knew nothing, but his tachograph showed a 16-minute stop he had not declared. He pleaded guilty, admitted a fee of 4,500 euros, and got 13 years and 6 months. Bad deal or worst deal?",
+ "template": "true-crime",
+ "narrator_voice": "en_US-libritts_r-medium",
+ "narrator_profile": {
+  "provider": "kokoro",
+  "kokoro_voice": "am_fenrir",
+  "energy": 0.6,
+  "directed": true,
+  "pronounce": {
+   "Harwich": "Harrich"
+  }
+ },
+ "loudness_lufs": -14,
+ "target_duration_seconds": [
+  27,
+  33
+ ],
+ "visual_mode": "svg",
+ "caption_style": "punch",
+ "caption_max_w": 800,
+ "overlay": "wash",
+ "case_file": {
+  "number": "110",
+  "label": "THE HIDDEN WORLD · CASE FILE 110"
+ },
+ "music": {
+  "bpm": 88,
+  "beat_snap": 0.25
+ },
+ "score": {
+  "root_hz": 138.59,
+  "bpm": 88,
+  "cliff": {
+   "scene": "s03_scan",
+   "word": [
+    0,
+    6
+   ],
+   "at": 0.0
+  }
+ },
+ "figures": [],
+ "content_notes": "Tone: dry and quick; the joke is on the scheme (an innocent cargo, guilty doors, and a lorry that kept its own record of the missing sixteen minutes), never on a person, a nationality or the brand. Jakub Jan Konkel pleaded guilty and was sentenced (Chelmsford Crown Court, 18 May 2026) and is named by the NCA and the press, so he is named, but only on a label (never in the narration); he is drawn ONLY as a dark faceless figure (NOT A LIKENESS). The narration says 'carried', never 'hid' or 'built': no source says who built or loaded the hide. The brand is named because the NCA's own release names it, and the same line says the cargo was genuine and had no part in it; no logo, packaging design or likeness of any real person is drawn; the cartons are plain. Border Force officers and the judge are generic faceless figures with no badge, patch, crest, flag, agency name or insignia; no weapon; no force shown. The lorry, the scanner, the ferry and the port are generic (no haulier, plate, ship name or signage); the hide's construction, the packages' wrapping and how officers opened the door are not reported and are drawn generic; the scan picture is our own and copies no real image. The time of day is not reported: the quay is drawn at night under floodlights; no line or caption states a time. The belief that the drugs were loaded during the 16-minute stop is shown as the investigators' belief. Every card is our own typed graphic; no court document is imitated; no dialogue is invented. Facts verified 2026-12-24.",
+ "scenes": [
+  {
+   "id": "s01_hook",
+   "scene": "sc110_hook",
+   "min_duration": 4.3,
+   "pad_after": 0.06,
+   "music_cue": "tension",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "sub",
+     "gain": 0.36
+    },
+    {
+     "at": 0.0,
+     "name": "rasp",
+     "gain": 0.14
+    },
+    {
+     "at": -0.1,
+     "word": [
+      1,
+      0
+     ],
+     "name": "thud",
+     "gain": 0.24
+    },
+    {
+     "at": 0.0,
+     "word": [
+      1,
+      1
+     ],
+     "name": "sting",
+     "gain": 0.2
+    }
+   ],
+   "claims": [
+    "K_hook",
+    "K_weight"
+   ],
+   "transition": "cut",
+   "caption_y": 1380,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A driver carried cocaine in his lorry's doors.",
+     "tone": "hook",
+     "speed": 1.12,
+     "pause_before": 0.0
+    },
+    {
+     "who": "narrator",
+     "text": "90 kilos of it.",
+     "tone": "confident"
+    }
+   ],
+   "shot": {},
+   "emphasis": [
+    "driver",
+    "carried",
+    "cocaine",
+    "doors.",
+    "90",
+    "kilos"
+   ],
+   "section": "A",
+   "case": "doors",
+   "beat": "hook",
+   "music_gain_db": -4
+  },
+  {
+   "id": "s02_xray",
+   "scene": "sc110_xray",
+   "min_duration": 3.0,
+   "pad_after": 0.08,
+   "music_cue": "tension-rise",
+   "sfx": [
+    {
+     "at": -0.1,
+     "word": [
+      0,
+      0
+     ],
+     "name": "rumble",
+     "gain": 0.26
+    },
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      4
+     ],
+     "name": "whoosh",
+     "gain": 0.2
+    },
+    {
+     "at": 0.05,
+     "word": [
+      0,
+      5
+     ],
+     "name": "tick",
+     "gain": 0.2
+    }
+   ],
+   "claims": [
+    "K_stop",
+    "K_xray"
+   ],
+   "transition": "cut",
+   "caption_y": 1380,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "At Harwich, Border Force X-rayed the lorry.",
+     "tone": "tense"
+    }
+   ],
+   "shot": {},
+   "emphasis": [
+    "harwich,",
+    "border",
+    "force",
+    "x-rayed"
+   ],
+   "section": "A",
+   "case": "doors",
+   "beat": "gotcha"
+  },
+  {
+   "id": "s03_scan",
+   "scene": "sc110_scan",
+   "min_duration": 3.0,
+   "pad_after": 0.1,
+   "music_cue": "revelation",
+   "sfx": [
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      0
+     ],
+     "name": "tick",
+     "gain": 0.2
+    },
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      6
+     ],
+     "name": "hit",
+     "gain": 0.36
+    },
+    {
+     "at": 0.05,
+     "word": [
+      0,
+      6
+     ],
+     "name": "sub",
+     "gain": 0.3
+    }
+   ],
+   "claims": [
+    "K_clean",
+    "K_hide"
+   ],
+   "transition": "cut",
+   "caption_y": 1380,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The cargo was clean. But the doors were not.",
+     "tone": "reveal",
+     "pause_before": 0.2
+    }
+   ],
+   "shot": {},
+   "emphasis": [
+    "cargo",
+    "clean.",
+    "doors",
+    "not."
+   ],
+   "section": "A",
+   "case": "doors",
+   "beat": "gotcha"
+  },
+  {
+   "id": "s04_tacho",
+   "scene": "sc110_tacho",
+   "min_duration": 6.0,
+   "pad_after": 0.08,
+   "music_cue": "tension",
+   "sfx": [
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      0
+     ],
+     "name": "step",
+     "gain": 0.18
+    },
+    {
+     "at": 0.0,
+     "word": [
+      1,
+      0
+     ],
+     "name": "tick",
+     "gain": 0.2
+    },
+    {
+     "at": 0.0,
+     "word": [
+      1,
+      5
+     ],
+     "name": "rasp",
+     "gain": 0.2
+    },
+    {
+     "at": 0.05,
+     "word": [
+      1,
+      6
+     ],
+     "name": "sting",
+     "gain": 0.22
+    }
+   ],
+   "claims": [
+    "K_denied",
+    "K_tacho",
+    "K_person",
+    "K_loaded"
+   ],
+   "transition": "dissolve",
+   "caption_y": 1380,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "He said he knew nothing.",
+     "tone": "tense"
+    },
+    {
+     "who": "narrator",
+     "text": "But his lorry had logged a sixteen-minute stop he never mentioned.",
+     "tone": "reveal",
+     "pause_before": 0.2
+    }
+   ],
+   "shot": {},
+   "emphasis": [
+    "knew",
+    "nothing.",
+    "lorry",
+    "logged",
+    "sixteen-minute",
+    "stop",
+    "never"
+   ],
+   "section": "B",
+   "case": "doors",
+   "beat": "person"
+  },
+  {
+   "id": "s05_cargo",
+   "scene": "sc110_cargo",
+   "min_duration": 4.0,
+   "pad_after": 0.08,
+   "music_cue": "tension-rise",
+   "sfx": [
+    {
+     "at": -0.1,
+     "word": [
+      0,
+      0
+     ],
+     "name": "door",
+     "gain": 0.16
+    },
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      2
+     ],
+     "name": "sting",
+     "gain": 0.2
+    },
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      6
+     ],
+     "name": "tick",
+     "gain": 0.18
+    }
+   ],
+   "claims": [
+    "K_cargo",
+    "K_noconnection"
+   ],
+   "transition": "cut",
+   "caption_y": 1380,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The cargo? Kim Kardashian's clothing brand. Genuine, and no part of it.",
+     "tone": "curious"
+    }
+   ],
+   "shot": {},
+   "emphasis": [
+    "cargo?",
+    "kim",
+    "kardashian's",
+    "clothing",
+    "brand.",
+    "genuine,"
+   ],
+   "section": "C",
+   "case": "doors",
+   "beat": "consequence"
+  },
+  {
+   "id": "s06_court",
+   "scene": "sc110_court",
+   "min_duration": 4.0,
+   "pad_after": 0.08,
+   "music_cue": "aftermath",
+   "sfx": [
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      1
+     ],
+     "name": "thud",
+     "gain": 0.22
+    },
+    {
+     "at": 0.0,
+     "word": [
+      1,
+      0
+     ],
+     "name": "sub",
+     "gain": 0.26
+    },
+    {
+     "at": 0.05,
+     "word": [
+      1,
+      3
+     ],
+     "name": "cuffs",
+     "gain": 0.18
+    }
+   ],
+   "claims": [
+    "K_plea",
+    "K_years"
+   ],
+   "transition": "dissolve",
+   "caption_y": 1380,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "He pleaded guilty.",
+     "tone": "confident"
+    },
+    {
+     "who": "narrator",
+     "text": "Thirteen and a half years.",
+     "tone": "reveal",
+     "pause_before": 0.3
+    }
+   ],
+   "shot": {},
+   "emphasis": [
+    "pleaded",
+    "guilty.",
+    "thirteen",
+    "half",
+    "years."
+   ],
+   "section": "C",
+   "case": "doors",
+   "beat": "consequence",
+   "music_drop": true
+  },
+  {
+   "id": "s07_end",
+   "scene": "sc110_end",
+   "min_duration": 2.4,
+   "pad_after": 0.1,
+   "music_cue": "aftermath",
+   "sfx": [
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      0
+     ],
+     "name": "rasp",
+     "gain": 0.16
+    },
+    {
+     "at": 0.05,
+     "word": [
+      0,
+      2
+     ],
+     "name": "sub",
+     "gain": 0.3
+    },
+    {
+     "at": 0.0,
+     "word": [
+      0,
+      2
+     ],
+     "name": "tick",
+     "gain": 0.18
+    }
+   ],
+   "claims": [
+    "K_fee"
+   ],
+   "transition": "zoom",
+   "caption_y": 1380,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "His fee: 4,500 euros.",
+     "tone": "reveal",
+     "speed": 1.08,
+     "pause_before": 0.05
+    }
+   ],
+   "shot": {},
+   "emphasis": [
+    "fee:",
+    "4,500",
+    "euros."
+   ],
+   "section": "D",
+   "case": "doors",
+   "beat": "callback",
+   "music_drop": true
+  }
+ ],
+ "claims": [
+  {
+   "id": "K_hook",
+   "type": "established",
+   "nature": "fact",
+   "text": "A lorry driver carried cocaine hidden in a hide built into the skin of his trailer's rear doors; he pleaded guilty to smuggling it. Narration: 'A driver carried cocaine in his lorry's doors.' Headline 'THE DOORS / 90 KG OF COCAINE INSIDE'. 'Carried', never 'hid' or 'built': no source says who built or loaded the hide.",
+   "sources": [
+    "nca",
+    "itv",
+    "ap",
+    "global"
+   ]
+  },
+  {
+   "id": "K_weight",
+   "type": "established",
+   "nature": "fact",
+   "text": "90 packages, each containing 1 kg of cocaine. Narration: '90 kilos of it.' Callout '90 PACKAGES · 1 KG EACH'. The value (£7m / £7.2m) is not narrated or shown.",
+   "sources": [
+    "nca",
+    "itv",
+    "global",
+    "lbc"
+   ]
+  },
+  {
+   "id": "K_stop",
+   "type": "established",
+   "nature": "fact",
+   "text": "On 5 September 2025 Border Force officers stopped him at the Port of Harwich, Essex, as he arrived on a ferry from the Hook of Holland. Narration: 'At Harwich, Border Force ...'. Label 'PORT OF HARWICH · 5 SEPT 2025'. The lorry, the ferry and the port are drawn generic.",
+   "sources": [
+    "nca",
+    "itv",
+    "pa",
+    "global"
+   ]
+  },
+  {
+   "id": "K_xray",
+   "type": "established",
+   "nature": "fact",
+   "text": "The lorry was X-rayed, and that is how the hide was found. Narration: '... X-rayed the lorry.' The scanner and the scan picture are our own generic drawing; no real scan image is copied.",
+   "sources": [
+    "nca",
+    "global",
+    "eadt",
+    "ap"
+   ]
+  },
+  {
+   "id": "K_clean",
+   "type": "established",
+   "nature": "fact",
+   "text": "The load (28 pallets of clothing) was entirely legitimate. Narration: 'The cargo was clean.'",
+   "sources": [
+    "nca",
+    "itv",
+    "ap",
+    "fox"
+   ]
+  },
+  {
+   "id": "K_hide",
+   "type": "established",
+   "nature": "fact",
+   "text": "The trailer had been specially adapted and a hide constructed in the skin of the rear trailer doors, holding the packages. Narration: 'But the doors were not.' Callout 'A HIDE IN THE SKIN OF THE DOORS'. How the packages were arranged or split between the doors is not reported: drawn generic.",
+   "sources": [
+    "nca",
+    "itv",
+    "ap",
+    "global"
+   ]
+  },
+  {
+   "id": "K_denied",
+   "type": "established",
+   "nature": "fact",
+   "text": "He initially denied knowing anything about the drugs. Narration: 'He said he knew nothing.' (reported speech, not a quotation).",
+   "sources": [
+    "nca",
+    "itv",
+    "pa",
+    "fox"
+   ]
+  },
+  {
+   "id": "K_tacho",
+   "type": "established",
+   "nature": "fact",
+   "text": "His tachograph showed a 16-minute stop that he failed to declare to the NCA in interview. Narration: 'But his lorry had logged a sixteen-minute stop he never mentioned.' Card 'TACHOGRAPH · STOP · 16 MIN' (our own typed graphic, not a copy of a printout).",
+   "sources": [
+    "nca",
+    "itv",
+    "eadt",
+    "lbc",
+    "mt"
+   ]
+  },
+  {
+   "id": "K_loaded",
+   "type": "established",
+   "nature": "fact",
+   "text": "FUN FACT (attributed): investigators think the drugs were loaded during that stop. Card 'INVESTIGATORS THINK / THE DRUGS WENT ON / DURING THAT STOP'.",
+   "sources": [
+    "nca",
+    "itv",
+    "eadt"
+   ]
+  },
+  {
+   "id": "K_person",
+   "type": "established",
+   "nature": "fact",
+   "text": "He is Jakub Jan Konkel, 40 at sentencing, a Polish lorry driver; he pleaded guilty and is named by the NCA and widely in the press. Named ON A LABEL ONLY: 'JAKUB JAN KONKEL, 40', sub 'Pleaded guilty · figure, not a likeness'. Drawn only as a dark faceless figure. His home town is not used (one unpinned source).",
+   "sources": [
+    "nca",
+    "itv",
+    "pa",
+    "ap",
+    "global"
+   ]
+  },
+  {
+   "id": "K_cargo",
+   "type": "established",
+   "nature": "fact",
+   "text": "The lorry was carrying 28 pallets of Skims clothing, Kim Kardashian's brand (the NCA's own headline names it). Narration: 'The cargo? Kim Kardashian's clothing brand.' Label '28 PALLETS OF SKIMS CLOTHING'. Drawn as plain cartons: no logo, no packaging design, no likeness.",
+   "sources": [
+    "nca",
+    "itv",
+    "global",
+    "mt",
+    "ap"
+   ]
+  },
+  {
+   "id": "K_noconnection",
+   "type": "established",
+   "nature": "fact",
+   "text": "The load was entirely legitimate and neither the exporter nor the importer was connected to the smuggled load (NCA); Skims said it had no knowledge of and no connection to the smuggling. Narration: 'Genuine, and no part of it.' Label sub 'The brand had no connection (NCA)'.",
+   "sources": [
+    "nca",
+    "itv",
+    "ap",
+    "tmz",
+    "kutv"
+   ]
+  },
+  {
+   "id": "K_plea",
+   "type": "established",
+   "nature": "fact",
+   "text": "He later pleaded guilty to drug smuggling. Narration: 'He pleaded guilty.' Label 'CHELMSFORD CROWN COURT', sub 'Sentenced 18 May 2026'.",
+   "sources": [
+    "nca",
+    "itv",
+    "pa",
+    "ap"
+   ]
+  },
+  {
+   "id": "K_years",
+   "type": "established",
+   "nature": "fact",
+   "text": "STATISTIC (counter 13 YEARS, label 'AND 6 MONTHS'): he was sentenced at Chelmsford Crown Court on 18 May 2026 to 13 years and 6 months. Narration: 'Thirteen and a half years.'",
+   "sources": [
+    "nca",
+    "itv",
+    "pa",
+    "eadt",
+    "global"
+   ]
+  },
+  {
+   "id": "K_fee",
+   "type": "established",
+   "nature": "fact",
+   "text": "He admitted he had agreed to carry the cocaine for a payment of 4,500 euros. Narration: 'His fee: 4,500 euros.' Callout '€4,500'.",
+   "sources": [
+    "nca",
+    "itv",
+    "pa",
+    "ap",
+    "global"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "nca",
+   "publisher": "National Crime Agency (release)",
+   "title": "£7m of cocaine found in lorry carrying Kim Kardashian underwear & clothing",
+   "url": "https://www.nationalcrimeagency.gov.uk/news/7m-of-cocaine-found-in-lorry-carrying-kim-kardashian-underwear-clothing",
+   "date": "2026-05-18",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "itv",
+   "publisher": "ITV News Anglia",
+   "title": "Driver smuggled £7m cocaine stash in Kim Kardashian underwear lorry",
+   "url": "https://www.itv.com/news/anglia/2026-05-18/driver-smuggled-7m-cocaine-stash-in-kim-kardashian-underwear-lorry",
+   "date": "2026-05-18",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "pa",
+   "publisher": "PA Media (via the Irish Examiner / Kent Online / AOL)",
+   "title": "Lorry driver jailed for hiding cocaine in HGV carrying Kim Kardashian underwear",
+   "url": "https://www.irishexaminer.com/news/courtandcrime/arid-41846934.html",
+   "date": "2026-05",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "ap",
+   "publisher": "Associated Press (via CBS News / CTV News)",
+   "title": "Shipment of Kim Kardashian brand underwear used to hide cocaine worth $9.4 million, U.K. police say",
+   "url": "https://www.cbsnews.com/news/cocaine-shipment-kim-kardashian-brand-underwear-uk/",
+   "date": "2026-05",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "eadt",
+   "publisher": "East Anglian Daily Times",
+   "title": "£7 million in cocaine smuggled in Skims into Port of Harwich",
+   "url": "https://www.eadt.co.uk/news/26116127.7-million-cocaine-smuggled-skims-port-harwich/",
+   "date": "2026-05",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "global",
+   "publisher": "Global News",
+   "title": "Driver jailed for hiding 90 kg of cocaine in vehicle carrying Skims shipment",
+   "url": "https://globalnews.ca/news/11855685/cocaine-skims-shipment-driver-jailed/",
+   "date": "2026-05",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "lbc",
+   "publisher": "LBC",
+   "title": "£7m cocaine bust in truck carrying Kim Kardashian pants",
+   "url": "https://www.lbc.co.uk/article/cocaine-bust-truck-kim-kardashian-underwear-arrest-5HjdZKd_2/",
+   "date": "2026-05",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "mt",
+   "publisher": "Motor Transport",
+   "title": "Lorry driver hid £7m worth of cocaine in truck carrying Kim Kardashian branded underwear",
+   "url": "https://motortransport.co.uk/lorry-driver-hid-7m-worth-of-cocaine-in-truck-carrying-kim-kardashian-branded-underwear/90363.article",
+   "date": "2026-05",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "fox",
+   "publisher": "Fox News",
+   "title": "Truck driver sentenced after nearly $10M in cocaine found hidden inside Kim Kardashian SKIMS shipment",
+   "url": "https://www.foxnews.com/entertainment/truck-driver-sentenced-cocaine-found-hidden-inside-kim-kardashian-skims-shipment",
+   "date": "2026-05",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "tmz",
+   "publisher": "TMZ",
+   "title": "Kim Kardashian's SKIMS Line Says They Have No Connection to Cocaine Smuggling Operation",
+   "url": "https://www.tmz.com/2026/05/19/skims-denies-involvement-in-cocaine-bust/",
+   "date": "2026-05-19",
+   "accessed": "search-result extract only, 2026-12-24"
+  },
+  {
+   "id": "kutv",
+   "publisher": "KUTV",
+   "title": "Kim Kardashian's SKIMS brand has 'no connection' to cocaine bust",
+   "url": "https://kutv.com/news/entertainment/kim-kardashians-skims-brand-has-no-connection-to-cocaine-bust",
+   "date": "2026-05",
+   "accessed": "search-result extract only, 2026-12-24"
+  }
+ ],
+ "format": "short40",
+ "look": "premium",
+ "quality": "final",
+ "render": "3d",
+ "engagement_rules": true,
+ "engagement_version": 11,
+ "lane": "smuggling",
+ "search_terms": [
+  "cocaine doors",
+  "lorry cocaine",
+  "trailer doors"
+ ],
+ "palette": {
+  "shadow": "#0d151c",
+  "mid": "#a8b2b6",
+  "accent": "#e8a33a"
+ },
+ "hook_title": {
+  "lines": [
+   {
+    "text": "THE DOORS"
+   },
+   {
+    "text": "90 KG OF COCAINE INSIDE",
+    "colour": "#e8a33a"
+   }
+  ],
+  "until": 2.6,
+  "y": 240
+ },
+ "progress": {
+  "label": "FILE 110 ·",
+  "keys": [
+   {
+    "t": 3.2,
+    "v": "THE DOORS"
+   },
+   {
+    "t": 5.37,
+    "v": "THE X-RAY"
+   },
+   {
+    "t": 10.94,
+    "v": "THE DRIVER"
+   },
+   {
+    "t": 17.35,
+    "v": "THE CARGO"
+   },
+   {
+    "t": 21.77,
+    "v": "THE SENTENCE"
+   }
+  ],
+  "y": 350,
+  "fs": 44,
+  "until": 25.05
+ },
+ "end_title": {
+  "lines": [
+   {
+    "text": "BAD DEAL OR WORST DEAL? 👇",
+    "colour": "#e8a33a",
+    "fs": 58
+   },
+   {
+    "text": "SEND TO A MATE WHO DRIVES A LORRY",
+    "fs": 32
+   },
+   {
+    "text": "NEXT FILE: FOLLOW TO SEE IT",
+    "fs": 38,
+    "colour": "#e8a33a"
+   }
+  ],
+  "from": 2.7,
+  "y": 300,
+  "fs": 60
+ },
+ "legal_status_verified": "2026-12-24"
+}
