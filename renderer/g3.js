@@ -154,6 +154,14 @@ K.pose = (fig, p = {}) => {
   J.lR.hp.rotation.set(-a(p.lR, 0), 0, -a(p.lR, 2)); J.lR.kn.rotation.x = a(p.lR, 1);
   return fig;
 };
+// two-bone reach: turn one arm ('aL' | 'aR') so that its hand meets a world point; call it after pose()
+K.reachTo = (fig, side, p) => {
+  const J = fig.userData.J, A = J[side], L1 = 0.29, L2 = 0.285; fig.updateMatrixWorld(true);
+  const t = J.spine.worldToLocal(new THREE.Vector3(p[0], p[1], p[2])).sub(A.sh.position), d = Math.min(t.length(), L1 + L2 - 0.004);
+  const th = Math.PI - Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2))));
+  A.el.rotation.x = -th; A.sh.quaternion.setFromUnitVectors(new THREE.Vector3(0, -(L1 + L2 * Math.cos(th)), L2 * Math.sin(th)).normalize(), t.normalize());
+  return fig;
+};
 const lerp = (a, b, k) => a + (b - a) * k;
 K.mix = (A, B, k) => { const o = {}; for (const n of new Set([...Object.keys(A), ...Object.keys(B)])) { const x = A[n], y = B[n];
   if (Array.isArray(x) || Array.isArray(y)) { const xa = x || [], ya = y || [], dflt = (n[0] === 'a') ? [0, 7, 6] : [0, 0, 0]; o[n] = [0, 1, 2].map(i => lerp(xa[i] ?? dflt[i], ya[i] ?? dflt[i], k)); }
@@ -242,5 +250,6 @@ g3.frame = (ctx, spec) => {
   if (spec.over) s += typeof spec.over === 'function' ? spec.over(px) : spec.over;
   return s + E.doc.film(ctx.t, spec.film ?? 0.14) + E.doc.tag(spec.tag || 'ILLUSTRATION · NOT A PHOTOGRAPH') + E.doc.bug(ctx.ep);
 };
+g3.live = live;   // the built stage (its scene, camera and whatever build() returned)
 g3.K = K;
 E.g3 = g3;
