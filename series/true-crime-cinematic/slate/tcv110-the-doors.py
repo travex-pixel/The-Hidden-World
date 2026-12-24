@@ -45,9 +45,9 @@ def build(h):
           emph=["harwich,", "border", "force", "x-rayed"], min_d=3.0, pad=0.08, tr="cut"),
         # GOTCHA 2 (the scan itself): the same lorry as a ghost; the cartons clear and empty of anything; on "doors" the
         #   camera has come round to the back and the doors burn solid amber with stacked blocks
-        S("s03_scan", "sc110_scan", [N("The cargo was clean. The doors were not.", tone="reveal", pause_before=0.2)],
+        S("s03_scan", "sc110_scan", [N("The cargo was clean. But the doors were not.", tone="reveal", pause_before=0.2)],
           "revelation", ["K_clean", "K_hide"],
-          sfx=[fw(0, 0, "tick", 0.2, 0.0), fw(0, 4, "hit", 0.36, 0.0), fw(0, 4, "sub", 0.3, 0.05)],
+          sfx=[fw(0, 0, "tick", 0.2, 0.0), fw(0, 6, "hit", 0.36, 0.0), fw(0, 6, "sub", 0.3, 0.05)],
           emph=["cargo", "clean.", "doors", "not."], min_d=3.0, pad=0.1, tr="cut"),
         # PERSON (an action, by 12 s): beside the cab an officer faces his dark figure, which turns its palms out; on
         #   line 2 the cut is into the cab, onto the tachograph: its printout feeds out, a stop marked on our own typed strip
@@ -112,7 +112,7 @@ def build(h):
           ["nca", "global", "eadt", "ap"]),
         C("K_clean", "The load (28 pallets of clothing) was entirely legitimate. Narration: 'The cargo was clean.'",
           ["nca", "itv", "ap", "fox"]),
-        C("K_hide", "The trailer had been specially adapted and a hide constructed in the skin of the rear trailer doors, holding the packages. Narration: 'The doors were not.' Callout 'A HIDE IN THE SKIN OF THE DOORS'. How the packages were arranged or split between the doors is not reported: drawn generic.",
+        C("K_hide", "The trailer had been specially adapted and a hide constructed in the skin of the rear trailer doors, holding the packages. Narration: 'But the doors were not.' Callout 'A HIDE IN THE SKIN OF THE DOORS'. How the packages were arranged or split between the doors is not reported: drawn generic.",
           ["nca", "itv", "ap", "global"]),
         C("K_denied", "He initially denied knowing anything about the drugs. Narration: 'He said he knew nothing.' (reported speech, not a quotation).",
           ["nca", "itv", "pa", "fox"]),
@@ -179,7 +179,7 @@ def build(h):
     ep["narrator_profile"] = {"provider": "kokoro", "kokoro_voice": "am_fenrir", "energy": 0.6, "directed": True,
                               "pronounce": {"Harwich": "Harrich"}}
     ep["score"] = {"root_hz": 138.59, "bpm": 88,
-                   "cliff": {"scene": "s03_scan", "word": [0, 4], "at": 0.0}}
+                   "cliff": {"scene": "s03_scan", "word": [0, 6], "at": 0.0}}
     ep["content_notes"] = ("Tone: dry and quick; the joke is on the scheme (an innocent cargo, guilty doors, and a lorry that kept its own record of "
                            "the missing sixteen minutes), never on a person, a nationality or the brand. Jakub Jan Konkel pleaded guilty and was "
                            "sentenced (Chelmsford Crown Court, 18 May 2026) and is named by the NCA and the press, so he is named, but only on a "

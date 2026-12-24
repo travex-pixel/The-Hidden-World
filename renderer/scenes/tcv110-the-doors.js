@@ -157,10 +157,10 @@
     const oA = K.figure(OFF), oB = K.figure({ ...OFF, vest: null }), oC = K.figure(OFF), oD = K.figure({ ...OFF, vest: null }), man = K.figure({ sil: true });
     scene.add(oA, oB, oC, oD, man);
     // the torch in the second officer's hand: a small warm spot, a visible beam, a glow
-    const torch = new T.SpotLight('#ffdcae', 0, 14, 0.3, 0.75, 1.5); scene.add(torch, torch.target);
+    const torch = new T.SpotLight('#ffdcae', 0, 14, 0.34, 1.0, 1.5); scene.add(torch, torch.target);
     const beam = K.shaft(3.2, 0.5, '#ffdcae', 0.16); scene.add(beam); const tGlow = K.sphere(0.03, K.glow('#fff0d0', 3)); scene.add(tGlow);
     const inFill = new T.PointLight('#ffd0a0', 0, 9, 1.8); inFill.position.set(0, 3.4, -1.2); scene.add(inFill);
-    const hide = new T.PointLight('#ffc070', 0, 2.2, 1.8); scene.add(hide);
+    const hide = new T.PointLight('#ffc070', 0, 3.2, 1.6); scene.add(hide);
     const aimShaft = (s, from, to) => { s.position.set(...from); s.lookAt(...to); s.rotateX(-Math.PI / 2); };
     // a point by the right door: u = distance from the hinge along the door (m), y, off = distance out from its inner face
     const onDoor = (z0, deg, u, y, off = 0) => { const a = deg * Math.PI / 180; return [DW - Math.cos(a) * u - Math.sin(a) * off, y, z0 + Math.sin(a) * u - Math.cos(a) * off]; };
@@ -187,7 +187,7 @@
           K.reachTo(oB, 'aR', fr); torch.position.set(...fr); torch.target.position.set(...to); aimShaft(beam, fr, to); tGlow.position.set(...fr);
           beam.scale.set(1, Math.hypot(to[0] - fr[0], to[1] - fr[1], to[2] - fr[2]) / 3.2, 1); }
         inFill.intensity = s.inFill || 0; inFill.position.z = z0 - 1.2;
-        const hp = onDoor(z0, open, 0.8, FY + 0.75, 0.2); hide.position.set(...hp); hide.intensity = (s.hideK ?? 0) * 1.4;
+        const hp = onDoor(z0, open, 0.8, FY + 0.9, 0.75); hide.position.set(...hp); hide.intensity = (s.hideK ?? 0) * 1.6;
         // scanner
         scanM.color.set('#5fd6f0').multiplyScalar(1.2 + 1.6 * (s.scan || 0)); scanL.intensity = 60 * (s.scan || 0); scanSheet.material.opacity = 0.10 * (s.scan || 0) * (0.8 + 0.2 * Math.sin(t * 22));
         if (oC.visible) { P(oC, 4.4, 0, SZ - 3.4, 0, 300, 0); oC.pose({ ...K.poses.stand, aR: [38, 6, 70], turn: 10 + 8 * Math.sin(t * 0.7), nod: 2 }); }
@@ -233,7 +233,7 @@
       for (const [nm, hh, hot] of rows) { x.fillStyle = hot ? '#e8a33a' : '#c9c6bc'; x.fillRect(44, y, 60, hh - 10); x.fillStyle = '#23262a'; x.textAlign = 'left'; x.fillText(nm, 120, y + 30);
         if (hot) { x.font = '700 40px "Courier Prime", monospace'; x.fillText('16 MIN', 112, y + 82); x.font = '700 22px "Courier Prime", monospace'; x.strokeStyle = '#e8a33a'; x.lineWidth = 6; x.strokeRect(30, y - 8, w - 60, hh + 6); }
         for (let k = 0; k < hh - 10; k += 14) x.fillRect(30, y + k, 8, 2); y += hh; } });
-    const SW = 0.057, LT = 0.4, YEND = 0.72, strip = new T.Mesh(new T.PlaneGeometry(SW, 0.26, 1, 30), K.mat('#ffffff', { rough: 0.8, map: tex, double: true })); scene.add(strip); strip.castShadow = true;
+    const SW = 0.057, LT = 0.4, YEND = 0.72, strip = new T.Mesh(new T.PlaneGeometry(SW, 0.26, 1, 30), K.mat('#c9c4b6', { rough: 0.85, map: tex, double: true })); scene.add(strip); strip.castShadow = true;
     const slot = [0.27, 1.048, 0.392], pts = []; let cur = 0.02;
     // the paper leaves the slot and curls down; the print is fixed to the paper (the canvas is LT metres long; its fraction YEND is the free end)
     const feed = len => { const pos = strip.geometry.attributes.position, uv = strip.geometry.attributes.uv, n = 31; let a = 0.35, y = 0, z = 0; cur = len;
@@ -246,7 +246,7 @@
     feed(0.02);
     // an officer's gloved hand comes in to hold the strip
     const glove = K.mat('#16191d', { rough: 0.7 }), hand = K.G(P(K.capsule(0.042, 0.3, glove), 0, 0, 0.2, 90), P(K.sphere(0.05, glove), 0, 0, 0, 0, 0, 0, [1, 0.7, 1.2]), P(K.capsule(0.016, 0.05, glove), -0.028, -0.012, -0.06, 90), P(K.capsule(0.016, 0.055, glove), 0.012, 0.02, -0.065, 90)); scene.add(K.shadows(hand));
-    const Li = K.lights(scene, { hemi: ['#5b7790', '#0a0c0f', 0.6], key: { pos: [0.9, 1.9, 1.2], at: [0.25, 1.0, 0.4], col: '#ffe2bd', k: 4.2, angle: 34, soft: 0.8, shadow: 1024, blur: 4, range: 8 }, rim: { pos: [-2, 2, -3], col: '#7fb0e0', k: 1.4 }, points: [{ pos: [0.12, 1.11, 0.46], col: '#9fe3b0', k: 0.05, range: 0.6 }] });
+    const Li = K.lights(scene, { hemi: ['#6d8aa4', '#14181c', 1.1], key: { pos: [0.9, 1.9, 1.2], at: [0.25, 1.0, 0.4], col: '#ffe2bd', k: 4.4, angle: 38, soft: 0.8, shadow: 1024, blur: 4, range: 8 }, rim: { pos: [-2, 2, -3], col: '#7fb0e0', k: 1.4 }, points: [{ pos: [0.12, 1.11, 0.46], col: '#9fe3b0', k: 0.05, range: 0.6 }] });
     K.shadows(scene, true, true);
     return { scene, slot, mark, update(s, t) { const len = s.len ?? 0.02; feed(len); const q = s.hand ?? 0; P(hand, slot[0] + 0.075 + 0.5 * (1 - q), slot[1] - 0.17 - 0.05 * (1 - q), slot[2] + 0.1 + 0.2 * (1 - q), -20, -52, 8); hand.visible = q > 0.01; } };
   });
@@ -287,7 +287,7 @@
     return { pos: on(lerp(2.75, 1.95, k), lerp(5.3, 2.55, k), lerp(1.7, 1.95, k)), look: on(lerp(0.7, 0.8, k), 0, lerp(2.3, 2.0, k)), fov: lerp(44, 40, k), dof: 0.7, bloom: 0.3, exposure: lerp(1.2, 0.95, k) }; };
   const HOOK_U = t => 0.04 + 0.96 * seg(t, -0.9, 3.75);   // the push-in is already under way at frame 1
   const doorState = (peel, t, extra = {}) => ({ open: OPEN, peel, key: 'door', peeler: true, hideK: 0.25 + 0.3 * peel, inFill: 1.0,
-    oB: { at: [2.15, 1.55], aim: [0.86 + 0.05 * Math.sin(t * 0.8), FY + 0.62 + 0.04 * Math.sin(t * 1.1), 0], k: 5.0 + 1.0 * peel }, ...extra });
+    oB: { at: [2.15, 1.55], aim: [0.86 + 0.05 * Math.sin(t * 0.8), FY + 0.62 + 0.04 * Math.sin(t * 1.1), 0], k: 4.0 + 0.4 * peel }, ...extra });
 
   E.registerScenes({
     // HOOK (frame 0): the half-reveal, already moving
@@ -307,7 +307,7 @@
     },
     // GOTCHA 2: the scan itself; the camera comes round to the doors
     sc110_scan(ctx) {
-      const t = ctx.t, cl = WT(ctx, 0, 3, 1.14), dr = WT(ctx, 0, 5, 1.8), nt = WT(ctx, 0, 7, 2.33), u = ease.inOut(seg(t, 0, dr + 0.45));
+      const t = ctx.t, cl = WT(ctx, 0, 3, 1.14), dr = WT(ctx, 0, 6, 1.95), nt = WT(ctx, 0, 8, 2.5), u = ease.inOut(seg(t, 0, dr + 0.45));
       const ang = lerp(-1.0, 0.42, u), rad = lerp(15.5, 8.2, u), cz = lerp(-7.0, -1.2, u);
       const cam = { pos: [Math.cos(ang) * rad * 0.82, lerp(4.6, 3.3, u), cz + Math.sin(ang) * rad + lerp(0, 4.6, u)], look: [0, lerp(2.4, 2.55, u), cz + lerp(0, 1.0, u)], fov: lerp(46, 40, u), dof: 0, bloom: 0.55, bloomAt: 0.72, exposure: 1.0 };
       const hot = ease.out(seg(t, dr - 0.05, dr + 0.4)), pulse = 0.85 + 0.15 * Math.sin((t - dr) * 9);
@@ -326,7 +326,7 @@
         return g3.frame(ctx, { stage: QUAY, state: { z: 0, open: OPEN, peel: PEEL1, key: 'cab', keyK: 420, show: { man: true, oD: true }, shrug: ease.inOut(seg(t, kn - 0.35, kn + 0.25)) }, cam, tag: TAG_FIG, vig: 0.55,
           overlays: [{ type: 'label', at: Math.max(0.25, l1 - 0.05), x: 60, y: 520, text: 'JAKUB JAN KONKEL, 40', fs: 34, typeDur: 0.5, sub: 'Pleaded guilty · figure, not a likeness' }] });
       }
-      const v = t - cut, VT = ctx.T - cut, u = ease.inOut(seg(v, 0, VT)), len = lerp(0.02, 0.235, ease.inOut(seg(t, lg - 0.25, st + 0.2)));
+      const v = t - cut, VT = ctx.T - cut, u = ease.inOut(seg(v, 0, VT)), len = lerp(0.045, 0.235, ease.inOut(seg(t, cut - 0.2, sx + 0.45)));
       const cam = { pos: [lerp(-0.08, 0.1, u), lerp(1.42, 1.2, u), lerp(1.22, 0.98, u)], look: [lerp(0.18, 0.27, u), lerp(1.07, 0.99, u), 0.42], fov: lerp(36, 31, u), dof: 1.0, bloom: 0.3, exposure: 1.0 };
       return g3.frame(ctx, { stage: 'doors110_cab', state: { len, hand: ease.out(seg(t, st + 0.05, st + 0.6)) }, cam, tag: 'ILLUSTRATION · OUR OWN TYPED STRIP', vig: 0.6,
         overlays: px => { const p = px(g3.live('doors110_cab').mark()); return [
@@ -347,7 +347,7 @@
     // CONSEQUENCE: the court
     sc110_court(ctx) {
       const t = ctx.t, l1 = LS(ctx, 0, 0.29), gl = WT(ctx, 0, 2, 0.87), th = WT(ctx, 1, 0, 1.92), k = ease.inOut(seg(t, 0, ctx.T));
-      const cam = { pos: [-1.5 + 2.2 * k, 2.6 - 0.5 * k, 12.5 - 3.5 * k], look: [1.5, 2.3 - 0.5 * k, 0], fov: 46 - 8 * k, focus: 11.5 - 3.3 * k, dof: 0.8, bloom: 0.32, exposure: 1.2 };
+      const cam = { pos: [-1.5 + 2.2 * k, 2.6 - 0.5 * k, 12.5 - 3.5 * k], look: [1.5, 2.3 - 0.5 * k, 0], fov: 46 - 8 * k, focus: 11.5 - 3.3 * k, dof: 0.8, bloom: 0.32, exposure: 1.4 };
       return g3.frame(ctx, { stage: 'doors110_court', state: { down: ease.inOut(seg(t, gl - 0.1, gl + 0.6)) }, cam, tag: TAG_FIG, vig: 0.55,
         overlays: [{ type: 'label', at: Math.max(0.3, l1 + 0.05), x: 60, y: 1240, text: 'CHELMSFORD CROWN COURT', fs: 34, typeDur: 0.5, sub: 'Sentenced 18 May 2026' },
           { type: 'counter', at: th - 0.05, dur: 0.8, from: 0, to: 13, prefix: '', suffix: ' YEARS', label: 'AND 6 MONTHS', y: 520, fs: 120 }] });
