@@ -22,7 +22,7 @@ ROOT = HERE.parents[1]
 CFG = json.loads((HERE / "series.json").read_text())
 LOG = HERE / "production_log.md"
 ENGINE = ["renderer/engine.js", "renderer/doc.js", "renderer/cast.js", "renderer/figures.js", "renderer/sets.js", "renderer/index.html",
-          "pipeline/build.py", "pipeline/audio.py", "pipeline/narrate.py", "pipeline/render.mjs"]
+          "pipeline/build.py", "pipeline/audio.py", "pipeline/narrate.py", "pipeline/render.mjs", "pipeline/g3.mjs", "renderer/g3.js"]
 
 
 def log(msg: str) -> None:

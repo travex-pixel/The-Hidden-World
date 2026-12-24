@@ -1,6 +1,7 @@
 // Evaluate every frame of a plan without screenshots, to catch shot-code errors in seconds instead of mid-render.
 // usage: node pipeline/dryrun.mjs out/<id>/plan.json [step_frames=1]
 import { chromium } from 'playwright';
+import { injectG3 } from './g3.mjs';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -11,6 +12,7 @@ const step = parseInt(stepArg || '1', 10);
 const browser = await chromium.launch({ args: ['--font-render-hinting=none'] });
 const page = await browser.newPage({ viewport: { width: plan.width, height: plan.height } });
 await page.goto(pathToFileURL(resolve(here, '../renderer/index.html')).href);
+await injectG3(page, plan, { dry: true });   // the 3D kit, when the scene file uses it
 await page.addScriptTag({ path: resolve(here, '..', plan.scenes_js) });
 await page.evaluate(({ episode, timeline, seed, visual, art, cast }) => window.HW.setup(episode, timeline, seed, visual, art, cast), plan);
 const total = plan.timeline[plan.timeline.length - 1].end, n = Math.ceil(total * plan.fps);
