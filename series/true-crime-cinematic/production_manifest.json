@@ -9781,9 +9781,9 @@
         "fps": 30.0,
         "video_codec": "h264",
         "audio_codec": "aac",
-        "size_bytes": 15901988,
+        "size_bytes": 16172516,
         "mean_volume_db": -16.6,
-        "max_volume_db": -2.5
+        "max_volume_db": -1.9
       },
       "media_checks": {
         "has_video_stream": true,
@@ -9829,7 +9829,7 @@
         "audio_music_heard_on_phone": true,
         "audio_sfx_heard_on_phone": true,
         "engage_hook_stakes_by_4s": true,
-        "engage_open_loop_every_10s": false,
+        "engage_open_loop_every_10s": true,
         "engage_outcome_in_last_8s": true,
         "engage_end_question_on_picture": true,
         "engage_fun_fact_and_lesson": true,
@@ -9870,16 +9870,19 @@
       },
       "loudness": {
         "integrated_lufs": -14.2,
-        "true_peak_dbtp": -2.5
+        "true_peak_dbtp": -1.8
       },
-      "asr_word_error_rate": 0.125,
+      "asr_word_error_rate": 0.11,
       "frames_sampled": 5,
       "qa_dir": "series/true-crime-cinematic/qa/true_crime_110",
-      "status": "failed_qa",
-      "next_task": "inspect qa/ and fix; then re-run qa.py"
+      "status": "verified_automated",
+      "next_task": "human-style frame review recorded in production_manifest.json 'editorial_review'",
+      "sha256": "ad9fa45a7a7f9909164aeaa95fa80b69d827d4474a2bbc9e17ac710a49a02436",
+      "output": "series/true-crime-cinematic/output/true_crime_110_the_doors.mp4",
+      "verified": "2026-12-24T13:01:29"
     }
   },
-  "updated": "2026-12-24T12:44:47",
+  "updated": "2026-12-24T13:01:29",
   "project": {
     "goal": "Character-driven true-crime Shorts from the reviewed Case Files scripts, zero additional cost.",
     "audit": "docs/STUDIO_AUDIT.md",

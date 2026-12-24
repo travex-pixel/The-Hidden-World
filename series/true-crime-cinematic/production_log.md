@@ -600,3 +600,5 @@
 - 2026-12-24 12:44:47 tcv110-the-doors: QA FAILED ['engage_open_loop_every_10s']; frames and details in series/true-crime-cinematic/qa/true_crime_110
 - 2026-12-24 12:47:39 produce 110 --force: regenerating episode data
 - 2026-12-24 12:47:39 tcv110-the-doors: rendering (final, seed 1)
+- 2026-12-24 13:01:06 tcv110-the-doors: rendered in 807s
+- 2026-12-24 13:01:29 tcv110-the-doors: VERIFIED -> series/true-crime-cinematic/output/true_crime_110_the_doors.mp4 (28.3s, 16.2 MB, sha256 ad9fa45a7a7f)

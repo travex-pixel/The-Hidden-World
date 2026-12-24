@@ -1,7 +1,7 @@
 {
   "media": {
     "file": "/home/user/The-Hidden-World/out/tcv110-the-doors/tcv110-the-doors.mp4",
-    "size_bytes": 15901988,
+    "size_bytes": 16172516,
     "checks": {
       "has_video_stream": true,
       "has_audio_stream": true,
@@ -25,7 +25,7 @@
     "audio_duration": 28.3,
     "decode_stderr": "",
     "mean_volume_db": -16.6,
-    "max_volume_db": -2.5,
+    "max_volume_db": -1.9,
     "long_silences": [],
     "contact_sheet": "/home/user/The-Hidden-World/out/tcv110-the-doors/contact_sheet.png",
     "all_passed": true
@@ -60,7 +60,7 @@
     "audio_music_heard_on_phone": true,
     "audio_sfx_heard_on_phone": true,
     "engage_hook_stakes_by_4s": true,
-    "engage_open_loop_every_10s": false,
+    "engage_open_loop_every_10s": true,
     "engage_outcome_in_last_8s": true,
     "engage_end_question_on_picture": true,
     "engage_fun_fact_and_lesson": true,
@@ -101,12 +101,12 @@
   },
   "loudness": {
     "integrated_lufs": -14.2,
-    "true_peak_dbtp": -2.5
+    "true_peak_dbtp": -1.8
   },
   "asr": {
     "engine": "sherpa-onnx whisper tiny.en",
-    "word_error_rate": 0.125,
-    "transcript": "Driver carried cocaine in his Lori's doors. 90 kilos of it. At Harich, Border Force x-rayed the Lori. The cargo was clean, the doors were not. He said he knew nothing. But his Lori had logged a 16-minute stop he never mentioned. The cargo, him Kardashian's clothing brand, genuine and no part of it. He pleaded guilty 13 and a half years. His feet 4,500 euros."
+    "word_error_rate": 0.11,
+    "transcript": "Driver carried cocaine in his Lori's doors. 90 kilos of it. At Harich, Border Force x-rayed the Lori. The cargo was clean, but the doors were not. He said he knew nothing. But his Lori had logged a 16-minute stop he never mentioned. The cargo, Kim Kardashian's clothing brand, genuine and no part of it. He pleaded guilty 13 and a half years. His feet 4,500 euros."
   },
   "studio": {
     "captions": {
@@ -131,38 +131,38 @@
       "longest_still_s": 0.6,
       "still_spans_over_limit": [],
       "beats_without_visual_change": [],
-      "median_motion": 4.8,
+      "median_motion": 4.94,
       "frames": 283,
       "opening_motion": 4.25,
       "opening_motion_ok": true
     },
-    "loop_match": 0.58,
+    "loop_match": 0.53,
     "audio": {
-      "opening_speech_median_db": -20.2,
-      "opening_min_speech_window_db": -30.5,
-      "first_word_db": -17.1,
+      "opening_speech_median_db": -19.9,
+      "opening_min_speech_window_db": -30.4,
+      "first_word_db": -17.0,
       "opening_speech_steady": true,
-      "opening_gap_min_db": -33.2,
+      "opening_gap_min_db": -30.8,
       "opening_no_holes": true,
       "narration_onset_s": 0.272,
       "narration_intended_s": 0.25,
       "narration_on_time": true,
-      "speech_to_music_db_p5": 13.0,
+      "speech_to_music_db_p5": 13.2,
       "music_never_masks": true,
-      "music_in_gaps_median_db": -27.7,
+      "music_in_gaps_median_db": -27.6,
       "music_audible": true,
       "music_heard_on_phone": true,
-      "sfx_phone_db": -26.6,
+      "sfx_phone_db": -26.7,
       "sfx_heard_on_phone": true,
       "longest_silence_s": 0.0,
       "no_long_silence": true,
-      "sample_peak": 0.7472,
+      "sample_peak": 0.8022,
       "loudness_lufs": -14.2,
-      "true_peak_dbtp": -2.5,
+      "true_peak_dbtp": -1.8,
       "mono_lufs": -14.2,
       "no_clipping": true,
       "mono_compatible": true,
-      "end_last_db": -65.2,
+      "end_last_db": -65.3,
       "end_before_db": -15.0,
       "end_last_50ms_db": -91.3,
       "silent_tail_s": 0.2,
@@ -192,7 +192,7 @@
       "enforced": true,
       "checks": {
         "hook_stakes_by_4s": true,
-        "open_loop_every_10s": false,
+        "open_loop_every_10s": true,
         "outcome_in_last_8s": true,
         "end_question_on_picture": true,
         "fun_fact_and_lesson": true,
@@ -225,13 +225,11 @@
       },
       "notes": {
         "hook": "A driver carried cocaine in his lorry's doors. 90 kilos of it.",
-        "loop_gaps": [
-          "0-10s"
-        ],
+        "loop_gaps": [],
         "tail": "part of it. He pleaded guilty. Thirteen and a half years. His fee: 4,500 euros.",
         "end_title": "BAD DEAL OR WORST DEAL? \ud83d\udc47 SEND TO A MATE WHO DRIVES A LORRY NEXT FILE: FOLLOW TO SEE IT",
         "tail_s": 0.95,
-        "wpm": 142.1,
+        "wpm": 144.2,
         "hook_end_s": 2.53,
         "lesson_scene": null,
         "end_scene_s": 2.9,
@@ -253,7 +251,7 @@
         "hook_first_line": "A driver carried cocaine in his lorry's doors.",
         "max_gap_between_turns_s": 6.07
       },
-      "ok": false
+      "ok": true
     },
     "safety": {
       "checks": {
