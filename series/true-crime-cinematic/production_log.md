@@ -594,3 +594,9 @@
 - 2026-10-30 11:22:14 tcv109-the-chase: rendering (final, seed 1)
 - 2026-10-30 11:31:59 tcv109-the-chase: rendered in 585s
 - 2026-10-30 11:32:24 tcv109-the-chase: VERIFIED -> series/true-crime-cinematic/output/true_crime_109_the_chase.mp4 (30.3s, 12.9 MB, sha256 d45c26376a5c)
+- 2026-12-24 12:30:34 produce 110 --force: regenerating episode data
+- 2026-12-24 12:30:34 tcv110-the-doors: rendering (final, seed 1)
+- 2026-12-24 12:44:24 tcv110-the-doors: rendered in 830s
+- 2026-12-24 12:44:47 tcv110-the-doors: QA FAILED ['engage_open_loop_every_10s']; frames and details in series/true-crime-cinematic/qa/true_crime_110
+- 2026-12-24 12:47:39 produce 110 --force: regenerating episode data
+- 2026-12-24 12:47:39 tcv110-the-doors: rendering (final, seed 1)
